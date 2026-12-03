@@ -119,7 +119,7 @@ def main():
         dur = int(d.group(1)) * 3600 + int(d.group(2)) * 60 + float(d.group(3)) if d else 0
         v = re.search(r"Video: (\w+).*?(\d{3,4})x(\d{3,4}).*?([\d.]+) fps", txt)
         a = re.search(r"Audio: (\w+).*?(\d+) Hz, (\w+)", txt)
-        size = mp4.stat().st_size
+        size = Path(mp4).stat().st_size
         check("file size", size < 100 * 1024 * 1024, f"{size / 1e6:.1f} MB (must stay under 100 MB for Drive and GitHub)")
         check("duration", MIN_S < dur <= MAX_S, f"{dur:.2f}s")
         check("video stream", bool(v) and v.group(1) == "h264" and (v.group(2), v.group(3)) == ("1080", "1920") and abs(float(v.group(4)) - 30) < 0.01, v.group(0)[:90] if v else "missing")
