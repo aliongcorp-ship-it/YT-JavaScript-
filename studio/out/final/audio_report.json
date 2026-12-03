@@ -1,0 +1,11 @@
+{
+ "vo_rms_dbfs": -17.93,
+ "music_under_speech_rms_dbfs": -37.62,
+ "speech_to_music_db": 19.69,
+ "music_rms_dbfs": -35.05,
+ "sfx_events": 164,
+ "sfx_peak_dbfs": -7.98,
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -2.4,
+ "lra_lu": 2.0
+}

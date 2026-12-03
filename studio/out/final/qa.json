@@ -1,0 +1,72 @@
+{
+ "mode": "full",
+ "file": "apa-jadinya-kalau-hp-dicas-pakai-charger-laptop-100w.mp4",
+ "duration": 153.23,
+ "checks": [
+  {
+   "name": "script duration",
+   "ok": true,
+   "detail": "153.23s (window 150-179s)"
+  },
+  {
+   "name": "caption timings",
+   "ok": true,
+   "detail": "354 caption units, 0 out of order"
+  },
+  {
+   "name": "output file",
+   "ok": true,
+   "detail": "apa-jadinya-kalau-hp-dicas-pakai-charger-laptop-100w.mp4"
+  },
+  {
+   "name": "file size",
+   "ok": true,
+   "detail": "86.2 MB (must stay under 100 MB for Drive and GitHub)"
+  },
+  {
+   "name": "duration",
+   "ok": true,
+   "detail": "153.23s"
+  },
+  {
+   "name": "video stream",
+   "ok": true,
+   "detail": "Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1"
+  },
+  {
+   "name": "audio stream",
+   "ok": true,
+   "detail": "Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo"
+  },
+  {
+   "name": "loudness",
+   "ok": true,
+   "detail": "I -14.0 LUFS, LRA 2.0 LU"
+  },
+  {
+   "name": "true peak",
+   "ok": true,
+   "detail": "-2.2 dBTP"
+  },
+  {
+   "name": "no long silence",
+   "ok": true,
+   "detail": "0 silences >= 0.5s at -50 dB"
+  },
+  {
+   "name": "voice clarity",
+   "ok": true,
+   "detail": "speech-to-music 19.69 dB"
+  },
+  {
+   "name": "no white bars",
+   "ok": true,
+   "detail": "edge luma max 53.1, white fraction max 0.002"
+  },
+  {
+   "name": "not black",
+   "ok": true,
+   "detail": "darkest sampled frame mean luma 21.4"
+  }
+ ]
+}
