@@ -82,7 +82,7 @@
     },
     {
      "id": "c1s3",
-     "label": "0.30000000000000004",
+     "label": "HASIL ASLINYA",
      "start": 6.2591,
      "end": 9.4155,
      "units": [
@@ -270,7 +270,7 @@
     },
     {
      "id": "c2s2",
-     "label": "0.5 = 0.1 Biner",
+     "label": "0.5 = 0.1 BINER",
      "start": 19.617,
      "end": 21.8246,
      "units": [
@@ -308,7 +308,7 @@
     },
     {
      "id": "c2s3",
-     "label": "0.25 = 0.01 Biner",
+     "label": "0.25 = 0.01 BINER",
      "start": 22.1246,
      "end": 24.3676,
      "units": [
@@ -684,7 +684,7 @@
     },
     {
      "id": "c3s5",
-     "label": null,
+     "label": "0.2: LEBIH BESAR",
      "start": 53.4419,
      "end": 55.7791,
      "units": [
@@ -728,7 +728,7 @@
     },
     {
      "id": "c3s6",
-     "label": "0.1 + 0.2",
+     "label": "DI ATAS 0.3",
      "start": 56.0791,
      "end": 59.3668,
      "units": [
@@ -1402,7 +1402,7 @@
     },
     {
      "id": "c5s5",
-     "label": "decimal.js",
+     "label": "DECIMAL.JS",
      "start": 115.6153,
      "end": 119.5958,
      "units": [
