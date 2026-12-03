@@ -2,7 +2,7 @@ import { clamp, lerp, prog, easeOut, easeOutBack, rr, icon, wrap } from './util.
 import { prepare, drawLine } from './code.js';
 
 const SANS = 'Inter';
-const MONO = '"JetBrains Mono"';
+const MONO = 'JBMono';
 const APPC = prepare(['const user = buatUser();', 'console.log(user.nama);']);
 
 export function createOverlay({ ctx, W, H, T }) {
@@ -73,7 +73,7 @@ export function createOverlay({ ctx, W, H, T }) {
     const k = prog(t, lb.start, lb.start + 0.28);
     const sc = lerp(0.7, 1, easeOutBack(k));
     const x = 56;
-    const y = 1366;
+    const y = 1470;
     const h = 64;
     ctx.save();
     ctx.font = `800 31px ${SANS}`;
@@ -122,7 +122,7 @@ export function createOverlay({ ctx, W, H, T }) {
     const bw = total + 64;
     const bh = 98;
     const bx = (W - bw) / 2;
-    const by = 1452;
+    const by = 1560;
     ctx.save();
     ctx.globalAlpha = clamp(k * 1.5);
     ctx.translate(0, (1 - easeOut(k)) * 16);
@@ -153,33 +153,29 @@ export function createOverlay({ ctx, W, H, T }) {
   function drawWatermark() {
     const text = 'JavaScript-28';
     ctx.save();
-    ctx.font = `800 36px ${SANS}`;
+    ctx.font = `800 34px ${SANS}`;
     const tw = ctx.measureText(text).width;
-    const ic = 46;
-    const gap = 12;
-    const x = W - 56 - tw;
-    const y = 82;
-    ctx.shadowColor = 'rgba(0,0,0,0.45)';
-    ctx.shadowBlur = 12;
-    ctx.shadowOffsetY = 2;
-    rr(ctx, x - ic - gap, y - 36, ic, ic, 10);
+    const ic = 44;
+    const gap = 10;
+    const padX = 10;
+    const x = W - 56 - padX - tw;
+    const y = 80;
+    const bw = padX + ic + gap + tw + padX;
+    rr(ctx, W - 56 - bw, y - 38, bw, 56, 16);
+    ctx.fillStyle = 'rgba(14,16,22,0.88)';
+    ctx.fill();
+    rr(ctx, x - ic - gap, y - 34, ic, ic, 10);
     ctx.fillStyle = '#ffd60a';
     ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
     ctx.fillStyle = '#111';
-    ctx.font = `900 26px ${SANS}`;
+    ctx.font = `900 25px ${SANS}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('JS', x - ic / 2 - gap, y - 12);
+    ctx.fillText('JS', x - ic / 2 - gap, y - 11);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.font = `800 36px ${SANS}`;
-    ctx.shadowColor = 'rgba(0,0,0,0.7)';
-    ctx.shadowBlur = 10;
-    ctx.shadowOffsetY = 2;
-    ctx.fillStyle = 'rgba(255,255,255,0.97)';
+    ctx.font = `800 34px ${SANS}`;
+    ctx.fillStyle = '#ffffff';
     ctx.fillText(text, x, y);
     ctx.restore();
   }
@@ -193,7 +189,7 @@ export function createOverlay({ ctx, W, H, T }) {
     const x0 = 40;
     const x1 = W - 40;
     const y0 = 244;
-    const y1 = 1346;
+    const y1 = 1440;
     const L = 46;
     ctx.beginPath();
     ctx.moveTo(x0, y0 + L);
@@ -282,7 +278,7 @@ export function createOverlay({ ctx, W, H, T }) {
     const shake = a.errT > 0 ? 16 * Math.sin(a.errT * 55) * Math.exp(-a.errT * 7) : 0;
 
     const px = 60;
-    const py = 256;
+    const py = 320;
     const pw = 960;
     const ph = 200;
     rr(ctx, px, py, pw, ph, 24);
@@ -328,7 +324,7 @@ export function createOverlay({ ctx, W, H, T }) {
     }
 
     const wx = 60 + shake;
-    const wy = 486;
+    const wy = 550;
     const ww = 960;
     const wh = 430;
     ctx.save();
@@ -406,7 +402,7 @@ export function createOverlay({ ctx, W, H, T }) {
     ctx.restore();
 
     const cx = 60;
-    const cy = 946;
+    const cy = 1010;
     rr(ctx, cx, cy, 960, 220, 24);
     ctx.fillStyle = '#0b0f18';
     ctx.fill();
@@ -444,7 +440,7 @@ export function createOverlay({ ctx, W, H, T }) {
     ctx.save();
     ctx.globalAlpha = clamp(k * 1.6);
     const sc = lerp(0.86, 1, easeOutBack(k));
-    ctx.translate(70 + w / 2, 1090 + h / 2);
+    ctx.translate(70 + w / 2, 1190 + h / 2);
     ctx.scale(sc, sc);
     ctx.translate(-w / 2, -h / 2);
     ctx.shadowColor = 'rgba(0,0,0,0.5)';
@@ -504,6 +500,18 @@ export function createOverlay({ ctx, W, H, T }) {
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }
+    const band = (rgb, a) => {
+      if (a <= 0.001) return;
+      const g = ctx.createLinearGradient(0, 1300, 0, 1440);
+      g.addColorStop(0, `rgba(${rgb},0)`);
+      g.addColorStop(1, `rgba(${rgb},${0.97 * a})`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 1300, W, 140);
+      ctx.fillStyle = `rgba(${rgb},${0.97 * a})`;
+      ctx.fillRect(0, 1439, W, H - 1439);
+    };
+    band('244,246,249', st.scrim);
+    band('7,11,22', st.dark);
     if (st.brackets > 0) drawBrackets(st.brackets);
     for (const it of st.items) {
       if (it.type === 'card') drawCard(it);

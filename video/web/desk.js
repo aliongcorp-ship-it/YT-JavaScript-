@@ -178,19 +178,19 @@ export function createDesk({ renderer, W, H }) {
 
   const mugMat = M('#ff6b4a', { roughness: 0.35 });
   const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.062, 0.14, 40), mugMat);
-  mug.position.set(-1.15, 0.07, -0.05);
+  mug.position.set(-0.8, 0.07, -0.25);
   add(mug);
   const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.062, 32), M('#3b2416', { roughness: 0.3 }));
   coffee.rotation.x = -Math.PI / 2;
-  coffee.position.set(-1.15, 0.1405, -0.05);
+  coffee.position.set(-0.8, 0.1405, -0.25);
   scene.add(coffee);
   const handle = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.012, 12, 28, Math.PI), mugMat);
   handle.rotation.z = Math.PI / 2;
-  handle.position.set(-1.15 - 0.068, 0.072, -0.05);
+  handle.position.set(-0.8 - 0.068, 0.072, -0.25);
   add(handle);
 
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.085, 0.16, 32), M('#f5f5f5', { roughness: 0.5 }));
-  pot.position.set(1.2, 0.08, -0.45);
+  pot.position.set(0.74, 0.08, -0.5);
   add(pot);
   const leafMat = M('#3fa66b', { roughness: 0.6 });
   const rp = rng(5);
@@ -201,14 +201,14 @@ export function createDesk({ renderer, W, H }) {
     leaf.rotation.order = 'YXZ';
     leaf.rotation.y = az;
     leaf.rotation.x = tilt;
-    leaf.position.set(1.2 + Math.sin(az) * 0.07, 0.16 + 0.19 * Math.cos(tilt), -0.45 + Math.cos(az) * 0.07);
+    leaf.position.set(0.74 + Math.sin(az) * 0.07, 0.16 + 0.19 * Math.cos(tilt), -0.5 + Math.cos(az) * 0.07);
     add(leaf);
   }
 
   const semiLab = tex(128, 128, (g) => {
     g.clearRect(0, 0, 128, 128);
     g.fillStyle = '#1a1a1a';
-    g.font = '700 104px "JetBrains Mono"';
+    g.font = '700 104px JBMono';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(';', 64, 66);
@@ -232,7 +232,7 @@ export function createDesk({ renderer, W, H }) {
       g,
       m,
       start: new THREE.Vector3(sx(ED.GX + (sm.col + 0.5) * CW), sy(ED.GY + sm.line * ED.LH - 16), MON.z + 0.045),
-      end: new THREE.Vector3(-0.68 + (rk() - 0.5) * 0.3, 0.037 + (i % 3) * 0.004, 0.42 + (rk() - 0.5) * 0.3),
+      end: new THREE.Vector3(-0.7 + (rk() - 0.5) * 0.24, 0.037 + (i % 3) * 0.004, 0.22 + (rk() - 0.5) * 0.24),
       yaw: rk() * 6.283,
       tilt: (rk() - 0.5) * 0.5,
     };
@@ -256,7 +256,7 @@ export function createDesk({ renderer, W, H }) {
         const e = easeInOut(u);
         x = lerp(c.end.x, c.start.x, e);
         z = lerp(c.end.z, c.start.z, e);
-        y = lerp(c.end.y, c.start.y, e) + 0.5 * 4 * u * (1 - u);
+        y = lerp(c.end.y, c.start.y, e) + 0.3 * 4 * u * (1 - u);
         rx = (1 - e) * 8;
         rz = (1 - e) * 5 + c.tilt * (1 - e);
         ry = lerp(c.yaw, 0, e);
@@ -264,7 +264,7 @@ export function createDesk({ renderer, W, H }) {
         const u = q.p;
         x = lerp(c.start.x, c.end.x, u);
         z = lerp(c.start.z, c.end.z, u);
-        y = lerp(c.start.y, c.end.y, u * u) + 0.5 * 4 * u * (1 - u);
+        y = lerp(c.start.y, c.end.y, u * u) + 0.3 * 4 * u * (1 - u);
         if (q.landT > 0) y += 0.06 * Math.abs(Math.sin(q.landT * 13)) * Math.exp(-q.landT * 8);
         rx = (1 - u) * 9;
         rz = (1 - u) * 6 + c.tilt * u;

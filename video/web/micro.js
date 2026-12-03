@@ -85,7 +85,7 @@ export function createMicro({ renderer, W, H }) {
     g.fillStyle = '#ffd60a';
     g.fillRect(0, 0, 128, 160);
     g.fillStyle = '#1a1a1a';
-    g.font = '700 130px "JetBrains Mono"';
+    g.font = '700 130px JBMono';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(';', 64, 84);

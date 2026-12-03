@@ -24,6 +24,7 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
   '.woff2': 'font/woff2',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -81,6 +82,13 @@ try {
   console.log(`[shard ${shard}] mode=${mode} fps=${fps} frames=${frames} total=${info.total.toFixed(2)}s`);
 
   if (shard === 0) {
+    const diag = await page.evaluate(() => ({
+      ua: navigator.userAgent,
+      diag: window.__diag || null,
+      errors: window.__errors || [],
+      fonts: [...document.fonts].map((f) => `${f.family}|${f.weight}|${f.status}`),
+    }));
+    fs.writeFileSync(path.join(OUT, 'boot.json'), JSON.stringify(diag));
     fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(info.events));
     fs.copyFileSync(path.join(ROOT, 'build', 'timings.json'), path.join(OUT, 'timings.json'));
   }

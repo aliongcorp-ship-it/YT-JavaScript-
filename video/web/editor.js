@@ -46,7 +46,7 @@ LINES.forEach((ln, li) =>
 export const TRAP = 15;
 
 const SANS = 'Inter';
-const MONO = '"JetBrains Mono"';
+const MONO = 'JBMono';
 
 export function createEditor() {
   const canvas = document.createElement('canvas');

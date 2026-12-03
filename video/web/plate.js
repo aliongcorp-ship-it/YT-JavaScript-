@@ -69,7 +69,7 @@ export function drawPlate(ctx, st) {
 
   for (const L of st.lines || []) {
     if (L.a <= 0) continue;
-    ctx.font = `500 ${L.fs}px "JetBrains Mono"`;
+    ctx.font = `500 ${L.fs}px JBMono`;
     ctx.globalAlpha = K * clamp(L.a);
     for (const tk of L.ln.toks) {
       if (tk.type === 'space') continue;
@@ -88,7 +88,7 @@ export function drawPlate(ctx, st) {
     ctx.strokeStyle = '#ffd60a';
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.font = `700 ${g.fs}px "JetBrains Mono"`;
+    ctx.font = `700 ${g.fs}px JBMono`;
     ctx.fillStyle = '#ffd60a';
     ctx.textAlign = 'center';
     ctx.fillText(';', g.x, g.y);
@@ -226,7 +226,7 @@ export function drawPlate(ctx, st) {
     ctx.fillStyle = c.color;
     ctx.fillText(c.title, 26, 46);
     ctx.letterSpacing = '0px';
-    ctx.font = '500 26px "JetBrains Mono"';
+    ctx.font = '500 26px JBMono';
     for (const tk of c.ln.toks) {
       if (tk.type === 'space') continue;
       ctx.fillStyle = tk.semi ? '#ff453a' : THEME[tk.type] || THEME.name;

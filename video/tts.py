@@ -146,17 +146,24 @@ async def main():
     sentences = [s for ch in script["chapters"] for s in ch["sentences"]]
     audio = {}
     bounds = {}
-    for s in sentences:
+    sem = asyncio.Semaphore(5)
+
+    async def synth(s):
         mp3 = CACHE / f"{s['id']}.mp3"
-        try:
-            words = await synth_edge(s["text"], mp3)
-        except Exception as ex:  # noqa: BLE001
-            print(f"edge-tts failed for {s['id']} ({ex}); falling back to gTTS", flush=True)
-            engine = "gTTS"
-            words = synth_gtts(s["text"], mp3)
-        audio[s["id"]] = trim(decode(mp3))
-        bounds[s["id"]] = words
-        print(f"  {s['id']}: {len(words)} boundaries", flush=True)
+        async with sem:
+            try:
+                return s["id"], await synth_edge(s["text"], mp3), "edge-tts"
+            except Exception as ex:  # noqa: BLE001
+                print(f"edge-tts failed for {s['id']} ({ex}); falling back to gTTS", flush=True)
+                return s["id"], synth_gtts(s["text"], mp3), "gTTS"
+
+    results = await asyncio.gather(*(synth(s) for s in sentences))
+    for sid, words, eng in results:
+        audio[sid] = trim(decode(CACHE / f"{sid}.mp3"))
+        bounds[sid] = words
+        if eng != "edge-tts":
+            engine = eng
+        print(f"  {sid}: {len(words)} boundaries", flush=True)
 
     total_guess = LEAD_IN + TAIL + sum(len(a[0]) / SR + CH_GAP for a in audio.values())
     narr = np.zeros(int(math.ceil(total_guess * SR)) + SR, dtype=np.float64)

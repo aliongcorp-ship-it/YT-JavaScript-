@@ -3,16 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <title>Tanpa titik koma: apa yang terjadi?</title>
-    <link rel="stylesheet" href="/node_modules/@fontsource/inter/400.css" />
-    <link rel="stylesheet" href="/node_modules/@fontsource/inter/500.css" />
-    <link rel="stylesheet" href="/node_modules/@fontsource/inter/600.css" />
-    <link rel="stylesheet" href="/node_modules/@fontsource/inter/700.css" />
-    <link rel="stylesheet" href="/node_modules/@fontsource/inter/800.css" />
-    <link rel="stylesheet" href="/node_modules/@fontsource/inter/900.css" />
-    <link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/400.css" />
-    <link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/500.css" />
-    <link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/700.css" />
-    <link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/800.css" />
     <script type="importmap">
       {
         "imports": {
@@ -36,6 +26,11 @@
         display: block;
       }
     </style>
+    <script>
+      window.__errors = [];
+      window.addEventListener('error', (e) => window.__errors.push(String(e.message)));
+      window.addEventListener('unhandledrejection', (e) => window.__errors.push('rejection: ' + String(e.reason)));
+    </script>
   </head>
   <body>
     <canvas id="gl" width="1080" height="1920"></canvas>

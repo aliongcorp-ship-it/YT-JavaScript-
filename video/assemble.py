@@ -353,6 +353,8 @@ def main():
         run([FFMPEG, "-y", "-loglevel", "error", "-framerate", "1", "-pattern_type", "glob", "-i", str(OUT / "prev_*.jpg"), "-vf", vf, "-q:v", "3", str(FINAL / "sheet_%02d.jpg")])
         shutil.copy(BUILD / "timings.json", FINAL / "timings.json")
         shutil.copy(OUT / "events.json", FINAL / "events.json")
+    if (OUT / "boot.json").exists():
+        shutil.copy(OUT / "boot.json", FINAL / "boot.json")
         print(f"preview: {len(frames)} frames", flush=True)
         return
 
@@ -381,6 +383,8 @@ def main():
         ]
     )
     shutil.copy(BUILD / "timings.json", FINAL / "timings.json")
+    if (OUT / "boot.json").exists():
+        shutil.copy(OUT / "boot.json", FINAL / "boot.json")
     print(f"done: {out} ({out.stat().st_size / 1e6:.1f} MB)", flush=True)
 
 

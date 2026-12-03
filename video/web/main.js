@@ -9,7 +9,7 @@ import { clamp, lerp, prog, pop, easeOut, easeInOut, easeOutBack, flash } from '
 
 const W = 1080;
 const H = 1920;
-const STAGE_Y = 780;
+const STAGE_Y = 838;
 const TAN = Math.tan((20 * Math.PI) / 180);
 const MON = { x: 0, y: 0.84, z: -0.36, sw: 0.76, sh: (0.76 * 16) / 9 };
 const KX = MON.sw / ED.W;
@@ -114,7 +114,7 @@ function buildTimeline() {
   const F2 = shot(430, 1290, 2.6);
   const G = shot(480, 640, 1.12, -0.1, 0.04);
   const M = shot(480, 900, 0.72, 0.25, 0.1);
-  const SHEET = shot(720, 1040, 0.7);
+  const SHEET = shot(720, 900, 0.7);
   const KEY = { pos: [0.62, 0.42, 1.05], look: [0.34, 0.0, 0.36] };
   DKEYS = [
     [0, A],
@@ -264,7 +264,7 @@ function editorState(t) {
     semi: SEMIS.map(() => ({ a: 1, flash: 0, pulse: 0, ghost: 0 })),
     checks: [],
     beam: { a: 0, line: 0, col: 0 },
-    stamp: { k: 0, line: 0, col: LINES[0].text.length + 1, text: '0 TEBAKAN' },
+    stamp: { k: 0, line: 1, col: LINES[1].text.length + 1, text: '0 TEBAKAN' },
     term: 0,
     termLines: [],
     sheet: 0,
@@ -466,8 +466,6 @@ function plateA(t, st) {
     const ba = pop(t, ti, 0.12) * (1 - sw);
     if (ba > 0) blk(st, A_BLK[j], xe + 20, AY(li) - 17, ba, prog(t, ti, ti + 0.3), Math.max(flash(t, ti, 0.55), 0.35 * prog(t, s0('c2s8'), s0('c2s8') + 0.3)));
   });
-  const tg = pop(t, w0('c2s8', 3), 0.35);
-  if (tg > 0) p.tags.push({ x: 610, y: 98, text: 'AUTOMATIC SEMICOLON INSERTION', color: '#30d158', k: tg });
   st.plates.push(p);
 }
 
@@ -615,7 +613,7 @@ function overlayState(t) {
       type: 'card',
       k: k8,
       x: 70,
-      y: 1150,
+      y: 1196,
       w: 940,
       title: 'AUTOMATIC SEMICOLON INSERTION',
       big: [{ text: '100%', color: '#1f9d4d' }, { text: 'otomatis', color: '#111' }],
@@ -628,7 +626,7 @@ function overlayState(t) {
       type: 'card',
       k: k10,
       x: 70,
-      y: 1150,
+      y: 1196,
       w: 940,
       title: 'HASIL RETURN',
       big: [{ text: 'undefined', color: '#ff3b30', mono: true }],
@@ -663,7 +661,7 @@ function overlayState(t) {
       type: 'card',
       k: k6,
       x: 70,
-      y: 1140,
+      y: 1196,
       w: 940,
       title: 'RATUSAN BARIS KODE',
       big: [{ text: '0', color: '#1f9d4d' }, { text: 'tebakan', color: '#111' }],
@@ -708,15 +706,32 @@ async function boot() {
     for (const s of ch.sentences) SENT[s.id] = s;
   }
   buildTimeline();
-  const sample = 'AZaz09 ;(){}[]`';
-  const fonts = [];
-  for (const wgt of [400, 500, 600, 700, 800, 900]) fonts.push(`${wgt} 20px Inter`);
-  for (const wgt of [400, 500, 700, 800]) fonts.push(`${wgt} 20px "JetBrains Mono"`);
-  await Promise.all(fonts.map((f) => document.fonts.load(f, sample)));
-  await document.fonts.ready;
-  if (!document.fonts.check('800 20px Inter') || !document.fonts.check('500 20px "JetBrains Mono"')) {
-    throw new Error('fonts failed to load');
+  const faces = [];
+  for (const wgt of [400, 500, 600, 700, 800, 900]) {
+    faces.push(['Inter', `/node_modules/@fontsource/inter/files/inter-latin-${wgt}-normal.woff2`, wgt]);
   }
+  for (const wgt of [400, 500, 700, 800]) {
+    faces.push(['JBMono', `/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${wgt}-normal.woff2`, wgt]);
+  }
+  await Promise.all(
+    faces.map(async ([family, url, weight]) => {
+      const face = new FontFace(family, `url(${url}) format('woff2')`, { weight: String(weight), style: 'normal' });
+      await face.load();
+      document.fonts.add(face);
+    }),
+  );
+  await document.fonts.ready;
+  const probe = document.createElement('canvas').getContext('2d');
+  const widthOf = (font) => {
+    probe.font = font;
+    return probe.measureText('MMMMMMMMMM').width;
+  };
+  const monoW = widthOf('500 46px JBMono');
+  const serifW = widthOf('500 46px serif');
+  const interW = widthOf('800 46px Inter');
+  window.__diag = { monoW, serifW, interW, faces: faces.map(([f, , w]) => `${f}|${w}|${document.fonts.check(`${w} 20px ${f}`)}`) };
+  if (Math.abs(monoW - 276) > 1.5) throw new Error(`JBMono not applied (width ${monoW}, serif ${serifW})`);
+  if (Math.abs(interW - serifW) < 1) throw new Error(`Inter not applied (width ${interW}, serif ${serifW})`);
 
   const renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
