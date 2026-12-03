@@ -28,6 +28,7 @@ if FFMPEG == "ffmpeg" and not shutil.which("ffmpeg"):
         pass
 TITLE = "Tanpa Titik Koma: Apa yang Terjadi?"
 FILE = "tanpa-titik-koma-apa-yang-terjadi.mp4"
+TARGET_LUFS = -14.0
 
 
 def run(cmd):
@@ -314,20 +315,35 @@ def write_wav(path, x):
         w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-def loudnorm(src, dst):
+def measure_loudness(path):
     r = subprocess.run(
-        [FFMPEG, "-hide_banner", "-i", str(src), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+        [FFMPEG, "-hide_banner", "-i", str(path), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
         capture_output=True,
         text=True,
     )
     m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S)
-    data = json.loads(m.group(0))
-    gain = -14.0 - float(data["input_i"])
-    tp = float(data["input_tp"]) + gain
-    if tp > -1.0:
-        gain -= tp + 1.0
-    print(f"loudnorm: input_i={data['input_i']} input_tp={data['input_tp']} gain={gain:.2f}dB", flush=True)
-    run([FFMPEG, "-y", "-loglevel", "error", "-i", str(src), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:level=false", "-ar", str(SR), str(dst)])
+    return json.loads(m.group(0))
+
+
+def loudnorm(src, dst):
+    data = measure_loudness(src)
+    gain = TARGET_LUFS - float(data["input_i"])
+    tmp = dst.with_name(dst.stem + "_tmp.wav")
+    for _ in range(4):
+        run(
+            [
+                FFMPEG, "-y", "-loglevel", "error", "-i", str(src),
+                "-af", f"volume={gain:.2f}dB,alimiter=limit=0.75:level=false:attack=3:release=60",
+                "-ar", str(SR), str(tmp),
+            ]
+        )
+        out = measure_loudness(tmp)
+        err = TARGET_LUFS - float(out["input_i"])
+        print(f"loudnorm: gain={gain:.2f}dB -> I={out['input_i']} LUFS, TP={out['input_tp']} dBTP", flush=True)
+        if abs(err) <= 0.2:
+            break
+        gain += err
+    tmp.replace(dst)
 
 
 def main():

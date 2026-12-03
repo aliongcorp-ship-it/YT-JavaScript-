@@ -155,6 +155,7 @@ jobs:
           TITLE="Tanpa Titik Koma: Apa yang Terjadi?"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$FILE" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes-file video/release-notes.md
           else
-            gh release create "$TAG" "$FILE" --title "$TITLE" --notes "" --target "$GITHUB_SHA"
+            gh release create "$TAG" "$FILE" --title "$TITLE" --notes-file video/release-notes.md --target "$GITHUB_SHA"
           fi
