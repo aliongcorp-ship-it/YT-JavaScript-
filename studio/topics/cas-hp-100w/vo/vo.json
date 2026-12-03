@@ -1,0 +1,2316 @@
+{
+ "topic": "cas-hp-100w",
+ "title": "Apa Jadinya Kalau HP Dicas Pakai Charger Laptop 100W?",
+ "fps": 30,
+ "voice": "id-ID-ArdiNeural",
+ "rate": "+4%",
+ "engine": "edge-tts",
+ "mp3_offset": 0,
+ "units_exact": false,
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Cas HP pakai charger",
+    "laptop 100W?"
+   ],
+   "accent": "#f2a33a",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "CHARGER 100W",
+     "start": 0.45,
+     "end": 5.2317,
+     "units": [
+      {
+       "say": "Charger",
+       "show": "Charger",
+       "s": 0.45,
+       "e": 0.7231
+      },
+      {
+       "say": "laptop",
+       "show": "laptop",
+       "s": 0.7231,
+       "e": 1.0356
+      },
+      {
+       "say": "seratus watt",
+       "show": "100W",
+       "s": 1.0356,
+       "e": 1.5284
+      },
+      {
+       "say": "dipakai",
+       "show": "dipakai",
+       "s": 1.5284,
+       "e": 1.8409
+      },
+      {
+       "say": "ngecas",
+       "show": "ngecas",
+       "s": 1.8409,
+       "e": 2.0812
+      },
+      {
+       "say": "HP?",
+       "show": "HP?",
+       "s": 2.0812,
+       "e": 2.562
+      },
+      {
+       "say": "Aman,",
+       "show": "Aman,",
+       "s": 3.3654,
+       "e": 3.8702
+      },
+      {
+       "say": "atau",
+       "show": "atau",
+       "s": 4.1466,
+       "e": 4.399
+      },
+      {
+       "say": "HP-nya",
+       "show": "HP-nya",
+       "s": 4.399,
+       "e": 4.7356
+      },
+      {
+       "say": "meledak?",
+       "show": "meledak?",
+       "s": 4.7356,
+       "e": 5.2317
+      }
+     ]
+    },
+    {
+     "id": "c1s2",
+     "label": "AMAN",
+     "start": 5.5317,
+     "end": 7.2979,
+     "units": [
+      {
+       "say": "Tenang,",
+       "show": "Tenang,",
+       "s": 5.5317,
+       "e": 5.9288
+      },
+      {
+       "say": "jawabannya",
+       "show": "jawabannya",
+       "s": 6.2052,
+       "e": 6.7942
+      },
+      {
+       "say": "aman.",
+       "show": "aman.",
+       "s": 6.7942,
+       "e": 7.2749
+      }
+     ]
+    },
+    {
+     "id": "c1s3",
+     "label": "YANG TERJADI",
+     "start": 7.5979,
+     "end": 11.5198,
+     "units": [
+      {
+       "say": "Tapi",
+       "show": "Tapi",
+       "s": 7.5979,
+       "e": 7.7394
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 7.7394,
+       "e": 7.8355
+      },
+      {
+       "say": "terjadi",
+       "show": "terjadi",
+       "s": 7.8355,
+       "e": 8.2201
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 8.2201,
+       "e": 8.3043
+      },
+      {
+       "say": "dalam",
+       "show": "dalam",
+       "s": 8.3043,
+       "e": 8.5206
+      },
+      {
+       "say": "kabel",
+       "show": "kabel",
+       "s": 8.5206,
+       "e": 8.9172
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 8.9172,
+       "e": 9.1095
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 9.1096,
+       "e": 9.1817
+      },
+      {
+       "say": "dalam",
+       "show": "dalam",
+       "s": 9.1817,
+       "e": 9.398
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 9.398,
+       "e": 9.6144
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 9.6144,
+       "e": 9.9028
+      },
+      {
+       "say": "mungkin",
+       "show": "mungkin",
+       "s": 9.9028,
+       "e": 10.2394
+      },
+      {
+       "say": "belum",
+       "show": "belum",
+       "s": 10.2394,
+       "e": 10.4076
+      },
+      {
+       "say": "pernah",
+       "show": "pernah",
+       "s": 10.4076,
+       "e": 10.648
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 10.648,
+       "e": 10.8283
+      },
+      {
+       "say": "bayangkan.",
+       "show": "bayangkan.",
+       "s": 10.8283,
+       "e": 11.4894
+      }
+     ]
+    },
+    {
+     "id": "c1s4",
+     "label": "BONGKAR",
+     "start": 11.8198,
+     "end": 13.8371,
+     "units": [
+      {
+       "say": "Yuk,",
+       "show": "Yuk,",
+       "s": 11.8198,
+       "e": 12.1769
+      },
+      {
+       "say": "kita",
+       "show": "kita",
+       "s": 12.4172,
+       "e": 12.6336
+      },
+      {
+       "say": "bongkar",
+       "show": "bongkar",
+       "s": 12.6336,
+       "e": 12.9461
+      },
+      {
+       "say": "satu",
+       "show": "satu",
+       "s": 12.9461,
+       "e": 13.1865
+      },
+      {
+       "say": "per",
+       "show": "per",
+       "s": 13.1865,
+       "e": 13.2946
+      },
+      {
+       "say": "satu.",
+       "show": "satu.",
+       "s": 13.2946,
+       "e": 13.8115
+      }
+     ]
+    }
+   ],
+   "start": 0.0,
+   "end": 14.3370625
+  },
+  {
+   "id": "c2",
+   "title": [
+    "100 watt itu kapasitas,",
+    "bukan tekanan"
+   ],
+   "accent": "#6fb1d6",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "KAPASITAS 100W",
+     "start": 14.8371,
+     "end": 17.0518,
+     "units": [
+      {
+       "say": "Chargernya",
+       "show": "Chargernya",
+       "s": 14.8371,
+       "e": 15.2978
+      },
+      {
+       "say": "memang",
+       "show": "memang",
+       "s": 15.2978,
+       "e": 15.5261
+      },
+      {
+       "say": "sanggup",
+       "show": "sanggup",
+       "s": 15.5261,
+       "e": 15.8627
+      },
+      {
+       "say": "mengeluarkan",
+       "show": "mengeluarkan",
+       "s": 15.8627,
+       "e": 16.3434
+      },
+      {
+       "say": "seratus watt",
+       "show": "100W",
+       "s": 16.3434,
+       "e": 16.7521
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 16.7521,
+       "e": 17.0518
+      }
+     ]
+    },
+    {
+     "id": "c2s2",
+     "label": "BUKAN TEKANAN",
+     "start": 17.3518,
+     "end": 19.5301,
+     "units": [
+      {
+       "say": "Angka",
+       "show": "Angka",
+       "s": 17.3518,
+       "e": 17.4964
+      },
+      {
+       "say": "itu",
+       "show": "itu",
+       "s": 17.4964,
+       "e": 17.6766
+      },
+      {
+       "say": "kapasitas,",
+       "show": "kapasitas,",
+       "s": 17.6766,
+       "e": 18.4098
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 18.6021,
+       "e": 18.9387
+      },
+      {
+       "say": "tekanan.",
+       "show": "tekanan.",
+       "s": 18.9387,
+       "e": 19.4916
+      }
+     ]
+    },
+    {
+     "id": "c2s3",
+     "label": "MENU CHARGER",
+     "start": 19.8301,
+     "end": 23.4374,
+     "units": [
+      {
+       "say": "Ibarat",
+       "show": "Ibarat",
+       "s": 19.8301,
+       "e": 20.0828
+      },
+      {
+       "say": "restoran,",
+       "show": "restoran,",
+       "s": 20.0828,
+       "e": 20.6958
+      },
+      {
+       "say": "chargernya",
+       "show": "chargernya",
+       "s": 20.9722,
+       "e": 21.453
+      },
+      {
+       "say": "cuma",
+       "show": "cuma",
+       "s": 21.453,
+       "e": 21.6694
+      },
+      {
+       "say": "punya",
+       "show": "punya",
+       "s": 21.6694,
+       "e": 21.8616
+      },
+      {
+       "say": "menu;",
+       "show": "menu;",
+       "s": 21.8617,
+       "e": 22.2583
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 22.4987,
+       "e": 22.8112
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 22.8112,
+       "e": 22.9194
+      },
+      {
+       "say": "memilih.",
+       "show": "memilih.",
+       "s": 22.9194,
+       "e": 23.4374
+      }
+     ]
+    },
+    {
+     "id": "c2s4",
+     "label": "TIDAK BISA MEMAKSA",
+     "start": 23.7374,
+     "end": 25.9973,
+     "units": [
+      {
+       "say": "Charger",
+       "show": "Charger",
+       "s": 23.7374,
+       "e": 24.0404
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 24.0404,
+       "e": 24.2447
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 24.2447,
+       "e": 24.4611
+      },
+      {
+       "say": "memaksa",
+       "show": "memaksa",
+       "s": 24.4611,
+       "e": 24.8457
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 24.8457,
+       "e": 25.1341
+      },
+      {
+       "say": "menerima",
+       "show": "menerima",
+       "s": 25.1341,
+       "e": 25.4947
+      },
+      {
+       "say": "daya.",
+       "show": "daya.",
+       "s": 25.4947,
+       "e": 25.9635
+      }
+     ]
+    },
+    {
+     "id": "c2s5",
+     "label": "HP MEMESAN",
+     "start": 26.2973,
+     "end": 30.3978,
+     "units": [
+      {
+       "say": "Yang",
+       "show": "Yang",
+       "s": 26.2973,
+       "e": 26.4106
+      },
+      {
+       "say": "terjadi",
+       "show": "terjadi",
+       "s": 26.4107,
+       "e": 26.7833
+      },
+      {
+       "say": "justru",
+       "show": "justru",
+       "s": 26.7833,
+       "e": 27.1078
+      },
+      {
+       "say": "sebaliknya:",
+       "show": "sebaliknya:",
+       "s": 27.1078,
+       "e": 27.7929
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 28.0453,
+       "e": 28.3578
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 28.3578,
+       "e": 28.466
+      },
+      {
+       "say": "memesan,",
+       "show": "memesan,",
+       "s": 28.466,
+       "e": 29.0189
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 29.2592,
+       "e": 29.6679
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 29.6679,
+       "e": 29.8121
+      },
+      {
+       "say": "mengirim.",
+       "show": "mengirim.",
+       "s": 29.8121,
+       "e": 30.353
+      }
+     ]
+    },
+    {
+     "id": "c2s6",
+     "label": "BUKAN ANCAMAN",
+     "start": 30.6978,
+     "end": 33.1502,
+     "units": [
+      {
+       "say": "Jadi",
+       "show": "Jadi",
+       "s": 30.6978,
+       "e": 30.9362
+      },
+      {
+       "say": "seratus watt",
+       "show": "100W",
+       "s": 30.9362,
+       "e": 31.465
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 31.4651,
+       "e": 31.5492
+      },
+      {
+       "say": "badan",
+       "show": "badan",
+       "s": 31.5492,
+       "e": 31.8016
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 31.8016,
+       "e": 32.1862
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 32.1862,
+       "e": 32.4627
+      },
+      {
+       "say": "ancaman.",
+       "show": "ancaman.",
+       "s": 32.4627,
+       "e": 33.1117
+      }
+     ]
+    }
+   ],
+   "start": 14.3370625,
+   "end": 33.65016666666667
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Negosiasi lewat",
+    "dua pin kecil (CC)"
+   ],
+   "accent": "#e08a4f",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "USB-C",
+     "start": 34.1502,
+     "end": 37.483,
+     "units": [
+      {
+       "say": "Begitu",
+       "show": "Begitu",
+       "s": 34.1502,
+       "e": 34.4099
+      },
+      {
+       "say": "kabel",
+       "show": "kabel",
+       "s": 34.4099,
+       "e": 34.6383
+      },
+      {
+       "say": "USB-C",
+       "show": "USB-C",
+       "s": 34.6383,
+       "e": 35.119
+      },
+      {
+       "say": "dicolok,",
+       "show": "dicolok,",
+       "s": 35.1191,
+       "e": 35.696
+      },
+      {
+       "say": "keduanya",
+       "show": "keduanya",
+       "s": 35.9484,
+       "e": 36.333
+      },
+      {
+       "say": "langsung",
+       "show": "langsung",
+       "s": 36.333,
+       "e": 36.6455
+      },
+      {
+       "say": "saling",
+       "show": "saling",
+       "s": 36.6455,
+       "e": 36.8859
+      },
+      {
+       "say": "bicara.",
+       "show": "bicara.",
+       "s": 36.8859,
+       "e": 37.4508
+      }
+     ]
+    },
+    {
+     "id": "c3s2",
+     "label": "PIN CC",
+     "start": 37.783,
+     "end": 41.7505,
+     "units": [
+      {
+       "say": "Jalurnya",
+       "show": "Jalurnya",
+       "s": 37.783,
+       "e": 38.2142
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 38.2142,
+       "e": 38.4666
+      },
+      {
+       "say": "lewat",
+       "show": "lewat",
+       "s": 38.4666,
+       "e": 38.6589
+      },
+      {
+       "say": "kabel",
+       "show": "kabel",
+       "s": 38.6589,
+       "e": 38.8753
+      },
+      {
+       "say": "listrik,",
+       "show": "listrik,",
+       "s": 38.8753,
+       "e": 39.4161
+      },
+      {
+       "say": "tapi",
+       "show": "tapi",
+       "s": 39.6565,
+       "e": 39.8969
+      },
+      {
+       "say": "lewat",
+       "show": "lewat",
+       "s": 39.8969,
+       "e": 40.1012
+      },
+      {
+       "say": "dua",
+       "show": "dua",
+       "s": 40.1012,
+       "e": 40.2455
+      },
+      {
+       "say": "pin",
+       "show": "pin",
+       "s": 40.2455,
+       "e": 40.3777
+      },
+      {
+       "say": "kecil",
+       "show": "kecil",
+       "s": 40.3777,
+       "e": 40.7142
+      },
+      {
+       "say": "bernama",
+       "show": "bernama",
+       "s": 40.7142,
+       "e": 41.1109
+      },
+      {
+       "say": "C C",
+       "show": "CC",
+       "s": 41.1109,
+       "e": 41.3272
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 41.3272,
+       "e": 41.7238
+      }
+     ]
+    },
+    {
+     "id": "c3s3",
+     "label": "MENU CHARGER",
+     "start": 42.0505,
+     "end": 47.7426,
+     "units": [
+      {
+       "say": "Charger",
+       "show": "Charger",
+       "s": 42.0505,
+       "e": 42.3354
+      },
+      {
+       "say": "memperkenalkan",
+       "show": "memperkenalkan",
+       "s": 42.3354,
+       "e": 42.8763
+      },
+      {
+       "say": "diri:",
+       "show": "diri:",
+       "s": 42.8763,
+       "e": 43.2849
+      },
+      {
+       "say": "aku",
+       "show": "aku",
+       "s": 43.5373,
+       "e": 43.7897
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 43.7897,
+       "e": 44.0181
+      },
+      {
+       "say": "lima volt,",
+       "show": "5V",
+       "s": 44.0181,
+       "e": 44.5349
+      },
+      {
+       "say": "sembilan volt,",
+       "show": "9V",
+       "s": 44.7753,
+       "e": 45.4724
+      },
+      {
+       "say": "lima belas volt,",
+       "show": "15V",
+       "s": 45.7128,
+       "e": 46.47
+      },
+      {
+       "say": "sampai",
+       "show": "sampai",
+       "s": 46.6744,
+       "e": 47.0229
+      },
+      {
+       "say": "dua puluh volt.",
+       "show": "20V",
+       "s": 47.0229,
+       "e": 47.7426
+      }
+     ]
+    },
+    {
+     "id": "c3s4",
+     "label": "PESANAN HP",
+     "start": 48.0426,
+     "end": 51.4993,
+     "units": [
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 48.0426,
+       "e": 48.2178
+      },
+      {
+       "say": "lalu",
+       "show": "lalu",
+       "s": 48.2178,
+       "e": 48.3861
+      },
+      {
+       "say": "menjawab:",
+       "show": "menjawab:",
+       "s": 48.3861,
+       "e": 49.0111
+      },
+      {
+       "say": "kirim",
+       "show": "kirim",
+       "s": 49.2515,
+       "e": 49.4919
+      },
+      {
+       "say": "sembilan volt,",
+       "show": "9V",
+       "s": 49.4919,
+       "e": 50.189
+      },
+      {
+       "say": "dua ampere",
+       "show": "2A",
+       "s": 50.4173,
+       "e": 50.9221
+      },
+      {
+       "say": "saja.",
+       "show": "saja.",
+       "s": 50.9221,
+       "e": 51.463
+      }
+     ]
+    },
+    {
+     "id": "c3s5",
+     "label": "DISETUJUI",
+     "start": 51.7993,
+     "end": 55.8049,
+     "units": [
+      {
+       "say": "Charger",
+       "show": "Charger",
+       "s": 51.7993,
+       "e": 52.0611
+      },
+      {
+       "say": "setuju,",
+       "show": "setuju,",
+       "s": 52.0611,
+       "e": 52.6621
+      },
+      {
+       "say": "lalu",
+       "show": "lalu",
+       "s": 52.9746,
+       "e": 53.215
+      },
+      {
+       "say": "tegangannya",
+       "show": "tegangannya",
+       "s": 53.215,
+       "e": 53.6837
+      },
+      {
+       "say": "berubah",
+       "show": "berubah",
+       "s": 53.6837,
+       "e": 54.0323
+      },
+      {
+       "say": "dari",
+       "show": "dari",
+       "s": 54.0323,
+       "e": 54.2126
+      },
+      {
+       "say": "lima volt",
+       "show": "5V",
+       "s": 54.2126,
+       "e": 54.7174
+      },
+      {
+       "say": "menjadi",
+       "show": "menjadi",
+       "s": 54.7174,
+       "e": 55.0419
+      },
+      {
+       "say": "sembilan volt.",
+       "show": "9V",
+       "s": 55.0419,
+       "e": 55.8049
+      }
+     ]
+    },
+    {
+     "id": "c3s6",
+     "label": "18W",
+     "start": 56.1049,
+     "end": 60.5679,
+     "units": [
+      {
+       "say": "Sejak",
+       "show": "Sejak",
+       "s": 56.1049,
+       "e": 56.3718
+      },
+      {
+       "say": "detik",
+       "show": "detik",
+       "s": 56.3719,
+       "e": 56.5882
+      },
+      {
+       "say": "itu,",
+       "show": "itu,",
+       "s": 56.5882,
+       "e": 57.0329
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 57.3454,
+       "e": 57.718
+      },
+      {
+       "say": "hanya",
+       "show": "hanya",
+       "s": 57.718,
+       "e": 57.9343
+      },
+      {
+       "say": "mengirim",
+       "show": "mengirim",
+       "s": 57.9344,
+       "e": 58.2469
+      },
+      {
+       "say": "sesuai",
+       "show": "sesuai",
+       "s": 58.2469,
+       "e": 58.5353
+      },
+      {
+       "say": "pesanan,",
+       "show": "pesanan,",
+       "s": 58.5353,
+       "e": 59.1243
+      },
+      {
+       "say": "yaitu",
+       "show": "yaitu",
+       "s": 59.3526,
+       "e": 59.7012
+      },
+      {
+       "say": "delapan belas watt.",
+       "show": "18W",
+       "s": 59.7012,
+       "e": 60.5679
+      }
+     ]
+    },
+    {
+     "id": "c3s7",
+     "label": "BUKAN 100W",
+     "start": 60.8679,
+     "end": 63.2288,
+     "units": [
+      {
+       "say": "Bukan",
+       "show": "Bukan",
+       "s": 60.8679,
+       "e": 61.1157
+      },
+      {
+       "say": "seratus watt,",
+       "show": "100W",
+       "s": 61.1157,
+       "e": 61.8369
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 62.0773,
+       "e": 62.3176
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 62.3176,
+       "e": 62.534
+      },
+      {
+       "say": "akan",
+       "show": "akan",
+       "s": 62.534,
+       "e": 62.7383
+      },
+      {
+       "say": "pernah.",
+       "show": "pernah.",
+       "s": 62.7383,
+       "e": 63.2288
+      }
+     ]
+    }
+   ],
+   "start": 33.65016666666667,
+   "end": 63.728791666666645
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Di dalam HP:",
+    "chip yang mengatur"
+   ],
+   "accent": "#7fc29b",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "DALAM HP",
+     "start": 64.2288,
+     "end": 65.8226,
+     "units": [
+      {
+       "say": "Sekarang",
+       "show": "Sekarang",
+       "s": 64.2288,
+       "e": 64.5295
+      },
+      {
+       "say": "kita",
+       "show": "kita",
+       "s": 64.5295,
+       "e": 64.7098
+      },
+      {
+       "say": "lihat",
+       "show": "lihat",
+       "s": 64.7098,
+       "e": 64.9983
+      },
+      {
+       "say": "ke",
+       "show": "ke",
+       "s": 64.9983,
+       "e": 65.0704
+      },
+      {
+       "say": "dalam",
+       "show": "dalam",
+       "s": 65.0704,
+       "e": 65.2988
+      },
+      {
+       "say": "HP.",
+       "show": "HP.",
+       "s": 65.2988,
+       "e": 65.8036
+      }
+     ]
+    },
+    {
+     "id": "c4s2",
+     "label": "9V → 4V",
+     "start": 66.1226,
+     "end": 71.7672,
+     "units": [
+      {
+       "say": "Tegangan",
+       "show": "Tegangan",
+       "s": 66.1226,
+       "e": 66.3773
+      },
+      {
+       "say": "sembilan volt",
+       "show": "9V",
+       "s": 66.3773,
+       "e": 66.9301
+      },
+      {
+       "say": "dari",
+       "show": "dari",
+       "s": 66.9302,
+       "e": 67.0984
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 67.0984,
+       "e": 67.4831
+      },
+      {
+       "say": "diturunkan",
+       "show": "diturunkan",
+       "s": 67.4831,
+       "e": 67.9879
+      },
+      {
+       "say": "oleh",
+       "show": "oleh",
+       "s": 67.9879,
+       "e": 68.1801
+      },
+      {
+       "say": "chip",
+       "show": "chip",
+       "s": 68.1802,
+       "e": 68.3484
+      },
+      {
+       "say": "pengisi",
+       "show": "pengisi",
+       "s": 68.3484,
+       "e": 68.6369
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 68.6369,
+       "e": 68.9494
+      },
+      {
+       "say": "menjadi",
+       "show": "menjadi",
+       "s": 68.9494,
+       "e": 69.2619
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 69.2619,
+       "e": 69.6225
+      },
+      {
+       "say": "empat volt,",
+       "show": "4V",
+       "s": 69.6225,
+       "e": 70.2354
+      },
+      {
+       "say": "sesuai",
+       "show": "sesuai",
+       "s": 70.4638,
+       "e": 70.8244
+      },
+      {
+       "say": "tegangan",
+       "show": "tegangan",
+       "s": 70.8244,
+       "e": 71.1729
+      },
+      {
+       "say": "baterai.",
+       "show": "baterai.",
+       "s": 71.1729,
+       "e": 71.7379
+      }
+     ]
+    },
+    {
+     "id": "c4s3",
+     "label": "ARUS DIATUR",
+     "start": 72.0672,
+     "end": 74.5262,
+     "units": [
+      {
+       "say": "Arus",
+       "show": "Arus",
+       "s": 72.0672,
+       "e": 72.2766
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 72.2766,
+       "e": 72.3848
+      },
+      {
+       "say": "masuk",
+       "show": "masuk",
+       "s": 72.3848,
+       "e": 72.6252
+      },
+      {
+       "say": "ke",
+       "show": "ke",
+       "s": 72.6252,
+       "e": 72.6733
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 72.6733,
+       "e": 73.106
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 73.106,
+       "e": 73.3824
+      },
+      {
+       "say": "diatur",
+       "show": "diatur",
+       "s": 73.3824,
+       "e": 73.719
+      },
+      {
+       "say": "terus-menerus.",
+       "show": "terus-menerus.",
+       "s": 73.719,
+       "e": 74.5002
+      }
+     ]
+    },
+    {
+     "id": "c4s4",
+     "label": "PENUH = BERHENTI",
+     "start": 74.8262,
+     "end": 79.172,
+     "units": [
+      {
+       "say": "Besar",
+       "show": "Besar",
+       "s": 74.8262,
+       "e": 75.0682
+      },
+      {
+       "say": "saat",
+       "show": "saat",
+       "s": 75.0682,
+       "e": 75.2845
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 75.2845,
+       "e": 75.585
+      },
+      {
+       "say": "kosong,",
+       "show": "kosong,",
+       "s": 75.585,
+       "e": 76.1018
+      },
+      {
+       "say": "mengecil",
+       "show": "mengecil",
+       "s": 76.4023,
+       "e": 76.811
+      },
+      {
+       "say": "saat",
+       "show": "saat",
+       "s": 76.811,
+       "e": 77.0273
+      },
+      {
+       "say": "hampir",
+       "show": "hampir",
+       "s": 77.0273,
+       "e": 77.2557
+      },
+      {
+       "say": "penuh,",
+       "show": "penuh,",
+       "s": 77.2557,
+       "e": 77.6884
+      },
+      {
+       "say": "lalu",
+       "show": "lalu",
+       "s": 77.9167,
+       "e": 78.1691
+      },
+      {
+       "say": "berhenti",
+       "show": "berhenti",
+       "s": 78.1691,
+       "e": 78.5417
+      },
+      {
+       "say": "saat",
+       "show": "saat",
+       "s": 78.5417,
+       "e": 78.7821
+      },
+      {
+       "say": "penuh.",
+       "show": "penuh.",
+       "s": 78.7821,
+       "e": 79.172
+      }
+     ]
+    },
+    {
+     "id": "c4s5",
+     "label": "PANAS = TURUN",
+     "start": 79.472,
+     "end": 82.4004,
+     "units": [
+      {
+       "say": "Kalau",
+       "show": "Kalau",
+       "s": 79.472,
+       "e": 79.6387
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 79.6387,
+       "e": 79.843
+      },
+      {
+       "say": "mulai",
+       "show": "mulai",
+       "s": 79.843,
+       "e": 80.0473
+      },
+      {
+       "say": "panas,",
+       "show": "panas,",
+       "s": 80.0473,
+       "e": 80.5762
+      },
+      {
+       "say": "chip",
+       "show": "chip",
+       "s": 80.8286,
+       "e": 80.9848
+      },
+      {
+       "say": "itu",
+       "show": "itu",
+       "s": 80.9848,
+       "e": 81.1892
+      },
+      {
+       "say": "ikut",
+       "show": "ikut",
+       "s": 81.1892,
+       "e": 81.3935
+      },
+      {
+       "say": "menurunkan",
+       "show": "menurunkan",
+       "s": 81.3935,
+       "e": 81.7781
+      },
+      {
+       "say": "arusnya.",
+       "show": "arusnya.",
+       "s": 81.7781,
+       "e": 82.3671
+      }
+     ]
+    },
+    {
+     "id": "c4s6",
+     "label": "PENGAMAN",
+     "start": 82.7004,
+     "end": 86.4139,
+     "units": [
+      {
+       "say": "Ada",
+       "show": "Ada",
+       "s": 82.7004,
+       "e": 82.8597
+      },
+      {
+       "say": "sensor",
+       "show": "sensor",
+       "s": 82.8598,
+       "e": 83.1963
+      },
+      {
+       "say": "suhu,",
+       "show": "suhu,",
+       "s": 83.1963,
+       "e": 83.7131
+      },
+      {
+       "say": "ada",
+       "show": "ada",
+       "s": 83.9896,
+       "e": 84.2179
+      },
+      {
+       "say": "pengaman",
+       "show": "pengaman",
+       "s": 84.2179,
+       "e": 84.5304
+      },
+      {
+       "say": "baterai,",
+       "show": "baterai,",
+       "s": 84.5304,
+       "e": 85.0954
+      },
+      {
+       "say": "ada",
+       "show": "ada",
+       "s": 85.3237,
+       "e": 85.5641
+      },
+      {
+       "say": "pengatur",
+       "show": "pengatur",
+       "s": 85.5641,
+       "e": 85.8886
+      },
+      {
+       "say": "arus.",
+       "show": "arus.",
+       "s": 85.8886,
+       "e": 86.3814
+      }
+     ]
+    },
+    {
+     "id": "c4s7",
+     "label": "HP YANG MENGATUR",
+     "start": 86.7139,
+     "end": 89.4802,
+     "units": [
+      {
+       "say": "Jadi",
+       "show": "Jadi",
+       "s": 86.7139,
+       "e": 86.9467
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 86.9467,
+       "e": 87.0429
+      },
+      {
+       "say": "mengatur",
+       "show": "mengatur",
+       "s": 87.0429,
+       "e": 87.4034
+      },
+      {
+       "say": "adalah",
+       "show": "adalah",
+       "s": 87.4034,
+       "e": 87.6678
+      },
+      {
+       "say": "HP,",
+       "show": "HP,",
+       "s": 87.6679,
+       "e": 88.1847
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 88.413,
+       "e": 88.7496
+      },
+      {
+       "say": "chargernya.",
+       "show": "chargernya.",
+       "s": 88.7496,
+       "e": 89.4587
+      }
+     ]
+    }
+   ],
+   "start": 63.728791666666645,
+   "end": 89.98020833333328
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Lebih cepat",
+    "atau tidak?"
+   ],
+   "accent": "#5fb3b3",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "LEBIH CEPAT?",
+     "start": 90.4802,
+     "end": 92.5714,
+     "units": [
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 90.4802,
+       "e": 91.0003
+      },
+      {
+       "say": "apakah",
+       "show": "apakah",
+       "s": 91.2647,
+       "e": 91.6132
+      },
+      {
+       "say": "ngecasnya",
+       "show": "ngecasnya",
+       "s": 91.6133,
+       "e": 91.9859
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 91.9859,
+       "e": 92.1782
+      },
+      {
+       "say": "cepat?",
+       "show": "cepat?",
+       "s": 92.1782,
+       "e": 92.5714
+      }
+     ]
+    },
+    {
+     "id": "c5s2",
+     "label": "TERGANTUNG HP",
+     "start": 92.8714,
+     "end": 93.9409,
+     "units": [
+      {
+       "say": "Tergantung",
+       "show": "Tergantung",
+       "s": 92.8714,
+       "e": 93.2736
+      },
+      {
+       "say": "HP-nya.",
+       "show": "HP-nya.",
+       "s": 93.2736,
+       "e": 93.9227
+      }
+     ]
+    },
+    {
+     "id": "c5s3",
+     "label": "5W vs 100W",
+     "start": 94.2409,
+     "end": 100.662,
+     "units": [
+      {
+       "say": "Kalau",
+       "show": "Kalau",
+       "s": 94.2409,
+       "e": 94.3985
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 94.3985,
+       "e": 94.675
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 94.675,
+       "e": 94.8913
+      },
+      {
+       "say": "mendukung",
+       "show": "mendukung",
+       "s": 94.8913,
+       "e": 95.2519
+      },
+      {
+       "say": "fast",
+       "show": "fast",
+       "s": 95.2519,
+       "e": 95.4802
+      },
+      {
+       "say": "charging",
+       "show": "charging",
+       "s": 95.4802,
+       "e": 95.8288
+      },
+      {
+       "say": "USB-C,",
+       "show": "USB-C,",
+       "s": 95.8288,
+       "e": 96.598
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 96.9105,
+       "e": 97.2591
+      },
+      {
+       "say": "seratus watt",
+       "show": "100W",
+       "s": 97.2591,
+       "e": 97.7879
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 97.7879,
+       "e": 98.0163
+      },
+      {
+       "say": "mengisi",
+       "show": "mengisi",
+       "s": 98.0163,
+       "e": 98.3168
+      },
+      {
+       "say": "jauh",
+       "show": "jauh",
+       "s": 98.3168,
+       "e": 98.5932
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 98.5932,
+       "e": 98.7495
+      },
+      {
+       "say": "cepat",
+       "show": "cepat",
+       "s": 98.7495,
+       "e": 99.05
+      },
+      {
+       "say": "daripada",
+       "show": "daripada",
+       "s": 99.05,
+       "e": 99.3865
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 99.3865,
+       "e": 99.7711
+      },
+      {
+       "say": "lima watt",
+       "show": "5W",
+       "s": 99.7711,
+       "e": 100.1797
+      },
+      {
+       "say": "lama.",
+       "show": "lama.",
+       "s": 100.1797,
+       "e": 100.6125
+      }
+     ]
+    },
+    {
+     "id": "c5s4",
+     "label": "1,5 JAM vs 3 JAM",
+     "start": 100.962,
+     "end": 105.6218,
+     "units": [
+      {
+       "say": "Misalnya,",
+       "show": "Misalnya,",
+       "s": 100.962,
+       "e": 101.619
+      },
+      {
+       "say": "dari",
+       "show": "dari",
+       "s": 101.8835,
+       "e": 102.0758
+      },
+      {
+       "say": "kosong",
+       "show": "kosong",
+       "s": 102.0758,
+       "e": 102.3883
+      },
+      {
+       "say": "sampai",
+       "show": "sampai",
+       "s": 102.3883,
+       "e": 102.6527
+      },
+      {
+       "say": "penuh",
+       "show": "penuh",
+       "s": 102.6527,
+       "e": 102.845
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 102.845,
+       "e": 103.1094
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 103.1094,
+       "e": 103.446
+      },
+      {
+       "say": "satu setengah jam,",
+       "show": "1,5 jam",
+       "s": 103.446,
+       "e": 104.3714
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 104.5878,
+       "e": 104.9364
+      },
+      {
+       "say": "tiga jam.",
+       "show": "3 jam",
+       "s": 104.9364,
+       "e": 105.5854
+      }
+     ]
+    },
+    {
+     "id": "c5s5",
+     "label": "ADA BATASNYA",
+     "start": 105.9218,
+     "end": 107.2224,
+     "units": [
+      {
+       "say": "Tapi",
+       "show": "Tapi",
+       "s": 105.9218,
+       "e": 106.118
+      },
+      {
+       "say": "tetap",
+       "show": "tetap",
+       "s": 106.118,
+       "e": 106.3825
+      },
+      {
+       "say": "ada",
+       "show": "ada",
+       "s": 106.3825,
+       "e": 106.5387
+      },
+      {
+       "say": "batasnya.",
+       "show": "batasnya.",
+       "s": 106.5387,
+       "e": 107.1998
+      }
+     ]
+    },
+    {
+     "id": "c5s6",
+     "label": "18W – 27W",
+     "start": 107.5224,
+     "end": 111.9475,
+     "units": [
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 107.5224,
+       "e": 107.7214
+      },
+      {
+       "say": "hanya",
+       "show": "hanya",
+       "s": 107.7214,
+       "e": 107.9257
+      },
+      {
+       "say": "mengambil",
+       "show": "mengambil",
+       "s": 107.9257,
+       "e": 108.2863
+      },
+      {
+       "say": "sesuai",
+       "show": "sesuai",
+       "s": 108.2863,
+       "e": 108.6108
+      },
+      {
+       "say": "kemampuannya,",
+       "show": "kemampuannya,",
+       "s": 108.6108,
+       "e": 109.368
+      },
+      {
+       "say": "misalnya",
+       "show": "misalnya",
+       "s": 109.6445,
+       "e": 110.0771
+      },
+      {
+       "say": "delapan belas watt",
+       "show": "18W",
+       "s": 110.0771,
+       "e": 110.7622
+      },
+      {
+       "say": "atau",
+       "show": "atau",
+       "s": 110.7622,
+       "e": 111.0507
+      },
+      {
+       "say": "dua puluh tujuh watt.",
+       "show": "27W",
+       "s": 111.0507,
+       "e": 111.9475
+      }
+     ]
+    },
+    {
+     "id": "c5s7",
+     "label": "SISA TIDAK KELUAR",
+     "start": 112.2475,
+     "end": 114.1414,
+     "units": [
+      {
+       "say": "Sisanya",
+       "show": "Sisanya",
+       "s": 112.2475,
+       "e": 112.6236
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 112.6236,
+       "e": 112.852
+      },
+      {
+       "say": "pernah",
+       "show": "pernah",
+       "s": 112.852,
+       "e": 113.0564
+      },
+      {
+       "say": "keluar",
+       "show": "keluar",
+       "s": 113.0564,
+       "e": 113.3448
+      },
+      {
+       "say": "dari",
+       "show": "dari",
+       "s": 113.3448,
+       "e": 113.5251
+      },
+      {
+       "say": "charger.",
+       "show": "charger.",
+       "s": 113.5251,
+       "e": 114.1381
+      }
+     ]
+    }
+   ],
+   "start": 89.98020833333328,
+   "end": 114.64137499999994
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Insight:",
+    "kemampuan, bukan ancaman"
+   ],
+   "accent": "#f2c14e",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "KEMAMPUAN",
+     "start": 115.1414,
+     "end": 118.7181,
+     "units": [
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 115.1414,
+       "e": 115.6484
+      },
+      {
+       "say": "apa",
+       "show": "apa",
+       "s": 115.9248,
+       "e": 116.1411
+      },
+      {
+       "say": "jadinya",
+       "show": "jadinya",
+       "s": 116.1411,
+       "e": 116.5258
+      },
+      {
+       "say": "kalau",
+       "show": "kalau",
+       "s": 116.5258,
+       "e": 116.7181
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 116.7181,
+       "e": 116.9224
+      },
+      {
+       "say": "dicas",
+       "show": "dicas",
+       "s": 116.9224,
+       "e": 117.2109
+      },
+      {
+       "say": "pakai",
+       "show": "pakai",
+       "s": 117.2109,
+       "e": 117.4272
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 117.4272,
+       "e": 117.7638
+      },
+      {
+       "say": "laptop",
+       "show": "laptop",
+       "s": 117.7638,
+       "e": 118.0642
+      },
+      {
+       "say": "seratus watt?",
+       "show": "100W",
+       "s": 118.0642,
+       "e": 118.7181
+      }
+     ]
+    },
+    {
+     "id": "c6s2",
+     "label": "AMAN",
+     "start": 119.0181,
+     "end": 122.0109,
+     "units": [
+      {
+       "say": "Aman,",
+       "show": "Aman,",
+       "s": 119.0181,
+       "e": 119.4307
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 119.7192,
+       "e": 119.9115
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 119.9115,
+       "e": 120.1639
+      },
+      {
+       "say": "tetap",
+       "show": "tetap",
+       "s": 120.1639,
+       "e": 120.3923
+      },
+      {
+       "say": "hanya",
+       "show": "hanya",
+       "s": 120.3923,
+       "e": 120.5846
+      },
+      {
+       "say": "mengambil",
+       "show": "mengambil",
+       "s": 120.5846,
+       "e": 120.9451
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 120.9451,
+       "e": 121.2336
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 121.2336,
+       "e": 121.4019
+      },
+      {
+       "say": "dia",
+       "show": "dia",
+       "s": 121.4019,
+       "e": 121.5341
+      },
+      {
+       "say": "butuh.",
+       "show": "butuh.",
+       "s": 121.5341,
+       "e": 122.0109
+      }
+     ]
+    },
+    {
+     "id": "c6s3",
+     "label": "INGAT",
+     "start": 122.3109,
+     "end": 126.1492,
+     "units": [
+      {
+       "say": "Ingat,",
+       "show": "Ingat,",
+       "s": 122.3109,
+       "e": 122.7813
+      },
+      {
+       "say": "angka",
+       "show": "angka",
+       "s": 123.0337,
+       "e": 123.2861
+      },
+      {
+       "say": "watt",
+       "show": "watt",
+       "s": 123.2861,
+       "e": 123.4063
+      },
+      {
+       "say": "besar",
+       "show": "besar",
+       "s": 123.4063,
+       "e": 123.6948
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 123.6948,
+       "e": 123.7909
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 123.7909,
+       "e": 124.1274
+      },
+      {
+       "say": "itu",
+       "show": "itu",
+       "s": 124.1274,
+       "e": 124.2957
+      },
+      {
+       "say": "kemampuan,",
+       "show": "kemampuan,",
+       "s": 124.2957,
+       "e": 124.9327
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 125.1251,
+       "e": 125.4736
+      },
+      {
+       "say": "ancaman.",
+       "show": "ancaman.",
+       "s": 125.4736,
+       "e": 126.1226
+      }
+     ]
+    },
+    {
+     "id": "c6s4",
+     "label": "KABEL & CHARGER",
+     "start": 126.4492,
+     "end": 129.8071,
+     "units": [
+      {
+       "say": "Pakai",
+       "show": "Pakai",
+       "s": 126.4492,
+       "e": 126.6417
+      },
+      {
+       "say": "kabel",
+       "show": "kabel",
+       "s": 126.6417,
+       "e": 126.9061
+      },
+      {
+       "say": "USB-C",
+       "show": "USB-C",
+       "s": 126.9061,
+       "e": 127.4229
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 127.4229,
+       "e": 127.5431
+      },
+      {
+       "say": "bagus",
+       "show": "bagus",
+       "s": 127.5431,
+       "e": 127.9277
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 127.9277,
+       "e": 128.096
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 128.096,
+       "e": 128.3965
+      },
+      {
+       "say": "asli",
+       "show": "asli",
+       "s": 128.3965,
+       "e": 128.757
+      },
+      {
+       "say": "atau",
+       "show": "atau",
+       "s": 128.757,
+       "e": 128.9974
+      },
+      {
+       "say": "bersertifikat.",
+       "show": "bersertifikat.",
+       "s": 128.9974,
+       "e": 129.8071
+      }
+     ]
+    },
+    {
+     "id": "c6s5",
+     "label": "HINDARI",
+     "start": 130.1071,
+     "end": 132.5608,
+     "units": [
+      {
+       "say": "Hindari",
+       "show": "Hindari",
+       "s": 130.1071,
+       "e": 130.3544
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 130.3544,
+       "e": 130.6789
+      },
+      {
+       "say": "murah",
+       "show": "murah",
+       "s": 130.6789,
+       "e": 130.9794
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 130.9794,
+       "e": 131.1116
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 131.1116,
+       "e": 131.3279
+      },
+      {
+       "say": "jelas",
+       "show": "jelas",
+       "s": 131.328,
+       "e": 131.5804
+      },
+      {
+       "say": "spesifikasinya.",
+       "show": "spesifikasinya.",
+       "s": 131.5804,
+       "e": 132.5419
+      }
+     ]
+    },
+    {
+     "id": "c6s6",
+     "label": "GILIRAN KAMU",
+     "start": 132.8608,
+     "end": 135.9069,
+     "units": [
+      {
+       "say": "Sekarang",
+       "show": "Sekarang",
+       "s": 132.8608,
+       "e": 133.1512
+      },
+      {
+       "say": "giliran",
+       "show": "giliran",
+       "s": 133.1512,
+       "e": 133.4637
+      },
+      {
+       "say": "kamu:",
+       "show": "kamu:",
+       "s": 133.4637,
+       "e": 133.9325
+      },
+      {
+       "say": "berapa",
+       "show": "berapa",
+       "s": 134.2089,
+       "e": 134.5214
+      },
+      {
+       "say": "watt",
+       "show": "watt",
+       "s": 134.5214,
+       "e": 134.6416
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 134.6416,
+       "e": 134.9541
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 134.9541,
+       "e": 135.1825
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 135.1825,
+       "e": 135.3507
+      },
+      {
+       "say": "sekarang?",
+       "show": "sekarang?",
+       "s": 135.3507,
+       "e": 135.8675
+      }
+     ]
+    },
+    {
+     "id": "c6s7",
+     "label": "KOMENTAR",
+     "start": 136.2069,
+     "end": 137.2341,
+     "units": [
+      {
+       "say": "Tulis",
+       "show": "Tulis",
+       "s": 136.2069,
+       "e": 136.4881
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 136.4881,
+       "e": 136.5722
+      },
+      {
+       "say": "komentar.",
+       "show": "komentar.",
+       "s": 136.5722,
+       "e": 137.2212
+      }
+     ]
+    }
+   ],
+   "start": 114.64137499999994,
+   "end": 141.26666666666668
+  }
+ ],
+ "total": 141.26666666666668,
+ "frames": 4238
+}
