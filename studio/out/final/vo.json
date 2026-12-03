@@ -1,0 +1,1844 @@
+{
+ "topic": "nol-koma-satu",
+ "title": "Kenapa 0.1 + 0.2 ≠ 0.3 di JavaScript?",
+ "fps": 30,
+ "voice": "id-ID-ArdiNeural",
+ "rate": "+4%",
+ "engine": "edge-tts",
+ "mp3_offset": 0,
+ "units_exact": true,
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "0.1 + 0.2 ≠ 0.3",
+    "apa yang terjadi?"
+   ],
+   "accent": "#ff453a",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "KETIK DI JAVASCRIPT",
+     "start": 0.45,
+     "end": 2.8398,
+     "units": [
+      {
+       "say": "Nol koma satu",
+       "show": "0.1",
+       "s": 0.45,
+       "e": 1.114
+      },
+      {
+       "say": "tambah",
+       "show": "+",
+       "s": 1.114,
+       "e": 1.4265
+      },
+      {
+       "say": "nol koma dua",
+       "show": "0.2",
+       "s": 1.4265,
+       "e": 2.0876
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 2.0876,
+       "e": 2.1958
+      },
+      {
+       "say": "JavaScript.",
+       "show": "JavaScript.",
+       "s": 2.1958,
+       "e": 2.8398
+      }
+     ]
+    },
+    {
+     "id": "c1s2",
+     "label": "HASILNYA?",
+     "start": 3.1398,
+     "end": 5.9591,
+     "units": [
+      {
+       "say": "Hasilnya?",
+       "show": "Hasilnya?",
+       "s": 3.1398,
+       "e": 3.8363
+      },
+      {
+       "say": "Bukan",
+       "show": "Bukan",
+       "s": 4.6397,
+       "e": 5.0363
+      },
+      {
+       "say": "nol koma tiga.",
+       "show": "0.3",
+       "s": 5.0363,
+       "e": 5.9257
+      }
+     ]
+    },
+    {
+     "id": "c1s3",
+     "label": "HASIL ASLINYA",
+     "start": 6.2591,
+     "end": 9.4155,
+     "units": [
+      {
+       "say": "Tapi",
+       "show": "Tapi",
+       "s": 6.2591,
+       "e": 6.4486
+      },
+      {
+       "say": "nol koma tiga, lima belas nol, lalu empat.",
+       "show": "0.30000000000000004",
+       "s": 6.4486,
+       "e": 9.4155
+      }
+     ]
+    },
+    {
+     "id": "c1s4",
+     "label": "BUKAN BUG",
+     "start": 9.7155,
+     "end": 13.3796,
+     "units": [
+      {
+       "say": "Aneh,",
+       "show": "Aneh,",
+       "s": 9.7155,
+       "e": 10.1933
+      },
+      {
+       "say": "kan?",
+       "show": "kan?",
+       "s": 10.4217,
+       "e": 10.8183
+      },
+      {
+       "say": "Padahal,",
+       "show": "Padahal,",
+       "s": 11.6207,
+       "e": 12.2698
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 12.4981,
+       "e": 12.7144
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 12.7145,
+       "e": 13.0149
+      },
+      {
+       "say": "bug.",
+       "show": "bug.",
+       "s": 13.0149,
+       "e": 13.3755
+      }
+     ]
+    },
+    {
+     "id": "c1s5",
+     "label": "CARA KERJA ANGKA",
+     "start": 13.6796,
+     "end": 15.9445,
+     "units": [
+      {
+       "say": "Ini",
+       "show": "Ini",
+       "s": 13.6796,
+       "e": 13.8362
+      },
+      {
+       "say": "cara",
+       "show": "cara",
+       "s": 13.8362,
+       "e": 14.0165
+      },
+      {
+       "say": "kerja",
+       "show": "kerja",
+       "s": 14.0165,
+       "e": 14.281
+      },
+      {
+       "say": "angka",
+       "show": "angka",
+       "s": 14.281,
+       "e": 14.5935
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 14.5935,
+       "e": 14.7016
+      },
+      {
+       "say": "hampir",
+       "show": "hampir",
+       "s": 14.7016,
+       "e": 15.0021
+      },
+      {
+       "say": "semua",
+       "show": "semua",
+       "s": 15.0021,
+       "e": 15.2905
+      },
+      {
+       "say": "komputer.",
+       "show": "komputer.",
+       "s": 15.2905,
+       "e": 15.9275
+      }
+     ]
+    }
+   ],
+   "start": 0.0,
+   "end": 16.444541666666666
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Dunia biner:",
+    "komputer cuma tahu 0 dan 1"
+   ],
+   "accent": "#64d2ff",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "HANYA 0 DAN 1",
+     "start": 16.9445,
+     "end": 19.317,
+     "units": [
+      {
+       "say": "Komputer",
+       "show": "Komputer",
+       "s": 16.9445,
+       "e": 17.3077
+      },
+      {
+       "say": "hanya",
+       "show": "hanya",
+       "s": 17.3078,
+       "e": 17.5241
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 17.5241,
+       "e": 17.7285
+      },
+      {
+       "say": "menyimpan",
+       "show": "menyimpan",
+       "s": 17.7285,
+       "e": 18.101
+      },
+      {
+       "say": "angka",
+       "show": "angka",
+       "s": 18.101,
+       "e": 18.3414
+      },
+      {
+       "say": "nol",
+       "show": "nol",
+       "s": 18.3414,
+       "e": 18.6058
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 18.6058,
+       "e": 18.7741
+      },
+      {
+       "say": "satu.",
+       "show": "satu.",
+       "s": 18.7741,
+       "e": 19.291
+      }
+     ]
+    },
+    {
+     "id": "c2s2",
+     "label": "0.5 = 0.1 BINER",
+     "start": 19.617,
+     "end": 21.8246,
+     "units": [
+      {
+       "say": "Nol koma lima",
+       "show": "0.5",
+       "s": 19.617,
+       "e": 20.1762
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 20.1762,
+       "e": 20.2604
+      },
+      {
+       "say": "biner",
+       "show": "biner",
+       "s": 20.2604,
+       "e": 20.621
+      },
+      {
+       "say": "jadi",
+       "show": "jadi",
+       "s": 20.621,
+       "e": 20.9094
+      },
+      {
+       "say": "nol koma satu.",
+       "show": "0.1",
+       "s": 20.9094,
+       "e": 21.7988
+      }
+     ]
+    },
+    {
+     "id": "c2s3",
+     "label": "0.25 = 0.01 BINER",
+     "start": 22.1246,
+     "end": 24.3676,
+     "units": [
+      {
+       "say": "Nol koma dua lima",
+       "show": "0.25",
+       "s": 22.1246,
+       "e": 22.9481
+      },
+      {
+       "say": "jadi",
+       "show": "jadi",
+       "s": 22.9481,
+       "e": 23.2366
+      },
+      {
+       "say": "nol koma nol satu.",
+       "show": "0.01",
+       "s": 23.2366,
+       "e": 24.3424
+      }
+     ]
+    },
+    {
+     "id": "c2s4",
+     "label": "0.1 = BERULANG",
+     "start": 24.6676,
+     "end": 27.0066,
+     "units": [
+      {
+       "say": "Tapi",
+       "show": "Tapi",
+       "s": 24.6676,
+       "e": 24.8552
+      },
+      {
+       "say": "nol koma satu",
+       "show": "0.1",
+       "s": 24.8552,
+       "e": 25.4922
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 25.4922,
+       "e": 25.5764
+      },
+      {
+       "say": "biner",
+       "show": "biner",
+       "s": 25.5764,
+       "e": 25.937
+      },
+      {
+       "say": "jadi",
+       "show": "jadi",
+       "s": 25.937,
+       "e": 26.2134
+      },
+      {
+       "say": "angka",
+       "show": "angka",
+       "s": 26.2134,
+       "e": 26.4418
+      },
+      {
+       "say": "berulang:",
+       "show": "berulang:",
+       "s": 26.4418,
+       "e": 26.9827
+      }
+     ]
+    },
+    {
+     "id": "c2s5",
+     "label": null,
+     "start": 27.3066,
+     "end": 31.5109,
+     "units": [
+      {
+       "say": "nol koma nol nol nol satu satu, nol nol satu satu, dan seterusnya.",
+       "show": "0.0001100110011...",
+       "s": 27.3066,
+       "e": 31.4812
+      }
+     ]
+    },
+    {
+     "id": "c2s6",
+     "label": "HARUS DIPOTONG",
+     "start": 31.8109,
+     "end": 36.3678,
+     "units": [
+      {
+       "say": "Pola",
+       "show": "Pola",
+       "s": 31.8109,
+       "e": 31.9328
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 31.9328,
+       "e": 32.1852
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 32.1852,
+       "e": 32.4136
+      },
+      {
+       "say": "pernah",
+       "show": "pernah",
+       "s": 32.4136,
+       "e": 32.6299
+      },
+      {
+       "say": "selesai.",
+       "show": "selesai.",
+       "s": 32.6299,
+       "e": 33.2429
+      },
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 34.0463,
+       "e": 34.6713
+      },
+      {
+       "say": "komputer",
+       "show": "komputer",
+       "s": 34.9477,
+       "e": 35.3684
+      },
+      {
+       "say": "harus",
+       "show": "harus",
+       "s": 35.3684,
+       "e": 35.6208
+      },
+      {
+       "say": "memotongnya.",
+       "show": "memotongnya.",
+       "s": 35.6208,
+       "e": 36.3299
+      }
+     ]
+    }
+   ],
+   "start": 16.444541666666666,
+   "end": 36.86777083333333
+  },
+  {
+   "id": "c3",
+   "title": [
+    "64 bit:",
+    "tempat angka disimpan"
+   ],
+   "accent": "#bf5af2",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "64 BIT",
+     "start": 37.3678,
+     "end": 40.0529,
+     "units": [
+      {
+       "say": "JavaScript",
+       "show": "JavaScript",
+       "s": 37.3678,
+       "e": 37.9045
+      },
+      {
+       "say": "menyimpan",
+       "show": "menyimpan",
+       "s": 37.9045,
+       "e": 38.277
+      },
+      {
+       "say": "setiap",
+       "show": "setiap",
+       "s": 38.277,
+       "e": 38.5655
+      },
+      {
+       "say": "angka",
+       "show": "angka",
+       "s": 38.5655,
+       "e": 38.878
+      },
+      {
+       "say": "dalam",
+       "show": "dalam",
+       "s": 38.878,
+       "e": 39.1184
+      },
+      {
+       "say": "enam puluh empat bit.",
+       "show": "64 bit",
+       "s": 39.1184,
+       "e": 40.0529
+      }
+     ]
+    },
+    {
+     "id": "c3s2",
+     "label": "1 · 11 · 52",
+     "start": 40.3529,
+     "end": 45.109,
+     "units": [
+      {
+       "say": "Satu bit untuk tanda,",
+       "show": "1 bit tanda,",
+       "s": 40.3529,
+       "e": 41.5468
+      },
+      {
+       "say": "sebelas bit untuk eksponen,",
+       "show": "11 bit eksponen,",
+       "s": 41.7992,
+       "e": 43.2055
+      },
+      {
+       "say": "lima puluh dua bit untuk angkanya.",
+       "show": "52 bit angka",
+       "s": 43.4579,
+       "e": 45.0685
+      }
+     ]
+    },
+    {
+     "id": "c3s3",
+     "label": "TIDAK CUKUP",
+     "start": 45.409,
+     "end": 48.7283,
+     "units": [
+      {
+       "say": "Lima",
+       "show": "Lima",
+       "s": 45.409,
+       "e": 45.5586
+      },
+      {
+       "say": "puluh",
+       "show": "puluh",
+       "s": 45.5586,
+       "e": 45.7269
+      },
+      {
+       "say": "dua",
+       "show": "dua",
+       "s": 45.7269,
+       "e": 45.8591
+      },
+      {
+       "say": "bit",
+       "show": "bit",
+       "s": 45.8591,
+       "e": 45.9913
+      },
+      {
+       "say": "itu",
+       "show": "itu",
+       "s": 45.9913,
+       "e": 46.2677
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 46.2677,
+       "e": 46.4841
+      },
+      {
+       "say": "cukup",
+       "show": "cukup",
+       "s": 46.4841,
+       "e": 46.7846
+      },
+      {
+       "say": "untuk",
+       "show": "untuk",
+       "s": 46.7846,
+       "e": 46.9769
+      },
+      {
+       "say": "menulis",
+       "show": "menulis",
+       "s": 46.9769,
+       "e": 47.3254
+      },
+      {
+       "say": "nol koma satu",
+       "show": "0.1",
+       "s": 47.3254,
+       "e": 47.9865
+      },
+      {
+       "say": "secara",
+       "show": "secara",
+       "s": 47.9865,
+       "e": 48.2749
+      },
+      {
+       "say": "utuh.",
+       "show": "utuh.",
+       "s": 48.2749,
+       "e": 48.7283
+      }
+     ]
+    },
+    {
+     "id": "c3s4",
+     "label": "DISIMPAN: LEBIH BESAR",
+     "start": 49.0283,
+     "end": 53.1419,
+     "units": [
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 49.0283,
+       "e": 49.5692
+      },
+      {
+       "say": "mesin",
+       "show": "mesin",
+       "s": 49.8577,
+       "e": 50.1461
+      },
+      {
+       "say": "menyimpan",
+       "show": "menyimpan",
+       "s": 50.1461,
+       "e": 50.5067
+      },
+      {
+       "say": "pendekatan",
+       "show": "pendekatan",
+       "s": 50.5067,
+       "e": 50.9033
+      },
+      {
+       "say": "terdekatnya,",
+       "show": "terdekatnya,",
+       "s": 50.9033,
+       "e": 51.6245
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 51.8649,
+       "e": 52.0452
+      },
+      {
+       "say": "sedikit",
+       "show": "sedikit",
+       "s": 52.0452,
+       "e": 52.4298
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 52.4298,
+       "e": 52.6221
+      },
+      {
+       "say": "besar.",
+       "show": "besar.",
+       "s": 52.6221,
+       "e": 53.1269
+      }
+     ]
+    },
+    {
+     "id": "c3s5",
+     "label": "0.2: LEBIH BESAR",
+     "start": 53.4419,
+     "end": 55.7791,
+     "units": [
+      {
+       "say": "Nol koma dua",
+       "show": "0.2",
+       "s": 53.4419,
+       "e": 54.0344
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 54.0344,
+       "e": 54.2507
+      },
+      {
+       "say": "disimpan",
+       "show": "disimpan",
+       "s": 54.2507,
+       "e": 54.6834
+      },
+      {
+       "say": "sedikit",
+       "show": "sedikit",
+       "s": 54.6834,
+       "e": 55.068
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 55.068,
+       "e": 55.2603
+      },
+      {
+       "say": "besar.",
+       "show": "besar.",
+       "s": 55.2603,
+       "e": 55.7651
+      }
+     ]
+    },
+    {
+     "id": "c3s6",
+     "label": "DI ATAS 0.3",
+     "start": 56.0791,
+     "end": 59.3668,
+     "units": [
+      {
+       "say": "Saat",
+       "show": "Saat",
+       "s": 56.0791,
+       "e": 56.2853
+      },
+      {
+       "say": "dijumlahkan,",
+       "show": "dijumlahkan,",
+       "s": 56.2853,
+       "e": 57.0305
+      },
+      {
+       "say": "hasilnya",
+       "show": "hasilnya",
+       "s": 57.307,
+       "e": 57.7517
+      },
+      {
+       "say": "sedikit",
+       "show": "sedikit",
+       "s": 57.7517,
+       "e": 58.1242
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 58.1242,
+       "e": 58.1964
+      },
+      {
+       "say": "atas",
+       "show": "atas",
+       "s": 58.1964,
+       "e": 58.4608
+      },
+      {
+       "say": "nol koma tiga.",
+       "show": "0.3",
+       "s": 58.4608,
+       "e": 59.3382
+      }
+     ]
+    },
+    {
+     "id": "c3s7",
+     "label": "0.3: LEBIH KECIL",
+     "start": 59.6668,
+     "end": 62.6397,
+     "units": [
+      {
+       "say": "Sementara",
+       "show": "Sementara",
+       "s": 59.6668,
+       "e": 60.0665
+      },
+      {
+       "say": "nol koma tiga",
+       "show": "0.3",
+       "s": 60.0665,
+       "e": 60.6674
+      },
+      {
+       "say": "sendiri",
+       "show": "sendiri",
+       "s": 60.6674,
+       "e": 61.0881
+      },
+      {
+       "say": "disimpan",
+       "show": "disimpan",
+       "s": 61.0881,
+       "e": 61.5328
+      },
+      {
+       "say": "sedikit",
+       "show": "sedikit",
+       "s": 61.5328,
+       "e": 61.9174
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 61.9174,
+       "e": 62.1217
+      },
+      {
+       "say": "kecil.",
+       "show": "kecil.",
+       "s": 62.1217,
+       "e": 62.6145
+      }
+     ]
+    },
+    {
+     "id": "c3s8",
+     "label": "HASILNYA",
+     "start": 62.9397,
+     "end": 67.6611,
+     "units": [
+      {
+       "say": "Maka,",
+       "show": "Maka,",
+       "s": 62.9397,
+       "e": 63.4559
+      },
+      {
+       "say": "hasilnya:",
+       "show": "hasilnya:",
+       "s": 63.6842,
+       "e": 64.4174
+      },
+      {
+       "say": "nol koma tiga, lima belas nol, lalu empat.",
+       "show": "0.30000000000000004",
+       "s": 64.6939,
+       "e": 67.6611
+      }
+     ]
+    }
+   ],
+   "start": 36.86777083333333,
+   "end": 68.16110416666663
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Akibatnya:",
+    "bug yang licik"
+   ],
+   "accent": "#ff9f0a",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "BANDINGKAN",
+     "start": 68.6611,
+     "end": 73.8353,
+     "units": [
+      {
+       "say": "Inilah",
+       "show": "Inilah",
+       "s": 68.6611,
+       "e": 68.9917
+      },
+      {
+       "say": "jebakannya.",
+       "show": "jebakannya.",
+       "s": 68.9917,
+       "e": 69.749
+      },
+      {
+       "say": "Bandingkan",
+       "show": "Bandingkan",
+       "s": 70.5518,
+       "e": 71.0566
+      },
+      {
+       "say": "nol koma satu",
+       "show": "0.1",
+       "s": 71.0566,
+       "e": 71.7417
+      },
+      {
+       "say": "tambah",
+       "show": "+",
+       "s": 71.7417,
+       "e": 72.0422
+      },
+      {
+       "say": "nol koma dua",
+       "show": "0.2",
+       "s": 72.0422,
+       "e": 72.6912
+      },
+      {
+       "say": "dengan",
+       "show": "dengan",
+       "s": 72.6912,
+       "e": 72.9437
+      },
+      {
+       "say": "nol koma tiga.",
+       "show": "0.3",
+       "s": 72.9437,
+       "e": 73.797
+      }
+     ]
+    },
+    {
+     "id": "c4s2",
+     "label": "SALAH",
+     "start": 74.1353,
+     "end": 76.3023,
+     "units": [
+      {
+       "say": "Hasilnya?",
+       "show": "Hasilnya?",
+       "s": 74.1353,
+       "e": 74.8438
+      },
+      {
+       "say": "Salah.",
+       "show": "Salah.",
+       "s": 75.6472,
+       "e": 76.3023
+      }
+     ]
+    },
+    {
+     "id": "c4s3",
+     "label": "SELISIHNYA",
+     "start": 76.6023,
+     "end": 80.2307,
+     "units": [
+      {
+       "say": "Selisihnya",
+       "show": "Selisihnya",
+       "s": 76.6023,
+       "e": 77.1164
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 77.1164,
+       "e": 77.477
+      },
+      {
+       "say": "lima koma lima lima kali sepuluh pangkat minus tujuh belas.",
+       "show": "5,55 × 10^-17",
+       "s": 77.477,
+       "e": 80.1933
+      }
+     ]
+    },
+    {
+     "id": "c4s4",
+     "label": "BUKAN NOL",
+     "start": 80.5307,
+     "end": 82.3979,
+     "units": [
+      {
+       "say": "Sangat",
+       "show": "Sangat",
+       "s": 80.5307,
+       "e": 80.752
+      },
+      {
+       "say": "kecil,",
+       "show": "kecil,",
+       "s": 80.752,
+       "e": 81.2448
+      },
+      {
+       "say": "tapi",
+       "show": "tapi",
+       "s": 81.4732,
+       "e": 81.7496
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 81.7496,
+       "e": 82.002
+      },
+      {
+       "say": "nol.",
+       "show": "nol.",
+       "s": 82.002,
+       "e": 82.3626
+      }
+     ]
+    },
+    {
+     "id": "c4s5",
+     "label": "TOTAL TIDAK COCOK",
+     "start": 82.6979,
+     "end": 88.3723,
+     "units": [
+      {
+       "say": "Di",
+       "show": "Di",
+       "s": 82.6979,
+       "e": 82.776
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 82.776,
+       "e": 83.1967
+      },
+      {
+       "say": "nyata,",
+       "show": "nyata,",
+       "s": 83.1967,
+       "e": 83.7255
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 83.99,
+       "e": 84.2303
+      },
+      {
+       "say": "jadi",
+       "show": "jadi",
+       "s": 84.2303,
+       "e": 84.4347
+      },
+      {
+       "say": "masalah.",
+       "show": "masalah.",
+       "s": 84.4347,
+       "e": 85.0356
+      },
+      {
+       "say": "Total",
+       "show": "Total",
+       "s": 85.839,
+       "e": 86.1395
+      },
+      {
+       "say": "keranjang",
+       "show": "keranjang",
+       "s": 86.1395,
+       "e": 86.476
+      },
+      {
+       "say": "belanja",
+       "show": "belanja",
+       "s": 86.476,
+       "e": 86.8726
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 86.8727,
+       "e": 87.101
+      },
+      {
+       "say": "cocok",
+       "show": "cocok",
+       "s": 87.101,
+       "e": 87.4375
+      },
+      {
+       "say": "dengan",
+       "show": "dengan",
+       "s": 87.4375,
+       "e": 87.6539
+      },
+      {
+       "say": "pembayaran.",
+       "show": "pembayaran.",
+       "s": 87.6539,
+       "e": 88.351
+      }
+     ]
+    },
+    {
+     "id": "c4s6",
+     "label": "KASIR BINGUNG",
+     "start": 88.6723,
+     "end": 89.8407,
+     "units": [
+      {
+       "say": "Kasirnya",
+       "show": "Kasirnya",
+       "s": 88.6723,
+       "e": 89.0977
+      },
+      {
+       "say": "pun",
+       "show": "pun",
+       "s": 89.0977,
+       "e": 89.29
+      },
+      {
+       "say": "bingung.",
+       "show": "bingung.",
+       "s": 89.29,
+       "e": 89.8068
+      }
+     ]
+    }
+   ],
+   "start": 68.16110416666663,
+   "end": 90.34066666666664
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Tiga cara aman:",
+    "mengatasi angka desimal"
+   ],
+   "accent": "#30d158",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "3 CARA",
+     "start": 90.8407,
+     "end": 93.7652,
+     "units": [
+      {
+       "say": "Tenang.",
+       "show": "Tenang.",
+       "s": 90.8407,
+       "e": 91.3839
+      },
+      {
+       "say": "Ada",
+       "show": "Ada",
+       "s": 92.1867,
+       "e": 92.4752
+      },
+      {
+       "say": "tiga",
+       "show": "tiga",
+       "s": 92.4752,
+       "e": 92.7156
+      },
+      {
+       "say": "cara",
+       "show": "cara",
+       "s": 92.7156,
+       "e": 92.9439
+      },
+      {
+       "say": "mengatasinya.",
+       "show": "mengatasinya.",
+       "s": 92.9439,
+       "e": 93.7372
+      }
+     ]
+    },
+    {
+     "id": "c5s2",
+     "label": "1. BULATKAN",
+     "start": 94.0652,
+     "end": 100.9337,
+     "units": [
+      {
+       "say": "Pertama,",
+       "show": "Pertama,",
+       "s": 94.0652,
+       "e": 94.6501
+      },
+      {
+       "say": "bulatkan.",
+       "show": "bulatkan.",
+       "s": 94.8905,
+       "e": 95.6598
+      },
+      {
+       "say": "Pakai",
+       "show": "Pakai",
+       "s": 96.4742,
+       "e": 96.7506
+      },
+      {
+       "say": "to fixed,",
+       "show": "toFixed()",
+       "s": 96.7506,
+       "e": 97.3035
+      },
+      {
+       "say": "atau",
+       "show": "atau",
+       "s": 97.5078,
+       "e": 97.7482
+      },
+      {
+       "say": "kalikan",
+       "show": "kalikan",
+       "s": 97.7482,
+       "e": 98.0727
+      },
+      {
+       "say": "seratus,",
+       "show": "seratus,",
+       "s": 98.0727,
+       "e": 98.6617
+      },
+      {
+       "say": "bulatkan,",
+       "show": "bulatkan,",
+       "s": 98.89,
+       "e": 99.5511
+      },
+      {
+       "say": "lalu",
+       "show": "lalu",
+       "s": 99.8035,
+       "e": 100.092
+      },
+      {
+       "say": "bagi",
+       "show": "bagi",
+       "s": 100.092,
+       "e": 100.2963
+      },
+      {
+       "say": "seratus.",
+       "show": "seratus.",
+       "s": 100.2963,
+       "e": 100.8972
+      }
+     ]
+    },
+    {
+     "id": "c5s3",
+     "label": "2. PAKAI INTEGER",
+     "start": 101.2337,
+     "end": 107.7902,
+     "units": [
+      {
+       "say": "Kedua,",
+       "show": "Kedua,",
+       "s": 101.2337,
+       "e": 101.7582
+      },
+      {
+       "say": "hitung",
+       "show": "hitung",
+       "s": 101.9986,
+       "e": 102.3351
+      },
+      {
+       "say": "dengan",
+       "show": "dengan",
+       "s": 102.3351,
+       "e": 102.5635
+      },
+      {
+       "say": "bilangan",
+       "show": "bilangan",
+       "s": 102.5635,
+       "e": 102.9
+      },
+      {
+       "say": "bulat.",
+       "show": "bulat.",
+       "s": 102.9,
+       "e": 103.3327
+      },
+      {
+       "say": "Simpan",
+       "show": "Simpan",
+       "s": 104.1471,
+       "e": 104.4957
+      },
+      {
+       "say": "harga",
+       "show": "harga",
+       "s": 104.4957,
+       "e": 104.7962
+      },
+      {
+       "say": "dalam",
+       "show": "dalam",
+       "s": 104.7962,
+       "e": 105.0245
+      },
+      {
+       "say": "sen,",
+       "show": "sen,",
+       "s": 105.0245,
+       "e": 105.3971
+      },
+      {
+       "say": "jumlahkan,",
+       "show": "jumlahkan,",
+       "s": 105.6375,
+       "e": 106.3707
+      },
+      {
+       "say": "baru",
+       "show": "baru",
+       "s": 106.6231,
+       "e": 106.9236
+      },
+      {
+       "say": "bagi",
+       "show": "bagi",
+       "s": 106.9236,
+       "e": 107.1399
+      },
+      {
+       "say": "seratus.",
+       "show": "seratus.",
+       "s": 107.1399,
+       "e": 107.7529
+      }
+     ]
+    },
+    {
+     "id": "c5s4",
+     "label": "3. TOLERANSI",
+     "start": 108.0902,
+     "end": 115.3153,
+     "units": [
+      {
+       "say": "Ketiga,",
+       "show": "Ketiga,",
+       "s": 108.0902,
+       "e": 108.6416
+      },
+      {
+       "say": "jangan",
+       "show": "jangan",
+       "s": 108.93,
+       "e": 109.2666
+      },
+      {
+       "say": "bandingkan",
+       "show": "bandingkan",
+       "s": 109.2666,
+       "e": 109.7233
+      },
+      {
+       "say": "dengan",
+       "show": "dengan",
+       "s": 109.7233,
+       "e": 109.9517
+      },
+      {
+       "say": "tanda sama dengan.",
+       "show": "===",
+       "s": 109.9517,
+       "e": 110.8892
+      },
+      {
+       "say": "Bandingkan",
+       "show": "Bandingkan",
+       "s": 111.7036,
+       "e": 112.1724
+      },
+      {
+       "say": "selisihnya",
+       "show": "selisihnya",
+       "s": 112.1724,
+       "e": 112.6531
+      },
+      {
+       "say": "dengan",
+       "show": "dengan",
+       "s": 112.6531,
+       "e": 112.8815
+      },
+      {
+       "say": "toleransi,",
+       "show": "toleransi,",
+       "s": 112.8815,
+       "e": 113.5906
+      },
+      {
+       "say": "misalnya",
+       "show": "misalnya",
+       "s": 113.8791,
+       "e": 114.3478
+      },
+      {
+       "say": "Number epsilon.",
+       "show": "Number.EPSILON",
+       "s": 114.3478,
+       "e": 115.2854
+      }
+     ]
+    },
+    {
+     "id": "c5s5",
+     "label": "DECIMAL.JS",
+     "start": 115.6153,
+     "end": 119.5958,
+     "units": [
+      {
+       "say": "Untuk",
+       "show": "Untuk",
+       "s": 115.6153,
+       "e": 115.798
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 115.7981,
+       "e": 116.2187
+      },
+      {
+       "say": "uang,",
+       "show": "uang,",
+       "s": 116.2187,
+       "e": 116.6394
+      },
+      {
+       "say": "pakai",
+       "show": "pakai",
+       "s": 116.9399,
+       "e": 117.2043
+      },
+      {
+       "say": "library",
+       "show": "library",
+       "s": 117.2043,
+       "e": 117.5288
+      },
+      {
+       "say": "desimal",
+       "show": "desimal",
+       "s": 117.5288,
+       "e": 117.9856
+      },
+      {
+       "say": "seperti",
+       "show": "seperti",
+       "s": 117.9856,
+       "e": 118.3101
+      },
+      {
+       "say": "desimal titik js.",
+       "show": "decimal.js",
+       "s": 118.3101,
+       "e": 119.5601
+      }
+     ]
+    }
+   ],
+   "start": 90.34066666666664,
+   "end": 120.09579166666663
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Insight:",
+    "bukan bug, tapi standar"
+   ],
+   "accent": "#ffd60a",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "BUKAN BUG JS",
+     "start": 120.5958,
+     "end": 122.7037,
+     "units": [
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 120.5958,
+       "e": 121.1329
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 121.3853,
+       "e": 121.6016
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 121.6016,
+       "e": 121.8781
+      },
+      {
+       "say": "bug",
+       "show": "bug",
+       "s": 121.8781,
+       "e": 122.0463
+      },
+      {
+       "say": "JavaScript.",
+       "show": "JavaScript.",
+       "s": 122.0463,
+       "e": 122.7037
+      }
+     ]
+    },
+    {
+     "id": "c6s2",
+     "label": "SEMUA BAHASA",
+     "start": 123.0037,
+     "end": 127.4589,
+     "units": [
+      {
+       "say": "Python,",
+       "show": "Python,",
+       "s": 123.0037,
+       "e": 123.4723
+      },
+      {
+       "say": "Java,",
+       "show": "Java,",
+       "s": 123.7488,
+       "e": 124.3858
+      },
+      {
+       "say": "C,",
+       "show": "C,",
+       "s": 124.6502,
+       "e": 125.0709
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 125.2752,
+       "e": 125.5396
+      },
+      {
+       "say": "Go",
+       "show": "Go",
+       "s": 125.5396,
+       "e": 125.7559
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 125.756,
+       "e": 125.9723
+      },
+      {
+       "say": "menghasilkan",
+       "show": "menghasilkan",
+       "s": 125.9723,
+       "e": 126.5252
+      },
+      {
+       "say": "angka",
+       "show": "angka",
+       "s": 126.5252,
+       "e": 126.7776
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 126.7776,
+       "e": 126.9339
+      },
+      {
+       "say": "sama.",
+       "show": "sama.",
+       "s": 126.9339,
+       "e": 127.4146
+      }
+     ]
+    },
+    {
+     "id": "c6s3",
+     "label": "IEEE 754",
+     "start": 127.7589,
+     "end": 131.4657,
+     "units": [
+      {
+       "say": "Penyebabnya,",
+       "show": "Penyebabnya,",
+       "s": 127.7589,
+       "e": 128.4263
+      },
+      {
+       "say": "standar",
+       "show": "standar",
+       "s": 128.6787,
+       "e": 129.0393
+      },
+      {
+       "say": "internasional",
+       "show": "internasional",
+       "s": 129.0393,
+       "e": 129.7364
+      },
+      {
+       "say": "I E E E tujuh lima empat.",
+       "show": "IEEE 754",
+       "s": 129.7364,
+       "e": 131.4551
+      }
+     ]
+    },
+    {
+     "id": "c6s4",
+     "label": "DESIMAL = PENDEKATAN",
+     "start": 131.7657,
+     "end": 136.4125,
+     "units": [
+      {
+       "say": "Yang",
+       "show": "Yang",
+       "s": 131.7657,
+       "e": 131.8754
+      },
+      {
+       "say": "perlu",
+       "show": "perlu",
+       "s": 131.8754,
+       "e": 132.0917
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 132.0917,
+       "e": 132.284
+      },
+      {
+       "say": "ingat:",
+       "show": "ingat:",
+       "s": 132.284,
+       "e": 132.7528
+      },
+      {
+       "say": "angka",
+       "show": "angka",
+       "s": 133.0172,
+       "e": 133.2696
+      },
+      {
+       "say": "desimal",
+       "show": "desimal",
+       "s": 133.2696,
+       "e": 133.6302
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 133.6302,
+       "e": 133.7023
+      },
+      {
+       "say": "JavaScript",
+       "show": "JavaScript",
+       "s": 133.7023,
+       "e": 134.2311
+      },
+      {
+       "say": "adalah",
+       "show": "adalah",
+       "s": 134.2311,
+       "e": 134.4956
+      },
+      {
+       "say": "pendekatan,",
+       "show": "pendekatan,",
+       "s": 134.4956,
+       "e": 135.1446
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 135.373,
+       "e": 135.6975
+      },
+      {
+       "say": "nilai",
+       "show": "nilai",
+       "s": 135.6975,
+       "e": 135.9379
+      },
+      {
+       "say": "eksak.",
+       "show": "eksak.",
+       "s": 135.9379,
+       "e": 136.4125
+      }
+     ]
+    },
+    {
+     "id": "c6s5",
+     "label": "COBA SENDIRI",
+     "start": 136.7125,
+     "end": 143.7159,
+     "units": [
+      {
+       "say": "Coba",
+       "show": "Coba",
+       "s": 136.7125,
+       "e": 136.8572
+      },
+      {
+       "say": "sendiri:",
+       "show": "sendiri:",
+       "s": 136.8572,
+       "e": 137.4341
+      },
+      {
+       "say": "ketik",
+       "show": "ketik",
+       "s": 137.6865,
+       "e": 137.9509
+      },
+      {
+       "say": "nol koma satu",
+       "show": "0.1",
+       "s": 137.9509,
+       "e": 138.5879
+      },
+      {
+       "say": "tambah",
+       "show": "+",
+       "s": 138.5879,
+       "e": 138.9124
+      },
+      {
+       "say": "nol koma tujuh.",
+       "show": "0.7",
+       "s": 138.9125,
+       "e": 139.85
+      },
+      {
+       "say": "Hasilnya",
+       "show": "Hasilnya",
+       "s": 140.6542,
+       "e": 141.1831
+      },
+      {
+       "say": "berapa?",
+       "show": "berapa?",
+       "s": 141.1831,
+       "e": 141.76
+      },
+      {
+       "say": "Tulis",
+       "show": "Tulis",
+       "s": 142.5648,
+       "e": 142.9495
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 142.9495,
+       "e": 143.0456
+      },
+      {
+       "say": "komentar.",
+       "show": "komentar.",
+       "s": 143.0456,
+       "e": 143.6947
+      }
+     ]
+    },
+    {
+     "id": "c6s6",
+     "label": "DAN ITU NORMAL",
+     "start": 144.0159,
+     "end": 149.1074,
+     "units": [
+      {
+       "say": "Nol koma satu",
+       "show": "0.1",
+       "s": 144.0159,
+       "e": 144.6456
+      },
+      {
+       "say": "tambah",
+       "show": "+",
+       "s": 144.6456,
+       "e": 144.9461
+      },
+      {
+       "say": "nol koma dua",
+       "show": "0.2",
+       "s": 144.9461,
+       "e": 145.5831
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 145.5831,
+       "e": 145.8235
+      },
+      {
+       "say": "sama",
+       "show": "sama",
+       "s": 145.8235,
+       "e": 146.1
+      },
+      {
+       "say": "dengan",
+       "show": "dengan",
+       "s": 146.1,
+       "e": 146.3404
+      },
+      {
+       "say": "nol koma tiga.",
+       "show": "0.3",
+       "s": 146.3404,
+       "e": 147.1937
+      },
+      {
+       "say": "Dan",
+       "show": "Dan",
+       "s": 147.9976,
+       "e": 148.286
+      },
+      {
+       "say": "itu",
+       "show": "itu",
+       "s": 148.286,
+       "e": 148.4904
+      },
+      {
+       "say": "normal.",
+       "show": "normal.",
+       "s": 148.4904,
+       "e": 149.0793
+      }
+     ]
+    }
+   ],
+   "start": 120.09579166666663,
+   "end": 153.13333333333333
+  }
+ ],
+ "total": 153.13333333333333,
+ "frames": 4594
+}
