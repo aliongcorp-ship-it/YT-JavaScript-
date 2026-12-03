@@ -8,7 +8,8 @@
   "lead": 0.45,
   "gap": 0.3,
   "chapterGap": 1.0,
-  "tail": 4.0
+  "tail": 4.0,
+  "file": "kenapa-0-1-tambah-0-2-tidak-sama-0-3-javascript.mp4"
  },
  "chapters": [
   {
@@ -31,7 +32,7 @@
     },
     {
      "id": "c1s3",
-     "label": "0.30000000000000004",
+     "label": "HASIL ASLINYA",
      "text": "Tapi [nol koma tiga, lima belas nol, lalu empat.|0.30000000000000004]"
     },
     {
@@ -61,12 +62,12 @@
     },
     {
      "id": "c2s2",
-     "label": "0.5 = 0.1 Biner",
+     "label": "0.5 = 0.1 BINER",
      "text": "[Nol koma lima|0.5] di biner jadi [nol koma satu.|0.1]"
     },
     {
      "id": "c2s3",
-     "label": "0.25 = 0.01 Biner",
+     "label": "0.25 = 0.01 BINER",
      "text": "[Nol koma dua lima|0.25] jadi [nol koma nol satu.|0.01]"
     },
     {
@@ -116,12 +117,12 @@
     },
     {
      "id": "c3s5",
-     "label": null,
+     "label": "0.2: LEBIH BESAR",
      "text": "[Nol koma dua|0.2] juga disimpan sedikit lebih besar."
     },
     {
      "id": "c3s6",
-     "label": "0.1 + 0.2",
+     "label": "DI ATAS 0.3",
      "text": "Saat dijumlahkan, hasilnya sedikit di atas [nol koma tiga.|0.3]"
     },
     {
@@ -206,7 +207,7 @@
     },
     {
      "id": "c5s5",
-     "label": "decimal.js",
+     "label": "DECIMAL.JS",
      "text": "Untuk aplikasi uang, pakai library desimal seperti [desimal titik js.|decimal.js]"
     }
    ]

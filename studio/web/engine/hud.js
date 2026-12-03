@@ -1,6 +1,6 @@
 // Persistent HUD: chapter title, progress, watermark, insight label and karaoke captions.
 // All text comes from vo.json, so captions are always the words that were spoken.
-import { SANS, MONO, clamp, prog, E, rr, rgba, drawText, pill, pop } from './gfx.js';
+import { SANS, MONO, clamp, prog, E, rr, rgba, drawText, pill, pop, richRuns } from './gfx.js';
 
 export function createHud({ ctx, W, H, vo }) {
   const chunks = [];
@@ -147,13 +147,20 @@ export function createHud({ ctx, W, H, vo }) {
     let fs = 56;
     const sp = 16;
     ctx.save();
+    const runs = c.words.map((w) => richRuns(w.w));
+    const measure = () =>
+      runs.map((rs) =>
+        rs.reduce((a, r) => {
+          ctx.font = `800 ${r.sup ? fs * 0.6 : fs}px ${SANS}`;
+          return a + ctx.measureText(r.t).width;
+        }, 0),
+      );
     ctx.font = `800 ${fs}px ${SANS}`;
-    let ws = c.words.map((w) => ctx.measureText(w.w).width);
+    let ws = measure();
     let totalW = ws.reduce((a, b) => a + b, 0) + sp * (c.words.length - 1);
     if (totalW > 940) {
       fs = Math.max(40, Math.floor((fs * 940) / totalW));
-      ctx.font = `800 ${fs}px ${SANS}`;
-      ws = c.words.map((w) => ctx.measureText(w.w).width);
+      ws = measure();
       totalW = ws.reduce((a, b) => a + b, 0) + sp * (c.words.length - 1);
     }
     const bw = totalW + 72;
@@ -198,9 +205,47 @@ export function createHud({ ctx, W, H, vo }) {
       } else {
         ctx.fillStyle = i < active ? '#ffffff' : 'rgba(255,255,255,0.92)';
       }
-      ctx.fillText(w.w, x, by + bh / 2 + 3);
+      let rx = x;
+      for (const r of runs[i]) {
+        ctx.font = `800 ${r.sup ? fs * 0.6 : fs}px ${SANS}`;
+        ctx.fillText(r.t, rx, by + bh / 2 + 3 - (r.sup ? fs * 0.36 : 0));
+        rx += ctx.measureText(r.t).width;
+      }
+      ctx.font = `800 ${fs}px ${SANS}`;
       x += ws[i] + sp;
     });
+    ctx.restore();
+  }
+
+  function drawFooter(t) {
+    const n = chapters.length;
+    const sw = 92;
+    const gap = 14;
+    const x0 = (W - (n * sw + (n - 1) * gap)) / 2;
+    const y = 1772;
+    let cur = 0;
+    for (let i = 0; i < n; i++) if (t >= chapters[i].start) cur = i;
+    ctx.save();
+    for (let i = 0; i < n; i++) {
+      const ch = chapters[i];
+      const x = x0 + i * (sw + gap);
+      rr(ctx, x, y, sw, 6, 3);
+      ctx.fillStyle = 'rgba(255,255,255,0.13)';
+      ctx.fill();
+      const k = clamp((t - ch.start) / (ch.end - ch.start));
+      if (k > 0) {
+        rr(ctx, x, y, Math.max(6, sw * k), 6, 3);
+        ctx.fillStyle = i === cur ? ch.accent : 'rgba(255,255,255,0.42)';
+        ctx.fill();
+      }
+      if (i === cur) {
+        ctx.font = `700 22px ${MONO}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = 'rgba(255,255,255,0.5)';
+        ctx.fillText(`${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`, W / 2, y + 46);
+      }
+    }
     ctx.restore();
   }
 
@@ -225,6 +270,7 @@ export function createHud({ ctx, W, H, vo }) {
     drawWatermark();
     drawLabel(t);
     drawCaption(t);
+    drawFooter(t);
     ctx.restore();
   }
 

@@ -130,7 +130,7 @@ export function glass(ctx, x, y, w, h, o = {}) {
   ctx.restore();
 }
 
-/** Draw the not-equal sign as vector strokes (Inter's latin subset has no U+2260). */
+/** Vector glyphs for symbols missing from the latin font subset. */
 export function neq(ctx, cx, cy, fs, color) {
   ctx.save();
   ctx.strokeStyle = color;
@@ -146,16 +146,37 @@ export function neq(ctx, cx, cy, fs, color) {
   ctx.stroke();
   ctx.restore();
 }
+export function approx(ctx, cx, cy, fs, color) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = fs * 0.1;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const dy of [-0.12, 0.12]) {
+    ctx.beginPath();
+    for (let i = 0; i <= 20; i++) {
+      const u = i / 20;
+      const x = cx + (u - 0.5) * fs * 0.56;
+      const y = cy + dy * fs + Math.sin(u * TAU) * fs * 0.045;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+const SYM_RE = /([≠≈])/;
 const NEQ_W = 0.62;
+const drawSym = (ch, ctx, cx, cy, fs, color) => (ch === '≈' ? approx(ctx, cx, cy, fs, color) : neq(ctx, cx, cy, fs, color));
 
 export function textWidth(ctx, str, fs) {
-  const parts = String(str).split('≠');
+  const parts = String(str).split(SYM_RE).filter((p) => p !== '');
   let w = 0;
-  for (const p of parts) w += ctx.measureText(p).width;
-  return w + (parts.length - 1) * fs * NEQ_W;
+  for (const p of parts) w += p === '≠' || p === '≈' ? fs * NEQ_W : ctx.measureText(p).width;
+  return w;
 }
 
-/** Text with support for the custom not-equal glyph. Returns the drawn width. */
+/** Text with support for the custom not-equal / approx glyphs. Returns the drawn width. */
 export function drawText(ctx, str, x, y, o = {}) {
   const fs = o.size || 56;
   ctx.save();
@@ -168,20 +189,20 @@ export function drawText(ctx, str, x, y, o = {}) {
     ctx.shadowBlur = o.blur ?? 18;
     ctx.shadowOffsetY = o.sy ?? 0;
   }
-  const parts = String(str).split('≠');
+  const parts = String(str).split(SYM_RE).filter((p) => p !== '');
   const w = textWidth(ctx, str, fs);
   let cx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
   ctx.textAlign = 'left';
-  for (let i = 0; i < parts.length; i++) {
-    if (o.colors && o.colors[i] != null) ctx.fillStyle = o.colors[i];
-    else ctx.fillStyle = o.color || '#fff';
-    ctx.fillText(parts[i], cx, y);
-    cx += ctx.measureText(parts[i]).width;
-    if (i < parts.length - 1) {
-      neq(ctx, cx + (fs * NEQ_W) / 2, y - fs * 0.36, fs, (o.colors && o.colors[i + 1]) || o.color || '#fff');
+  parts.forEach((p, i) => {
+    if (p === '≠' || p === '≈') {
+      drawSym(p, ctx, cx + (fs * NEQ_W) / 2, y - fs * 0.36, fs, o.color || '#fff');
       cx += fs * NEQ_W;
+    } else {
+      ctx.fillStyle = o.color || '#fff';
+      ctx.fillText(p, cx, y);
+      cx += ctx.measureText(p).width;
     }
-  }
+  });
   ctx.restore();
   return w;
 }
@@ -500,4 +521,110 @@ export function arrow(ctx, x1, y1, x2, y2, color, lw = 6, head = 20, k = 1) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
+}
+
+// ---------- cached sprites ----------
+const spriteCache = new Map();
+/** Offscreen canvas rendered once per process; expensive shadows stay cheap per frame. */
+export function sprite(key, w, h, draw) {
+  const k = `${key}|${Math.ceil(w)}|${Math.ceil(h)}`;
+  let c = spriteCache.get(k);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = Math.ceil(w);
+    c.height = Math.ceil(h);
+    draw(c.getContext('2d'));
+    spriteCache.set(k, c);
+  }
+  return c;
+}
+
+const PAD = 80;
+/** Cached glass panel: same look as glass(), blitted as a sprite. */
+export function glassC(ctx, x, y, w, h, o = {}) {
+  const c = sprite(
+    `glass:${o.top || ''}|${o.bottom || ''}|${o.r ?? 30}|${o.border || ''}|${o.shadow === false ? 0 : 1}`,
+    w + PAD * 2,
+    h + PAD * 2,
+    (g) => {
+      g.translate(PAD, PAD);
+      glass(g, 0, 0, w, h, { ...o, alpha: 1, glow: null });
+    },
+  );
+  ctx.save();
+  ctx.globalAlpha *= o.alpha ?? 1;
+  ctx.drawImage(c, x - PAD, y - PAD);
+  ctx.restore();
+  if (o.glow) glowStroke(ctx, x, y, w, h, o.r ?? 30, o.glow, (o.glowA ?? 1) * (o.alpha ?? 1));
+}
+
+export function glowStroke(ctx, x, y, w, h, r, color, a = 1) {
+  if (a <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha *= clamp(a);
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 28;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3.5;
+  rr(ctx, x + 2, y + 2, w - 4, h - 4, r - 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** Moving specular sweep across a rounded rect (call inside a clip). */
+export function shine(ctx, x, y, w, h, k, a = 0.16) {
+  if (k <= 0 || k >= 1) return;
+  const px = lerp(x - w * 0.4, x + w * 1.4, k);
+  ctx.save();
+  rr(ctx, x, y, w, h, 30);
+  ctx.clip();
+  ctx.globalAlpha *= a;
+  ctx.translate(px, y + h / 2);
+  ctx.rotate(0.35);
+  const g = ctx.createLinearGradient(-90, 0, 90, 0);
+  g.addColorStop(0, 'rgba(255,255,255,0)');
+  g.addColorStop(0.5, 'rgba(255,255,255,1)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(-90, -h * 1.5, 180, h * 3);
+  ctx.restore();
+}
+
+/** Deterministic particle burst. dt = seconds since the burst started. */
+export function burst(ctx, cx, cy, dt, color, o = {}) {
+  const n = o.n ?? 22;
+  const life = o.life ?? 0.7;
+  if (dt < 0 || dt > life) return;
+  const k = dt / life;
+  const R = o.r ?? 260;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU + hash(i + (o.seed || 0) * 13) * 0.5;
+    const d = R * (0.35 + 0.65 * hash(i * 7 + 3)) * E.outCubic(k);
+    const s = (o.s ?? 7) * (1 - k) * (0.5 + hash(i * 3 + 9));
+    ctx.globalAlpha = (1 - k) * 0.9;
+    ctx.fillStyle = i % 3 === 0 ? '#ffffff' : color;
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, Math.max(0.5, s), 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** Split a caption token into runs; `^` starts a superscript (e.g. 10^-17). */
+export function richRuns(str) {
+  const out = [];
+  String(str).split('^').forEach((part, i) => {
+    if (i === 0) {
+      if (part) out.push({ t: part, sup: false });
+      return;
+    }
+    const m = /^(-?\d+)/.exec(part);
+    if (m) {
+      out.push({ t: m[1], sup: true });
+      if (part.length > m[1].length) out.push({ t: part.slice(m[1].length), sup: false });
+    } else out.push({ t: '^' + part, sup: false });
+  });
+  return out;
 }
