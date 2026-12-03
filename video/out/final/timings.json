@@ -1,0 +1,2178 @@
+{
+ "fps": 30,
+ "total": 147.8667,
+ "frames": 4436,
+ "voice": "id-ID-ArdiNeural",
+ "rate": "+8%",
+ "engine": "edge-tts",
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Tanpa titik koma:",
+    "apa yang terjadi?"
+   ],
+   "accent": "#ff3b30",
+   "theme": "light",
+   "start": 0.0,
+   "sentences": [
+    {
+     "id": "c1s1",
+     "text": "Bayangkan, kamu nulis kode JavaScript,",
+     "label": "NULIS KODE JAVASCRIPT",
+     "labelColor": "#ffd60a",
+     "start": 0.7,
+     "end": 2.834,
+     "words": [
+      {
+       "w": "Bayangkan,",
+       "s": 0.7,
+       "e": 1.309
+      },
+      {
+       "w": "kamu",
+       "s": 1.563,
+       "e": 1.783
+      },
+      {
+       "w": "nulis",
+       "s": 1.783,
+       "e": 2.026
+      },
+      {
+       "w": "kode",
+       "s": 2.026,
+       "e": 2.211
+      },
+      {
+       "w": "JavaScript,",
+       "s": 2.211,
+       "e": 2.834
+      }
+     ]
+    },
+    {
+     "id": "c1s2",
+     "text": "terus sengaja menghapus semua titik koma.",
+     "label": "HAPUS SEMUA TITIK KOMA",
+     "labelColor": "#ff3b30",
+     "start": 3.174,
+     "end": 5.023,
+     "words": [
+      {
+       "w": "terus",
+       "s": 3.174,
+       "e": 3.305
+      },
+      {
+       "w": "sengaja",
+       "s": 3.305,
+       "e": 3.676
+      },
+      {
+       "w": "menghapus",
+       "s": 3.676,
+       "e": 4.104
+      },
+      {
+       "w": "semua",
+       "s": 4.104,
+       "e": 4.324
+      },
+      {
+       "w": "titik",
+       "s": 4.324,
+       "e": 4.567
+      },
+      {
+       "w": "koma.",
+       "s": 4.567,
+       "e": 4.995
+      }
+     ]
+    },
+    {
+     "id": "c1s3",
+     "text": "Apa yang terjadi?",
+     "label": null,
+     "labelColor": null,
+     "start": 5.363,
+     "end": 6.307,
+     "words": [
+      {
+       "w": "Apa",
+       "s": 5.363,
+       "e": 5.519
+      },
+      {
+       "w": "yang",
+       "s": 5.519,
+       "e": 5.646
+      },
+      {
+       "w": "terjadi?",
+       "s": 5.646,
+       "e": 6.294
+      }
+     ]
+    },
+    {
+     "id": "c1s4",
+     "text": "Apakah programnya langsung rusak?",
+     "label": "LANGSUNG RUSAK?",
+     "labelColor": "#ff9f0a",
+     "start": 6.647,
+     "end": 8.022,
+     "words": [
+      {
+       "w": "Apakah",
+       "s": 6.647,
+       "e": 6.925
+      },
+      {
+       "w": "programnya",
+       "s": 6.925,
+       "e": 7.341
+      },
+      {
+       "w": "langsung",
+       "s": 7.341,
+       "e": 7.619
+      },
+      {
+       "w": "rusak?",
+       "s": 7.619,
+       "e": 8.022
+      }
+     ]
+    },
+    {
+     "id": "c1s5",
+     "text": "Ternyata, nggak.",
+     "label": "TERNYATA NGGAK",
+     "labelColor": "#30d158",
+     "start": 8.362,
+     "end": 9.637,
+     "words": [
+      {
+       "w": "Ternyata,",
+       "s": 8.362,
+       "e": 8.971
+      },
+      {
+       "w": "nggak.",
+       "s": 9.203,
+       "e": 9.637
+      }
+     ]
+    },
+    {
+     "id": "c1s6",
+     "text": "Kodenya tetap jalan.",
+     "label": "KODE TETAP JALAN",
+     "labelColor": "#30d158",
+     "start": 9.977,
+     "end": 11.116,
+     "words": [
+      {
+       "w": "Kodenya",
+       "s": 9.977,
+       "e": 10.311
+      },
+      {
+       "w": "tetap",
+       "s": 10.311,
+       "e": 10.554
+      },
+      {
+       "w": "jalan.",
+       "s": 10.554,
+       "e": 11.087
+      }
+     ]
+    },
+    {
+     "id": "c1s7",
+     "text": "Titik koma yang hilang itu, disisipkan otomatis oleh mesinnya.",
+     "label": "DISISIPKAN OTOMATIS",
+     "labelColor": "#ffd60a",
+     "start": 11.456,
+     "end": 14.626,
+     "words": [
+      {
+       "w": "Titik",
+       "s": 11.456,
+       "e": 11.614
+      },
+      {
+       "w": "koma",
+       "s": 11.614,
+       "e": 11.811
+      },
+      {
+       "w": "yang",
+       "s": 11.811,
+       "e": 11.939
+      },
+      {
+       "w": "hilang",
+       "s": 11.939,
+       "e": 12.135
+      },
+      {
+       "w": "itu,",
+       "s": 12.135,
+       "e": 12.575
+      },
+      {
+       "w": "disisipkan",
+       "s": 12.864,
+       "e": 13.408
+      },
+      {
+       "w": "otomatis",
+       "s": 13.408,
+       "e": 13.883
+      },
+      {
+       "w": "oleh",
+       "s": 13.883,
+       "e": 14.045
+      },
+      {
+       "w": "mesinnya.",
+       "s": 14.045,
+       "e": 14.601
+      }
+     ]
+    },
+    {
+     "id": "c1s8",
+     "text": "Tapi, ada satu jebakan.",
+     "label": "SATU JEBAKAN",
+     "labelColor": "#ff3b30",
+     "start": 14.966,
+     "end": 16.72,
+     "words": [
+      {
+       "w": "Tapi,",
+       "s": 14.966,
+       "e": 15.396
+      },
+      {
+       "w": "ada",
+       "s": 15.639,
+       "e": 15.882
+      },
+      {
+       "w": "satu",
+       "s": 15.882,
+       "e": 16.102
+      },
+      {
+       "w": "jebakan.",
+       "s": 16.102,
+       "e": 16.704
+      }
+     ]
+    },
+    {
+     "id": "c1s9",
+     "text": "Satu baris yang salah baca, bisa bikin programmu diam-diam ngaco.",
+     "label": "SALAH BACA = NGACO",
+     "labelColor": "#ff3b30",
+     "start": 17.06,
+     "end": 20.346,
+     "words": [
+      {
+       "w": "Satu",
+       "s": 17.06,
+       "e": 17.271
+      },
+      {
+       "w": "baris",
+       "s": 17.271,
+       "e": 17.537
+      },
+      {
+       "w": "yang",
+       "s": 17.537,
+       "e": 17.629
+      },
+      {
+       "w": "salah",
+       "s": 17.63,
+       "e": 17.838
+      },
+      {
+       "w": "baca,",
+       "s": 17.838,
+       "e": 18.347
+      },
+      {
+       "w": "bisa",
+       "s": 18.602,
+       "e": 18.822
+      },
+      {
+       "w": "bikin",
+       "s": 18.822,
+       "e": 19.03
+      },
+      {
+       "w": "programmu",
+       "s": 19.03,
+       "e": 19.435
+      },
+      {
+       "w": "diam-diam",
+       "s": 19.435,
+       "e": 19.852
+      },
+      {
+       "w": "ngaco.",
+       "s": 19.852,
+       "e": 20.326
+      }
+     ]
+    }
+   ],
+   "end": 20.876
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Dunia mikroskopis:",
+    "mesin baca kode"
+   ],
+   "accent": "#ffd60a",
+   "theme": "dark",
+   "start": 20.876,
+   "sentences": [
+    {
+     "id": "c2s1",
+     "text": "Sekarang, kita lihat dari sudut pandang mesin.",
+     "label": "SUDUT PANDANG MESIN",
+     "labelColor": "#0a84ff",
+     "start": 21.296,
+     "end": 23.678,
+     "words": [
+      {
+       "w": "Sekarang,",
+       "s": 21.296,
+       "e": 21.8
+      },
+      {
+       "w": "kita",
+       "s": 22.055,
+       "e": 22.251
+      },
+      {
+       "w": "lihat",
+       "s": 22.251,
+       "e": 22.518
+      },
+      {
+       "w": "dari",
+       "s": 22.518,
+       "e": 22.68
+      },
+      {
+       "w": "sudut",
+       "s": 22.68,
+       "e": 22.946
+      },
+      {
+       "w": "pandang",
+       "s": 22.946,
+       "e": 23.212
+      },
+      {
+       "w": "mesin.",
+       "s": 23.212,
+       "e": 23.663
+      }
+     ]
+    },
+    {
+     "id": "c2s2",
+     "text": "Di dalam mesin, kode itu dibaca token demi token.",
+     "label": "BACA TOKEN DEMI TOKEN",
+     "labelColor": "#0a84ff",
+     "start": 24.018,
+     "end": 26.682,
+     "words": [
+      {
+       "w": "Di",
+       "s": 24.018,
+       "e": 24.107
+      },
+      {
+       "w": "dalam",
+       "s": 24.107,
+       "e": 24.316
+      },
+      {
+       "w": "mesin,",
+       "s": 24.316,
+       "e": 24.744
+      },
+      {
+       "w": "kode",
+       "s": 25.033,
+       "e": 25.218
+      },
+      {
+       "w": "itu",
+       "s": 25.218,
+       "e": 25.427
+      },
+      {
+       "w": "dibaca",
+       "s": 25.427,
+       "e": 25.739
+      },
+      {
+       "w": "token",
+       "s": 25.739,
+       "e": 26.017
+      },
+      {
+       "w": "demi",
+       "s": 26.017,
+       "e": 26.179
+      },
+      {
+       "w": "token.",
+       "s": 26.179,
+       "e": 26.665
+      }
+     ]
+    },
+    {
+     "id": "c2s3",
+     "text": "Begitu ketemu ganti baris, mesinnya bertanya:",
+     "label": "KETEMU GANTI BARIS",
+     "labelColor": "#ffd60a",
+     "start": 27.022,
+     "end": 29.41,
+     "words": [
+      {
+       "w": "Begitu",
+       "s": 27.022,
+       "e": 27.291
+      },
+      {
+       "w": "ketemu",
+       "s": 27.291,
+       "e": 27.534
+      },
+      {
+       "w": "ganti",
+       "s": 27.534,
+       "e": 27.765
+      },
+      {
+       "w": "baris,",
+       "s": 27.765,
+       "e": 28.228
+      },
+      {
+       "w": "mesinnya",
+       "s": 28.414,
+       "e": 28.784
+      },
+      {
+       "w": "bertanya:",
+       "s": 28.784,
+       "e": 29.397
+      }
+     ]
+    },
+    {
+     "id": "c2s4",
+     "text": "apakah baris berikutnya masih lanjutan statement ini?",
+     "label": null,
+     "labelColor": null,
+     "start": 29.75,
+     "end": 32.151,
+     "words": [
+      {
+       "w": "apakah",
+       "s": 29.75,
+       "e": 30.069
+      },
+      {
+       "w": "baris",
+       "s": 30.069,
+       "e": 30.324
+      },
+      {
+       "w": "berikutnya",
+       "s": 30.324,
+       "e": 30.775
+      },
+      {
+       "w": "masih",
+       "s": 30.775,
+       "e": 31.018
+      },
+      {
+       "w": "lanjutan",
+       "s": 31.018,
+       "e": 31.377
+      },
+      {
+       "w": "statement",
+       "s": 31.377,
+       "e": 31.747
+      },
+      {
+       "w": "ini?",
+       "s": 31.747,
+       "e": 32.141
+      }
+     ]
+    },
+    {
+     "id": "c2s5",
+     "text": "Kalau tidak, ya sudah. Titik koma disisipkan otomatis.",
+     "label": "KALAU TIDAK: SISIPKAN",
+     "labelColor": "#ffd60a",
+     "start": 32.491,
+     "end": 36.516,
+     "words": [
+      {
+       "w": "Kalau",
+       "s": 32.491,
+       "e": 32.629
+      },
+      {
+       "w": "tidak,",
+       "s": 32.629,
+       "e": 33.127
+      },
+      {
+       "w": "ya",
+       "s": 33.324,
+       "e": 33.474
+      },
+      {
+       "w": "sudah.",
+       "s": 33.474,
+       "e": 33.983
+      },
+      {
+       "w": "Titik",
+       "s": 34.756,
+       "e": 35.057
+      },
+      {
+       "w": "koma",
+       "s": 35.057,
+       "e": 35.289
+      },
+      {
+       "w": "disisipkan",
+       "s": 35.289,
+       "e": 35.798
+      },
+      {
+       "w": "otomatis.",
+       "s": 35.798,
+       "e": 36.504
+      }
+     ]
+    },
+    {
+     "id": "c2s6",
+     "text": "Ketemu kurung kurawal penutup? Sisipkan.",
+     "label": "KURUNG KURAWAL PENUTUP",
+     "labelColor": "#ffd60a",
+     "start": 36.856,
+     "end": 39.839,
+     "words": [
+      {
+       "w": "Ketemu",
+       "s": 36.856,
+       "e": 37.106
+      },
+      {
+       "w": "kurung",
+       "s": 37.106,
+       "e": 37.326
+      },
+      {
+       "w": "kurawal",
+       "s": 37.326,
+       "e": 37.627
+      },
+      {
+       "w": "penutup?",
+       "s": 37.627,
+       "e": 38.205
+      },
+      {
+       "w": "Sisipkan.",
+       "s": 38.978,
+       "e": 39.811
+      }
+     ]
+    },
+    {
+     "id": "c2s7",
+     "text": "Sudah sampai ujung kode? Sisipkan.",
+     "label": "UJUNG KODE",
+     "labelColor": "#ffd60a",
+     "start": 40.179,
+     "end": 42.976,
+     "words": [
+      {
+       "w": "Sudah",
+       "s": 40.179,
+       "e": 40.37
+      },
+      {
+       "w": "sampai",
+       "s": 40.37,
+       "e": 40.624
+      },
+      {
+       "w": "ujung",
+       "s": 40.624,
+       "e": 40.891
+      },
+      {
+       "w": "kode?",
+       "s": 40.891,
+       "e": 41.342
+      },
+      {
+       "w": "Sisipkan.",
+       "s": 42.115,
+       "e": 42.948
+      }
+     ]
+    },
+    {
+     "id": "c2s8",
+     "text": "Aturan ini bernama penyisipan titik koma otomatis.",
+     "label": "AUTOMATIC SEMICOLON INSERTION",
+     "labelColor": "#30d158",
+     "start": 43.316,
+     "end": 45.799,
+     "words": [
+      {
+       "w": "Aturan",
+       "s": 43.316,
+       "e": 43.552
+      },
+      {
+       "w": "ini",
+       "s": 43.552,
+       "e": 43.818
+      },
+      {
+       "w": "bernama",
+       "s": 43.818,
+       "e": 44.165
+      },
+      {
+       "w": "penyisipan",
+       "s": 44.165,
+       "e": 44.628
+      },
+      {
+       "w": "titik",
+       "s": 44.628,
+       "e": 44.917
+      },
+      {
+       "w": "koma",
+       "s": 44.917,
+       "e": 45.103
+      },
+      {
+       "w": "otomatis.",
+       "s": 45.103,
+       "e": 45.797
+      }
+     ]
+    },
+    {
+     "id": "c2s9",
+     "text": "Kode yang tadinya polos, sekarang rapi sendiri.",
+     "label": "RAPI SENDIRI",
+     "labelColor": "#30d158",
+     "start": 46.139,
+     "end": 48.447,
+     "words": [
+      {
+       "w": "Kode",
+       "s": 46.139,
+       "e": 46.295
+      },
+      {
+       "w": "yang",
+       "s": 46.295,
+       "e": 46.422
+      },
+      {
+       "w": "tadinya",
+       "s": 46.422,
+       "e": 46.711
+      },
+      {
+       "w": "polos,",
+       "s": 46.711,
+       "e": 47.221
+      },
+      {
+       "w": "sekarang",
+       "s": 47.406,
+       "e": 47.741
+      },
+      {
+       "w": "rapi",
+       "s": 47.741,
+       "e": 47.915
+      },
+      {
+       "w": "sendiri.",
+       "s": 47.915,
+       "e": 48.436
+      }
+     ]
+    }
+   ],
+   "end": 48.977
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Musuh bernama ambigu:",
+    "jebakan return"
+   ],
+   "accent": "#ffd60a",
+   "theme": "dark",
+   "start": 48.977,
+   "sentences": [
+    {
+     "id": "c3s1",
+     "text": "Tapi, mesinnya bukan cenayang.",
+     "label": "MESIN BUKAN CENAYANG",
+     "labelColor": "#ff3b30",
+     "start": 49.397,
+     "end": 51.4,
+     "words": [
+      {
+       "w": "Tapi,",
+       "s": 49.397,
+       "e": 49.848
+      },
+      {
+       "w": "mesinnya",
+       "s": 50.079,
+       "e": 50.508
+      },
+      {
+       "w": "bukan",
+       "s": 50.508,
+       "e": 50.774
+      },
+      {
+       "w": "cenayang.",
+       "s": 50.774,
+       "e": 51.364
+      }
+     ]
+    },
+    {
+     "id": "c3s2",
+     "text": "Kalau sebuah baris bisa berarti dua hal, mesinnya akan memilih sendiri.",
+     "label": "BISA BERARTI DUA HAL",
+     "labelColor": "#ff9f0a",
+     "start": 51.74,
+     "end": 55.09,
+     "words": [
+      {
+       "w": "Kalau",
+       "s": 51.74,
+       "e": 51.873
+      },
+      {
+       "w": "sebuah",
+       "s": 51.873,
+       "e": 52.163
+      },
+      {
+       "w": "baris",
+       "s": 52.163,
+       "e": 52.475
+      },
+      {
+       "w": "bisa",
+       "s": 52.475,
+       "e": 52.672
+      },
+      {
+       "w": "berarti",
+       "s": 52.672,
+       "e": 52.996
+      },
+      {
+       "w": "dua",
+       "s": 52.996,
+       "e": 53.146
+      },
+      {
+       "w": "hal,",
+       "s": 53.146,
+       "e": 53.528
+      },
+      {
+       "w": "mesinnya",
+       "s": 53.771,
+       "e": 54.142
+      },
+      {
+       "w": "akan",
+       "s": 54.142,
+       "e": 54.304
+      },
+      {
+       "w": "memilih",
+       "s": 54.304,
+       "e": 54.558
+      },
+      {
+       "w": "sendiri.",
+       "s": 54.558,
+       "e": 55.068
+      }
+     ]
+    },
+    {
+     "id": "c3s3",
+     "text": "Dan pilihannya, kadang salah.",
+     "label": "PILIHANNYA KADANG SALAH",
+     "labelColor": "#ff3b30",
+     "start": 55.43,
+     "end": 57.271,
+     "words": [
+      {
+       "w": "Dan",
+       "s": 55.43,
+       "e": 55.594
+      },
+      {
+       "w": "pilihannya,",
+       "s": 55.594,
+       "e": 56.3
+      },
+      {
+       "w": "kadang",
+       "s": 56.531,
+       "e": 56.809
+      },
+      {
+       "w": "salah.",
+       "s": 56.809,
+       "e": 57.271
+      }
+     ]
+    },
+    {
+     "id": "c3s4",
+     "text": "Contoh paling terkenal:",
+     "label": "CONTOH PALING TERKENAL",
+     "labelColor": "#0a84ff",
+     "start": 57.611,
+     "end": 58.729,
+     "words": [
+      {
+       "w": "Contoh",
+       "s": 57.611,
+       "e": 57.929
+      },
+      {
+       "w": "paling",
+       "s": 57.929,
+       "e": 58.16
+      },
+      {
+       "w": "terkenal:",
+       "s": 58.16,
+       "e": 58.716
+      }
+     ]
+    },
+    {
+     "id": "c3s5",
+     "text": "kamu nulis return, lalu enter,",
+     "label": "RETURN, LALU ENTER",
+     "labelColor": "#0a84ff",
+     "start": 59.069,
+     "end": 60.973,
+     "words": [
+      {
+       "w": "kamu",
+       "s": 59.069,
+       "e": 59.229
+      },
+      {
+       "w": "nulis",
+       "s": 59.229,
+       "e": 59.496
+      },
+      {
+       "w": "return,",
+       "s": 59.496,
+       "e": 59.993
+      },
+      {
+       "w": "lalu",
+       "s": 60.225,
+       "e": 60.479
+      },
+      {
+       "w": "enter,",
+       "s": 60.479,
+       "e": 60.965
+      }
+     ]
+    },
+    {
+     "id": "c3s6",
+     "text": "terus objeknya di baris berikutnya.",
+     "label": "OBJEK DI BARIS BERIKUTNYA",
+     "labelColor": "#0a84ff",
+     "start": 61.313,
+     "end": 62.933,
+     "words": [
+      {
+       "w": "terus",
+       "s": 61.313,
+       "e": 61.437
+      },
+      {
+       "w": "objeknya",
+       "s": 61.437,
+       "e": 61.935
+      },
+      {
+       "w": "di",
+       "s": 61.935,
+       "e": 62.027
+      },
+      {
+       "w": "baris",
+       "s": 62.027,
+       "e": 62.282
+      },
+      {
+       "w": "berikutnya.",
+       "s": 62.282,
+       "e": 62.919
+      }
+     ]
+    },
+    {
+     "id": "c3s7",
+     "text": "Menurutmu, objek itu yang dikembalikan.",
+     "label": "EKSPEKTASI: OBJEK",
+     "labelColor": "#30d158",
+     "start": 63.273,
+     "end": 65.527,
+     "words": [
+      {
+       "w": "Menurutmu,",
+       "s": 63.273,
+       "e": 63.878
+      },
+      {
+       "w": "objek",
+       "s": 64.121,
+       "e": 64.445
+      },
+      {
+       "w": "itu",
+       "s": 64.445,
+       "e": 64.653
+      },
+      {
+       "w": "yang",
+       "s": 64.653,
+       "e": 64.78
+      },
+      {
+       "w": "dikembalikan.",
+       "s": 64.78,
+       "e": 65.509
+      }
+     ]
+    },
+    {
+     "id": "c3s8",
+     "text": "Ternyata, tidak.",
+     "label": "TERNYATA TIDAK",
+     "labelColor": "#ff3b30",
+     "start": 65.867,
+     "end": 67.169,
+     "words": [
+      {
+       "w": "Ternyata,",
+       "s": 65.867,
+       "e": 66.466
+      },
+      {
+       "w": "tidak.",
+       "s": 66.709,
+       "e": 67.169
+      }
+     ]
+    },
+    {
+     "id": "c3s9",
+     "text": "Mesinnya melihat ganti baris setelah return, langsung menyisipkan titik koma.",
+     "label": "GANTI BARIS = TITIK KOMA",
+     "labelColor": "#ffd60a",
+     "start": 67.509,
+     "end": 71.124,
+     "words": [
+      {
+       "w": "Mesinnya",
+       "s": 67.509,
+       "e": 67.791
+      },
+      {
+       "w": "melihat",
+       "s": 67.791,
+       "e": 68.081
+      },
+      {
+       "w": "ganti",
+       "s": 68.081,
+       "e": 68.324
+      },
+      {
+       "w": "baris",
+       "s": 68.324,
+       "e": 68.59
+      },
+      {
+       "w": "setelah",
+       "s": 68.59,
+       "e": 68.845
+      },
+      {
+       "w": "return,",
+       "s": 68.845,
+       "e": 69.331
+      },
+      {
+       "w": "langsung",
+       "s": 69.597,
+       "e": 69.933
+      },
+      {
+       "w": "menyisipkan",
+       "s": 69.933,
+       "e": 70.43
+      },
+      {
+       "w": "titik",
+       "s": 70.43,
+       "e": 70.662
+      },
+      {
+       "w": "koma.",
+       "s": 70.662,
+       "e": 71.102
+      }
+     ]
+    },
+    {
+     "id": "c3s10",
+     "text": "Hasilnya? return titik koma. Alias, undefined.",
+     "label": "HASIL: UNDEFINED",
+     "labelColor": "#ff3b30",
+     "start": 71.464,
+     "end": 76.373,
+     "words": [
+      {
+       "w": "Hasilnya?",
+       "s": 71.464,
+       "e": 72.12
+      },
+      {
+       "w": "return",
+       "s": 72.892,
+       "e": 73.343
+      },
+      {
+       "w": "titik",
+       "s": 73.343,
+       "e": 73.621
+      },
+      {
+       "w": "koma.",
+       "s": 73.621,
+       "e": 74.072
+      },
+      {
+       "w": "Alias,",
+       "s": 74.846,
+       "e": 75.459
+      },
+      {
+       "w": "undefined.",
+       "s": 75.714,
+       "e": 76.373
+      }
+     ]
+    },
+    {
+     "id": "c3s11",
+     "text": "Objekmu, ditinggal begitu saja.",
+     "label": "OBJEK DITINGGAL",
+     "labelColor": "#ff3b30",
+     "start": 76.713,
+     "end": 78.784,
+     "words": [
+      {
+       "w": "Objekmu,",
+       "s": 76.713,
+       "e": 77.327
+      },
+      {
+       "w": "ditinggal",
+       "s": 77.57,
+       "e": 77.999
+      },
+      {
+       "w": "begitu",
+       "s": 77.999,
+       "e": 78.253
+      },
+      {
+       "w": "saja.",
+       "s": 78.253,
+       "e": 78.774
+      }
+     ]
+    }
+   ],
+   "end": 79.314
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Detik-detik panik:",
+    "bug tak terlihat"
+   ],
+   "accent": "#ffd60a",
+   "theme": "dark",
+   "start": 79.314,
+   "sentences": [
+    {
+     "id": "c4s1",
+     "text": "Yang berbahaya, nggak ada error waktu compile.",
+     "label": "0 ERROR SAAT COMPILE",
+     "labelColor": "#30d158",
+     "start": 79.734,
+     "end": 82.226,
+     "words": [
+      {
+       "w": "Yang",
+       "s": 79.734,
+       "e": 79.839
+      },
+      {
+       "w": "berbahaya,",
+       "s": 79.839,
+       "e": 80.51
+      },
+      {
+       "w": "nggak",
+       "s": 80.776,
+       "e": 80.961
+      },
+      {
+       "w": "ada",
+       "s": 80.961,
+       "e": 81.135
+      },
+      {
+       "w": "error",
+       "s": 81.135,
+       "e": 81.367
+      },
+      {
+       "w": "waktu",
+       "s": 81.367,
+       "e": 81.621
+      },
+      {
+       "w": "compile.",
+       "s": 81.621,
+       "e": 82.2
+      }
+     ]
+    },
+    {
+     "id": "c4s2",
+     "text": "Programnya tetap jalan, sampai baris itu dieksekusi.",
+     "label": "TETAP JALAN...",
+     "labelColor": "#ff9f0a",
+     "start": 82.566,
+     "end": 85.465,
+     "words": [
+      {
+       "w": "Programnya",
+       "s": 82.566,
+       "e": 82.955
+      },
+      {
+       "w": "tetap",
+       "s": 82.955,
+       "e": 83.186
+      },
+      {
+       "w": "jalan,",
+       "s": 83.186,
+       "e": 83.707
+      },
+      {
+       "w": "sampai",
+       "s": 83.973,
+       "e": 84.286
+      },
+      {
+       "w": "baris",
+       "s": 84.286,
+       "e": 84.505
+      },
+      {
+       "w": "itu",
+       "s": 84.505,
+       "e": 84.714
+      },
+      {
+       "w": "dieksekusi.",
+       "s": 84.714,
+       "e": 85.443
+      }
+     ]
+    },
+    {
+     "id": "c4s3",
+     "text": "Di saat bersamaan, pengguna aplikasimu,",
+     "label": "PENGGUNA APLIKASI",
+     "labelColor": "#0a84ff",
+     "start": 85.805,
+     "end": 88.244,
+     "words": [
+      {
+       "w": "Di",
+       "s": 85.805,
+       "e": 85.879
+      },
+      {
+       "w": "saat",
+       "s": 85.879,
+       "e": 86.099
+      },
+      {
+       "w": "bersamaan,",
+       "s": 86.099,
+       "e": 86.817
+      },
+      {
+       "w": "pengguna",
+       "s": 87.106,
+       "e": 87.453
+      },
+      {
+       "w": "aplikasimu,",
+       "s": 87.453,
+       "e": 88.217
+      }
+     ]
+    },
+    {
+     "id": "c4s4",
+     "text": "teriak: Type Error!",
+     "label": "TYPEERROR!",
+     "labelColor": "#ff3b30",
+     "start": 88.584,
+     "end": 90.003,
+     "words": [
+      {
+       "w": "teriak:",
+       "s": 88.584,
+       "e": 89.058
+      },
+      {
+       "w": "Type",
+       "s": 89.266,
+       "e": 89.509
+      },
+      {
+       "w": "Error!",
+       "s": 89.509,
+       "e": 89.983
+      }
+     ]
+    },
+    {
+     "id": "c4s5",
+     "text": "Data yang harusnya tampil, malah kosong.",
+     "label": "DATA KOSONG",
+     "labelColor": "#ff3b30",
+     "start": 90.343,
+     "end": 92.599,
+     "words": [
+      {
+       "w": "Data",
+       "s": 90.343,
+       "e": 90.563
+      },
+      {
+       "w": "yang",
+       "s": 90.563,
+       "e": 90.679
+      },
+      {
+       "w": "harusnya",
+       "s": 90.679,
+       "e": 91.026
+      },
+      {
+       "w": "tampil,",
+       "s": 91.026,
+       "e": 91.57
+      },
+      {
+       "w": "malah",
+       "s": 91.778,
+       "e": 92.079
+      },
+      {
+       "w": "kosong.",
+       "s": 92.079,
+       "e": 92.577
+      }
+     ]
+    },
+    {
+     "id": "c4s6",
+     "text": "Yang lebih parah, ada dua baris yang saling menempel.",
+     "label": "2 BARIS MENEMPEL",
+     "labelColor": "#ff9f0a",
+     "start": 92.939,
+     "end": 95.559,
+     "words": [
+      {
+       "w": "Yang",
+       "s": 92.939,
+       "e": 93.031
+      },
+      {
+       "w": "lebih",
+       "s": 93.031,
+       "e": 93.216
+      },
+      {
+       "w": "parah,",
+       "s": 93.216,
+       "e": 93.703
+      },
+      {
+       "w": "ada",
+       "s": 93.946,
+       "e": 94.154
+      },
+      {
+       "w": "dua",
+       "s": 94.154,
+       "e": 94.293
+      },
+      {
+       "w": "baris",
+       "s": 94.293,
+       "e": 94.594
+      },
+      {
+       "w": "yang",
+       "s": 94.594,
+       "e": 94.709
+      },
+      {
+       "w": "saling",
+       "s": 94.709,
+       "e": 94.953
+      },
+      {
+       "w": "menempel.",
+       "s": 94.953,
+       "e": 95.531
+      }
+     ]
+    },
+    {
+     "id": "c4s7",
+     "text": "Dua baris yang seharusnya terpisah, malah dibaca jadi satu statement.",
+     "label": "2 BARIS = 1 STATEMENT",
+     "labelColor": "#ff3b30",
+     "start": 95.899,
+     "end": 99.306,
+     "words": [
+      {
+       "w": "Dua",
+       "s": 95.899,
+       "e": 96.032
+      },
+      {
+       "w": "baris",
+       "s": 96.032,
+       "e": 96.333
+      },
+      {
+       "w": "yang",
+       "s": 96.333,
+       "e": 96.426
+      },
+      {
+       "w": "seharusnya",
+       "s": 96.426,
+       "e": 96.842
+      },
+      {
+       "w": "terpisah,",
+       "s": 96.842,
+       "e": 97.433
+      },
+      {
+       "w": "malah",
+       "s": 97.699,
+       "e": 97.919
+      },
+      {
+       "w": "dibaca",
+       "s": 97.919,
+       "e": 98.301
+      },
+      {
+       "w": "jadi",
+       "s": 98.301,
+       "e": 98.509
+      },
+      {
+       "w": "satu",
+       "s": 98.509,
+       "e": 98.752
+      },
+      {
+       "w": "statement.",
+       "s": 98.752,
+       "e": 99.306
+      }
+     ]
+    },
+    {
+     "id": "c4s8",
+     "text": "Hasilnya? Error yang bikin pusing.",
+     "label": "ERROR LAGI",
+     "labelColor": "#ff3b30",
+     "start": 99.646,
+     "end": 102.34,
+     "words": [
+      {
+       "w": "Hasilnya?",
+       "s": 99.646,
+       "e": 100.304
+      },
+      {
+       "w": "Error",
+       "s": 101.075,
+       "e": 101.422
+      },
+      {
+       "w": "yang",
+       "s": 101.422,
+       "e": 101.573
+      },
+      {
+       "w": "bikin",
+       "s": 101.573,
+       "e": 101.804
+      },
+      {
+       "w": "pusing.",
+       "s": 101.804,
+       "e": 102.314
+      }
+     ]
+    },
+    {
+     "id": "c4s9",
+     "text": "Dan semuanya, tanpa satu pun titik koma yang terlihat mencurigakan.",
+     "label": "0 TITIK KOMA",
+     "labelColor": "#ffd60a",
+     "start": 102.68,
+     "end": 106.131,
+     "words": [
+      {
+       "w": "Dan",
+       "s": 102.68,
+       "e": 102.806
+      },
+      {
+       "w": "semuanya,",
+       "s": 102.806,
+       "e": 103.477
+      },
+      {
+       "w": "tanpa",
+       "s": 103.767,
+       "e": 104.044
+      },
+      {
+       "w": "satu",
+       "s": 104.044,
+       "e": 104.241
+      },
+      {
+       "w": "pun",
+       "s": 104.241,
+       "e": 104.392
+      },
+      {
+       "w": "titik",
+       "s": 104.392,
+       "e": 104.611
+      },
+      {
+       "w": "koma",
+       "s": 104.611,
+       "e": 104.831
+      },
+      {
+       "w": "yang",
+       "s": 104.831,
+       "e": 104.97
+      },
+      {
+       "w": "terlihat",
+       "s": 104.97,
+       "e": 105.317
+      },
+      {
+       "w": "mencurigakan.",
+       "s": 105.317,
+       "e": 106.104
+      }
+     ]
+    }
+   ],
+   "end": 106.661
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Tugas asli titik koma:",
+    "pemisah statement"
+   ],
+   "accent": "#ff3b30",
+   "theme": "light",
+   "start": 106.661,
+   "sentences": [
+    {
+     "id": "c5s1",
+     "text": "Nah, di sinilah titik koma menunjukkan fungsinya.",
+     "label": "TITIK KOMA KEMBALI",
+     "labelColor": "#ffd60a",
+     "start": 107.081,
+     "end": 109.687,
+     "words": [
+      {
+       "w": "Nah,",
+       "s": 107.081,
+       "e": 107.442
+      },
+      {
+       "w": "di",
+       "s": 107.662,
+       "e": 107.789
+      },
+      {
+       "w": "sinilah",
+       "s": 107.789,
+       "e": 108.101
+      },
+      {
+       "w": "titik",
+       "s": 108.101,
+       "e": 108.391
+      },
+      {
+       "w": "koma",
+       "s": 108.391,
+       "e": 108.587
+      },
+      {
+       "w": "menunjukkan",
+       "s": 108.587,
+       "e": 109.039
+      },
+      {
+       "w": "fungsinya.",
+       "s": 109.039,
+       "e": 109.664
+      }
+     ]
+    },
+    {
+     "id": "c5s2",
+     "text": "Tugas utamanya bukan hiasan, tapi pemisah statement.",
+     "label": "PEMISAH STATEMENT",
+     "labelColor": "#0a84ff",
+     "start": 110.027,
+     "end": 112.783,
+     "words": [
+      {
+       "w": "Tugas",
+       "s": 110.027,
+       "e": 110.221
+      },
+      {
+       "w": "utamanya",
+       "s": 110.221,
+       "e": 110.614
+      },
+      {
+       "w": "bukan",
+       "s": 110.614,
+       "e": 110.834
+      },
+      {
+       "w": "hiasan,",
+       "s": 110.834,
+       "e": 111.401
+      },
+      {
+       "w": "tapi",
+       "s": 111.667,
+       "e": 111.922
+      },
+      {
+       "w": "pemisah",
+       "s": 111.922,
+       "e": 112.258
+      },
+      {
+       "w": "statement.",
+       "s": 112.258,
+       "e": 112.783
+      }
+     ]
+    },
+    {
+     "id": "c5s3",
+     "text": "Titik koma itu seperti tanda titik di akhir kalimat.",
+     "label": "IBARAT TANDA TITIK",
+     "labelColor": "#0a84ff",
+     "start": 113.123,
+     "end": 115.299,
+     "words": [
+      {
+       "w": "Titik",
+       "s": 113.123,
+       "e": 113.282
+      },
+      {
+       "w": "koma",
+       "s": 113.282,
+       "e": 113.433
+      },
+      {
+       "w": "itu",
+       "s": 113.433,
+       "e": 113.687
+      },
+      {
+       "w": "seperti",
+       "s": 113.687,
+       "e": 113.988
+      },
+      {
+       "w": "tanda",
+       "s": 113.988,
+       "e": 114.185
+      },
+      {
+       "w": "titik",
+       "s": 114.185,
+       "e": 114.509
+      },
+      {
+       "w": "di",
+       "s": 114.509,
+       "e": 114.602
+      },
+      {
+       "w": "akhir",
+       "s": 114.602,
+       "e": 114.833
+      },
+      {
+       "w": "kalimat.",
+       "s": 114.833,
+       "e": 115.299
+      }
+     ]
+    },
+    {
+     "id": "c5s4",
+     "text": "Dengan titik koma, mesin nggak perlu menebak.",
+     "label": "NOL TEBAKAN",
+     "labelColor": "#30d158",
+     "start": 115.639,
+     "end": 117.816,
+     "words": [
+      {
+       "w": "Dengan",
+       "s": 115.639,
+       "e": 115.833
+      },
+      {
+       "w": "titik",
+       "s": 115.833,
+       "e": 116.053
+      },
+      {
+       "w": "koma,",
+       "s": 116.053,
+       "e": 116.516
+      },
+      {
+       "w": "mesin",
+       "s": 116.759,
+       "e": 117.025
+      },
+      {
+       "w": "nggak",
+       "s": 117.025,
+       "e": 117.175
+      },
+      {
+       "w": "perlu",
+       "s": 117.175,
+       "e": 117.372
+      },
+      {
+       "w": "menebak.",
+       "s": 117.372,
+       "e": 117.816
+      }
+     ]
+    },
+    {
+     "id": "c5s5",
+     "text": "Tinggal baca, sampai ketemu titik koma. Selesai.",
+     "label": "BACA SAMPAI TITIK KOMA",
+     "labelColor": "#30d158",
+     "start": 118.156,
+     "end": 121.945,
+     "words": [
+      {
+       "w": "Tinggal",
+       "s": 118.156,
+       "e": 118.358
+      },
+      {
+       "w": "baca,",
+       "s": 118.358,
+       "e": 118.879
+      },
+      {
+       "w": "sampai",
+       "s": 119.133,
+       "e": 119.48
+      },
+      {
+       "w": "ketemu",
+       "s": 119.48,
+       "e": 119.735
+      },
+      {
+       "w": "titik",
+       "s": 119.735,
+       "e": 119.978
+      },
+      {
+       "w": "koma.",
+       "s": 119.978,
+       "e": 120.406
+      },
+      {
+       "w": "Selesai.",
+       "s": 121.18,
+       "e": 121.921
+      }
+     ]
+    },
+    {
+     "id": "c5s6",
+     "text": "Ratusan baris kode, nol tebakan.",
+     "label": "0 TEBAKAN",
+     "labelColor": "#30d158",
+     "start": 122.285,
+     "end": 124.47,
+     "words": [
+      {
+       "w": "Ratusan",
+       "s": 122.285,
+       "e": 122.65
+      },
+      {
+       "w": "baris",
+       "s": 122.65,
+       "e": 122.87
+      },
+      {
+       "w": "kode,",
+       "s": 122.87,
+       "e": 123.333
+      },
+      {
+       "w": "nol",
+       "s": 123.587,
+       "e": 123.853
+      },
+      {
+       "w": "tebakan.",
+       "s": 123.853,
+       "e": 124.444
+      }
+     ]
+    }
+   ],
+   "end": 125.0
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Aturan super simpel:",
+    "kapan wajib"
+   ],
+   "accent": "#ff3b30",
+   "theme": "light",
+   "start": 125.0,
+   "sentences": [
+    {
+     "id": "c6s1",
+     "text": "Jadi, kapan kamu wajib pakai titik koma?",
+     "label": "KAPAN WAJIB?",
+     "labelColor": "#ff9f0a",
+     "start": 125.42,
+     "end": 127.672,
+     "words": [
+      {
+       "w": "Jadi,",
+       "s": 125.42,
+       "e": 125.904
+      },
+      {
+       "w": "kapan",
+       "s": 126.171,
+       "e": 126.437
+      },
+      {
+       "w": "kamu",
+       "s": 126.437,
+       "e": 126.599
+      },
+      {
+       "w": "wajib",
+       "s": 126.599,
+       "e": 126.842
+      },
+      {
+       "w": "pakai",
+       "s": 126.842,
+       "e": 127.027
+      },
+      {
+       "w": "titik",
+       "s": 127.027,
+       "e": 127.247
+      },
+      {
+       "w": "koma?",
+       "s": 127.247,
+       "e": 127.664
+      }
+     ]
+    },
+    {
+     "id": "c6s2",
+     "text": "Kalau baris berikutnya diawali kurung buka, kurung siku, atau backtick.",
+     "label": "WAJIB: ( [ `",
+     "labelColor": "#ff3b30",
+     "start": 128.012,
+     "end": 131.847,
+     "words": [
+      {
+       "w": "Kalau",
+       "s": 128.012,
+       "e": 128.146
+      },
+      {
+       "w": "baris",
+       "s": 128.146,
+       "e": 128.401
+      },
+      {
+       "w": "berikutnya",
+       "s": 128.401,
+       "e": 128.852
+      },
+      {
+       "w": "diawali",
+       "s": 128.852,
+       "e": 129.234
+      },
+      {
+       "w": "kurung",
+       "s": 129.234,
+       "e": 129.443
+      },
+      {
+       "w": "buka,",
+       "s": 129.443,
+       "e": 129.917
+      },
+      {
+       "w": "kurung",
+       "s": 130.16,
+       "e": 130.369
+      },
+      {
+       "w": "siku,",
+       "s": 130.369,
+       "e": 130.866
+      },
+      {
+       "w": "atau",
+       "s": 131.086,
+       "e": 131.375
+      },
+      {
+       "w": "backtick.",
+       "s": 131.375,
+       "e": 131.847
+      }
+     ]
+    },
+    {
+     "id": "c6s3",
+     "text": "Dan kalau argumen return, break, atau continue, kamu taruh di baris baru.",
+     "label": "WAJIB: RETURN, BREAK, CONTINUE",
+     "labelColor": "#ff3b30",
+     "start": 132.187,
+     "end": 136.621,
+     "words": [
+      {
+       "w": "Dan",
+       "s": 132.187,
+       "e": 132.33
+      },
+      {
+       "w": "kalau",
+       "s": 132.33,
+       "e": 132.527
+      },
+      {
+       "w": "argumen",
+       "s": 132.527,
+       "e": 132.874
+      },
+      {
+       "w": "return,",
+       "s": 132.874,
+       "e": 133.349
+      },
+      {
+       "w": "break,",
+       "s": 133.592,
+       "e": 134.008
+      },
+      {
+       "w": "atau",
+       "s": 134.217,
+       "e": 134.471
+      },
+      {
+       "w": "continue,",
+       "s": 134.471,
+       "e": 135.12
+      },
+      {
+       "w": "kamu",
+       "s": 135.363,
+       "e": 135.571
+      },
+      {
+       "w": "taruh",
+       "s": 135.571,
+       "e": 135.826
+      },
+      {
+       "w": "di",
+       "s": 135.826,
+       "e": 135.907
+      },
+      {
+       "w": "baris",
+       "s": 135.907,
+       "e": 136.161
+      },
+      {
+       "w": "baru.",
+       "s": 136.161,
+       "e": 136.589
+      }
+     ]
+    },
+    {
+     "id": "c6s4",
+     "text": "Solusi paling aman? Pakai titik koma selalu.",
+     "label": "SOLUSI: PAKAI SELALU",
+     "labelColor": "#30d158",
+     "start": 136.961,
+     "end": 140.076,
+     "words": [
+      {
+       "w": "Solusi",
+       "s": 136.961,
+       "e": 137.297
+      },
+      {
+       "w": "paling",
+       "s": 137.297,
+       "e": 137.506
+      },
+      {
+       "w": "aman?",
+       "s": 137.506,
+       "e": 137.945
+      },
+      {
+       "w": "Pakai",
+       "s": 138.716,
+       "e": 139.052
+      },
+      {
+       "w": "titik",
+       "s": 139.052,
+       "e": 139.341
+      },
+      {
+       "w": "koma",
+       "s": 139.341,
+       "e": 139.515
+      },
+      {
+       "w": "selalu.",
+       "s": 139.515,
+       "e": 140.059
+      }
+     ]
+    },
+    {
+     "id": "c6s5",
+     "text": "Rapi, jelas, dan nggak bikin penasaran.",
+     "label": "RAPI · JELAS · PASTI",
+     "labelColor": "#30d158",
+     "start": 140.416,
+     "end": 143.21,
+     "words": [
+      {
+       "w": "Rapi,",
+       "s": 140.416,
+       "e": 140.887
+      },
+      {
+       "w": "jelas,",
+       "s": 141.142,
+       "e": 141.721
+      },
+      {
+       "w": "dan",
+       "s": 141.929,
+       "e": 142.137
+      },
+      {
+       "w": "nggak",
+       "s": 142.137,
+       "e": 142.288
+      },
+      {
+       "w": "bikin",
+       "s": 142.288,
+       "e": 142.531
+      },
+      {
+       "w": "penasaran.",
+       "s": 142.531,
+       "e": 143.179
+      }
+     ]
+    },
+    {
+     "id": "c6s6",
+     "text": "Tepat sebelum kamu menekan tombol run.",
+     "label": "SEBELUM TEKAN RUN...",
+     "labelColor": "#ffd60a",
+     "start": 143.55,
+     "end": 145.313,
+     "words": [
+      {
+       "w": "Tepat",
+       "s": 143.55,
+       "e": 143.722
+      },
+      {
+       "w": "sebelum",
+       "s": 143.722,
+       "e": 144.046
+      },
+      {
+       "w": "kamu",
+       "s": 144.046,
+       "e": 144.266
+      },
+      {
+       "w": "menekan",
+       "s": 144.266,
+       "e": 144.602
+      },
+      {
+       "w": "tombol",
+       "s": 144.602,
+       "e": 144.903
+      },
+      {
+       "w": "run.",
+       "s": 144.903,
+       "e": 145.296
+      }
+     ]
+    }
+   ],
+   "end": 147.86666666666667
+  }
+ ]
+}
