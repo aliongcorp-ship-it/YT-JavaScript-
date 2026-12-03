@@ -100,16 +100,23 @@ def align(units, bounds, dur):
             res.append((t, t + d))
             t += d
         return res, False
-    bs = spans([b[2] for b in bounds])
-    if us[-1][1] == bs[-1][1] and all(e > s for s, e in bs):
-        return [(bounds[s][0], bounds[e - 1][1]) for s, e in us], True
-    scale = bs[-1][1] / total
+    # one entry per spoken word: the TTS may merge several words into one boundary
+    # ("HP-nya") or emit a boundary without any word ("-"), so index by word, not by boundary
+    words = []
+    for a, b, t in bounds:
+        n = len(words_of(t))
+        for i in range(n):
+            words.append((a + (b - a) * i / n, a + (b - a) * (i + 1) / n))
+    if not words:
+        return align(units, [], dur)
+    exact = len(words) == total and all(len(words_of(b[2])) == 1 for b in bounds)
+    scale = len(words) / total
     res = []
     for s, e in us:
-        a = min(len(bounds) - 1, int(round(s * scale)))
-        b = min(len(bounds) - 1, max(a, int(round(e * scale)) - 1))
-        res.append((bounds[a][0], bounds[b][1]))
-    return res, False
+        a = min(len(words) - 1, int(round(s * scale)))
+        b = min(len(words) - 1, max(a, int(round(e * scale)) - 1))
+        res.append((words[a][0], words[b][1]))
+    return res, exact
 
 
 async def synth_edge(text, voice, rate, mp3_path):
