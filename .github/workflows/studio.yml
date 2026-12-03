@@ -17,7 +17,7 @@ on:
         type: string
         default: '8'
       frames:
-        description: stills mode: comma separated times in seconds
+        description: "stills mode: comma separated times in seconds"
         type: string
         default: ''
       reuse_run:
