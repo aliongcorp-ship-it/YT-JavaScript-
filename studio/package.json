@@ -1,0 +1,13 @@
+{
+  "name": "js28-studio",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "JavaScript-28 Studio: code-rendered vertical explainers with a persisted voice-over",
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "puppeteer": "26.0.0",
+    "three": "0.160.0"
+  }
+}

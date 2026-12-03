@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+"""Build and persist the voice-over for a topic.
+
+    script.json -> vo/vo.mp3 (compressed narration) + vo/vo.json (timings) + vo/vo.meta.json
+
+The VO is the single source of truth for timing: captions and every animation are
+driven by vo.json. Once built, the VO is reused on every later run; it is only
+re-synthesized when the spoken text, the voice or the pacing changes (script hash).
+No WAV file is written at any point: audio is decoded to memory and encoded to MP3.
+"""
+import argparse
+import asyncio
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+SR = 48000
+UNIT_RE = re.compile(r"\[([^\[\]]+)\]|(\S+)")
+WORD_RE = re.compile(r"[0-9a-zA-ZÀ-ÿ]+")
+
+
+def find_ffmpeg() -> str:
+    env = os.environ.get("FFMPEG")
+    if env:
+        return env
+    w = shutil.which("ffmpeg")
+    if w:
+        return w
+    import imageio_ffmpeg
+
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+FFMPEG = find_ffmpeg()
+
+
+def decode(path: Path) -> np.ndarray:
+    r = subprocess.run(
+        [FFMPEG, "-loglevel", "error", "-i", str(path), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+        capture_output=True,
+        check=True,
+    )
+    return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+
+
+def encode_mp3(x: np.ndarray, path: Path, bitrate: str = "128k") -> None:
+    p = subprocess.Popen(
+        [FFMPEG, "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
+         "-c:a", "libmp3lame", "-b:a", bitrate, str(path)],
+        stdin=subprocess.PIPE,
+    )
+    p.stdin.write((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+    p.stdin.close()
+    if p.wait() != 0:
+        raise RuntimeError("mp3 encode failed")
+
+
+def parse_units(text: str):
+    """'Kata [dua kata|tampilan]' -> [{'say': spoken text, 'show': caption token}]"""
+    units = []
+    for m in UNIT_RE.finditer(text):
+        raw = m.group(1) or m.group(2)
+        say, _, show = raw.partition("|")
+        say = say.strip()
+        units.append({"say": say, "show": show.strip() or say})
+    return units
+
+
+def words_of(s: str):
+    return WORD_RE.findall(s.lower())
+
+
+def spans(items):
+    out, pos = [], 0
+    for s in items:
+        n = len(words_of(s))
+        out.append((pos, pos + n))
+        pos += n
+    return out
+
+
+def align(units, bounds, dur):
+    """Map caption units onto TTS word boundaries. Returns ([(start, end)], exact)."""
+    us = spans([u["say"] for u in units])
+    total = max(1, us[-1][1])
+    if not bounds:
+        res, t = [], 0.0
+        for s, e in us:
+            d = dur * (e - s) / total
+            res.append((t, t + d))
+            t += d
+        return res, False
+    bs = spans([b[2] for b in bounds])
+    if us[-1][1] == bs[-1][1] and all(e > s for s, e in bs):
+        return [(bounds[s][0], bounds[e - 1][1]) for s, e in us], True
+    scale = bs[-1][1] / total
+    res = []
+    for s, e in us:
+        a = min(len(bounds) - 1, int(round(s * scale)))
+        b = min(len(bounds) - 1, max(a, int(round(e * scale)) - 1))
+        res.append((bounds[a][0], bounds[b][1]))
+    return res, False
+
+
+async def synth_edge(text, voice, rate, mp3_path):
+    import edge_tts
+
+    last = None
+    for attempt in range(4):
+        try:
+            com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+            audio, bounds = bytearray(), []
+            async for ch in com.stream():
+                if ch["type"] == "audio":
+                    audio += ch["data"]
+                elif ch["type"] == "WordBoundary":
+                    o = ch["offset"] / 1e7
+                    bounds.append((o, o + ch["duration"] / 1e7, ch["text"]))
+            if len(audio) < 2000:
+                raise RuntimeError("empty audio")
+            mp3_path.write_bytes(bytes(audio))
+            return bounds
+        except Exception as e:  # network hiccup: retry with backoff
+            last = e
+            await asyncio.sleep(1.5 * (attempt + 1))
+    raise last
+
+
+def synth_gtts(text, mp3_path):
+    from gtts import gTTS
+
+    gTTS(text, lang="id").save(str(mp3_path))
+    return []
+
+
+def trim(x, thr=0.012, pre=0.02, post=0.07):
+    idx = np.nonzero(np.abs(x) > thr)[0]
+    if len(idx) == 0:
+        return x, 0.0
+    a = max(0, idx[0] - int(pre * SR))
+    b = min(len(x), idx[-1] + int(post * SR))
+    y = x[a:b].copy()
+    f = min(len(y) // 2, int(0.008 * SR))
+    if f > 1:
+        y[:f] *= np.linspace(0, 1, f)
+        y[-f:] *= np.linspace(1, 0, f)
+    return y, a / SR
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--topic", required=True)
+    ap.add_argument("--force", action="store_true")
+    args = ap.parse_args()
+    tdir = ROOT / "topics" / args.topic
+    script = json.loads((tdir / "script.json").read_text(encoding="utf-8"))
+    meta = script["meta"]
+    fps = int(meta.get("fps", 30))
+    vo_dir = tdir / "vo"
+    vo_dir.mkdir(parents=True, exist_ok=True)
+    mp3, vj, vm = vo_dir / "vo.mp3", vo_dir / "vo.json", vo_dir / "vo.meta.json"
+
+    chapters = []
+    for ch in script["chapters"]:
+        sents = []
+        for s in ch["sentences"]:
+            units = parse_units(s["text"])
+            sents.append({"id": s["id"], "say": " ".join(u["say"] for u in units), "units": units, "label": s.get("label")})
+        chapters.append({"id": ch["id"], "title": ch["title"], "accent": ch["accent"], "sentences": sents})
+
+    lead = float(meta.get("lead", 0.5))
+    gap = float(meta.get("gap", 0.3))
+    ch_gap = float(meta.get("chapterGap", 0.8))
+    tail = float(meta.get("tail", 1.5))
+    key = {
+        "voice": meta["voice"],
+        "rate": meta["rate"],
+        "lead": lead,
+        "gap": gap,
+        "chapter_gap": ch_gap,
+        "tail": tail,
+        "say": [[s["id"], s["say"]] for ch in chapters for s in ch["sentences"]],
+    }
+    h = hashlib.sha256(json.dumps(key, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+    def write_json(engine, offset, exact):
+        out = {
+            "topic": args.topic,
+            "title": meta.get("title", ""),
+            "fps": fps,
+            "voice": meta["voice"],
+            "rate": meta["rate"],
+            "engine": engine,
+            "mp3_offset": offset,
+            "units_exact": exact,
+            "chapters": chapters,
+        }
+        vj.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        vm.write_text(
+            json.dumps({"hash": h, "engine": engine, "voice": meta["voice"], "rate": meta["rate"], "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=1),
+            encoding="utf-8",
+        )
+
+    def load_clip(s, p, bounds):
+        x = decode(p)
+        y, off = trim(x)
+        dur = len(y) / SR
+        b2 = [(max(0.0, a - off), min(dur, max(a - off, b - off)), t) for a, b, t in bounds]
+        times, exact = align(s["units"], b2, dur)
+        return {"id": s["id"], "label": s["label"], "units": s["units"], "audio": y, "dur": dur, "times": times, "exact": exact}
+
+    old = json.loads(vm.read_text()) if vm.exists() else {}
+    if not args.force and mp3.exists() and vj.exists() and old.get("hash") == h:
+        # VO unchanged: keep the audio and the timings, refresh titles/labels only.
+        data = json.loads(vj.read_text(encoding="utf-8"))
+        for ch, src in zip(data["chapters"], chapters):
+            ch["title"], ch["accent"] = src["title"], src["accent"]
+            for se, ss in zip(ch["sentences"], src["sentences"]):
+                se["label"] = ss["label"]
+        data["title"] = meta.get("title", "")
+        vj.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"vo: reuse {mp3.relative_to(ROOT)} ({data['total']:.2f}s, {data['frames']} frames, {data['engine']})", flush=True)
+        return
+
+    cache = ROOT / "build" / "tts"
+    cache.mkdir(parents=True, exist_ok=True)
+    sem = asyncio.Semaphore(5)
+    engines = []
+
+    async def one(s):
+        stem = hashlib.sha1((meta["voice"] + meta["rate"] + s["say"]).encode()).hexdigest()[:20]
+        p, side = cache / f"{stem}.mp3", cache / f"{stem}.json"
+        async with sem:
+            if p.exists() and side.exists():
+                bounds, eng = json.loads(side.read_text()), "cache"
+            else:
+                try:
+                    bounds, eng = await synth_edge(s["say"], meta["voice"], meta["rate"], p), "edge-tts"
+                except Exception as e:
+                    print(f"vo: edge-tts failed for {s['id']} ({e}); falling back to gTTS", flush=True)
+                    bounds, eng = synth_gtts(s["say"], p), "gTTS"
+                side.write_text(json.dumps(bounds))
+            engines.append(eng)
+            return load_clip(s, p, bounds)
+
+    async def run_all():
+        return await asyncio.gather(*[one(s) for ch in chapters for s in ch["sentences"]])
+
+    clips = asyncio.run(run_all())
+    engine = "edge-tts" if "edge-tts" in engines or "cache" in engines else "gTTS"
+
+    words = sum(len(words_of(s["say"])) for ch in chapters for s in ch["sentences"])
+
+    # timeline
+    t = lead
+    it = iter(clips)
+    prev_end = None
+    for ci, ch in enumerate(chapters):
+        if ci > 0:
+            ch["start"] = (prev_end + t + ch_gap) / 2
+            t += ch_gap
+        else:
+            ch["start"] = 0.0
+        for si, _ in enumerate(ch["sentences"]):
+            c = next(it)
+            if si > 0:
+                t += gap
+            c["start"], c["end"] = t, t + c["dur"]
+            for u, (a, b) in zip(c["units"], c["times"]):
+                u["s"], u["e"] = round(t + a, 4), round(t + max(b, a + 0.06), 4)
+            for u, v in zip(c["units"], c["units"][1:]):
+                if v["s"] < u["e"]:
+                    u["e"] = v["s"]
+            t = c["end"]
+            ch["sentences"][si] = {k: c[k] for k in ("id", "label", "start", "end", "units")}
+        prev_end = t
+    total = math.ceil((t + tail) * fps) / fps
+    frames = int(round(total * fps))
+    chapters[-1]["end"] = total
+    for i, ch in enumerate(chapters[:-1]):
+        ch["end"] = chapters[i + 1]["start"]
+    for ch in chapters:
+        for se in ch["sentences"]:
+            se["start"], se["end"] = round(se["start"], 4), round(se["end"], 4)
+            for u in se["units"]:
+                u["s"], u["e"] = round(u["s"], 4), round(u["e"], 4)
+
+    # narration track
+    n = int(round(total * SR))
+    x = np.zeros(n, dtype=np.float32)
+    for c in clips:
+        i = int(round(c["start"] * SR))
+        m = min(len(c["audio"]), n - i)
+        x[i : i + m] += c["audio"][:m]
+    encode_mp3(x, mp3)
+
+    # verify the mp3 round trip (encoder delay) so the mix can stay sample aligned
+    y = decode(mp3)
+    win = min(len(x), 2 * SR)
+    lag = min(4096, max(1, len(y) - win))
+    corr = np.correlate(y[: win + lag], x[:win], mode="valid")
+    offset = int(np.argmax(np.abs(corr)))
+    offset = offset if abs(corr[offset]) > 0.2 * abs(float(np.dot(x[:win], x[:win]))) else 0
+    exact = all(c["exact"] for c in clips)
+
+    write_json(engine, offset, exact)
+    data = json.loads(vj.read_text(encoding="utf-8"))
+    data["total"], data["frames"] = total, frames
+    vj.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(
+        f"vo: built {mp3.relative_to(ROOT)} engine={engine} total={total:.2f}s frames={frames} words={words} "
+        f"units_exact={exact} mp3_offset={offset} samples len={len(y)}/{len(x)}",
+        flush=True,
+    )
+    for ch in chapters:
+        print(f"  {ch['id']} {ch['start']:7.2f} -> {ch['end']:7.2f}", flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        import traceback
+
+        traceback.print_exc()
+        sys.exit(1)

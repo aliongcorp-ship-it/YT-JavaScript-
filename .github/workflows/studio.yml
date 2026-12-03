@@ -1,0 +1,233 @@
+name: Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Topic slug (studio/topics/<slug>)
+        required: true
+        type: string
+      mode:
+        description: vo = save the voice-over only, preview = contact sheets, stills = full-res frames, full = final mp4
+        type: choice
+        options: [vo, preview, stills, full]
+        default: preview
+      shards:
+        description: Parallel render shards
+        type: string
+        default: '8'
+      frames:
+        description: stills mode: comma separated times in seconds
+        type: string
+        default: ''
+      reuse_run:
+        description: Reuse vo/render artifacts from this run id (skips vo and render)
+        type: string
+        default: ''
+  push:
+    tags: ['studio-*']
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      topic: ${{ steps.r.outputs.topic }}
+      mode: ${{ steps.r.outputs.mode }}
+      shards: ${{ steps.r.outputs.shards }}
+      shard_list: ${{ steps.r.outputs.shard_list }}
+      frames: ${{ steps.r.outputs.frames }}
+      reuse: ${{ steps.r.outputs.reuse }}
+    steps:
+      - id: r
+        env:
+          IN_TOPIC: ${{ inputs.topic }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_SHARDS: ${{ inputs.shards }}
+          IN_FRAMES: ${{ inputs.frames }}
+          IN_REUSE: ${{ inputs.reuse_run }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          topic="$IN_TOPIC"; mode="$IN_MODE"
+          if [ -z "$topic" ]; then
+            name="${REF_NAME#studio-}"
+            case "$name" in
+              *-preview*) mode=preview; topic="${name%-preview*}" ;;
+              *) mode=full; topic="$name" ;;
+            esac
+          fi
+          [ -n "$mode" ] || mode=full
+          n="${IN_SHARDS:-8}"; case "$n" in ''|*[!0-9]*) n=8 ;; esac
+          list="[$(seq -s, 0 $((n-1)))]"
+          { echo "topic=$topic"; echo "mode=$mode"; echo "shards=$n"; echo "shard_list=$list"; echo "frames=$IN_FRAMES"; echo "reuse=$IN_REUSE"; } >> "$GITHUB_OUTPUT"
+          echo "topic=$topic mode=$mode shards=$n"
+
+  vo:
+    needs: setup
+    if: ${{ needs.setup.outputs.reuse == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+      - run: pip install --no-cache-dir edge-tts gTTS numpy imageio-ffmpeg
+      - name: Build voice-over
+        env:
+          TOPIC: ${{ needs.setup.outputs.topic }}
+        run: |
+          set -o pipefail
+          python studio/pipeline/vo.py --topic "$TOPIC" 2>&1 | tee /tmp/vo.log || { echo "::error title=VO failed::$(tail -c 2500 /tmp/vo.log | tr '\n' '|')"; exit 1; }
+      - name: Persist voice-over
+        if: ${{ github.ref_type == 'branch' }}
+        env:
+          TOPIC: ${{ needs.setup.outputs.topic }}
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "studio/topics/$TOPIC/vo"
+          if git diff --cached --quiet; then
+            echo "VO unchanged"
+          else
+            git commit -q -m "Save voice-over for $TOPIC"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo
+          path: studio/topics/${{ needs.setup.outputs.topic }}/vo
+          retention-days: 7
+
+  render:
+    needs: [setup, vo]
+    if: ${{ needs.setup.outputs.mode != 'vo' && needs.setup.outputs.reuse == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.setup.outputs.shard_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+      - run: npm install --prefix studio --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: vo
+          path: studio/topics/${{ needs.setup.outputs.topic }}/vo
+      - name: Render shard
+        env:
+          TOPIC: ${{ needs.setup.outputs.topic }}
+          MODE: ${{ needs.setup.outputs.mode }}
+          SHARDS: ${{ needs.setup.outputs.shards }}
+          FRAMES: ${{ needs.setup.outputs.frames }}
+        run: |
+          set -o pipefail
+          node studio/pipeline/render.mjs --topic "$TOPIC" --mode "$MODE" --shard ${{ matrix.shard }} --shards "$SHARDS" --frames "$FRAMES" 2>&1 | tee /tmp/render.log || { echo "::error title=Render shard ${{ matrix.shard }} failed::$(tail -c 3000 /tmp/render.log | tr '\n' '|')"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ matrix.shard }}
+          path: studio/out
+          retention-days: 3
+
+  assemble:
+    needs: [setup, vo, render]
+    if: ${{ always() && needs.setup.outputs.mode != 'vo' && (needs.setup.outputs.reuse != '' || (needs.vo.result == 'success' && needs.render.result == 'success')) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --no-cache-dir numpy imageio-ffmpeg
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.setup.outputs.reuse == '' }}
+        with:
+          pattern: render-*
+          path: studio/out
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.setup.outputs.reuse == '' }}
+        with:
+          name: vo
+          path: studio/topics/${{ needs.setup.outputs.topic }}/vo
+      - name: Download reused artifacts
+        if: ${{ needs.setup.outputs.reuse != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE: ${{ needs.setup.outputs.reuse }}
+          TOPIC: ${{ needs.setup.outputs.topic }}
+        run: |
+          set -e
+          gh run download "$REUSE" --name vo --dir "studio/topics/$TOPIC/vo"
+          gh run download "$REUSE" --pattern 'render-*' --dir /tmp/reuse
+          mkdir -p studio/out
+          for d in /tmp/reuse/render-*; do cp -a "$d"/. studio/out/; done
+      - name: Assemble
+        env:
+          TOPIC: ${{ needs.setup.outputs.topic }}
+          MODE: ${{ needs.setup.outputs.mode }}
+        run: |
+          set -o pipefail
+          python studio/pipeline/assemble.py --topic "$TOPIC" --mode "$MODE" 2>&1 | tee /tmp/assemble.log || { echo "::error title=Assemble failed::$(tail -c 3000 /tmp/assemble.log | tr '\n' '|')"; exit 1; }
+      - name: QA
+        env:
+          TOPIC: ${{ needs.setup.outputs.topic }}
+          MODE: ${{ needs.setup.outputs.mode }}
+        run: |
+          set -o pipefail
+          python studio/pipeline/qa.py --topic "$TOPIC" --mode "$MODE" 2>&1 | tee /tmp/qa.log || { echo "::error title=QA failed::$(tail -c 3000 /tmp/qa.log | tr '\n' '|')"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final
+          path: studio/out/final
+          retention-days: 7
+      - name: Publish output snapshot
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f studio/out/final
+          git commit -q -m "Studio output for run $GITHUB_RUN_ID" || exit 0
+          git tag "studio-out-$GITHUB_RUN_ID"
+          git push origin "studio-out-$GITHUB_RUN_ID"
+      - if: ${{ needs.setup.outputs.mode == 'full' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOPIC: ${{ needs.setup.outputs.topic }}
+        run: |
+          set -e
+          FILE=$(ls studio/out/final/*.mp4 | head -1)
+          TAG="studio-$TOPIC"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --clobber
+          else
+            gh release create "$TAG" "$FILE" --title "$(python3 -c "import json;print(json.load(open('studio/topics/$TOPIC/script.json'))['meta']['title'])")" --notes-file "studio/topics/$TOPIC/release-notes.md" --target "$GITHUB_SHA"
+          fi
