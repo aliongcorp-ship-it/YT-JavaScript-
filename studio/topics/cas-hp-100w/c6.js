@@ -176,9 +176,9 @@ export function chapter6(K) {
       const pt = P(-0.95, 0.12, 1.2);
       const kt = pop(t, tTipis, 0.36);
       if (kt > 0) {
-        callout('TERLALU TIPIS', 350, 1250, pt.x, pt.y + 40, C.red, clamp(kt), { h: 64, fs: 30, from: 'top' });
-        verdict('cross', 350 + pillW('TERLALU TIPIS', 30) - 4, 1250 - 4, 28, t, tBatas, C.red);
-        sans('arus terbatas', 362, 1350, 28, 'rgba(255,255,255,0.7)', { baseline: 'middle', alpha: prog(t, tBatas, tBatas + 0.3) });
+        callout('TERLALU TIPIS', 310, 1250, pt.x, pt.y + 40, C.red, clamp(kt), { h: 64, fs: 28, from: 'top' });
+        verdict('cross', 310 + pillW('TERLALU TIPIS', 28) - 4, 1250 - 4, 28, t, tBatas, C.red);
+        sans('arus terbatas', 322, 1350, 28, 'rgba(255,255,255,0.7)', { baseline: 'middle', alpha: prog(t, tBatas, tBatas + 0.3) });
       }
       const k5 = pop(t, t5A, 0.36);
       bigPill('5A', 200, 1220, acc, k5, { fs: 64, h: 108 });
@@ -186,9 +186,9 @@ export function chapter6(K) {
       const pb = P(2.35, 0.9, 1.3);
       const km = pop(t, tMurah, 0.36);
       if (km > 0) {
-        callout('CHARGER MURAH', 690, 1250, pb.x, pb.y + 30, C.red, clamp(km), { h: 64, fs: 30, from: 'top' });
-        verdict('cross', 690 + pillW('CHARGER MURAH', 30) - 4, 1250 - 4, 28, t, tMurah + 0.2, C.red);
-        sans('spesifikasi tidak jelas', 702, 1350, 28, 'rgba(255,255,255,0.7)', { baseline: 'middle', alpha: prog(t, tJelas, tJelas + 0.3) });
+        callout('CHARGER MURAH', 680, 1250, pb.x, pb.y + 30, C.red, clamp(km), { h: 64, fs: 28, from: 'top' });
+        verdict('cross', 680 + pillW('CHARGER MURAH', 28) - 4, 1250 - 4, 28, t, tMurah + 0.2, C.red);
+        sans('spesifikasi tidak jelas', 692, 1350, 28, 'rgba(255,255,255,0.7)', { baseline: 'middle', alpha: prog(t, tJelas, tJelas + 0.3) });
       }
     });
   }

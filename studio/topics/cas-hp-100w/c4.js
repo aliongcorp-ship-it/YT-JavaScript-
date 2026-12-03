@@ -220,7 +220,8 @@ export function chapter4(K) {
     stage(t, tA, end, (t) => {
       const e = state(t);
       const kz = E.inOutCubic(prog(t, tF - 0.45, tF + 0.45)) * (1 - E.inOutCubic(prog(t, tG - 0.45, tG + 0.25)));
-      const tg = [0, 1.2, lerp(0, -0.85, kz)];
+      const kUp = E.inOutCubic(prog(t, tC - 0.3, tC + 0.5)) * (1 - prog(t, tG - 0.45, tG - 0.05));
+      const tg = [0, lerp(1.2, 1.9, kUp * (1 - kz)), lerp(0, -0.85, kz)];
       const yaw = lerp(lerp(0.45, 0.22, prog(t, tA, tF)), 0.08, kz);
       draw3d(root, orbit(tg, yaw, 0.8, lerp(27, 17, kz)), tg, { r: 4.6, center: [0, 0], accent: acc });
       if (charger.visible) print100(charger, 1);
@@ -306,7 +307,7 @@ export function chapter4(K) {
       }
       if (t > tPanas - 0.05 && t < tF - 0.2) {
         const kh = pop(t, tPanas, 0.36) * (1 - prog(t, tF - 0.5, tF - 0.2));
-        bigPill('PANAS', 540, 420, C.red, kh, { fs: 48, h: 92 });
+        bigPill('PANAS', 540, 400, C.red, kh, { fs: 48, h: 92 });
       }
       // ---- the three helpers on the board
       const kz2 = prog(t, tF - 0.1, tF + 0.2) * (1 - prog(t, tG - 0.35, tG - 0.05));

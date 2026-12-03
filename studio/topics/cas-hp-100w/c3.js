@@ -296,9 +296,9 @@ export function chapter3(K) {
       if (kb > 0) {
         const ph = P(0.2, 0.3, 0.9);
         const x = 60;
-        const y = 350;
+        const y = 326;
         const w = 550;
-        const h = 210;
+        const h = 206;
         ctx.save();
         ctx.globalAlpha *= clamp(kb * 2);
         bubble(x, y, w, h, ph.x + 120, ph.y - 30, C.cyan);
