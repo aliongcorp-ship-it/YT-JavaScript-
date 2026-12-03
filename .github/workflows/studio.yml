@@ -29,6 +29,7 @@ on:
 
 permissions:
   contents: write
+  actions: read # needed to download artifacts from an earlier run (reuse_run)
 
 jobs:
   setup:
