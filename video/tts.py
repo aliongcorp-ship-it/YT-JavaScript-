@@ -4,7 +4,10 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
+import sys
+import traceback
 import wave
 from pathlib import Path
 
@@ -14,6 +17,14 @@ ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "build"
 CACHE = BUILD / "tts"
 SR = 48000
+FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
+if FFMPEG == "ffmpeg" and not shutil.which("ffmpeg"):
+    try:
+        import imageio_ffmpeg
+
+        FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:  # noqa: BLE001
+        pass
 VOICE = os.environ.get("TTS_VOICE", "id-ID-ArdiNeural")
 RATE = os.environ.get("TTS_RATE", "+8%")
 LEAD_IN = 0.70
@@ -58,7 +69,7 @@ def synth_gtts(text, mp3_path):
 
 def decode(mp3_path):
     out = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(mp3_path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+        [FFMPEG, "-v", "error", "-i", str(mp3_path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
         capture_output=True,
         check=True,
     ).stdout
@@ -147,7 +158,7 @@ async def main():
         bounds[s["id"]] = words
         print(f"  {s['id']}: {len(words)} boundaries", flush=True)
 
-    total_guess = LEAD_IN + TAIL + sum(len(a[0]) / SR + GAP for a in audio.values())
+    total_guess = LEAD_IN + TAIL + sum(len(a[0]) / SR + CH_GAP for a in audio.values())
     narr = np.zeros(int(math.ceil(total_guess * SR)) + SR, dtype=np.float64)
     t = LEAD_IN
     chapters_out = []
@@ -214,4 +225,8 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
+        sys.exit(1)

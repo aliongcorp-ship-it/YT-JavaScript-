@@ -30,8 +30,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --no-cache-dir edge-tts gTTS numpy
-      - run: python video/tts.py
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+      - run: pip install --no-cache-dir edge-tts gTTS numpy imageio-ffmpeg
+      - name: Synthesize narration
+        run: |
+          set -o pipefail
+          python video/tts.py 2>&1 | tee /tmp/tts.log || { echo "::error title=TTS failed::$(tail -c 2500 /tmp/tts.log | tr '\n' '|')"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: tts
@@ -41,6 +51,7 @@ jobs:
   render:
     needs: tts
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -50,13 +61,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
       - run: npm install --prefix video --no-audit --no-fund
       - uses: actions/download-artifact@v4
         with:
           name: tts
           path: video/build
-      - run: node video/render.mjs --mode ${{ env.MODE }} --shard ${{ matrix.shard }} --shards 6
+      - name: Render shard
+        run: |
+          set -o pipefail
+          node video/render.mjs --mode "$MODE" --shard ${{ matrix.shard }} --shards 6 2>&1 | tee /tmp/render.log || { echo "::error title=Render shard ${{ matrix.shard }} failed::$(tail -c 3000 /tmp/render.log | tr '\n' '|')"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: render-${{ matrix.shard }}
@@ -71,8 +91,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --no-cache-dir numpy
-      - run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: pip install --no-cache-dir numpy imageio-ffmpeg
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
       - uses: actions/download-artifact@v4
         with:
           pattern: render-*
@@ -82,12 +108,24 @@ jobs:
         with:
           name: tts
           path: video/build
-      - run: python video/assemble.py --mode ${{ env.MODE }}
+      - name: Assemble
+        run: |
+          set -o pipefail
+          python video/assemble.py --mode "$MODE" 2>&1 | tee /tmp/assemble.log || { echo "::error title=Assemble failed::$(tail -c 3000 /tmp/assemble.log | tr '\n' '|')"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: final
           path: video/out/final
           retention-days: 7
+      - name: Publish output snapshot
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f video/out/final
+          git commit -q -m "Render output for run $GITHUB_RUN_ID" || exit 0
+          git tag "render-files-$GITHUB_RUN_ID"
+          git push origin "render-files-$GITHUB_RUN_ID"
       - if: env.MODE == 'full'
         env:
           GH_TOKEN: ${{ github.token }}

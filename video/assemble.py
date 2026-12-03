@@ -3,6 +3,7 @@ import argparse
 import glob
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -17,6 +18,14 @@ BUILD = ROOT / "build"
 OUT = ROOT / "out"
 FINAL = OUT / "final"
 SR = 48000
+FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
+if FFMPEG == "ffmpeg" and not shutil.which("ffmpeg"):
+    try:
+        import imageio_ffmpeg
+
+        FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:  # noqa: BLE001
+        pass
 TITLE = "Tanpa Titik Koma: Apa yang Terjadi?"
 FILE = "tanpa-titik-koma-apa-yang-terjadi.mp4"
 
@@ -105,7 +114,7 @@ def snap(rng):
 
 def make_music(total):
     rng = np.random.default_rng(28)
-    end = int(total * SR)
+    end = int(round(total * SR))
     n = end + SR
     buf = np.zeros((n, 2))
     arp = np.zeros((n, 2))
@@ -248,6 +257,25 @@ def sfx(kind, p, rng):
     raise ValueError(kind)
 
 
+def fast_env(x, win=0.012):
+    w = int(win * SR)
+    p = np.concatenate([[0.0], np.cumsum(x**2)])
+    e = np.sqrt(np.maximum(p[w:] - p[:-w], 0.0) / w)
+    head = np.full(w // 2, e[0])
+    tail = np.full(len(x) - len(e) - w // 2, e[-1])
+    return np.concatenate([head, e, tail])
+
+
+def compress(x, thr=0.14, ratio=2.5):
+    env = fast_env(x)
+    g = np.ones_like(x)
+    over = env > thr
+    g[over] = (thr / env[over]) ** (1.0 - 1.0 / ratio)
+    k = int(0.015 * SR)
+    g = np.convolve(g, np.ones(k) / k, mode="same")
+    return x * g
+
+
 def build_audio(total, events):
     with wave.open(str(BUILD / "narration.wav"), "rb") as w:
         assert w.getframerate() == SR
@@ -258,7 +286,10 @@ def build_audio(total, events):
     x = x[:n]
     act = np.abs(x) > 0.01
     rms = float(np.sqrt(np.mean(x[act] ** 2))) if act.any() else 0.1
-    x = np.clip(x * (0.12 / rms), -0.95, 0.95)
+    x = compress(x * (0.12 / rms))
+    act = np.abs(x) > 0.01
+    rms = float(np.sqrt(np.mean(x[act] ** 2))) if act.any() else 0.1
+    x = np.clip(x * (0.15 / rms), -0.95, 0.95)
     music = make_music(total)
     duck = 1.0 - 0.55 * np.clip(envelope(x) / 0.08, 0, 1)
     rng = np.random.default_rng(7)
@@ -285,7 +316,7 @@ def write_wav(path, x):
 
 def loudnorm(src, dst):
     r = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-i", str(src), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+        [FFMPEG, "-hide_banner", "-i", str(src), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
         capture_output=True,
         text=True,
     )
@@ -296,7 +327,7 @@ def loudnorm(src, dst):
     if tp > -1.0:
         gain -= tp + 1.0
     print(f"loudnorm: input_i={data['input_i']} input_tp={data['input_tp']} gain={gain:.2f}dB", flush=True)
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:level=false", "-ar", str(SR), str(dst)])
+    run([FFMPEG, "-y", "-loglevel", "error", "-i", str(src), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:level=false", "-ar", str(SR), str(dst)])
 
 
 def main():
@@ -319,7 +350,7 @@ def main():
         if fonts:
             vf += f",drawtext=fontfile='{fonts[0]}':text='%{{eif\\:n*2+1\\:d}}s':x=10:y=10:fontsize=30:fontcolor=yellow:box=1:boxcolor=black@0.7:boxborderw=6"
         vf += ",tile=4x3"
-        run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "1", "-pattern_type", "glob", "-i", str(OUT / "prev_*.jpg"), "-vf", vf, "-q:v", "3", str(FINAL / "sheet_%02d.jpg")])
+        run([FFMPEG, "-y", "-loglevel", "error", "-framerate", "1", "-pattern_type", "glob", "-i", str(OUT / "prev_*.jpg"), "-vf", vf, "-q:v", "3", str(FINAL / "sheet_%02d.jpg")])
         shutil.copy(BUILD / "timings.json", FINAL / "timings.json")
         shutil.copy(OUT / "events.json", FINAL / "events.json")
         print(f"preview: {len(frames)} frames", flush=True)
@@ -337,7 +368,7 @@ def main():
     out = FINAL / FILE
     run(
         [
-            "ffmpeg", "-y", "-loglevel", "error",
+            FFMPEG, "-y", "-loglevel", "error",
             "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(mix),
             "-map", "0:v:0", "-map", "1:a:0",
             "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",

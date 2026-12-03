@@ -16,6 +16,7 @@ const mode = arg('mode', 'preview');
 const shard = parseInt(arg('shard', '0'), 10);
 const shards = parseInt(arg('shards', '1'), 10);
 const OUT = path.join(ROOT, 'out');
+const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 fs.mkdirSync(OUT, { recursive: true });
 
 const MIME = {
@@ -102,7 +103,7 @@ try {
     const to = Math.floor((frames * (shard + 1)) / shards);
     const outFile = path.join(OUT, `seg_${shard}.mp4`);
     const ff = spawn(
-      'ffmpeg',
+      FFMPEG,
       [
         '-y', '-loglevel', 'error',
         '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
