@@ -39,8 +39,16 @@ export function chapter4(K) {
         const k = pop(t, t0, 0.3);
         const ghost = prog(t, s0('c4s1') - 0.1, s0('c4s1') + 0.3);
         if (k <= 0) {
-          // ghost outline until the word is spoken
-          mono(s, x + (s.length * cw) / 2, y, fs, 'rgba(255,255,255,0.16)', { align: 'center', baseline: 'middle', alpha: ghost });
+          // ghost slot until the word is spoken
+          ctx.save();
+          ctx.globalAlpha *= ghost;
+          rr(ctx, x - 6, y - 58, s.length * cw + 12, 116, 18);
+          ctx.setLineDash([10, 9]);
+          ctx.strokeStyle = 'rgba(255,255,255,0.24)';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.restore();
+          mono(s, x + (s.length * cw) / 2, y, fs, 'rgba(255,255,255,0.3)', { align: 'center', baseline: 'middle', alpha: ghost });
         } else {
           ctx.save();
           ctx.translate(x + (s.length * cw) / 2, y);

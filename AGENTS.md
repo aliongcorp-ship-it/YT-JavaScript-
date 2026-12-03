@@ -1,0 +1,63 @@
+# AGENTS.md — JavaScript-28
+
+Channel **JavaScript-28** (YouTube Shorts, Indonesian). This repository renders vertical explainer
+videos entirely from code: script → persisted voice-over → code-drawn scenes → MP4 → release.
+
+## Standing rules (set by the channel owner)
+
+- **No generated or downloaded images.** Every visual is drawn with code (Canvas 2D). Textures are procedural.
+- **Audio deliverables are final formats only** (MP3 for the voice-over, AAC inside the MP4). The pipeline never writes a WAV file.
+- **Voice-over:** male, Indonesian, `id-ID-ArdiNeural` (edge-tts), rate `+4%`. It must stay clearly audible: speech ≥ 12 dB above music (QA enforces it).
+- **Every video:** `2:30 < duration ≤ 2:59`, 1080×1920, 30 fps, full frame. No white bars at the top, bottom or sides (QA samples frames).
+- **Visual identity:** dark navy stage, two-line chapter title top-left (white, then accent), karaoke captions in a dark box with the current word in yellow, accent pill labels, viewfinder brackets, `JavaScript-28` watermark.
+- **One timing source.** Captions, animations and sound effects are driven by `vo.json`, which is generated together with the voice-over.
+- **Persist the voice-over.** Once it is final, `studio/topics/<slug>/vo/` (MP3 + JSON) is committed and reused on every later run; it is only rebuilt when the spoken text, voice or pacing changes.
+- **Delivery.** After a render: upload to Google Drive and hand over title, description, hashtags and tags as one package.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `studio/` | Current pipeline (v2). One folder per topic under `studio/topics/<slug>/`. |
+| `studio/pipeline/` | `vo.py` (voice-over), `render.mjs` (headless Chrome), `assemble.py` (audio mix + mux), `qa.py` (quality gate). |
+| `studio/web/engine/` | Reusable engine: `gfx.js` (drawing toolkit), `hud.js` (title, captions, labels), `fx.js` (backdrop, wipes, grain), `engine.js`, `main.js`. |
+| `studio/tools/still.mjs` | Local stills and contact sheets without a browser (`@napi-rs/canvas`). |
+| `video/` | v1 pipeline used for video #1. Keep for reference; do not extend. |
+| `.github/workflows/studio.yml` | `workflow_dispatch` with modes `vo`, `preview`, `stills`, `full`. |
+
+## Commands (validated)
+
+```bash
+# local stills / contact sheet (fast iteration, no browser)
+cd studio && PUPPETEER_SKIP_DOWNLOAD=1 npm install
+node tools/still.mjs <slug> --t 1.2,9.3,13.2 --sheet 3 --scale 0.4 --out /tmp/stills
+node tools/still.mjs <slug> --events --out /tmp/studio_out          # SFX event list
+
+# pipeline pieces (need ffmpeg; python needs numpy + imageio-ffmpeg, edge-tts, gTTS)
+python studio/pipeline/vo.py --topic <slug>
+node studio/pipeline/render.mjs --topic <slug> --mode preview|stills|full --shard 0 --shards 1 [--frames 1,2,3]
+python studio/pipeline/assemble.py --topic <slug> --mode preview|stills|full [--audio-only]
+python studio/pipeline/qa.py --topic <slug> --mode preview|stills|full
+
+# GitHub Actions (the real renderer)
+gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8
+gh run watch <run-id> --exit-status
+git fetch origin tag studio-out-<run-id>          # output snapshot (mp4, vo.json, qa.json)
+```
+
+Release assets live on the tag `studio-<slug>`; the output snapshot is on `studio-out-<run-id>`.
+
+## Adding a topic
+
+1. `studio/topics/<slug>/script.json`: `meta` (`slug`, `title`, `voice`, `rate`, `fps`, `lead`, `gap`, `chapterGap`, `tail`, `file`) and `chapters` (`id`, `title: [line1, line2]`, `accent`, `sentences: [{id, label, text}]`).
+   In `text`, `[spoken|display]` sets how a token is spoken versus shown (`[Nol koma satu|0.1]`). `^` starts a superscript in captions (`10^-17`).
+2. Run mode `vo`. Check the printed duration; adjust `gap`, `chapterGap`, `tail` or the script until it is inside 2:30–2:59. Commit the VO.
+3. Write `scenes.js`, `kit.js` and `c1.js … cN.js`. A block is `{ a, b, draw }` over the first and last sentence id. Use `s0(id)`, `w0(id, unitIndex)` for timing and `ev(type, t)` for sound effects (`pop`, `keypop`, `tick`, `ding`, `thud`, `error`, `chime`, `whoosh`, `click`).
+4. `preview` → `stills` → `full`. QA must be green before delivery.
+
+## Lessons that cost time
+
+- `gh workflow run` on a new branch returns 404 until the workflow file exists on that branch; push first.
+- A plain 48 kHz limiter leaves true peaks. The mix is oversampled to 192 kHz before `alimiter` so −14 LUFS lands with TP ≈ −2.4 dBTP.
+- Do not leave cards empty while the narrator talks: show ghost text or an early element. Give a payoff that lands at the end of a sentence an `endT`, and keep the last block on screen with `hold: true`.
+- `0.1 + 0.2` facts used on screen are verified in Node; re-check any new number with `node -e` before putting it in a scene.

@@ -5,7 +5,7 @@ export function chapter5(K) {
   const acc = CH.c5.accent;
 
   // ------------------------------------------------------------------ three ways
-  const t3 = s0('c5s1') + 0.15;
+  const t3 = s0('c5s1') - 0.2;
   [0, 1, 2].forEach((i) => ev('pop', t3 + i * 0.3, { gain: 0.85 }));
   ev('chime', t3, { gain: 0.6 });
 

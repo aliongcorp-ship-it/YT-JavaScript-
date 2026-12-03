@@ -24,7 +24,11 @@ export const E = {
   outElastic: (x) => (x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * (TAU / 3)) + 1),
 };
 /** 0 -> 1 with overshoot, starting at t0 */
-export const pop = (t, t0, d = 0.42) => E.outBack(prog(t, t0, t0 + d));
+export const pop = (t, t0, d = 0.42) => {
+  const p = prog(t, t0, t0 + d);
+  // outBack(0) is a tiny positive epsilon, which would defeat `k <= 0` guards
+  return p <= 0 ? 0 : E.outBack(p);
+};
 /** plain 0 -> 1 ramp */
 export const fade = (t, t0, d = 0.3) => prog(t, t0, t0 + d);
 /** in, hold, out window */
@@ -294,7 +298,7 @@ export function pill(ctx, x, y, str, color, o = {}) {
   ctx.save();
   ctx.font = `800 ${fs}px ${SANS}`;
   ctx.letterSpacing = '1.5px';
-  const w = ctx.measureText(str).width + 60;
+  const w = textWidth(ctx, str, fs) + 60;
   ctx.shadowColor = rgba(color, 0.55);
   ctx.shadowBlur = 26;
   ctx.shadowOffsetY = 4;
@@ -304,10 +308,9 @@ export function pill(ctx, x, y, str, color, o = {}) {
   ctx.shadowColor = 'transparent';
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
-  ctx.fillStyle = ['#ffd60a', '#64d2ff', '#30d158', '#ff9f0a'].includes(color) ? '#0b0d14' : '#ffffff';
-  ctx.textBaseline = 'middle';
-  ctx.textAlign = 'left';
-  ctx.fillText(str, x + 30, y + h / 2 + 2);
+  const ink = ['#ffd60a', '#64d2ff', '#30d158', '#ff9f0a'].includes(color) ? '#0b0d14' : '#ffffff';
+  // drawText renders ≠ and ≈ as vector strokes (the font subset has no glyph for them)
+  drawText(ctx, str, x + 30, y + h / 2 + 2, { font: `800 ${fs}px ${SANS}`, color: ink, baseline: 'middle' });
   ctx.restore();
   return w;
 }

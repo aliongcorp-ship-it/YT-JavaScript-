@@ -1,0 +1,40 @@
+# Repository custom instructions — JavaScript-28
+
+Vertical YouTube Shorts about JavaScript, rendered from code. Read `AGENTS.md` for the full rules and the command list.
+
+## Non-negotiable constraints
+
+- Visuals are drawn with code only. Never generate, download or embed bitmap images.
+- Audio deliverables are MP3 (voice-over) and AAC in MP4. Never write or ship WAV files.
+- Voice-over: male Indonesian `id-ID-ArdiNeural` (edge-tts). It must be at least 12 dB above the music.
+- Duration: more than 2:30 and at most 2:59. 1080×1920, 30 fps, full frame, no white bars.
+- Captions, animation and sound effects must come from `studio/topics/<slug>/vo/vo.json`; never hand-time them.
+- The final voice-over is committed under `studio/topics/<slug>/vo/` and reused. Do not re-synthesize unless the spoken text, voice or pacing changed.
+
+## Where things are
+
+- `studio/` is the current pipeline; `video/` is the older v1 pipeline kept for reference only.
+- Engine: `studio/web/engine/` (`gfx.js`, `hud.js`, `fx.js`, `engine.js`, `main.js`).
+- Topic: `studio/topics/<slug>/` (`script.json`, `vo/`, `kit.js`, `scenes.js`, `c1.js … cN.js`, `release-notes.md`, `youtube.md`).
+- Pipeline: `studio/pipeline/` (`vo.py`, `render.mjs`, `assemble.py`, `qa.py`).
+- Workflow: `.github/workflows/studio.yml` (`vo`, `preview`, `stills`, `full`).
+
+## Build, run, verify
+
+```bash
+cd studio && PUPPETEER_SKIP_DOWNLOAD=1 npm install
+node tools/still.mjs <slug> --t 1.2,9.3 --sheet 3 --scale 0.4 --out /tmp/stills   # local contact sheet
+python studio/pipeline/vo.py --topic <slug>                                         # build or reuse VO
+python studio/pipeline/assemble.py --topic <slug> --mode full --audio-only          # check the mix
+python studio/pipeline/qa.py --topic <slug> --mode full                             # quality gate
+gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8  # real render
+```
+
+`qa.py` must pass: duration window, stream format, −14 LUFS ± 0.6, true peak ≤ −1 dBTP, no silence ≥ 0.5 s, speech-to-music ≥ 12 dB, no white bars, not black.
+
+## Style
+
+- Scene code: one block per idea, keyed to sentence ids; keep text large (≥ 40 px at 1080 wide) and high contrast.
+- Keep the channel identity: dark navy stage, chapter title top-left, yellow current-word captions, accent pill labels, `JavaScript-28` watermark.
+- Verify any number shown on screen with `node -e` first.
+- Keep instructions and docs short; prefer editing existing files over adding new ones.

@@ -98,8 +98,8 @@ export function chapter3(K) {
         rr(ctx, 22, 28, 10, 104, 5);
         ctx.fillStyle = col;
         ctx.fill();
-        mono(num, 54, 80, 76, col, { baseline: 'middle', shadow: rgba(col, 0.8), blur: 18 });
-        sans(label, 54 + num.length * 45.6 + 16, 82, 31, C.ink, { baseline: 'middle' });
+        mono(num, 54, 62, 70, col, { baseline: 'middle', shadow: rgba(col, 0.8), blur: 18 });
+        sans(label, 54, 122, 31, C.ink, { baseline: 'middle' });
         ctx.restore();
       });
       ctx.translate(0, -shift);
@@ -149,7 +149,8 @@ export function chapter3(K) {
       const X0 = 640;
       const AY = 20;
       for (const l of L) {
-        const k = pop(t, s0(l.id) - 0.05, 0.4);
+        // the first lane leads so the frame never empties between the two blocks
+        const k = pop(t, s0(l.id) - (l === L[0] ? 0.3 : 0.05), 0.4);
         if (k <= 0) continue;
         const third = l.id === 'c3s6';
         const ph = third ? 370 : 290;
@@ -191,7 +192,7 @@ export function chapter3(K) {
   const tSum = w0('c3s8', 1);
   const sumN = type(RES, tSum, 7.5, 0.55);
   ev('pop', s0('c3s8') - 0.05, { gain: 0.8 });
-  ev('ding', s1('c3s8') - 0.55, { gain: 0.55 });
+  ev('ding', s1('c3s8') - 0.75, { gain: 0.55 });
 
   function sum(t) {
     stage(t, s0('c3s8'), s1('c3s8'), (t) => {
@@ -231,7 +232,7 @@ export function chapter3(K) {
           ctx.fillRect(x0 + n * cw + 4, y - fs * 0.5, 6, fs);
         }
       }
-      const kb = prog(t, s1('c3s8') - 0.9, s1('c3s8') - 0.5);
+      const kb = prog(t, s1('c3s8') - 1.15, s1('c3s8') - 0.75);
       if (kb > 0) {
         const bx0 = x0 + 3 * cw + 4;
         const bx1 = xr - 4;
@@ -250,7 +251,7 @@ export function chapter3(K) {
         ctx.restore();
         mono('+0.00000000000000004', (bx0 + bx1) / 2, by + 56, 36, acc, { align: 'center', alpha: clamp(kb * 2) });
       }
-      const kc = prog(t, s1('c3s8') - 0.5, s1('c3s8') - 0.15);
+      const kc = prog(t, s1('c3s8') - 0.75, s1('c3s8') - 0.4);
       if (kc > 0) {
         ctx.save();
         ctx.globalAlpha *= kc;

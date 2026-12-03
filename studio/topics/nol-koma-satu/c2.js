@@ -224,11 +224,11 @@ export function chapter2(K) {
   }
 
   // ------------------------------------------------------------------ the cut
-  const tCut = w0('c2s6', 7);
+  const tCut = w0('c2s6', 6); // cut as "komputer harus memotongnya" starts, so the 52-bit tray stays readable
   ev('whoosh', s0('c2s6') - 0.15, { gain: 0.7 });
   ev('click', tCut, { gain: 1.2 });
   ev('thud', tCut + 0.05, { gain: 0.55 });
-  for (let i = 0; i < 52; i += 4) ev('tick', tCut + 0.35 + i * 0.022, { gain: 0.5 });
+  for (let i = 0; i < 52; i += 4) ev('tick', tCut + 0.35 + i * 0.018, { gain: 0.5 });
   const F52 = '0001100110011001100110011001100110011001100110011001101';
 
   function lemniscate(x, y, a, color, t) {
@@ -357,7 +357,7 @@ export function chapter2(K) {
         K.glassC(ctx, 60, 980, 960, 400, { r: 34, glow: acc, glowA: 0.2 });
         sans('0.1 dalam biner', 110, 1058, 40, C.dim);
         mono('0.0001100110011…', 110, 1136, 50, C.ink, { baseline: 'middle' });
-        const n = Math.floor(clamp((t - tCut - 0.35) / (52 * 0.022)) * 52);
+        const n = Math.floor(clamp((t - tCut - 0.35) / (52 * 0.018)) * 52);
         const cx0 = 110;
         const cell = 16.6;
         for (let i = 0; i < 52; i++) {
@@ -367,8 +367,8 @@ export function chapter2(K) {
           ctx.fillStyle = on ? (b === '1' ? acc : 'rgba(255,255,255,0.16)') : 'rgba(255,255,255,0.05)';
           ctx.fill();
         }
-        sans('52 bit tersimpan', 110, 1322, 40, C.green, { alpha: prog(t, tCut + 1.0, tCut + 1.3) });
-        sans('selebihnya dipotong', 970, 1322, 36, C.red, { align: 'right', alpha: prog(t, tCut + 1.3, tCut + 1.6) });
+        sans('52 bit tersimpan', 110, 1322, 40, C.green, { alpha: prog(t, tCut + 0.9, tCut + 1.2) });
+        sans('selebihnya dipotong', 970, 1322, 36, C.red, { align: 'right', alpha: prog(t, tCut + 1.15, tCut + 1.45) });
         ctx.restore();
       }
     }, { impacts: [[tCut, 10]] });

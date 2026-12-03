@@ -48,9 +48,24 @@ export function chapter6(K) {
     stage(t, s0('c6s2'), s1('c6s2'), (t) => {
       LANGS.forEach(([name, col, u], i) => {
         const k = pop(t, w0('c6s2', u), 0.42);
-        if (k <= 0) return;
         const x = 60 + (i % 2) * 510;
         const y = 350 + Math.floor(i / 2) * 510;
+        if (k <= 0) {
+          // ghost slot until the language is named
+          ctx.save();
+          ctx.globalAlpha *= prog(t, s0('c6s2') - 0.1, s0('c6s2') + 0.3);
+          rr(ctx, x, y, 450, 450, 36);
+          ctx.fillStyle = 'rgba(255,255,255,0.025)';
+          ctx.fill();
+          ctx.setLineDash([14, 12]);
+          ctx.strokeStyle = rgba(col, 0.45);
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.setLineDash([]);
+          sans(name, x + 100, y + 98, 68, 'rgba(255,255,255,0.28)', { baseline: 'middle' });
+          ctx.restore();
+          return;
+        }
         ctx.save();
         ctx.translate(x + 225, y + 225);
         ctx.scale(k, k);
@@ -170,31 +185,39 @@ export function chapter6(K) {
       glassC(ctx, 60, 990, 960, 400, { r: 36, glow: acc, glowA: 0.22 });
       sans('Standar internasional', 110, 1092, 62, C.ink);
       sans('untuk angka floating-point', 110, 1166, 42, C.dim, { font: `500 42px ${SANS}` });
-      let px = 110;
-      for (const [txt, col, t0] of [
+      const pills = [
         ['BINARY64', C.cyan, t754 + 0.3],
         ['64 BIT', C.purple, t754 + 0.5],
         ['SEJAK 1985', '#3a4263', t754 + 0.7],
-      ]) {
+      ];
+      ctx.font = `800 34px ${SANS}`;
+      ctx.letterSpacing = '1.5px';
+      const pw = pills.map(([txt]) => ctx.measureText(txt).width + 60);
+      ctx.letterSpacing = '0px';
+      const pgap = 26;
+      let px = (W - (pw.reduce((a, b) => a + b, 0) + pgap * (pills.length - 1))) / 2;
+      pills.forEach(([txt, col, t0], i) => {
         const kk = pop(t, t0, 0.36);
         if (kk > 0) {
           ctx.save();
-          ctx.translate(px + 20, 1262);
+          ctx.translate(px + pw[i] / 2, 1262);
           ctx.scale(kk, kk);
-          K.pill(ctx, 0, -38, txt, col, { h: 76, fs: 34 });
+          K.pill(ctx, -pw[i] / 2, -38, txt, col, { h: 76, fs: 34 });
           ctx.restore();
         }
-        px += 110 + txt.length * 27 + 60;
-      }
+        px += pw[i] + pgap;
+      });
       ctx.restore();
     }, { impacts: [[t754, 10]] });
   }
 
   // ------------------------------------------------------------------ takeaway
+  const tAngka = w0('c6s4', 4);
   const tApprox = w0('c6s4', 8);
   const tNotExact = w0('c6s4', 10);
   const tUse = w0('c6s4', 10) + 0.6;
   ev('pop', s0('c6s4') - 0.05, { gain: 0.8 });
+  ev('keypop', tAngka, { p: 4, gain: 0.8 });
   ev('keypop', tApprox, { p: 7 });
   ev('error', tNotExact, { gain: 0.55 });
   ev('ding', tUse, { gain: 0.6 });
@@ -212,7 +235,7 @@ export function chapter6(K) {
       ctx.restore();
       sans('Ingat!', X + 170, Y + 120, 92, acc, { baseline: 'middle', alpha: clamp(kh), shadow: rgba(acc, 0.8), blur: 24 });
       // row 1
-      const k1 = pop(t, tApprox, 0.4);
+      const k1 = pop(t, tAngka, 0.4);
       if (k1 > 0) {
         ctx.save();
         ctx.translate(X + 150, Y + 320);
@@ -220,8 +243,12 @@ export function chapter6(K) {
         sans('≈', 0, 0, 230, acc, { align: 'center', baseline: 'middle', shadow: rgba(acc, 0.8), blur: 30 });
         ctx.restore();
         sans('angka desimal', X + 300, Y + 268, 60, C.ink, { baseline: 'middle', alpha: clamp(k1) });
-        sans('adalah pendekatan', X + 300, Y + 352, 60, acc, { baseline: 'middle', alpha: clamp(k1) });
       }
+      sans('adalah pendekatan', X + 300, Y + 352, 60, acc, { baseline: 'middle', alpha: prog(t, tApprox, tApprox + 0.3) });
+      // ghost rows keep the card from looking empty before each point is made
+      const ga = prog(t, s0('c6s4') + 0.1, s0('c6s4') + 0.5);
+      sans('bukan nilai eksak', X + 220, Y + 582, 66, 'rgba(255,255,255,0.2)', { baseline: 'middle', alpha: ga * (1 - prog(t, tNotExact, tNotExact + 0.15)) });
+      sans('pakai 3 cara aman', X + 220, Y + 732, 66, 'rgba(255,255,255,0.2)', { baseline: 'middle', alpha: ga * (1 - prog(t, tUse, tUse + 0.15)) });
       const kd = prog(t, tNotExact - 0.2, tNotExact);
       ctx.save();
       ctx.globalAlpha *= kd;
@@ -278,7 +305,7 @@ export function chapter6(K) {
       for (const [s, t0, col] of toks) {
         const k = pop(t, t0, 0.3);
         if (k <= 0) {
-          mono(s, x + (s.length * cw) / 2, y, fs, 'rgba(255,255,255,0.16)', { align: 'center', baseline: 'middle', alpha: prog(t, s0('c6s5') - 0.1, s0('c6s5') + 0.3) });
+          mono(s, x + (s.length * cw) / 2, y, fs, 'rgba(255,255,255,0.3)', { align: 'center', baseline: 'middle', alpha: prog(t, s0('c6s5') - 0.1, s0('c6s5') + 0.3) });
         } else {
           ctx.save();
           ctx.translate(x + (s.length * cw) / 2, y);
@@ -300,7 +327,18 @@ export function chapter6(K) {
         ctx.restore();
         sans('hasilnya berapa?', X + 470, Y + 442, 56, C.ink, { baseline: 'middle', alpha: clamp(ka) });
       }
-      // comment card
+      // comment card (ghost outline first)
+      const kg = prog(t, s0('c6s5') + 0.2, s0('c6s5') + 0.6) * (1 - prog(t, tWrite - 0.05, tWrite + 0.15));
+      if (kg > 0) {
+        ctx.save();
+        ctx.globalAlpha *= kg;
+        rr(ctx, X, 950, 960, 430, 38);
+        ctx.setLineDash([16, 14]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+      }
       const kw = pop(t, tWrite, 0.44);
       if (kw > 0) {
         const Y2 = 950;

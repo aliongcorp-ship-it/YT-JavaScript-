@@ -144,27 +144,41 @@ export function createHud({ ctx, W, H, vo }) {
     }
     if (!c) return;
     const k = prog(t, c.show, c.show + 0.14);
-    let fs = 56;
     const sp = 16;
+    const n = c.words.length;
     ctx.save();
     const runs = c.words.map((w) => richRuns(w.w));
-    const measure = () =>
+    const measure = (fs) =>
       runs.map((rs) =>
         rs.reduce((a, r) => {
           ctx.font = `800 ${r.sup ? fs * 0.6 : fs}px ${SANS}`;
           return a + ctx.measureText(r.t).width;
         }, 0),
       );
-    ctx.font = `800 ${fs}px ${SANS}`;
-    let ws = measure();
-    let totalW = ws.reduce((a, b) => a + b, 0) + sp * (c.words.length - 1);
+    const lineW = (ws, a, b) => ws.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
+    let fs = 56;
+    let ws = measure(fs);
+    let totalW = lineW(ws, 0, n);
     if (totalW > 940) {
-      fs = Math.max(40, Math.floor((fs * 940) / totalW));
-      ws = measure();
-      totalW = ws.reduce((a, b) => a + b, 0) + sp * (c.words.length - 1);
+      fs = Math.max(44, Math.floor((fs * 940) / totalW));
+      ws = measure(fs);
+      totalW = lineW(ws, 0, n);
     }
-    const bw = totalW + 72;
-    const bh = 104;
+    let cuts = [0, n];
+    if (totalW > 940 && n > 1) {
+      // still too long for one line: split into two balanced lines
+      let best = null;
+      for (let i = 1; i < n; i++) {
+        const m = Math.max(lineW(ws, 0, i), lineW(ws, i, n));
+        if (!best || m < best.m) best = { i, m };
+      }
+      fs = Math.max(38, Math.floor(fs * Math.min(1, 940 / best.m)));
+      ws = measure(fs);
+      cuts = [0, best.i, n];
+    }
+    const lh = 68;
+    const bh = cuts.length === 3 ? 104 + lh : 104;
+    const bw = Math.max(...cuts.slice(1).map((b, j) => lineW(ws, cuts[j], b))) + 72;
     const bx = (W - bw) / 2;
     const by = 1556;
     ctx.globalAlpha = clamp(k * 1.6);
@@ -185,35 +199,40 @@ export function createHud({ ctx, W, H, vo }) {
     c.words.forEach((w, i) => {
       if (t >= w.s - 0.05) active = i;
     });
-    let x = bx + 36;
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
-    c.words.forEach((w, i) => {
-      if (i === active) {
-        const pk = pop(t, w.s - 0.05, 0.22);
-        const pad = 10;
-        ctx.save();
-        ctx.translate(x + ws[i] / 2, by + bh / 2);
-        ctx.scale(0.9 + 0.1 * pk, 0.9 + 0.1 * pk);
-        ctx.shadowColor = 'rgba(255,214,10,0.55)';
-        ctx.shadowBlur = 22;
-        rr(ctx, -ws[i] / 2 - pad, -bh / 2 + 17, ws[i] + pad * 2, bh - 34, 14);
-        ctx.fillStyle = '#ffd60a';
-        ctx.fill();
-        ctx.restore();
-        ctx.fillStyle = '#0b0d14';
-      } else {
-        ctx.fillStyle = i < active ? '#ffffff' : 'rgba(255,255,255,0.92)';
+    for (let li = 0; li + 1 < cuts.length; li++) {
+      const a = cuts[li];
+      const b = cuts[li + 1];
+      const cy = by + 52 + li * lh;
+      let x = bx + (bw - lineW(ws, a, b)) / 2;
+      for (let i = a; i < b; i++) {
+        if (i === active) {
+          const pk = pop(t, c.words[i].s - 0.05, 0.22);
+          const pad = 10;
+          ctx.save();
+          ctx.translate(x + ws[i] / 2, cy);
+          ctx.scale(0.9 + 0.1 * pk, 0.9 + 0.1 * pk);
+          ctx.shadowColor = 'rgba(255,214,10,0.55)';
+          ctx.shadowBlur = 22;
+          rr(ctx, -ws[i] / 2 - pad, -35, ws[i] + pad * 2, 70, 14);
+          ctx.fillStyle = '#ffd60a';
+          ctx.fill();
+          ctx.restore();
+          ctx.fillStyle = '#0b0d14';
+        } else {
+          ctx.fillStyle = i < active ? '#ffffff' : 'rgba(255,255,255,0.92)';
+        }
+        let rx = x;
+        for (const r of runs[i]) {
+          ctx.font = `800 ${r.sup ? fs * 0.6 : fs}px ${SANS}`;
+          ctx.fillText(r.t, rx, cy + 3 - (r.sup ? fs * 0.36 : 0));
+          rx += ctx.measureText(r.t).width;
+        }
+        ctx.font = `800 ${fs}px ${SANS}`;
+        x += ws[i] + sp;
       }
-      let rx = x;
-      for (const r of runs[i]) {
-        ctx.font = `800 ${r.sup ? fs * 0.6 : fs}px ${SANS}`;
-        ctx.fillText(r.t, rx, by + bh / 2 + 3 - (r.sup ? fs * 0.36 : 0));
-        rx += ctx.measureText(r.t).width;
-      }
-      ctx.font = `800 ${fs}px ${SANS}`;
-      x += ws[i] + sp;
-    });
+    }
     ctx.restore();
   }
 
