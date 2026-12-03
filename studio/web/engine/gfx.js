@@ -1,0 +1,503 @@
+// 2D drawing toolkit for the studio: easing, colour, glass, text, icons, textures.
+// Everything is drawn with code; no bitmap assets are used anywhere.
+
+export const SANS = 'Inter';
+export const MONO = 'JBMono';
+export const TAU = Math.PI * 2;
+
+export const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+export const lerp = (a, b, k) => a + (b - a) * k;
+export const prog = (t, a, b) => clamp((t - a) / (b - a));
+export const E = {
+  lin: (x) => x,
+  inQuad: (x) => x * x,
+  outQuad: (x) => 1 - (1 - x) * (1 - x),
+  inOutQuad: (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2),
+  inCubic: (x) => x * x * x,
+  outCubic: (x) => 1 - Math.pow(1 - x, 3),
+  inOutCubic: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  outQuart: (x) => 1 - Math.pow(1 - x, 4),
+  inQuart: (x) => x * x * x * x,
+  outExpo: (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+  inExpo: (x) => (x <= 0 ? 0 : Math.pow(2, 10 * x - 10)),
+  outBack: (x) => 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2),
+  outElastic: (x) => (x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * (TAU / 3)) + 1),
+};
+/** 0 -> 1 with overshoot, starting at t0 */
+export const pop = (t, t0, d = 0.42) => E.outBack(prog(t, t0, t0 + d));
+/** plain 0 -> 1 ramp */
+export const fade = (t, t0, d = 0.3) => prog(t, t0, t0 + d);
+/** in, hold, out window */
+export const win = (t, a, b, din = 0.3, dout = 0.3) => Math.min(prog(t, a, a + din), 1 - prog(t, b - dout, b));
+
+export function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+export const hash = (n) => {
+  const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+
+export function hex(h) {
+  const s = h.replace('#', '');
+  const n = parseInt(s.length === 3 ? s.split('').map((c) => c + c).join('') : s, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+export const rgba = (h, a = 1) => {
+  const [r, g, b] = hex(h);
+  return `rgba(${r},${g},${b},${a})`;
+};
+export const mix = (a, b, k) => {
+  const A = hex(a);
+  const B = hex(b);
+  const c = A.map((v, i) => Math.round(lerp(v, B[i], clamp(k))));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+};
+export const mixHex = (a, b, k) => {
+  const A = hex(a);
+  const B = hex(b);
+  return '#' + A.map((v, i) => Math.round(lerp(v, B[i], clamp(k))).toString(16).padStart(2, '0')).join('');
+};
+
+export function rr(ctx, x, y, w, h, r) {
+  const q = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + q, y);
+  ctx.arcTo(x + w, y, x + w, y + h, q);
+  ctx.arcTo(x + w, y + h, x, y + h, q);
+  ctx.arcTo(x, y + h, x, y, q);
+  ctx.arcTo(x, y, x + w, y, q);
+  ctx.closePath();
+}
+
+export function glow(ctx, x, y, r, color, a = 1) {
+  if (a <= 0.003 || r <= 0) return;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, rgba(color, a));
+  g.addColorStop(0.45, rgba(color, a * 0.35));
+  g.addColorStop(1, rgba(color, 0));
+  ctx.fillStyle = g;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+/** Frosted panel: gradient fill, hairline border, soft shadow, optional accent glow. */
+export function glass(ctx, x, y, w, h, o = {}) {
+  const r = o.r ?? 30;
+  ctx.save();
+  ctx.globalAlpha *= o.alpha ?? 1;
+  if (o.shadow !== false) {
+    ctx.shadowColor = o.shadowColor || 'rgba(0,0,0,0.6)';
+    ctx.shadowBlur = 46;
+    ctx.shadowOffsetY = 20;
+  }
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, o.top || 'rgba(34,41,66,0.94)');
+  g.addColorStop(1, o.bottom || 'rgba(15,19,34,0.96)');
+  rr(ctx, x, y, w, h, r);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+  if (o.glow) {
+    ctx.save();
+    ctx.globalAlpha *= o.glowA ?? 1;
+    ctx.shadowColor = o.glow;
+    ctx.shadowBlur = 26;
+    ctx.strokeStyle = o.glow;
+    ctx.lineWidth = 3;
+    rr(ctx, x + 1.5, y + 1.5, w - 3, h - 3, r - 1.5);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.strokeStyle = o.border || 'rgba(255,255,255,0.12)';
+  ctx.lineWidth = 1.5;
+  rr(ctx, x + 0.75, y + 0.75, w - 1.5, h - 1.5, r - 0.75);
+  ctx.stroke();
+  const sh = Math.min(h, 130);
+  const s = ctx.createLinearGradient(0, y, 0, y + sh);
+  s.addColorStop(0, 'rgba(255,255,255,0.075)');
+  s.addColorStop(1, 'rgba(255,255,255,0)');
+  rr(ctx, x, y, w, sh, r);
+  ctx.fillStyle = s;
+  ctx.fill();
+  ctx.restore();
+}
+
+/** Draw the not-equal sign as vector strokes (Inter's latin subset has no U+2260). */
+export function neq(ctx, cx, cy, fs, color) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = fs * 0.115;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx - fs * 0.25, cy - fs * 0.105);
+  ctx.lineTo(cx + fs * 0.25, cy - fs * 0.105);
+  ctx.moveTo(cx - fs * 0.25, cy + fs * 0.105);
+  ctx.lineTo(cx + fs * 0.25, cy + fs * 0.105);
+  ctx.moveTo(cx + fs * 0.15, cy - fs * 0.36);
+  ctx.lineTo(cx - fs * 0.15, cy + fs * 0.36);
+  ctx.stroke();
+  ctx.restore();
+}
+const NEQ_W = 0.62;
+
+export function textWidth(ctx, str, fs) {
+  const parts = String(str).split('≠');
+  let w = 0;
+  for (const p of parts) w += ctx.measureText(p).width;
+  return w + (parts.length - 1) * fs * NEQ_W;
+}
+
+/** Text with support for the custom not-equal glyph. Returns the drawn width. */
+export function drawText(ctx, str, x, y, o = {}) {
+  const fs = o.size || 56;
+  ctx.save();
+  ctx.font = o.font || `800 ${fs}px ${o.family || SANS}`;
+  ctx.textBaseline = o.baseline || 'alphabetic';
+  if (o.ls) ctx.letterSpacing = o.ls + 'px';
+  if (o.alpha != null) ctx.globalAlpha *= clamp(o.alpha);
+  if (o.shadow) {
+    ctx.shadowColor = o.shadow;
+    ctx.shadowBlur = o.blur ?? 18;
+    ctx.shadowOffsetY = o.sy ?? 0;
+  }
+  const parts = String(str).split('≠');
+  const w = textWidth(ctx, str, fs);
+  let cx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+  ctx.textAlign = 'left';
+  for (let i = 0; i < parts.length; i++) {
+    if (o.colors && o.colors[i] != null) ctx.fillStyle = o.colors[i];
+    else ctx.fillStyle = o.color || '#fff';
+    ctx.fillText(parts[i], cx, y);
+    cx += ctx.measureText(parts[i]).width;
+    if (i < parts.length - 1) {
+      neq(ctx, cx + (fs * NEQ_W) / 2, y - fs * 0.36, fs, (o.colors && o.colors[i + 1]) || o.color || '#fff');
+      cx += fs * NEQ_W;
+    }
+  }
+  ctx.restore();
+  return w;
+}
+
+export function icon(ctx, name, x, y, s, color, lw) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw || s * 0.14;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const h = s / 2;
+  ctx.beginPath();
+  if (name === 'check') {
+    ctx.moveTo(x - h * 0.72, y + h * 0.02);
+    ctx.lineTo(x - h * 0.2, y + h * 0.52);
+    ctx.lineTo(x + h * 0.74, y - h * 0.5);
+    ctx.stroke();
+  } else if (name === 'cross') {
+    ctx.moveTo(x - h * 0.6, y - h * 0.6);
+    ctx.lineTo(x + h * 0.6, y + h * 0.6);
+    ctx.moveTo(x + h * 0.6, y - h * 0.6);
+    ctx.lineTo(x - h * 0.6, y + h * 0.6);
+    ctx.stroke();
+  } else if (name === 'arrow') {
+    ctx.moveTo(x - h * 0.8, y);
+    ctx.lineTo(x + h * 0.8, y);
+    ctx.moveTo(x + h * 0.2, y - h * 0.55);
+    ctx.lineTo(x + h * 0.8, y);
+    ctx.lineTo(x + h * 0.2, y + h * 0.55);
+    ctx.stroke();
+  } else if (name === 'warn') {
+    ctx.moveTo(x, y - h * 0.85);
+    ctx.lineTo(x + h * 0.92, y + h * 0.72);
+    ctx.lineTo(x - h * 0.92, y + h * 0.72);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y - h * 0.28);
+    ctx.lineTo(x, y + h * 0.2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y + h * 0.46, lw * 0.62, 0, TAU);
+    ctx.fill();
+  } else if (name === 'comment') {
+    rr(ctx, x - h * 0.9, y - h * 0.72, s * 0.9, h * 1.2, h * 0.32);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x - h * 0.3, y + h * 0.48);
+    ctx.lineTo(x - h * 0.42, y + h * 0.92);
+    ctx.lineTo(x + h * 0.06, y + h * 0.48);
+    ctx.stroke();
+  } else if (name === 'coin') {
+    ctx.arc(x, y, h * 0.86, 0, TAU);
+    ctx.stroke();
+    ctx.font = `800 ${s * 0.52}px ${SANS}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('$', x, y + s * 0.03);
+  } else if (name === 'loop') {
+    ctx.moveTo(x - h * 0.9, y);
+    ctx.bezierCurveTo(x - h * 0.9, y - h * 0.85, x - h * 0.1, y - h * 0.85, x, y);
+    ctx.bezierCurveTo(x + h * 0.1, y + h * 0.85, x + h * 0.9, y + h * 0.85, x + h * 0.9, y);
+    ctx.bezierCurveTo(x + h * 0.9, y - h * 0.85, x + h * 0.1, y - h * 0.85, x, y);
+    ctx.bezierCurveTo(x - h * 0.1, y + h * 0.85, x - h * 0.9, y + h * 0.85, x - h * 0.9, y);
+    ctx.stroke();
+  } else if (name === 'cut') {
+    ctx.setLineDash([s * 0.16, s * 0.14]);
+    ctx.moveTo(x, y - h * 0.95);
+    ctx.lineTo(x, y + h * 0.95);
+    ctx.stroke();
+  } else if (name === 'dot') {
+    ctx.arc(x, y, h * 0.5, 0, TAU);
+    ctx.fill();
+  } else if (name === 'play') {
+    ctx.moveTo(x - h * 0.5, y - h * 0.7);
+    ctx.lineTo(x + h * 0.7, y);
+    ctx.lineTo(x - h * 0.5, y + h * 0.7);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** Uppercase pill used for the insight labels above the captions. */
+export function pill(ctx, x, y, str, color, o = {}) {
+  const h = o.h || 64;
+  const fs = o.fs || 31;
+  ctx.save();
+  ctx.font = `800 ${fs}px ${SANS}`;
+  ctx.letterSpacing = '1.5px';
+  const w = ctx.measureText(str).width + 60;
+  ctx.shadowColor = rgba(color, 0.55);
+  ctx.shadowBlur = 26;
+  ctx.shadowOffsetY = 4;
+  rr(ctx, x, y, w, h, h / 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+  ctx.fillStyle = ['#ffd60a', '#64d2ff', '#30d158', '#ff9f0a'].includes(color) ? '#0b0d14' : '#ffffff';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillText(str, x + 30, y + h / 2 + 2);
+  ctx.restore();
+  return w;
+}
+
+/** One bit cell of a register or a binary fraction. */
+export function bitCell(ctx, x, y, w, h, bit, o = {}) {
+  const r = o.r ?? Math.min(w, h) * 0.22;
+  const fs = o.fs || h * 0.58;
+  ctx.save();
+  ctx.globalAlpha *= o.alpha ?? 1;
+  rr(ctx, x, y, w, h, r);
+  ctx.fillStyle = o.fill || '#10152a';
+  ctx.fill();
+  if (o.glow) {
+    ctx.shadowColor = o.glow;
+    ctx.shadowBlur = o.blur ?? 18;
+  }
+  ctx.lineWidth = o.lw ?? 2.5;
+  ctx.strokeStyle = o.stroke || o.glow || 'rgba(255,255,255,0.18)';
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  if (bit != null && bit !== '') {
+    ctx.font = `800 ${fs}px ${MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = o.color || '#eef1fb';
+    ctx.fillText(String(bit), x + w / 2, y + h / 2 + fs * 0.05);
+  }
+  ctx.restore();
+}
+
+// ---------- code ----------
+const KW = new Set(['const', 'let', 'var', 'function', 'return', 'if', 'else', 'for', 'while', 'new', 'typeof', 'true', 'false', 'null', 'undefined', 'import', 'from', 'class', 'this', 'of', 'in', 'async', 'await']);
+const OBJ = new Set(['Math', 'Number', 'JSON', 'console', 'Object', 'Array']);
+const TOKEN = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b)|([A-Za-z_$][\w$]*)|(\s+)|([^\sA-Za-z0-9_$"'`]+)/g;
+
+export function hl(code) {
+  const out = [];
+  let m;
+  TOKEN.lastIndex = 0;
+  while ((m = TOKEN.exec(code))) {
+    if (m[1]) out.push({ t: m[1], c: '#6b7a8f' });
+    else if (m[2]) out.push({ t: m[2], c: '#c3e88d' });
+    else if (m[3]) out.push({ t: m[3], c: '#ff9f6b' });
+    else if (m[4]) {
+      const call = /^\s*\(/.test(code.slice(TOKEN.lastIndex));
+      const c = KW.has(m[4]) ? '#c792ea' : OBJ.has(m[4]) || call ? '#82aaff' : '#d6deeb';
+      out.push({ t: m[4], c });
+    } else if (m[5]) out.push({ t: m[5], c: '#d6deeb' });
+    else out.push({ t: m[6], c: '#89ddff' });
+  }
+  return out;
+}
+
+/** Syntax-highlighted code with optional typing progress and cursor. Returns width. */
+export function codeLine(ctx, code, x, y, o = {}) {
+  const fs = o.size || 44;
+  const cw = fs * 0.6;
+  const n = o.k == null ? code.length : Math.round(clamp(o.k) * code.length);
+  ctx.save();
+  ctx.font = `${o.weight || 600} ${fs}px ${MONO}`;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  if (o.alpha != null) ctx.globalAlpha *= clamp(o.alpha);
+  let i = 0;
+  let cx = x;
+  for (const tk of hl(code)) {
+    if (i >= n) break;
+    const s = tk.t.slice(0, n - i);
+    i += tk.t.length;
+    ctx.fillStyle = o.color || tk.c;
+    if (o.glow) {
+      ctx.shadowColor = o.glow;
+      ctx.shadowBlur = 16;
+    }
+    ctx.fillText(s, cx, y);
+    cx += s.length * cw;
+  }
+  ctx.shadowBlur = 0;
+  if (o.cursor && (o.k == null || o.k < 1) && Math.floor((o.t || 0) * 2.5) % 2 === 0) {
+    ctx.fillStyle = o.cursorColor || '#ffd60a';
+    ctx.fillRect(cx + 3, y - fs * 0.52, fs * 0.1, fs * 1.04);
+  }
+  ctx.restore();
+  return cx - x;
+}
+
+// ---------- textures ----------
+const noiseCache = new Map();
+function noiseTile(seed) {
+  if (noiseCache.has(seed)) return noiseCache.get(seed);
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const img = g.createImageData(256, 256);
+  const r = rng(seed);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 128 + (r() + r() + r() - 1.5) * 120;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  noiseCache.set(seed, c);
+  return c;
+}
+
+/** Film grain: a tiled noise field, re-offset every frame, blended with overlay. */
+export function grain(ctx, W, H, n, a = 0.1) {
+  const tile = noiseTile(n % 5);
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.globalCompositeOperation = 'overlay';
+  const ox = Math.floor(hash(n) * 256);
+  const oy = Math.floor(hash(n + 17) * 256);
+  ctx.translate(-ox, -oy);
+  ctx.fillStyle = ctx.createPattern(tile, 'repeat');
+  ctx.fillRect(ox, oy, W, H);
+  ctx.restore();
+}
+
+export function vignette(ctx, W, H, a = 0.5, cy = H * 0.46) {
+  const g = ctx.createRadialGradient(W / 2, cy, H * 0.3, W / 2, cy, H * 0.72);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, `rgba(0,0,0,${a})`);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+let dotPattern = null;
+/** Fine dot grid with parallax offset. */
+export function dotGrid(ctx, W, H, ox, oy, a = 0.5, color = 'rgba(160,190,255,') {
+  if (!dotPattern) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 48;
+    const g = c.getContext('2d');
+    g.fillStyle = 'rgba(170,195,255,0.55)';
+    g.beginPath();
+    g.arc(24, 24, 2, 0, TAU);
+    g.fill();
+    dotPattern = c;
+  }
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.translate(-((ox % 48) + 48) % 48, -((oy % 48) + 48) % 48);
+  ctx.fillStyle = ctx.createPattern(dotPattern, 'repeat');
+  ctx.fillRect(0, 0, W + 96, H + 96);
+  ctx.restore();
+}
+
+/** Dark studio backdrop: deep gradient, drifting aurora, dot grid. */
+export function backdrop(ctx, W, H, t, accent, o = {}) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#070a18');
+  g.addColorStop(0.5, '#0a1024');
+  g.addColorStop(1, '#05070f');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  const k = o.energy ?? 1;
+  glow(ctx, W * (0.28 + 0.1 * Math.sin(t * 0.21)), H * (0.3 + 0.05 * Math.cos(t * 0.17)), 760, accent, 0.2 * k);
+  glow(ctx, W * (0.78 + 0.08 * Math.cos(t * 0.19)), H * (0.68 + 0.05 * Math.sin(t * 0.23)), 680, '#3a4cff', 0.16 * k);
+  glow(ctx, W * 0.5, H * (0.5 + 0.04 * Math.sin(t * 0.13)), 520, accent, 0.07 * k);
+  dotGrid(ctx, W, H, t * 9, t * 14, 0.32 * k);
+}
+
+/** Tiny helper: a rounded badge with an icon and text. */
+export function badge(ctx, x, y, str, color, o = {}) {
+  const fs = o.fs || 34;
+  const h = o.h || fs * 1.9;
+  const ic = o.icon ? h * 0.5 : 0;
+  ctx.save();
+  ctx.font = `800 ${fs}px ${SANS}`;
+  ctx.letterSpacing = '1px';
+  const tw = ctx.measureText(str).width;
+  const w = tw + 48 + ic + (ic ? 12 : 0);
+  const x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+  ctx.globalAlpha *= o.alpha ?? 1;
+  ctx.shadowColor = rgba(color, 0.5);
+  ctx.shadowBlur = 22;
+  rr(ctx, x0, y, w, h, h / 2);
+  ctx.fillStyle = o.fill || color;
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  if (o.icon) icon(ctx, o.icon, x0 + 24 + ic / 2, y + h / 2, ic * 0.9, o.iconColor || '#0b0d14');
+  ctx.fillStyle = o.color || '#0b0d14';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillText(str, x0 + 24 + ic + (ic ? 12 : 0), y + h / 2 + 2);
+  ctx.restore();
+  return w;
+}
+
+export function arrow(ctx, x1, y1, x2, y2, color, lw = 6, head = 20, k = 1) {
+  if (k <= 0) return;
+  const ex = lerp(x1, x2, k);
+  const ey = lerp(y1, y2, k);
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(ex - Math.cos(a) * head * 0.6, ey - Math.sin(a) * head * 0.6);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(ex, ey);
+  ctx.lineTo(ex - Math.cos(a - 0.45) * head, ey - Math.sin(a - 0.45) * head);
+  ctx.lineTo(ex - Math.cos(a + 0.45) * head, ey - Math.sin(a + 0.45) * head);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}

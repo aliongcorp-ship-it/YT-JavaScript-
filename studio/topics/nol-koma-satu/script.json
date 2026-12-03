@@ -1,93 +1,255 @@
 {
-  "meta": {
-    "slug": "nol-koma-satu",
-    "title": "Kenapa 0.1 + 0.2 ≠ 0.3 di JavaScript?",
-    "voice": "id-ID-ArdiNeural",
-    "rate": "+4%",
-    "fps": 30,
-    "lead": 0.45,
-    "gap": 0.3,
-    "chapterGap": 0.8,
-    "tail": 1.6
-  },
-  "chapters": [
+ "meta": {
+  "slug": "nol-koma-satu",
+  "title": "Kenapa 0.1 + 0.2 ≠ 0.3 di JavaScript?",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "fps": 30,
+  "lead": 0.45,
+  "gap": 0.3,
+  "chapterGap": 1.0,
+  "tail": 4.0
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "0.1 + 0.2 ≠ 0.3",
+    "apa yang terjadi?"
+   ],
+   "accent": "#ff453a",
+   "sentences": [
     {
-      "id": "c1",
-      "title": ["0.1 + 0.2 ≠ 0.3", "apa yang terjadi?"],
-      "accent": "#ff453a",
-      "sentences": [
-        {"id": "c1s1", "label": "KETIK DI JAVASCRIPT", "text": "[Nol koma satu|0.1] [tambah|+] [nol koma dua|0.2] di JavaScript."},
-        {"id": "c1s2", "label": "HASILNYA?", "text": "Hasilnya? Bukan [nol koma tiga.|0.3]"},
-        {"id": "c1s3", "label": "0.30000000000000004", "text": "Tapi [nol koma tiga, lima belas nol, lalu empat.|0.30000000000000004]"},
-        {"id": "c1s4", "label": "BUKAN BUG", "text": "Aneh, kan? Padahal, ini bukan bug."},
-        {"id": "c1s5", "label": "CARA KERJA ANGKA", "text": "Ini cara kerja angka di hampir semua komputer."}
-      ]
+     "id": "c1s1",
+     "label": "KETIK DI JAVASCRIPT",
+     "text": "[Nol koma satu|0.1] [tambah|+] [nol koma dua|0.2] di JavaScript."
     },
     {
-      "id": "c2",
-      "title": ["Dunia biner:", "komputer cuma tahu 0 dan 1"],
-      "accent": "#64d2ff",
-      "sentences": [
-        {"id": "c2s1", "label": "HANYA 0 DAN 1", "text": "Komputer hanya bisa menyimpan angka nol dan satu."},
-        {"id": "c2s2", "label": "0.5 = 0.1 Biner", "text": "[Nol koma lima|0.5] di biner jadi [nol koma satu.|0.1]"},
-        {"id": "c2s3", "label": "0.25 = 0.01 Biner", "text": "[Nol koma dua lima|0.25] jadi [nol koma nol satu.|0.01]"},
-        {"id": "c2s4", "label": "0.1 = BERULANG", "text": "Tapi [nol koma satu|0.1] di biner jadi angka berulang:"},
-        {"id": "c2s5", "label": null, "text": "[nol koma nol nol nol satu satu, nol nol satu satu, dan seterusnya.|0.0001100110011...]"},
-        {"id": "c2s6", "label": "HARUS DIPOTONG", "text": "Pola ini tidak pernah selesai. Jadi, komputer harus memotongnya."}
-      ]
+     "id": "c1s2",
+     "label": "HASILNYA?",
+     "text": "Hasilnya? Bukan [nol koma tiga.|0.3]"
     },
     {
-      "id": "c3",
-      "title": ["64 bit:", "tempat angka disimpan"],
-      "accent": "#bf5af2",
-      "sentences": [
-        {"id": "c3s1", "label": "64 BIT", "text": "JavaScript menyimpan setiap angka dalam [enam puluh empat bit.|64 bit]"},
-        {"id": "c3s2", "label": "1 · 11 · 52", "text": "[Satu bit untuk tanda,|1 bit tanda,] [sebelas bit untuk eksponen,|11 bit eksponen,] [lima puluh dua bit untuk angkanya.|52 bit angka]"},
-        {"id": "c3s3", "label": "TIDAK CUKUP", "text": "Lima puluh dua bit itu tidak cukup untuk menulis [nol koma satu|0.1] secara utuh."},
-        {"id": "c3s4", "label": "DISIMPAN: LEBIH BESAR", "text": "Jadi, mesin menyimpan pendekatan terdekatnya, yang sedikit lebih besar."},
-        {"id": "c3s5", "label": null, "text": "[Nol koma dua|0.2] juga disimpan sedikit lebih besar."},
-        {"id": "c3s6", "label": "0.1 + 0.2", "text": "Saat dijumlahkan, hasilnya sedikit di atas [nol koma tiga.|0.3]"},
-        {"id": "c3s7", "label": "0.3: LEBIH KECIL", "text": "Sementara [nol koma tiga|0.3] sendiri disimpan sedikit lebih kecil."},
-        {"id": "c3s8", "label": "HASILNYA", "text": "Maka, hasilnya: [nol koma tiga, lima belas nol, lalu empat.|0.30000000000000004]"}
-      ]
+     "id": "c1s3",
+     "label": "0.30000000000000004",
+     "text": "Tapi [nol koma tiga, lima belas nol, lalu empat.|0.30000000000000004]"
     },
     {
-      "id": "c4",
-      "title": ["Akibatnya:", "bug yang licik"],
-      "accent": "#ff9f0a",
-      "sentences": [
-        {"id": "c4s1", "label": "BANDINGKAN", "text": "Inilah jebakannya. Bandingkan [nol koma satu|0.1] [tambah|+] [nol koma dua|0.2] dengan [nol koma tiga.|0.3]"},
-        {"id": "c4s2", "label": "SALAH", "text": "Hasilnya? Salah."},
-        {"id": "c4s3", "label": "SELISIHNYA", "text": "Selisihnya sekitar [lima koma lima lima kali sepuluh pangkat minus tujuh belas.|5,55 × 10^-17]"},
-        {"id": "c4s4", "label": "BUKAN NOL", "text": "Sangat kecil, tapi bukan nol."},
-        {"id": "c4s5", "label": "TOTAL TIDAK COCOK", "text": "Di aplikasi nyata, ini jadi masalah. Total keranjang belanja tidak cocok dengan pembayaran."},
-        {"id": "c4s6", "label": "KASIR BINGUNG", "text": "Kasirnya pun bingung."}
-      ]
+     "id": "c1s4",
+     "label": "BUKAN BUG",
+     "text": "Aneh, kan? Padahal, ini bukan bug."
     },
     {
-      "id": "c5",
-      "title": ["Tiga cara aman:", "mengatasi angka desimal"],
-      "accent": "#30d158",
-      "sentences": [
-        {"id": "c5s1", "label": "3 CARA", "text": "Tenang. Ada tiga cara mengatasinya."},
-        {"id": "c5s2", "label": "1. BULATKAN", "text": "Pertama, bulatkan. Pakai [to fixed,|toFixed()] atau kalikan seratus, bulatkan, lalu bagi seratus."},
-        {"id": "c5s3", "label": "2. PAKAI INTEGER", "text": "Kedua, hitung dengan bilangan bulat. Simpan harga dalam sen, jumlahkan, baru bagi seratus."},
-        {"id": "c5s4", "label": "3. TOLERANSI", "text": "Ketiga, jangan bandingkan dengan [tanda sama dengan.|===] Bandingkan selisihnya dengan toleransi, misalnya [Number epsilon.|Number.EPSILON]"},
-        {"id": "c5s5", "label": "decimal.js", "text": "Untuk aplikasi uang, pakai library desimal seperti [desimal titik js.|decimal.js]"}
-      ]
-    },
-    {
-      "id": "c6",
-      "title": ["Insight:", "bukan bug, tapi standar"],
-      "accent": "#ffd60a",
-      "sentences": [
-        {"id": "c6s1", "label": "BUKAN BUG JS", "text": "Jadi, ini bukan bug JavaScript."},
-        {"id": "c6s2", "label": "SEMUA BAHASA", "text": "Python, Java, C, dan Go juga menghasilkan angka yang sama."},
-        {"id": "c6s3", "label": "IEEE 754", "text": "Penyebabnya, standar internasional [I E E E tujuh lima empat.|IEEE 754]"},
-        {"id": "c6s4", "label": "DESIMAL = PENDEKATAN", "text": "Yang perlu kamu ingat: angka desimal di JavaScript adalah pendekatan, bukan nilai eksak."},
-        {"id": "c6s5", "label": "COBA SENDIRI", "text": "Coba sendiri: ketik [nol koma satu|0.1] [tambah|+] [nol koma tujuh.|0.7] Hasilnya berapa? Tulis di komentar."},
-        {"id": "c6s6", "label": "DAN ITU NORMAL", "text": "[Nol koma satu|0.1] [tambah|+] [nol koma dua|0.2] tidak sama dengan [nol koma tiga.|0.3] Dan itu normal."}
-      ]
+     "id": "c1s5",
+     "label": "CARA KERJA ANGKA",
+     "text": "Ini cara kerja angka di hampir semua komputer."
     }
-  ]
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Dunia biner:",
+    "komputer cuma tahu 0 dan 1"
+   ],
+   "accent": "#64d2ff",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "HANYA 0 DAN 1",
+     "text": "Komputer hanya bisa menyimpan angka nol dan satu."
+    },
+    {
+     "id": "c2s2",
+     "label": "0.5 = 0.1 Biner",
+     "text": "[Nol koma lima|0.5] di biner jadi [nol koma satu.|0.1]"
+    },
+    {
+     "id": "c2s3",
+     "label": "0.25 = 0.01 Biner",
+     "text": "[Nol koma dua lima|0.25] jadi [nol koma nol satu.|0.01]"
+    },
+    {
+     "id": "c2s4",
+     "label": "0.1 = BERULANG",
+     "text": "Tapi [nol koma satu|0.1] di biner jadi angka berulang:"
+    },
+    {
+     "id": "c2s5",
+     "label": null,
+     "text": "[nol koma nol nol nol satu satu, nol nol satu satu, dan seterusnya.|0.0001100110011...]"
+    },
+    {
+     "id": "c2s6",
+     "label": "HARUS DIPOTONG",
+     "text": "Pola ini tidak pernah selesai. Jadi, komputer harus memotongnya."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "64 bit:",
+    "tempat angka disimpan"
+   ],
+   "accent": "#bf5af2",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "64 BIT",
+     "text": "JavaScript menyimpan setiap angka dalam [enam puluh empat bit.|64 bit]"
+    },
+    {
+     "id": "c3s2",
+     "label": "1 · 11 · 52",
+     "text": "[Satu bit untuk tanda,|1 bit tanda,] [sebelas bit untuk eksponen,|11 bit eksponen,] [lima puluh dua bit untuk angkanya.|52 bit angka]"
+    },
+    {
+     "id": "c3s3",
+     "label": "TIDAK CUKUP",
+     "text": "Lima puluh dua bit itu tidak cukup untuk menulis [nol koma satu|0.1] secara utuh."
+    },
+    {
+     "id": "c3s4",
+     "label": "DISIMPAN: LEBIH BESAR",
+     "text": "Jadi, mesin menyimpan pendekatan terdekatnya, yang sedikit lebih besar."
+    },
+    {
+     "id": "c3s5",
+     "label": null,
+     "text": "[Nol koma dua|0.2] juga disimpan sedikit lebih besar."
+    },
+    {
+     "id": "c3s6",
+     "label": "0.1 + 0.2",
+     "text": "Saat dijumlahkan, hasilnya sedikit di atas [nol koma tiga.|0.3]"
+    },
+    {
+     "id": "c3s7",
+     "label": "0.3: LEBIH KECIL",
+     "text": "Sementara [nol koma tiga|0.3] sendiri disimpan sedikit lebih kecil."
+    },
+    {
+     "id": "c3s8",
+     "label": "HASILNYA",
+     "text": "Maka, hasilnya: [nol koma tiga, lima belas nol, lalu empat.|0.30000000000000004]"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Akibatnya:",
+    "bug yang licik"
+   ],
+   "accent": "#ff9f0a",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "BANDINGKAN",
+     "text": "Inilah jebakannya. Bandingkan [nol koma satu|0.1] [tambah|+] [nol koma dua|0.2] dengan [nol koma tiga.|0.3]"
+    },
+    {
+     "id": "c4s2",
+     "label": "SALAH",
+     "text": "Hasilnya? Salah."
+    },
+    {
+     "id": "c4s3",
+     "label": "SELISIHNYA",
+     "text": "Selisihnya sekitar [lima koma lima lima kali sepuluh pangkat minus tujuh belas.|5,55 × 10^-17]"
+    },
+    {
+     "id": "c4s4",
+     "label": "BUKAN NOL",
+     "text": "Sangat kecil, tapi bukan nol."
+    },
+    {
+     "id": "c4s5",
+     "label": "TOTAL TIDAK COCOK",
+     "text": "Di aplikasi nyata, ini jadi masalah. Total keranjang belanja tidak cocok dengan pembayaran."
+    },
+    {
+     "id": "c4s6",
+     "label": "KASIR BINGUNG",
+     "text": "Kasirnya pun bingung."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Tiga cara aman:",
+    "mengatasi angka desimal"
+   ],
+   "accent": "#30d158",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "3 CARA",
+     "text": "Tenang. Ada tiga cara mengatasinya."
+    },
+    {
+     "id": "c5s2",
+     "label": "1. BULATKAN",
+     "text": "Pertama, bulatkan. Pakai [to fixed,|toFixed()] atau kalikan seratus, bulatkan, lalu bagi seratus."
+    },
+    {
+     "id": "c5s3",
+     "label": "2. PAKAI INTEGER",
+     "text": "Kedua, hitung dengan bilangan bulat. Simpan harga dalam sen, jumlahkan, baru bagi seratus."
+    },
+    {
+     "id": "c5s4",
+     "label": "3. TOLERANSI",
+     "text": "Ketiga, jangan bandingkan dengan [tanda sama dengan.|===] Bandingkan selisihnya dengan toleransi, misalnya [Number epsilon.|Number.EPSILON]"
+    },
+    {
+     "id": "c5s5",
+     "label": "decimal.js",
+     "text": "Untuk aplikasi uang, pakai library desimal seperti [desimal titik js.|decimal.js]"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Insight:",
+    "bukan bug, tapi standar"
+   ],
+   "accent": "#ffd60a",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "BUKAN BUG JS",
+     "text": "Jadi, ini bukan bug JavaScript."
+    },
+    {
+     "id": "c6s2",
+     "label": "SEMUA BAHASA",
+     "text": "Python, Java, C, dan Go juga menghasilkan angka yang sama."
+    },
+    {
+     "id": "c6s3",
+     "label": "IEEE 754",
+     "text": "Penyebabnya, standar internasional [I E E E tujuh lima empat.|IEEE 754]"
+    },
+    {
+     "id": "c6s4",
+     "label": "DESIMAL = PENDEKATAN",
+     "text": "Yang perlu kamu ingat: angka desimal di JavaScript adalah pendekatan, bukan nilai eksak."
+    },
+    {
+     "id": "c6s5",
+     "label": "COBA SENDIRI",
+     "text": "Coba sendiri: ketik [nol koma satu|0.1] [tambah|+] [nol koma tujuh.|0.7] Hasilnya berapa? Tulis di komentar."
+    },
+    {
+     "id": "c6s6",
+     "label": "DAN ITU NORMAL",
+     "text": "[Nol koma satu|0.1] [tambah|+] [nol koma dua|0.2] tidak sama dengan [nol koma tiga.|0.3] Dan itu normal."
+    }
+   ]
+  }
+ ]
 }
