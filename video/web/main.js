@@ -114,7 +114,7 @@ function buildTimeline() {
   const F2 = shot(430, 1290, 2.6);
   const G = shot(480, 640, 1.12, -0.1, 0.04);
   const M = shot(480, 900, 0.72, 0.25, 0.1);
-  const SHEET = shot(720, 900, 0.7);
+  const SHEET = shot(720, 869, 0.7);
   const KEY = { pos: [0.62, 0.42, 1.05], look: [0.34, 0.0, 0.36] };
   DKEYS = [
     [0, A],

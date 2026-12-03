@@ -63,9 +63,11 @@ export function createEditor() {
     ctx.letterSpacing = '0px';
   }
 
-  function tabBar() {
+  function tabBar(a = 1) {
     ctx.fillStyle = '#11131a';
     ctx.fillRect(0, 0, ED.W, ED.TAB);
+    ctx.save();
+    ctx.globalAlpha = a;
     ctx.fillStyle = '#1b1e2a';
     rr(ctx, 36, 24, 330, 140, 18);
     ctx.fill();
@@ -91,6 +93,7 @@ export function createEditor() {
     ctx.textAlign = 'right';
     ctx.fillText('Ready', ED.W - 94, 72);
     ctx.textAlign = 'left';
+    ctx.restore();
   }
 
   function code(st) {
@@ -296,40 +299,40 @@ export function createEditor() {
     ctx.fillRect(0, ED.TAB, ED.W, ED.H - ED.TAB - 70);
     ctx.font = `800 68px ${SANS}`;
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('KAPAN WAJIB PAKAI', 90, 300);
+    ctx.fillText('KAPAN WAJIB PAKAI', 90, 282);
     ctx.fillStyle = '#ffd60a';
-    ctx.fillText('TITIK KOMA?', 90, 386);
+    ctx.fillText('TITIK KOMA?', 90, 364);
 
-    rule(1, 500, 'Baris berikutnya diawali', st.rule1);
-    chip(90, 548, 200, 200, '(', '#ffd60a', st.chip1[0], 120, false);
-    chip(320, 548, 200, 200, '[', '#ffd60a', st.chip1[1], 120, false);
-    chip(550, 548, 200, 200, '`', '#ffd60a', st.chip1[2], 120, false);
+    rule(1, 466, 'Baris berikutnya diawali', st.rule1);
+    chip(90, 510, 200, 200, '(', '#ffd60a', st.chip1[0], 120, false);
+    chip(320, 510, 200, 200, '[', '#ffd60a', st.chip1[1], 120, false);
+    chip(550, 510, 200, 200, '`', '#ffd60a', st.chip1[2], 120, false);
     if (st.chip1[2] > 0) {
       ctx.globalAlpha = st.sheet * clamp(st.chip1[2]);
-      icon(ctx, 'arrow', 846, 648, 70, '#8a93a6');
+      icon(ctx, 'arrow', 846, 610, 70, '#8a93a6');
       ctx.globalAlpha = st.sheet;
     }
-    chip(926, 548, 200, 200, ';', '#ffd60a', st.chip1[2], 120, true);
+    chip(926, 510, 200, 200, ';', '#ffd60a', st.chip1[2], 120, true);
 
-    rule(2, 930, 'Argumen di baris baru', st.rule2);
+    rule(2, 812, 'Argumen di baris baru', st.rule2);
     const c2 = [['return', 90, 250], ['break', 470, 220], ['continue', 820, 310]];
     c2.forEach(([txt, x, w], i) => {
-      chip(x, 978, w, 116, txt, '#82aaff', st.chip2[i], 50, false);
-      if (st.enter2 > 0) chip(x + w + 12, 978, 86, 116, '', '#8a93a6', st.enter2, 50, false);
+      chip(x, 858, w, 116, txt, '#82aaff', st.chip2[i], 50, false);
+      if (st.enter2 > 0) chip(x + w + 12, 858, 86, 116, '', '#8a93a6', st.enter2, 50, false);
       if (st.enter2 > 0) {
         ctx.save();
         ctx.globalAlpha = st.sheet * clamp(st.enter2);
-        icon(ctx, 'enter', x + w + 55, 1036, 46, '#e6e6f0');
+        icon(ctx, 'enter', x + w + 55, 916, 46, '#e6e6f0');
         ctx.restore();
       }
     });
-    chip(1240, 978, 86, 116, ';', '#ffd60a', st.enter2, 50, true);
+    chip(1240, 858, 86, 116, ';', '#ffd60a', st.enter2, 50, true);
 
-    rule(3, 1300, 'Solusi paling aman', st.rule3);
+    rule(3, 1096, 'Solusi paling aman', st.rule3);
     if (st.ok > 0) {
       const sc = lerp(0.6, 1, easeOutBack(clamp(st.ok)));
       ctx.save();
-      ctx.translate(720, 1460);
+      ctx.translate(720, 1252);
       ctx.scale(sc, sc);
       ctx.globalAlpha = st.sheet * clamp(st.ok * 2);
       rr(ctx, -630, -110, 1260, 220, 34);
@@ -353,11 +356,11 @@ export function createEditor() {
       ctx.save();
       ctx.globalAlpha = st.sheet * clamp(k * 2);
       const dx = (1 - clamp(k)) * 30;
-      icon(ctx, 'check', x + 30 + dx, 1712, 52, '#30d158');
+      icon(ctx, 'check', x + 30 + dx, 1470, 52, '#30d158');
       ctx.font = `800 62px ${SANS}`;
       ctx.fillStyle = '#e6e6f0';
       ctx.textBaseline = 'alphabetic';
-      ctx.fillText(txt, x + 76 + dx, 1734);
+      ctx.fillText(txt, x + 76 + dx, 1492);
       ctx.restore();
     });
     ctx.globalAlpha = st.sheet * 0.6;
@@ -373,7 +376,7 @@ export function createEditor() {
     if (sig === last) return false;
     last = sig;
     reset();
-    tabBar();
+    tabBar(1 - (st.sheet || 0));
     code(st);
     terminal(st);
     status();

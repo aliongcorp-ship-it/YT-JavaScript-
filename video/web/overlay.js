@@ -520,8 +520,8 @@ export function createOverlay({ ctx, W, H, T }) {
     }
     if (st.scrim > 0) {
       const g = ctx.createLinearGradient(0, 0, 0, 300);
-      g.addColorStop(0, `rgba(244,246,249,${0.96 * st.scrim})`);
-      g.addColorStop(0.7, `rgba(244,246,249,${0.88 * st.scrim})`);
+      g.addColorStop(0, `rgba(244,246,249,${st.scrim})`);
+      g.addColorStop(0.7, `rgba(244,246,249,${0.94 * st.scrim})`);
       g.addColorStop(1, 'rgba(244,246,249,0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, 300);

@@ -348,7 +348,7 @@ def main():
         fonts = glob.glob("/usr/share/fonts/**/DejaVuSans-Bold.ttf", recursive=True) or glob.glob("/usr/share/fonts/**/*.ttf", recursive=True)
         vf = "scale=360:640"
         if fonts:
-            vf += f",drawtext=fontfile='{fonts[0]}':text='%{{eif\\:n*2+1\\:d}}s':x=10:y=10:fontsize=30:fontcolor=yellow:box=1:boxcolor=black@0.7:boxborderw=6"
+            vf += f",drawtext=fontfile='{fonts[0]}':text='%{{eif\\:n*2+1\\:d}}s':x=w-tw-10:y=h-th-10:fontsize=30:fontcolor=yellow:box=1:boxcolor=black@0.7:boxborderw=6"
         vf += ",tile=4x3"
         run([FFMPEG, "-y", "-loglevel", "error", "-framerate", "1", "-pattern_type", "glob", "-i", str(OUT / "prev_*.jpg"), "-vf", vf, "-q:v", "3", str(FINAL / "sheet_%02d.jpg")])
         shutil.copy(BUILD / "timings.json", FINAL / "timings.json")
