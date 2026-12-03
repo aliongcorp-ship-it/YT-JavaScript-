@@ -14,82 +14,264 @@
  "chapters": [
   {
    "id": "c1",
-   "title": ["Cas HP pakai charger", "laptop 100W?"],
+   "title": [
+    "Cas HP pakai charger",
+    "laptop 100W?"
+   ],
    "accent": "#f2a33a",
    "sentences": [
-    {"id": "c1s1", "label": "CHARGER 100W", "text": "Charger laptop [seratus watt|100W] dipakai ngecas HP? Aman, atau HP-nya meledak?"},
-    {"id": "c1s2", "label": "AMAN", "text": "Tenang, jawabannya aman."},
-    {"id": "c1s3", "label": "YANG TERJADI", "text": "Tapi yang terjadi di dalam kabel dan di dalam HP kamu mungkin belum pernah kamu bayangkan."},
-    {"id": "c1s4", "label": "BONGKAR", "text": "Yuk, kita bongkar satu per satu."}
+    {
+     "id": "c1s1",
+     "label": "CHARGER 100W",
+     "text": "Charger laptop [seratus watt|100W] dipakai ngecas HP? Aman, atau HP-nya meledak?"
+    },
+    {
+     "id": "c1s2",
+     "label": "AMAN",
+     "text": "Tenang, jawabannya aman."
+    },
+    {
+     "id": "c1s3",
+     "label": "YANG TERJADI",
+     "text": "Tapi yang terjadi di dalam kabel dan di dalam HP kamu mungkin belum pernah kamu bayangkan."
+    },
+    {
+     "id": "c1s4",
+     "label": "BONGKAR",
+     "text": "Yuk, kita bongkar satu per satu."
+    }
    ]
   },
   {
    "id": "c2",
-   "title": ["100 watt itu kapasitas,", "bukan tekanan"],
+   "title": [
+    "100 watt itu kapasitas,",
+    "bukan tekanan"
+   ],
    "accent": "#6fb1d6",
    "sentences": [
-    {"id": "c2s1", "label": "KAPASITAS 100W", "text": "Chargernya memang sanggup mengeluarkan [seratus watt|100W]."},
-    {"id": "c2s2", "label": "BUKAN TEKANAN", "text": "Angka itu kapasitas, bukan tekanan."},
-    {"id": "c2s3", "label": "MENU CHARGER", "text": "Ibarat restoran, chargernya cuma punya menu; HP yang memilih."},
-    {"id": "c2s4", "label": "TIDAK BISA MEMAKSA", "text": "Charger tidak bisa memaksa HP menerima daya."},
-    {"id": "c2s5", "label": "HP MEMESAN", "text": "Yang terjadi justru sebaliknya: HP yang memesan, charger yang mengirim."},
-    {"id": "c2s6", "label": "BUKAN ANCAMAN", "text": "Jadi [seratus watt|100W] di badan charger bukan ancaman."}
+    {
+     "id": "c2s1",
+     "label": "KAPASITAS 100W",
+     "text": "Chargernya memang sanggup mengeluarkan [seratus watt|100W]."
+    },
+    {
+     "id": "c2s2",
+     "label": "BUKAN TEKANAN",
+     "text": "Angka itu kapasitas, bukan tekanan."
+    },
+    {
+     "id": "c2s3",
+     "label": "MENU CHARGER",
+     "text": "Ibarat restoran, chargernya cuma punya menu; HP yang memilih."
+    },
+    {
+     "id": "c2s4",
+     "label": "TIDAK BISA MEMAKSA",
+     "text": "Charger tidak bisa memaksa HP menerima daya."
+    },
+    {
+     "id": "c2s5",
+     "label": "HP MEMESAN",
+     "text": "Yang terjadi justru sebaliknya: HP yang memesan, charger yang mengirim."
+    },
+    {
+     "id": "c2s6",
+     "label": "BUKAN ANCAMAN",
+     "text": "Jadi [seratus watt|100W] di badan charger bukan ancaman."
+    }
    ]
   },
   {
    "id": "c3",
-   "title": ["Negosiasi lewat", "dua pin kecil (CC)"],
+   "title": [
+    "Negosiasi lewat",
+    "dua pin kecil (CC)"
+   ],
    "accent": "#e08a4f",
    "sentences": [
-    {"id": "c3s1", "label": "USB-C", "text": "Begitu kabel USB-C dicolok, keduanya langsung saling bicara."},
-    {"id": "c3s2", "label": "PIN CC", "text": "Jalurnya bukan lewat kabel listrik, tapi lewat dua pin kecil bernama [C C|CC]."},
-    {"id": "c3s3", "label": "MENU CHARGER", "text": "Charger memperkenalkan diri: aku bisa [lima volt,|5V] [sembilan volt,|9V] [lima belas volt,|15V] sampai [dua puluh volt.|20V]"},
-    {"id": "c3s4", "label": "PESANAN HP", "text": "HP lalu menjawab: kirim [sembilan volt,|9V] [dua ampere|2A] saja."},
-    {"id": "c3s5", "label": "DISETUJUI", "text": "Charger setuju, lalu tegangannya berubah dari [lima volt|5V] menjadi [sembilan volt.|9V]"},
-    {"id": "c3s6", "label": "18W", "text": "Sejak detik itu, charger hanya mengirim sesuai pesanan, yaitu [delapan belas watt.|18W]"},
-    {"id": "c3s7", "label": "BUKAN 100W", "text": "Bukan [seratus watt,|100W] dan tidak akan pernah."}
+    {
+     "id": "c3s1",
+     "label": "USB-C",
+     "text": "Begitu kabel USB-C dicolok, keduanya langsung saling bicara."
+    },
+    {
+     "id": "c3s2",
+     "label": "PIN CC",
+     "text": "Jalurnya bukan lewat kabel listrik, tapi lewat dua pin kecil bernama [C C|CC]."
+    },
+    {
+     "id": "c3s3",
+     "label": "MENU CHARGER",
+     "text": "Charger memperkenalkan diri: aku bisa [lima volt,|5V] [sembilan volt,|9V] [lima belas volt,|15V] sampai [dua puluh volt.|20V]"
+    },
+    {
+     "id": "c3s4",
+     "label": "PESANAN HP",
+     "text": "HP lalu menjawab: kirim [sembilan volt,|9V] [dua ampere|2A] saja."
+    },
+    {
+     "id": "c3s5",
+     "label": "DISETUJUI",
+     "text": "Charger setuju, lalu tegangannya berubah dari [lima volt|5V] menjadi [sembilan volt.|9V]"
+    },
+    {
+     "id": "c3s6",
+     "label": "18W",
+     "text": "Sejak detik itu, charger hanya mengirim sesuai pesanan, yaitu [delapan belas watt.|18W]"
+    },
+    {
+     "id": "c3s7",
+     "text": "Kalau HP tidak bisa negosiasi, charger tetap di [lima volt.|5V]"
+    },
+    {
+     "id": "c3s8",
+     "label": "BUKAN 100W",
+     "text": "Bukan [seratus watt,|100W] dan tidak akan pernah."
+    }
    ]
   },
   {
    "id": "c4",
-   "title": ["Di dalam HP:", "chip yang mengatur"],
+   "title": [
+    "Di dalam HP:",
+    "chip yang mengatur"
+   ],
    "accent": "#7fc29b",
    "sentences": [
-    {"id": "c4s1", "label": "DALAM HP", "text": "Sekarang kita lihat ke dalam HP."},
-    {"id": "c4s2", "label": "9V → 4V", "text": "Tegangan [sembilan volt|9V] dari charger diturunkan oleh chip pengisi daya menjadi sekitar [empat volt,|4V] sesuai tegangan baterai."},
-    {"id": "c4s3", "label": "ARUS DIATUR", "text": "Arus yang masuk ke baterai juga diatur terus-menerus."},
-    {"id": "c4s4", "label": "PENUH = BERHENTI", "text": "Besar saat baterai kosong, mengecil saat hampir penuh, lalu berhenti saat penuh."},
-    {"id": "c4s5", "label": "PANAS = TURUN", "text": "Kalau HP mulai panas, chip itu ikut menurunkan arusnya."},
-    {"id": "c4s6", "label": "PENGAMAN", "text": "Ada sensor suhu, ada pengaman baterai, ada pengatur arus."},
-    {"id": "c4s7", "label": "HP YANG MENGATUR", "text": "Jadi yang mengatur adalah HP, bukan chargernya."}
+    {
+     "id": "c4s1",
+     "label": "DALAM HP",
+     "text": "Sekarang kita lihat ke dalam HP."
+    },
+    {
+     "id": "c4s2",
+     "label": "9V → 4V",
+     "text": "Tegangan [sembilan volt|9V] dari charger diturunkan oleh chip pengisi daya menjadi sekitar [empat volt,|4V] sesuai tegangan baterai."
+    },
+    {
+     "id": "c4s3",
+     "label": "ARUS DIATUR",
+     "text": "Arus yang masuk ke baterai juga diatur terus-menerus."
+    },
+    {
+     "id": "c4s4",
+     "label": "PENUH = BERHENTI",
+     "text": "Besar saat baterai kosong, mengecil saat hampir penuh, lalu berhenti saat penuh."
+    },
+    {
+     "id": "c4s5",
+     "label": "PANAS = TURUN",
+     "text": "Kalau HP mulai panas, chip itu ikut menurunkan arusnya."
+    },
+    {
+     "id": "c4s6",
+     "label": "PENGAMAN",
+     "text": "Ada sensor suhu, ada pengaman baterai, ada pengatur arus."
+    },
+    {
+     "id": "c4s7",
+     "label": "HP YANG MENGATUR",
+     "text": "Jadi yang mengatur adalah HP, bukan chargernya."
+    }
    ]
   },
   {
    "id": "c5",
-   "title": ["Lebih cepat", "atau tidak?"],
+   "title": [
+    "Lebih cepat",
+    "atau tidak?"
+   ],
    "accent": "#5fb3b3",
    "sentences": [
-    {"id": "c5s1", "label": "LEBIH CEPAT?", "text": "Jadi, apakah ngecasnya lebih cepat?"},
-    {"id": "c5s2", "label": "TERGANTUNG HP", "text": "Tergantung HP-nya."},
-    {"id": "c5s3", "label": "5W vs 100W", "text": "Kalau HP kamu mendukung fast charging USB-C, charger [seratus watt|100W] bisa mengisi jauh lebih cepat daripada charger [lima watt|5W] lama."},
-    {"id": "c5s4", "label": "1,5 JAM vs 3 JAM", "text": "Misalnya, dari kosong sampai penuh bisa sekitar [satu setengah jam,|1,5 jam] bukan [tiga jam.|3 jam]"},
-    {"id": "c5s5", "label": "ADA BATASNYA", "text": "Tapi tetap ada batasnya."},
-    {"id": "c5s6", "label": "18W – 27W", "text": "HP hanya mengambil sesuai kemampuannya, misalnya [delapan belas watt|18W] atau [dua puluh tujuh watt.|27W]"},
-    {"id": "c5s7", "label": "SISA TIDAK KELUAR", "text": "Sisanya tidak pernah keluar dari charger."}
+    {
+     "id": "c5s1",
+     "label": "LEBIH CEPAT?",
+     "text": "Jadi, apakah ngecasnya lebih cepat?"
+    },
+    {
+     "id": "c5s2",
+     "label": "TERGANTUNG HP",
+     "text": "Tergantung HP-nya."
+    },
+    {
+     "id": "c5s3",
+     "label": "5W vs 100W",
+     "text": "Kalau HP kamu mendukung fast charging USB-C, charger [seratus watt|100W] bisa mengisi jauh lebih cepat daripada charger [lima watt|5W] lama."
+    },
+    {
+     "id": "c5s4",
+     "label": "1,5 JAM vs 3 JAM",
+     "text": "Misalnya, dari kosong sampai penuh bisa sekitar [satu setengah jam,|1,5 jam] bukan [tiga jam.|3 jam]"
+    },
+    {
+     "id": "c5s5",
+     "label": "ADA BATASNYA",
+     "text": "Tapi tetap ada batasnya."
+    },
+    {
+     "id": "c5s6",
+     "label": "18W – 27W",
+     "text": "HP hanya mengambil sesuai kemampuannya, misalnya [delapan belas watt|18W] atau [dua puluh tujuh watt.|27W]"
+    },
+    {
+     "id": "c5s7",
+     "label": "SISA TIDAK KELUAR",
+     "text": "Sisanya tidak pernah keluar dari charger."
+    },
+    {
+     "id": "c5s8",
+     "text": "Jadi charger besar tidak membuat baterai cepat rusak, selama HP yang mengatur."
+    }
    ]
   },
   {
    "id": "c6",
-   "title": ["Insight:", "kemampuan, bukan ancaman"],
+   "title": [
+    "Insight:",
+    "kemampuan, bukan ancaman"
+   ],
    "accent": "#f2c14e",
    "sentences": [
-    {"id": "c6s1", "label": "KEMAMPUAN", "text": "Jadi, apa jadinya kalau HP dicas pakai charger laptop [seratus watt?|100W]"},
-    {"id": "c6s2", "label": "AMAN", "text": "Aman, dan HP tetap hanya mengambil daya yang dia butuh."},
-    {"id": "c6s3", "label": "INGAT", "text": "Ingat, angka watt besar di charger itu kemampuan, bukan ancaman."},
-    {"id": "c6s4", "label": "KABEL & CHARGER", "text": "Pakai kabel USB-C yang bagus dan charger asli atau bersertifikat."},
-    {"id": "c6s5", "label": "HINDARI", "text": "Hindari charger murah yang tidak jelas spesifikasinya."},
-    {"id": "c6s6", "label": "GILIRAN KAMU", "text": "Sekarang giliran kamu: berapa watt charger HP kamu sekarang?"},
-    {"id": "c6s7", "label": "KOMENTAR", "text": "Tulis di komentar."}
+    {
+     "id": "c6s1",
+     "label": "KEMAMPUAN",
+     "text": "Jadi, apa jadinya kalau HP dicas pakai charger laptop [seratus watt?|100W]"
+    },
+    {
+     "id": "c6s2",
+     "label": "AMAN",
+     "text": "Aman, dan HP tetap hanya mengambil daya yang dia butuh."
+    },
+    {
+     "id": "c6s3",
+     "label": "INGAT",
+     "text": "Ingat, angka watt besar di charger itu kemampuan, bukan ancaman."
+    },
+    {
+     "id": "c6s4",
+     "label": "KABEL & CHARGER",
+     "text": "Pakai kabel USB-C yang bagus dan charger asli atau bersertifikat."
+    },
+    {
+     "id": "c6s5",
+     "text": "Kabel yang terlalu tipis juga bisa membatasi arus, jadi pilih yang [lima ampere.|5A]"
+    },
+    {
+     "id": "c6s6",
+     "label": "HINDARI",
+     "text": "Hindari charger murah yang tidak jelas spesifikasinya."
+    },
+    {
+     "id": "c6s7",
+     "label": "GILIRAN KAMU",
+     "text": "Sekarang giliran kamu: berapa watt charger HP kamu sekarang?"
+    },
+    {
+     "id": "c6s8",
+     "label": "KOMENTAR",
+     "text": "Tulis di komentar."
+    }
    ]
   }
  ]
