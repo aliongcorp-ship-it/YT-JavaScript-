@@ -76,12 +76,23 @@ jobs:
         with:
           python-version: '3.12'
       - name: Ensure ffmpeg
+        timeout-minutes: 8
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
+          if command -v ffmpeg >/dev/null; then
+            ffmpeg -version | head -1
+            exit 0
           fi
-          ffmpeg -version | head -1
+          echo "ffmpeg belum ada di image; coba apt (dibatasi waktu)"
+          if timeout 180 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq ffmpeg; then
+            ffmpeg -version | head -1
+            exit 0
+          fi
+          echo "apt gagal atau terlalu lambat; pakai imageio-ffmpeg"
+          python3 -m pip install --quiet --break-system-packages imageio-ffmpeg
+          mkdir -p "$HOME/.local/bin"
+          ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$HOME/.local/bin/ffmpeg"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/ffmpeg" -version | head -1
       - run: pip install --no-cache-dir edge-tts gTTS numpy imageio-ffmpeg
       - name: Build voice-over
         env:
@@ -125,12 +136,23 @@ jobs:
         with:
           node-version: '22'
       - name: Ensure ffmpeg
+        timeout-minutes: 8
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
+          if command -v ffmpeg >/dev/null; then
+            ffmpeg -version | head -1
+            exit 0
           fi
-          ffmpeg -version | head -1
+          echo "ffmpeg belum ada di image; coba apt (dibatasi waktu)"
+          if timeout 180 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq ffmpeg; then
+            ffmpeg -version | head -1
+            exit 0
+          fi
+          echo "apt gagal atau terlalu lambat; pakai imageio-ffmpeg"
+          python3 -m pip install --quiet --break-system-packages imageio-ffmpeg
+          mkdir -p "$HOME/.local/bin"
+          ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$HOME/.local/bin/ffmpeg"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/ffmpeg" -version | head -1
       - run: npm install --prefix studio --no-audit --no-fund
       - uses: actions/download-artifact@v4
         with:
@@ -162,12 +184,23 @@ jobs:
           python-version: '3.12'
       - run: pip install --no-cache-dir numpy imageio-ffmpeg
       - name: Ensure ffmpeg
+        timeout-minutes: 8
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
+          if command -v ffmpeg >/dev/null; then
+            ffmpeg -version | head -1
+            exit 0
           fi
-          ffmpeg -version | head -1
+          echo "ffmpeg belum ada di image; coba apt (dibatasi waktu)"
+          if timeout 180 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq ffmpeg; then
+            ffmpeg -version | head -1
+            exit 0
+          fi
+          echo "apt gagal atau terlalu lambat; pakai imageio-ffmpeg"
+          python3 -m pip install --quiet --break-system-packages imageio-ffmpeg
+          mkdir -p "$HOME/.local/bin"
+          ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$HOME/.local/bin/ffmpeg"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/ffmpeg" -version | head -1
       - uses: actions/download-artifact@v4
         if: ${{ needs.setup.outputs.reuse == '' }}
         with:
