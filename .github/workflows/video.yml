@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 env:
-  MODE: ${{ inputs.mode || 'full' }}
+  MODE: ${{ inputs.mode || (startsWith(github.ref_name, 'video-preview') && 'preview') || 'full' }}
   TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
