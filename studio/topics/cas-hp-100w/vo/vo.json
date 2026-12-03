@@ -986,7 +986,7 @@
     },
     {
      "id": "c3s7",
-     "label": null,
+     "label": "TETAP 5V",
      "start": 60.8679,
      "end": 64.0637,
      "units": [
@@ -1948,7 +1948,7 @@
     },
     {
      "id": "c5s8",
-     "label": null,
+     "label": "BATERAI AMAN",
      "start": 117.9417,
      "end": 121.9038,
      "units": [
@@ -2312,7 +2312,7 @@
     },
     {
      "id": "c6s5",
-     "label": null,
+     "label": "PILIH KABEL 5A",
      "start": 137.8695,
      "end": 141.7894,
      "units": [

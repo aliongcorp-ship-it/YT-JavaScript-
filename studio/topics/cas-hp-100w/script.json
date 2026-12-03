@@ -122,7 +122,8 @@
     },
     {
      "id": "c3s7",
-     "text": "Kalau HP tidak bisa negosiasi, charger tetap di [lima volt.|5V]"
+     "text": "Kalau HP tidak bisa negosiasi, charger tetap di [lima volt.|5V]",
+     "label": "TETAP 5V"
     },
     {
      "id": "c3s8",
@@ -221,7 +222,8 @@
     },
     {
      "id": "c5s8",
-     "text": "Jadi charger besar tidak membuat baterai cepat rusak, selama HP yang mengatur."
+     "text": "Jadi charger besar tidak membuat baterai cepat rusak, selama HP yang mengatur.",
+     "label": "BATERAI AMAN"
     }
    ]
   },
@@ -255,7 +257,8 @@
     },
     {
      "id": "c6s5",
-     "text": "Kabel yang terlalu tipis juga bisa membatasi arus, jadi pilih yang [lima ampere.|5A]"
+     "text": "Kabel yang terlalu tipis juga bisa membatasi arus, jadi pilih yang [lima ampere.|5A]",
+     "label": "PILIH KABEL 5A"
     },
     {
      "id": "c6s6",
