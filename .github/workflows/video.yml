@@ -12,6 +12,10 @@ on:
         description: Release tag (full mode)
         type: string
         default: video-tanpa-titik-koma
+      reuse_run:
+        description: Reuse tts/render artifacts from this run id (skips tts and render)
+        type: string
+        default: ''
   push:
     tags: ['video-*']
 
@@ -24,6 +28,7 @@ env:
 
 jobs:
   tts:
+    if: ${{ !inputs.reuse_run }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +55,7 @@ jobs:
 
   render:
     needs: tts
+    if: ${{ !inputs.reuse_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -84,7 +90,8 @@ jobs:
           retention-days: 3
 
   assemble:
-    needs: render
+    needs: [tts, render]
+    if: ${{ always() && (inputs.reuse_run || (needs.tts.result == 'success' && needs.render.result == 'success')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -100,14 +107,27 @@ jobs:
           fi
           ffmpeg -version | head -1
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.reuse_run }}
         with:
           pattern: render-*
           path: video/out
           merge-multiple: true
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.reuse_run }}
         with:
           name: tts
           path: video/build
+      - name: Download reused artifacts
+        if: ${{ inputs.reuse_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh run download "${{ inputs.reuse_run }}" --name tts --dir video/build
+          gh run download "${{ inputs.reuse_run }}" --pattern 'render-*' --dir /tmp/reuse
+          mkdir -p video/out
+          for d in /tmp/reuse/render-*; do cp -a "$d"/. video/out/; done
+          ls -la video/out video/build | head -40
       - name: Assemble
         run: |
           set -o pipefail
