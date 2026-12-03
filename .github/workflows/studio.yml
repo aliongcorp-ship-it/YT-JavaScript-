@@ -223,11 +223,14 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # the mp4 stays out of git (it can exceed the 100 MB file limit); it lives in the
-          # final artifact and, for mode=full, in the release
-          mkdir -p /tmp/final-mp4
-          mv studio/out/final/*.mp4 /tmp/final-mp4/
-          trap 'mv /tmp/final-mp4/*.mp4 studio/out/final/ 2>/dev/null || true' EXIT
+          # the mp4 is kept in the snapshot only when it is safely under the 100 MB git limit;
+          # otherwise it lives in the final artifact and, for mode=full, in the release
+          SIZE=$(stat -c %s studio/out/final/*.mp4 2>/dev/null | head -1 || true)
+          if [ -z "$SIZE" ] || [ "$SIZE" -ge 90000000 ]; then
+            mkdir -p /tmp/final-mp4
+            mv studio/out/final/*.mp4 /tmp/final-mp4/ 2>/dev/null || true
+            trap 'mv /tmp/final-mp4/*.mp4 studio/out/final/ 2>/dev/null || true' EXIT
+          fi
           git add -f studio/out/final
           git commit -q -m "Studio output for run $GITHUB_RUN_ID" || true
           git tag "studio-out-$GITHUB_RUN_ID"

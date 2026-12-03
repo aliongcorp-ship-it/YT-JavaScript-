@@ -42,7 +42,9 @@ gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards
 gh run watch <run-id> --exit-status
 ```
 
-`qa.py` must be green. Fetch the result with `git fetch origin tag studio-out-<run-id>` and extract `studio/out/final/`.
+`qa.py` must be green. If a later step fails, read the check-run annotations for the assemble job:
+`gh api /repos/<owner>/<repo>/check-runs/<job-id>/annotations`.
+Fetch the mp4 from the release: `gh release download studio-<slug> --dir studio/out/final`. The tag `studio-out-<run-id>` holds only the JSON reports.
 
 ## 5. Deliver
 

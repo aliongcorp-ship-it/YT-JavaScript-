@@ -45,7 +45,8 @@ gh run watch <run-id> --exit-status
 git fetch origin tag studio-out-<run-id>          # output snapshot (mp4, vo.json, qa.json)
 ```
 
-Release assets live on the tag `studio-<slug>`; the output snapshot is on `studio-out-<run-id>`.
+Release assets live on the tag `studio-<slug>` (the mp4 is downloaded from there with `gh release download`);
+the tag `studio-out-<run-id>` holds only the JSON reports (the mp4 is never committed to git).
 
 ## Adding a topic
 
@@ -64,3 +65,6 @@ Release assets live on the tag `studio-<slug>`; the output snapshot is on `studi
 - A plain 48 kHz limiter leaves true peaks. The mix is oversampled to 192 kHz before `alimiter` so −14 LUFS lands with TP ≈ −2.4 dBTP.
 - Do not leave cards empty while the narrator talks: show ghost text or an early element. Give a payoff that lands at the end of a sentence an `endT`, and keep the last block on screen with `hold: true`.
 - `0.1 + 0.2` facts used on screen are verified in Node; re-check any new number with `node -e` before putting it in a scene.
+- A 1080×1920 render with grain reached 107 MB at CRF 18, over the 100 MB limit of GitHub and the Drive connector. The final encode uses CRF 20 and `qa.py` fails above 100 MB.
+- The render job can fail after the mp4 is built (snapshot or release step). Read the reason from the check-run annotations: `gh api /repos/<owner>/<repo>/check-runs/<job-id>/annotations`; job logs are not always downloadable.
+- `reuse_run=<run-id>` re-runs only the assemble job from an earlier render. It needs `actions: read` and `actions/download-artifact` with `run-id`; `gh run download` was unreliable in the runner.
