@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "Tanpa titik koma: apa yang terjadi?",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Tanpa titik koma:", "apa yang terjadi?"],
+      "accent": "#ff3b30",
+      "theme": "light",
+      "sentences": [
+        { "id": "c1s1", "text": "Bayangkan, kamu nulis kode JavaScript,", "label": "NULIS KODE JAVASCRIPT", "labelColor": "#ffd60a" },
+        { "id": "c1s2", "text": "terus sengaja menghapus semua titik koma.", "label": "HAPUS SEMUA TITIK KOMA", "labelColor": "#ff3b30" },
+        { "id": "c1s3", "text": "Apa yang terjadi?" },
+        { "id": "c1s4", "text": "Apakah programnya langsung rusak?", "label": "LANGSUNG RUSAK?", "labelColor": "#ff9f0a" },
+        { "id": "c1s5", "text": "Ternyata, nggak.", "label": "TERNYATA NGGAK", "labelColor": "#30d158" },
+        { "id": "c1s6", "text": "Kodenya tetap jalan.", "label": "KODE TETAP JALAN", "labelColor": "#30d158" },
+        { "id": "c1s7", "text": "Titik koma yang hilang itu, disisipkan otomatis oleh mesinnya.", "label": "DISISIPKAN OTOMATIS", "labelColor": "#ffd60a" },
+        { "id": "c1s8", "text": "Tapi, ada satu jebakan.", "label": "SATU JEBAKAN", "labelColor": "#ff3b30" },
+        { "id": "c1s9", "text": "Satu baris yang salah baca, bisa bikin programmu diam-diam ngaco.", "label": "SALAH BACA = NGACO", "labelColor": "#ff3b30" }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Dunia mikroskopis:", "mesin baca kode"],
+      "accent": "#ffd60a",
+      "theme": "dark",
+      "sentences": [
+        { "id": "c2s1", "text": "Sekarang, kita lihat dari sudut pandang mesin.", "label": "SUDUT PANDANG MESIN", "labelColor": "#0a84ff" },
+        { "id": "c2s2", "text": "Di dalam mesin, kode itu dibaca token demi token.", "label": "BACA TOKEN DEMI TOKEN", "labelColor": "#0a84ff" },
+        { "id": "c2s3", "text": "Begitu ketemu ganti baris, mesinnya bertanya:", "label": "KETEMU GANTI BARIS", "labelColor": "#ffd60a" },
+        { "id": "c2s4", "text": "apakah baris berikutnya masih lanjutan statement ini?" },
+        { "id": "c2s5", "text": "Kalau tidak, ya sudah. Titik koma disisipkan otomatis.", "label": "KALAU TIDAK: SISIPKAN", "labelColor": "#ffd60a" },
+        { "id": "c2s6", "text": "Ketemu kurung kurawal penutup? Sisipkan.", "label": "KURUNG KURAWAL PENUTUP", "labelColor": "#ffd60a" },
+        { "id": "c2s7", "text": "Sudah sampai ujung kode? Sisipkan.", "label": "UJUNG KODE", "labelColor": "#ffd60a" },
+        { "id": "c2s8", "text": "Aturan ini bernama penyisipan titik koma otomatis.", "label": "AUTOMATIC SEMICOLON INSERTION", "labelColor": "#30d158" },
+        { "id": "c2s9", "text": "Kode yang tadinya polos, sekarang rapi sendiri.", "label": "RAPI SENDIRI", "labelColor": "#30d158" }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Musuh bernama ambigu:", "jebakan return"],
+      "accent": "#ffd60a",
+      "theme": "dark",
+      "sentences": [
+        { "id": "c3s1", "text": "Tapi, mesinnya bukan cenayang.", "label": "MESIN BUKAN CENAYANG", "labelColor": "#ff3b30" },
+        { "id": "c3s2", "text": "Kalau sebuah baris bisa berarti dua hal, mesinnya akan memilih sendiri.", "label": "BISA BERARTI DUA HAL", "labelColor": "#ff9f0a" },
+        { "id": "c3s3", "text": "Dan pilihannya, kadang salah.", "label": "PILIHANNYA KADANG SALAH", "labelColor": "#ff3b30" },
+        { "id": "c3s4", "text": "Contoh paling terkenal:", "label": "CONTOH PALING TERKENAL", "labelColor": "#0a84ff" },
+        { "id": "c3s5", "text": "kamu nulis return, lalu enter,", "label": "RETURN, LALU ENTER", "labelColor": "#0a84ff" },
+        { "id": "c3s6", "text": "terus objeknya di baris berikutnya.", "label": "OBJEK DI BARIS BERIKUTNYA", "labelColor": "#0a84ff" },
+        { "id": "c3s7", "text": "Menurutmu, objek itu yang dikembalikan.", "label": "EKSPEKTASI: OBJEK", "labelColor": "#30d158" },
+        { "id": "c3s8", "text": "Ternyata, tidak.", "label": "TERNYATA TIDAK", "labelColor": "#ff3b30" },
+        { "id": "c3s9", "text": "Mesinnya melihat ganti baris setelah return, langsung menyisipkan titik koma.", "label": "GANTI BARIS = TITIK KOMA", "labelColor": "#ffd60a" },
+        { "id": "c3s10", "text": "Hasilnya? return titik koma. Alias, undefined.", "label": "HASIL: UNDEFINED", "labelColor": "#ff3b30" },
+        { "id": "c3s11", "text": "Objekmu, ditinggal begitu saja.", "label": "OBJEK DITINGGAL", "labelColor": "#ff3b30" }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Detik-detik panik:", "bug tak terlihat"],
+      "accent": "#ffd60a",
+      "theme": "dark",
+      "sentences": [
+        { "id": "c4s1", "text": "Yang berbahaya, nggak ada error waktu compile.", "label": "0 ERROR SAAT COMPILE", "labelColor": "#30d158" },
+        { "id": "c4s2", "text": "Programnya tetap jalan, sampai baris itu dieksekusi.", "label": "TETAP JALAN...", "labelColor": "#ff9f0a" },
+        { "id": "c4s3", "text": "Di saat bersamaan, pengguna aplikasimu,", "label": "PENGGUNA APLIKASI", "labelColor": "#0a84ff" },
+        { "id": "c4s4", "text": "teriak: Type Error!", "label": "TYPEERROR!", "labelColor": "#ff3b30" },
+        { "id": "c4s5", "text": "Data yang harusnya tampil, malah kosong.", "label": "DATA KOSONG", "labelColor": "#ff3b30" },
+        { "id": "c4s6", "text": "Yang lebih parah, ada dua baris yang saling menempel.", "label": "2 BARIS MENEMPEL", "labelColor": "#ff9f0a" },
+        { "id": "c4s7", "text": "Dua baris yang seharusnya terpisah, malah dibaca jadi satu statement.", "label": "2 BARIS = 1 STATEMENT", "labelColor": "#ff3b30" },
+        { "id": "c4s8", "text": "Hasilnya? Error yang bikin pusing.", "label": "ERROR LAGI", "labelColor": "#ff3b30" },
+        { "id": "c4s9", "text": "Dan semuanya, tanpa satu pun titik koma yang terlihat mencurigakan.", "label": "0 TITIK KOMA", "labelColor": "#ffd60a" }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Tugas asli titik koma:", "pemisah statement"],
+      "accent": "#ff3b30",
+      "theme": "light",
+      "sentences": [
+        { "id": "c5s1", "text": "Nah, di sinilah titik koma menunjukkan fungsinya.", "label": "TITIK KOMA KEMBALI", "labelColor": "#ffd60a" },
+        { "id": "c5s2", "text": "Tugas utamanya bukan hiasan, tapi pemisah statement.", "label": "PEMISAH STATEMENT", "labelColor": "#0a84ff" },
+        { "id": "c5s3", "text": "Titik koma itu seperti tanda titik di akhir kalimat.", "label": "IBARAT TANDA TITIK", "labelColor": "#0a84ff" },
+        { "id": "c5s4", "text": "Dengan titik koma, mesin nggak perlu menebak.", "label": "NOL TEBAKAN", "labelColor": "#30d158" },
+        { "id": "c5s5", "text": "Tinggal baca, sampai ketemu titik koma. Selesai.", "label": "BACA SAMPAI TITIK KOMA", "labelColor": "#30d158" },
+        { "id": "c5s6", "text": "Ratusan baris kode, nol tebakan.", "label": "0 TEBAKAN", "labelColor": "#30d158" }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Aturan super simpel:", "kapan wajib"],
+      "accent": "#ff3b30",
+      "theme": "light",
+      "sentences": [
+        { "id": "c6s1", "text": "Jadi, kapan kamu wajib pakai titik koma?", "label": "KAPAN WAJIB?", "labelColor": "#ff9f0a" },
+        { "id": "c6s2", "text": "Kalau baris berikutnya diawali kurung buka, kurung siku, atau backtick.", "label": "WAJIB: ( [ `", "labelColor": "#ff3b30" },
+        { "id": "c6s3", "text": "Dan kalau argumen return, break, atau continue, kamu taruh di baris baru.", "label": "WAJIB: RETURN, BREAK, CONTINUE", "labelColor": "#ff3b30" },
+        { "id": "c6s4", "text": "Solusi paling aman? Pakai titik koma selalu.", "label": "SOLUSI: PAKAI SELALU", "labelColor": "#30d158" },
+        { "id": "c6s5", "text": "Rapi, jelas, dan nggak bikin penasaran.", "label": "RAPI · JELAS · PASTI", "labelColor": "#30d158" },
+        { "id": "c6s6", "text": "Tepat sebelum kamu menekan tombol run.", "label": "SEBELUM TEKAN RUN...", "labelColor": "#ffd60a" }
+      ]
+    }
+  ]
+}

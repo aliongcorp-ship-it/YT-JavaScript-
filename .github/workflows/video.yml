@@ -1,0 +1,102 @@
+name: Render Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Render mode
+        type: choice
+        options: [preview, full]
+        default: preview
+      tag:
+        description: Release tag (full mode)
+        type: string
+        default: video-tanpa-titik-koma
+  push:
+    tags: ['video-*']
+
+permissions:
+  contents: write
+
+env:
+  MODE: ${{ inputs.mode || 'full' }}
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --no-cache-dir edge-tts gTTS numpy
+      - run: python video/tts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tts
+          path: video/build
+          retention-days: 3
+
+  render:
+    needs: tts
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: npm install --prefix video --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: tts
+          path: video/build
+      - run: node video/render.mjs --mode ${{ env.MODE }} --shard ${{ matrix.shard }} --shards 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ matrix.shard }}
+          path: video/out
+          retention-days: 3
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --no-cache-dir numpy
+      - run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: render-*
+          path: video/out
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: tts
+          path: video/build
+      - run: python video/assemble.py --mode ${{ env.MODE }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final
+          path: video/out/final
+          retention-days: 7
+      - if: env.MODE == 'full'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          FILE="video/out/final/tanpa-titik-koma-apa-yang-terjadi.mp4"
+          TITLE="Tanpa Titik Koma: Apa yang Terjadi?"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --clobber
+          else
+            gh release create "$TAG" "$FILE" --title "$TITLE" --notes "" --target "$GITHUB_SHA"
+          fi
