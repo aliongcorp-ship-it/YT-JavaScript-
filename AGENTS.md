@@ -58,6 +58,9 @@ Release assets live on the tag `studio-<slug>`; the output snapshot is on `studi
 ## Lessons that cost time
 
 - `gh workflow run` on a new branch returns 404 until the workflow file exists on that branch; push first.
+- The `vo` job pushes to the branch whenever `vo.json` changes (for example after editing labels). Always `git pull --rebase origin <branch>` before pushing, and cancel a run that was started from a commit you are about to replace.
+- A placeholder guarded by `if (k <= 0)` never appeared because `outBack(0)` is a tiny positive number. `pop()` in `gfx.js` now returns exact `0`; keep that guard when editing easings.
+- The font subset has no `≠` or `≈`. `drawText`, `textWidth` and `pill` draw them as vector strokes; never call `ctx.fillText` with them.
 - A plain 48 kHz limiter leaves true peaks. The mix is oversampled to 192 kHz before `alimiter` so −14 LUFS lands with TP ≈ −2.4 dBTP.
 - Do not leave cards empty while the narrator talks: show ghost text or an early element. Give a payoff that lands at the end of a sentence an `endT`, and keep the last block on screen with `hold: true`.
 - `0.1 + 0.2` facts used on screen are verified in Node; re-check any new number with `node -e` before putting it in a scene.

@@ -466,7 +466,7 @@ def main():
             "-f", "concat", "-safe", "0", "-i", str(lst),
             "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
             "-map", "0:v:0", "-map", "1:a:0",
-            "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",
+            "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high",
             "-r", str(vo["fps"]), "-g", str(vo["fps"] * 2),
             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
             "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
