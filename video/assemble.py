@@ -45,8 +45,12 @@ def add(buf, start, sig, gl=1.0, gr=1.0):
     if i >= buf.shape[0] or i < 0:
         return
     n = min(len(sig), buf.shape[0] - i)
-    buf[i : i + n, 0] += sig[:n] * gl
-    buf[i : i + n, 1] += sig[:n] * gr
+    sig = sig[:n].copy()
+    k = min(n, int(0.001 * SR))
+    if k > 1:
+        sig[:k] *= np.linspace(0, 1, k)
+    buf[i : i + n, 0] += sig * gl
+    buf[i : i + n, 1] += sig * gr
 
 
 def pan_gains(p):
@@ -333,7 +337,7 @@ def loudnorm(src, dst):
         run(
             [
                 FFMPEG, "-y", "-loglevel", "error", "-i", str(src),
-                "-af", f"volume={gain:.2f}dB,alimiter=limit=0.75:level=false:attack=3:release=60",
+                "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.75:level=false:attack=3:release=60,aresample={SR}",
                 "-ar", str(SR), str(tmp),
             ]
         )
