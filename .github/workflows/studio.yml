@@ -181,16 +181,24 @@ jobs:
           path: studio/topics/${{ needs.setup.outputs.topic }}/vo
       - name: Download reused artifacts
         if: ${{ needs.setup.outputs.reuse != '' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REUSE: ${{ needs.setup.outputs.reuse }}
-          TOPIC: ${{ needs.setup.outputs.topic }}
-        run: |
-          set -e
-          gh run download "$REUSE" --name vo --dir "studio/topics/$TOPIC/vo"
-          gh run download "$REUSE" --pattern 'render-*' --dir /tmp/reuse
-          mkdir -p studio/out
-          for d in /tmp/reuse/render-*; do cp -a "$d"/. studio/out/; done
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ needs.setup.outputs.reuse }}
+          github-token: ${{ github.token }}
+          pattern: render-*
+          path: studio/out
+          merge-multiple: true
+      - name: Download reused voice-over
+        if: ${{ needs.setup.outputs.reuse != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ needs.setup.outputs.reuse }}
+          github-token: ${{ github.token }}
+          name: vo
+          path: studio/topics/${{ needs.setup.outputs.topic }}/vo
+      - name: List reused files
+        if: ${{ needs.setup.outputs.reuse != '' }}
+        run: ls -la studio/out | head -20
       - name: Assemble
         env:
           TOPIC: ${{ needs.setup.outputs.topic }}
