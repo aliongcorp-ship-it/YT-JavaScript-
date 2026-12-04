@@ -1,4 +1,5 @@
-// Persistent HUD: chapter title, progress, watermark, insight label and karaoke captions.
+// Persistent HUD: chapter title, watermark, insight label and karaoke captions.
+// No progress bar and no page numbers: the picture carries the pacing, not a timeline.
 // All text comes from vo.json, so captions are always the words that were spoken.
 import { SANS, MONO, clamp, prog, E, rr, rgba, drawText, pill, pop, richRuns } from './gfx.js';
 
@@ -53,38 +54,14 @@ export function createHud({ ctx, W, H, vo }) {
       const dx = (1 - E.outCubic(i === 0 ? prog(t, 0.1, 0.55) : prog(t, ch.start, ch.start + 0.45))) * -40;
       ctx.save();
       ctx.globalAlpha = a;
-      // chapter chip
-      ctx.font = `700 26px ${MONO}`;
-      ctx.textBaseline = 'alphabetic';
-      ctx.textAlign = 'left';
+      // accent bar beside the title (static: not a progress indicator)
       ctx.fillStyle = ch.accent;
-      ctx.shadowColor = rgba(ch.accent, 0.8);
-      ctx.shadowBlur = 14;
-      ctx.fillText(`${String(i + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}`, 58 + dx, 98);
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = 'rgba(255,255,255,0.28)';
-      ctx.fillRect(160 + dx, 88, 120, 2);
-      ctx.fillStyle = ch.accent;
-      ctx.fillRect(160 + dx, 88, 120 * prog(t, ch.start, ch.end), 2);
-      drawText(ctx, ch.title[0], 56 + dx, 172, { size: 60, color: '#ffffff', shadow: 'rgba(0,0,0,0.85)', blur: 22, sy: 4 });
-      drawText(ctx, ch.title[1], 56 + dx, 242, { size: 60, color: ch.accent, shadow: 'rgba(0,0,0,0.85)', blur: 22, sy: 4 });
+      rr(ctx, 56 + dx, 118, 8, 124, 4);
+      ctx.fill();
+      drawText(ctx, ch.title[0], 84 + dx, 172, { size: 60, color: '#ffffff', shadow: 'rgba(0,0,0,0.85)', blur: 22, sy: 4 });
+      drawText(ctx, ch.title[1], 84 + dx, 242, { size: 60, color: ch.accent, shadow: 'rgba(0,0,0,0.85)', blur: 22, sy: 4 });
       ctx.restore();
     }
-  }
-
-  function drawProgress(t) {
-    const acc = accentAt(t);
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,0.07)';
-    ctx.fillRect(0, 0, W, 8);
-    ctx.shadowColor = rgba(acc, 0.9);
-    ctx.shadowBlur = 16;
-    ctx.fillStyle = acc;
-    ctx.fillRect(0, 0, W * clamp(t / total), 8);
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = 'rgba(5,7,15,0.9)';
-    for (const ch of chapters.slice(1)) ctx.fillRect(W * (ch.start / total) - 1.5, 0, 3, 8);
-    ctx.restore();
   }
 
   function drawWatermark() {
@@ -239,38 +216,6 @@ export function createHud({ ctx, W, H, vo }) {
     ctx.restore();
   }
 
-  function drawFooter(t) {
-    const n = chapters.length;
-    const sw = 92;
-    const gap = 14;
-    const x0 = (W - (n * sw + (n - 1) * gap)) / 2;
-    const y = 1772;
-    let cur = 0;
-    for (let i = 0; i < n; i++) if (t >= chapters[i].start) cur = i;
-    ctx.save();
-    for (let i = 0; i < n; i++) {
-      const ch = chapters[i];
-      const x = x0 + i * (sw + gap);
-      rr(ctx, x, y, sw, 6, 3);
-      ctx.fillStyle = 'rgba(255,255,255,0.13)';
-      ctx.fill();
-      const k = clamp((t - ch.start) / (ch.end - ch.start));
-      if (k > 0) {
-        rr(ctx, x, y, Math.max(6, sw * k), 6, 3);
-        ctx.fillStyle = i === cur ? ch.accent : 'rgba(255,255,255,0.42)';
-        ctx.fill();
-      }
-      if (i === cur) {
-        ctx.font = `700 22px ${MONO}`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = 'rgba(255,255,255,0.5)';
-        ctx.fillText(`${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`, W / 2, y + 46);
-      }
-    }
-    ctx.restore();
-  }
-
   function draw(t) {
     ctx.save();
     // dark scrims keep the title and captions legible on any scene (never white)
@@ -287,12 +232,10 @@ export function createHud({ ctx, W, H, vo }) {
     ctx.fillRect(0, 1240, W, 260);
     ctx.fillStyle = 'rgba(4,6,14,0.92)';
     ctx.fillRect(0, 1500, W, H - 1500);
-    drawProgress(t);
     drawTitle(t);
     drawWatermark();
     drawLabel(t);
     drawCaption(t);
-    drawFooter(t);
     ctx.restore();
   }
 

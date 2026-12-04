@@ -1,5 +1,6 @@
 // pro3d.js — software 3D renderer for product-style shots.
-// Textured triangles, per-pixel lighting with studio reflections, planar floor reflection,
+// Textured triangles, per-pixel lighting with a softbox studio (ray-traced area reflections),
+// clearcoat, micro-normal detail, a thermal (false-colour) view, planar floor reflection,
 // soft projected shadows and 2x2 supersampling. Geometry and transforms come from three.js.
 import * as THREE from '../../node_modules/three/build/three.module.js';
 export { THREE };
@@ -17,6 +18,14 @@ const sstep = (a, b, x) => {
 const norm = (v) => {
   const l = Math.hypot(v[0], v[1], v[2]) || 1;
   return [v[0] / l, v[1] / l, v[2] / l];
+};
+const imul = Math.imul;
+/** Integer lattice hash -> [0, 1). */
+const hash3 = (x, y, z) => {
+  let h = imul(x | 0, 374761393) + imul(y | 0, 668265263) + imul(z | 0, 1274126177);
+  h = imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
 };
 
 export const lin = (hex) => {
@@ -41,7 +50,48 @@ export const mat = (o = {}) => ({
   double: !!o.double,
   unlit: !!o.unlit,
   floor: o.floor || null,
+  // --- studio v2
+  coat: o.coat ?? 0, // clearcoat strength: a sharp glass-like reflection layer over the base
+  coatRough: o.coatRough ?? 0.03,
+  bump: o.bump || null, // micro detail: { k: cells per world unit, a: normal jitter, axis: 'x' | 'y' | 'z' }
+  heat: o.heat ?? true, // takes part in the thermal view
+  spec: o.spec ?? 1, // scale of the light highlights
 });
+
+// Ironbow-style palette for the thermal view (linear RGB, 256 steps).
+const THERM = new Float32Array(256 * 3);
+const THERM_STOPS = [
+  [0, 6, 6, 18],
+  [0.18, 44, 12, 116],
+  [0.38, 156, 20, 104],
+  [0.56, 238, 72, 26],
+  [0.76, 255, 188, 32],
+  [1, 255, 250, 230],
+];
+for (let i = 0; i < 256; i++) {
+  const t = i / 255;
+  let j = 0;
+  while (j < THERM_STOPS.length - 2 && t > THERM_STOPS[j + 1][0]) j++;
+  const a = THERM_STOPS[j];
+  const b = THERM_STOPS[j + 1];
+  const k = c01((t - a[0]) / (b[0] - a[0]));
+  for (let c = 0; c < 3; c++) THERM[i * 3 + c] = Math.pow((a[1 + c] + (b[1 + c] - a[1 + c]) * k) / 255, 2.2);
+}
+/** CSS colour of the thermal palette at t (0 cold .. 1 hot) — for legends and 2D graphics. */
+export function thermalCss(t, alpha = 1) {
+  const i = Math.round(c01(t) * 255) * 3;
+  const f = (v) => Math.round(255 * Math.pow(c01(v), 1 / 2.2));
+  return `rgba(${f(THERM[i])},${f(THERM[i + 1])},${f(THERM[i + 2])},${alpha})`;
+}
+
+// Studio softboxes: a plane (point c, normal n facing the set), in-plane axes a/b with half sizes, colour.
+const SOFTBOXES = [
+  { n: [0, -1, 0], c: [0, 7, 0.5], a: [1, 0, 0], b: [0, 0, 1], ha: 4.6, hb: 3.4, col: [2.5, 2.5, 2.6] }, // top
+  { n: [1, 0, 0], c: [-8, 2.6, 2.5], a: [0, 1, 0], b: [0, 0, 1], ha: 3.6, hb: 1.0, col: [2.2, 1.95, 1.6] }, // warm strip
+  { n: [-1, 0, 0], c: [8, 2.6, 1.5], a: [0, 1, 0], b: [0, 0, 1], ha: 3.6, hb: 1.0, col: [1.25, 1.55, 2.1] }, // cool strip
+  { n: [0, 0, 1], c: [0, 3.2, -9], a: [1, 0, 0], b: [0, 1, 0], ha: 5.5, hb: 2.6, col: [1.4, 1.5, 1.9] }, // back rim
+  { n: [0, 0, -1], c: [0, 2.5, 15], a: [1, 0, 0], b: [0, 1, 0], ha: 7, hb: 5, col: [0.32, 0.34, 0.4] }, // front fill
+];
 
 function G() {
   return { p: [], n: [], u: [] };
@@ -166,7 +216,140 @@ export function cyl(r, h, seg = 24, r2 = r) {
   return build(g);
 }
 
+// Surface of revolution around Z. profile = [[r, z], ...] walked with the outside on the right
+// (bottom centre -> out -> up -> in). Normals are smoothed across shallow bends and split at hard edges.
+export function lathe(profile, seg = 32, crease = 0.7) {
+  const g = G();
+  const n = profile.length;
+  const sn = [];
+  for (let i = 0; i < n - 1; i++) {
+    const dr = profile[i + 1][0] - profile[i][0];
+    const dz = profile[i + 1][1] - profile[i][1];
+    const l = Math.hypot(dr, dz) || 1;
+    sn.push([dz / l, -dr / l]);
+  }
+  const vn = [];
+  for (let i = 0; i < n; i++) {
+    const a = sn[i - 1];
+    const b = sn[i];
+    if (a && b && a[0] * b[0] + a[1] * b[1] > crease) {
+      const x = a[0] + b[0];
+      const z = a[1] + b[1];
+      const l = Math.hypot(x, z) || 1;
+      vn.push([
+        [x / l, z / l],
+        [x / l, z / l],
+      ]);
+    } else vn.push([a || b, b || a]);
+  }
+  let len = 0;
+  const cum = [0];
+  for (let i = 1; i < n; i++) {
+    len += Math.hypot(profile[i][0] - profile[i - 1][0], profile[i][1] - profile[i - 1][1]);
+    cum.push(len);
+  }
+  for (let i = 0; i < n - 1; i++) {
+    const r0 = profile[i][0];
+    const z0 = profile[i][1];
+    const r1 = profile[i + 1][0];
+    const z1 = profile[i + 1][1];
+    if (r0 < 1e-9 && r1 < 1e-9) continue;
+    const n0 = vn[i][1];
+    const n1 = vn[i + 1][0];
+    const v0 = cum[i] / (len || 1);
+    const v1 = cum[i + 1] / (len || 1);
+    for (let k = 0; k < seg; k++) {
+      const a0 = (k / seg) * TAU;
+      const a1 = ((k + 1) / seg) * TAU;
+      const c0 = Math.cos(a0);
+      const s0 = Math.sin(a0);
+      const c1 = Math.cos(a1);
+      const s1 = Math.sin(a1);
+      const A = { x: c0 * r0, y: s0 * r0, z: z0, nx: c0 * n0[0], ny: s0 * n0[0], nz: n0[1], u: k / seg, v: v0 };
+      const B = { x: c1 * r0, y: s1 * r0, z: z0, nx: c1 * n0[0], ny: s1 * n0[0], nz: n0[1], u: (k + 1) / seg, v: v0 };
+      const C = { x: c1 * r1, y: s1 * r1, z: z1, nx: c1 * n1[0], ny: s1 * n1[0], nz: n1[1], u: (k + 1) / seg, v: v1 };
+      const D = { x: c0 * r1, y: s0 * r1, z: z1, nx: c0 * n1[0], ny: s0 * n1[0], nz: n1[1], u: k / seg, v: v1 };
+      if (r0 > 1e-9) tri(g, A, B, C);
+      if (r1 > 1e-9) tri(g, A, C, D);
+    }
+  }
+  return build(g);
+}
+
+/** Ring (tube) around Z: outer radius r0, inner radius r1, from z0 to z1. */
+export const ring = (r0, r1, z0, z1, seg = 32) =>
+  lathe(
+    [
+      [r0, z0],
+      [r0, z1],
+      [r1, z1],
+      [r1, z0],
+      [r0, z0],
+    ],
+    seg,
+  );
+
+/** Spherical cap around Z: rim radius r at z0, rising by `rise` toward the axis. */
+export const dome = (r, z0, rise, seg = 32, n = 8) => {
+  const p = [];
+  for (let i = 0; i <= n; i++) {
+    const a = ((i / n) * Math.PI) / 2;
+    p.push([r * Math.cos(a), z0 + rise * Math.sin(a)]);
+  }
+  return lathe(p, seg);
+};
+
+/** Rounded-rectangle outline as [x, y] points (counter-clockwise). */
+export function rrPath(w, h, r, seg = 8, cx = 0, cy = 0) {
+  const pts = [];
+  const cs = [
+    [w / 2 - r, h / 2 - r, 0],
+    [-w / 2 + r, h / 2 - r, 1],
+    [-w / 2 + r, -h / 2 + r, 2],
+    [w / 2 - r, -h / 2 + r, 3],
+  ];
+  for (const [x, y, c] of cs)
+    for (let i = 0; i <= seg; i++) {
+      const a = ((c + i / seg) * Math.PI) / 2;
+      pts.push([cx + x + Math.cos(a) * r, cy + y + Math.sin(a) * r]);
+    }
+  return pts;
+}
+
+/**
+ * Extrude a 2D outline ([[x, y], ...], counter-clockwise) along +Z from z0 by depth, with optional
+ * holes. UVs are remapped to the outline's bounding box, so a canvas texture covers the part like a
+ * top view (u right, v down).
+ */
+export function extrude(outline, depth, o = {}) {
+  const shape = new THREE.Shape(outline.map((p) => new THREE.Vector2(p[0], p[1])));
+  for (const h of o.holes || []) shape.holes.push(new THREE.Path(h.map((p) => new THREE.Vector2(p[0], p[1]))));
+  const bv = o.bevel || 0;
+  const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: bv > 0, bevelSize: bv, bevelThickness: bv, bevelSegments: o.bevelSegments ?? 2, curveSegments: 8, steps: 1 });
+  geo.translate(0, 0, o.z0 ?? 0);
+  const P = geo.attributes.position.array;
+  const U = geo.attributes.uv.array;
+  let x0 = Infinity;
+  let x1 = -Infinity;
+  let y0 = Infinity;
+  let y1 = -Infinity;
+  for (let i = 0; i < P.length; i += 3) {
+    x0 = Math.min(x0, P[i]);
+    x1 = Math.max(x1, P[i]);
+    y0 = Math.min(y0, P[i + 1]);
+    y1 = Math.max(y1, P[i + 1]);
+  }
+  const sx = 1 / (x1 - x0 || 1);
+  const sy = 1 / (y1 - y0 || 1);
+  for (let i = 0, j = 0; i < P.length; i += 3, j += 2) {
+    U[j] = o.flipU ? 1 - (P[i] - x0) * sx : (P[i] - x0) * sx;
+    U[j + 1] = (y1 - P[i + 1]) * sy;
+  }
+  return geo;
+}
+
 const _nm = new THREE.Matrix3();
+const _mi = new THREE.Matrix4();
 const _v = new THREE.Vector3();
 const STR = 11; // view xyz, world xyz, normal xyz, uv
 
@@ -210,6 +393,13 @@ export class Raster {
     this.sky = [0.2, 0.22, 0.28];
     this.gnd = [0.05, 0.05, 0.07];
     this.exposure = 1.05;
+    this.softboxes = SOFTBOXES;
+    this._e = new Float32Array(3);
+    // thermal view: 0 = normal shading, 1 = false colour from the heat sources below
+    this.thermal = 0;
+    this.thermalBase = 0.16;
+    this.thermoIso = 0; // number of isotherm bands (0 = off)
+    this.heat = []; // [{ x, y, z, r, t }] world-space sources, t = 0..1
     this.cap = 0;
     this.va = new Float32Array(STR * 3 * 64);
     this.pa = new Float32Array(STR * 3 * 64);
@@ -324,6 +514,8 @@ export class Raster {
   _mesh(mesh, pass, floorY) {
     const m = mesh.material;
     const n = this._transform(mesh, pass, floorY);
+    // inverse model matrix: micro detail (bump) is anchored to the object, not to the world
+    this._miE = _mi.copy(mesh.matrixWorld).invert().elements;
     const va = this.va;
     const pa = this.pa;
     const near = -this.near;
@@ -443,6 +635,39 @@ export class Raster {
     }
   }
 
+  // Radiance of the studio seen along a reflection ray from (px, py, pz); edges soften with roughness.
+  _env(px, py, pz, rx, ry, rz, rough, out) {
+    const hz = Math.exp(-ry * ry * 40) * 0.1;
+    const up = ry * 0.5 + 0.5;
+    let r = this.gnd[0] + (this.sky[0] - this.gnd[0]) * up + hz * 0.8;
+    let g = this.gnd[1] + (this.sky[1] - this.gnd[1]) * up + hz * 0.9;
+    let b = this.gnd[2] + (this.sky[2] - this.gnd[2]) * up + hz * 1.25;
+    const s = 0.05 + rough * 3.2;
+    const sb = this.softboxes;
+    for (let i = 0; i < sb.length; i++) {
+      const L = sb[i];
+      const dn = rx * L.n[0] + ry * L.n[1] + rz * L.n[2];
+      if (dn > -0.03) continue;
+      const t = ((L.c[0] - px) * L.n[0] + (L.c[1] - py) * L.n[1] + (L.c[2] - pz) * L.n[2]) / dn;
+      if (t <= 0) continue;
+      const hx = px + rx * t - L.c[0];
+      const hy = py + ry * t - L.c[1];
+      const hz2 = pz + rz * t - L.c[2];
+      const u = hx * L.a[0] + hy * L.a[1] + hz2 * L.a[2];
+      const v = hx * L.b[0] + hy * L.b[1] + hz2 * L.b[2];
+      const au = u < 0 ? -u : u;
+      const av = v < 0 ? -v : v;
+      if (au > L.ha + s || av > L.hb + s) continue;
+      const k = (1 - sstep(L.ha - s, L.ha + s, au)) * (1 - sstep(L.hb - s, L.hb + s, av));
+      r += L.col[0] * k;
+      g += L.col[1] * k;
+      b += L.col[2] * k;
+    }
+    out[0] = r;
+    out[1] = g;
+    out[2] = b;
+  }
+
   _shade(idx, pass, m, wx, wy, wz, nx, ny, nz, u, v, sx, sy) {
     const col = pass === 0 ? this.col : this.rc;
     const al = pass === 0 ? this.al : this.ra;
@@ -510,7 +735,9 @@ export class Raster {
     let r = m.color[0];
     let g = m.color[1];
     let b = m.color[2];
-    let em = 0;
+    let gr = 0;
+    let gg = 0;
+    let gb = 0;
     if (m.tex) {
       const T = m.tex;
       const fx = u * T.w - 0.5;
@@ -548,12 +775,18 @@ export class Raster {
         g = g * (1 - ta) + tg * ta;
         b = b * (1 - ta) + tb * ta;
       }
-      if (m.glow) em = (tr * 0.3 + tg * 0.6 + tb * 0.1) * ta * m.glow;
+      if (m.glow) {
+        // the texture emits its own colour (screens, LEDs)
+        const gk = ta * m.glow;
+        gr = tr * gk;
+        gg = tg * gk;
+        gb = tb * gk;
+      }
     }
     if (m.unlit) {
-      col[o] = r + m.emissive[0] + em;
-      col[o + 1] = g + m.emissive[1] + em;
-      col[o + 2] = b + m.emissive[2] + em;
+      col[o] = r + m.emissive[0] + gr;
+      col[o + 1] = g + m.emissive[1] + gg;
+      col[o + 2] = b + m.emissive[2] + gb;
       al[idx] = 1;
       return;
     }
@@ -564,6 +797,57 @@ export class Raster {
     vx *= vl;
     vy *= vl;
     vz *= vl;
+    // micro detail: jitter the normal on a world-space lattice (satin sparkle, brushed lines, grain)
+    if (m.bump) {
+      const B = m.bump;
+      const mi = this._miE;
+      const lx = (mi[0] * wx + mi[4] * wy + mi[8] * wz + mi[12]) * B.k;
+      const ly = (mi[1] * wx + mi[5] * wy + mi[9] * wz + mi[13]) * B.k;
+      const lz = (mi[2] * wx + mi[6] * wy + mi[10] * wz + mi[14]) * B.k;
+      let h1;
+      let h2;
+      if (B.axis === 'y') {
+        const q = Math.floor(ly);
+        h1 = hash3(q, 7, 13);
+        h2 = hash3(q, 91, 29);
+      } else if (B.axis === 'x') {
+        const q = Math.floor(lx);
+        h1 = hash3(q, 7, 13);
+        h2 = hash3(q, 91, 29);
+      } else {
+        const qx = Math.floor(lx);
+        const qy = Math.floor(ly);
+        const qz = Math.floor(lz);
+        h1 = hash3(qx, qy, qz);
+        h2 = hash3(qx + 31, qy + 57, qz + 13);
+      }
+      // tangent frame
+      let tx = nz;
+      let ty = 0;
+      let tz = -nx;
+      let tl = Math.hypot(tx, tz);
+      if (tl < 0.2) {
+        tx = 0;
+        ty = -nz;
+        tz = ny;
+        tl = Math.hypot(ty, tz);
+      }
+      tx /= tl || 1;
+      ty /= tl || 1;
+      tz /= tl || 1;
+      const bx = ny * tz - nz * ty;
+      const by = nz * tx - nx * tz;
+      const bz = nx * ty - ny * tx;
+      const j1 = (h1 - 0.5) * B.a;
+      const j2 = (h2 - 0.5) * B.a;
+      nx += tx * j1 + bx * j2;
+      ny += ty * j1 + by * j2;
+      nz += tz * j1 + bz * j2;
+      const nl2 = 1 / Math.sqrt(nx * nx + ny * ny + nz * nz || 1);
+      nx *= nl2;
+      ny *= nl2;
+      nz *= nl2;
+    }
     const ndv = Math.max(0, nx * vx + ny * vy + nz * vz);
     // hemisphere ambient + contact darkening near the floor
     const hem = ny * 0.5 + 0.5;
@@ -575,7 +859,7 @@ export class Raster {
     let sg = 0;
     let sb = 0;
     const sh = m.rough * m.rough * 180 + 6;
-    const sI = (1 - m.rough) * 1.2 + 0.05;
+    const sI = ((1 - m.rough) * 1.2 + 0.05) * m.spec;
     for (let li = 0; li < 3; li++) {
       const L = li === 0 ? this.key : li === 1 ? this.fill : this.rim;
       const ndl = nx * L.dir[0] + ny * L.dir[1] + nz * L.dir[2];
@@ -585,42 +869,26 @@ export class Raster {
       lg += L.col[1] * ndl * k;
       lb += L.col[2] * ndl * k;
       if (li === 2 && ndl < 0.35) continue;
-      let hx = L.dir[0] + vx;
-      let hy = L.dir[1] + vy;
-      let hz = L.dir[2] + vz;
+      const hx = L.dir[0] + vx;
+      const hy = L.dir[1] + vy;
+      const hz = L.dir[2] + vz;
       const hl = 1 / Math.sqrt(hx * hx + hy * hy + hz * hz || 1);
       const ndh = Math.max(0, (nx * hx + ny * hy + nz * hz) * hl);
       const fr = 0.04 + 0.96 * Math.pow(1 - ndh, 5);
-      const s = Math.pow(ndh, sh) * sI * fr * (0.25 + 0.75 * ndl) * (li === 0 ? 1.6 : 1);
-      sr += L.col[0] * s;
-      sg += L.col[1] * s;
-      sb += L.col[2] * s;
+      const sp = Math.pow(ndh, sh) * sI * fr * (0.25 + 0.75 * ndl) * (li === 0 ? 1.6 : 1);
+      sr += L.col[0] * sp;
+      sg += L.col[1] * sp;
+      sb += L.col[2] * sp;
     }
-    // studio environment reflection
+    // studio environment reflection: softboxes traced from the surface point
     const rx = 2 * ndv * nx - vx;
     const ry = 2 * ndv * ny - vy;
     const rz = 2 * ndv * nz - vz;
-    let er = 0.03;
-    let eg = 0.04;
-    let eb = 0.07;
-    const top = sstep(0.5, 0.95, ry);
-    er += 1.7 * top;
-    eg += 1.75 * top;
-    eb += 1.9 * top;
-    const side = sstep(0.7, 0.96, Math.abs(rx)) * (1 - Math.min(1, Math.abs(ry)));
-    er += 0.8 * side;
-    eg += 0.85 * side;
-    eb += 1.0 * side;
-    const hz = Math.exp(-ry * ry * 36) * 0.15;
-    er += hz * 0.8;
-    eg += hz * 0.9;
-    eb += hz * 1.25;
-    if (ry < 0) {
-      const k = 1 + ry * 0.85;
-      er *= k;
-      eg *= k;
-      eb *= k;
-    }
+    const E = this._e;
+    this._env(wx, wy, wz, rx, ry, rz, m.rough, E);
+    const er = E[0];
+    const eg = E[1];
+    const eb = E[2];
     const fres = 0.04 + 0.96 * Math.pow(1 - ndv, 5);
     const mt = m.metal;
     // dielectrics reflect little head-on (Fresnel); metals reflect most of the studio
@@ -630,9 +898,56 @@ export class Raster {
     const tr = 1 - mt + mt * r;
     const tg = 1 - mt + mt * g;
     const tb = 1 - mt + mt * b;
-    let R = r * lr * dr + sr * tr + er * ek * tr + m.emissive[0] + em;
-    let Gc = g * lg * dr + sg * tg + eg * ek * tg + m.emissive[1] + em;
-    let B = b * lb * dr + sb * tb + eb * ek * tb + m.emissive[2] + em;
+    let R = r * lr * dr + sr * tr + er * ek * tr + m.emissive[0] + gr;
+    let Gc = g * lg * dr + sg * tg + eg * ek * tg + m.emissive[1] + gg;
+    let B = b * lb * dr + sb * tb + eb * ek * tb + m.emissive[2] + gb;
+    if (m.coat > 0) {
+      // clearcoat: a smooth dielectric layer over the base (glass, lacquer)
+      const Fc = m.coat * (0.04 + 0.96 * Math.pow(1 - ndv, 5));
+      this._env(wx, wy, wz, rx, ry, rz, m.coatRough, E);
+      const hx = this.key.dir[0] + vx;
+      const hy = this.key.dir[1] + vy;
+      const hz = this.key.dir[2] + vz;
+      const hl = 1 / Math.sqrt(hx * hx + hy * hy + hz * hz || 1);
+      const ndh = Math.max(0, (nx * hx + ny * hy + nz * hz) * hl);
+      const sp = Math.pow(ndh, 1400) * 5;
+      const k = 1 - Fc;
+      R = R * k + (E[0] + this.key.col[0] * sp) * Fc;
+      Gc = Gc * k + (E[1] + this.key.col[1] * sp) * Fc;
+      B = B * k + (E[2] + this.key.col[2] * sp) * Fc;
+    }
+    if (this.thermal > 0 && m.heat) {
+      // false-colour view: temperature from the world-space sources
+      let T = this.thermalBase;
+      const hs = this.heat;
+      for (let i = 0; i < hs.length; i++) {
+        const q = hs[i];
+        const dx = wx - q.x;
+        const dy = wy - q.y;
+        const dz = wz - q.z;
+        const d2 = (dx * dx + dy * dy + dz * dz) / (q.r * q.r);
+        if (d2 < 9) T += q.t * Math.exp(-d2);
+      }
+      if (T > 1) T = 1;
+      const li = (T * 255) | 0;
+      const form = 0.7 + 0.3 * ndv;
+      let qr = THERM[li * 3] * form;
+      let qg = THERM[li * 3 + 1] * form;
+      let qb = THERM[li * 3 + 2] * form;
+      if (this.thermoIso) {
+        const f = T * this.thermoIso;
+        const d = f - Math.floor(f);
+        if ((d < 0.5 ? d : 1 - d) < 0.04) {
+          qr *= 0.7;
+          qg *= 0.7;
+          qb *= 0.7;
+        }
+      }
+      const th = this.thermal * 1.15;
+      R += (qr - R) * th;
+      Gc += (qg - Gc) * th;
+      B += (qb - B) * th;
+    }
     if (pass === 1) {
       // reflections fade with height above the floor
       const fade = c01(1 - (this.floorY - wy) / 3.2);

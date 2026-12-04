@@ -1,12 +1,7 @@
-// Stage effects: backdrop, bokeh particles, chapter wipes, viewfinder brackets, grain.
-import { TAU, clamp, prog, lerp, E, rng, rgba, glow, grain, vignette, backdrop } from './gfx.js';
+// Stage effects: backdrop, chapter wipes, viewfinder brackets, grain. No ambient particles.
+import { clamp, prog, lerp, E, rgba, glow, grain, vignette, backdrop } from './gfx.js';
 
 export function createFx({ ctx, W, H, vo, accentAt }) {
-  const r = rng(28);
-  const P = [];
-  for (let i = 0; i < 56; i++) {
-    P.push({ x: r() * W, y: r() * H, z: 0.15 + r() * 0.85, s: 1.5 + r() * r() * 9, ph: r() * TAU, sp: 5 + r() * 26, tw: 0.5 + r() });
-  }
   const starts = vo.chapters.map((c) => c.start);
   const pulseAt = (t) => {
     let p = 0;
@@ -26,23 +21,6 @@ export function createFx({ ctx, W, H, vo, accentAt }) {
     g.addColorStop(1, rgba(acc, 0.1));
     ctx.fillStyle = g;
     ctx.fillRect(0, 1180, W, 320);
-  }
-
-  function drawParticles(t) {
-    const acc = accentAt(t);
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    for (const p of P) {
-      const span = H + 80;
-      const y = ((((p.y - t * p.sp * p.z) % span) + span) % span) - 40;
-      const x = p.x + Math.sin(t * 0.4 + p.ph) * 18 * p.z;
-      const a = (0.08 + 0.2 * p.z) * (0.6 + 0.4 * Math.sin(t * 1.3 * p.tw + p.ph));
-      ctx.fillStyle = rgba(p.z > 0.62 ? acc : '#9db4ff', a);
-      ctx.beginPath();
-      ctx.arc(x, y, p.s * (0.6 + p.z), 0, TAU);
-      ctx.fill();
-    }
-    ctx.restore();
   }
 
   function drawWipe(t) {
@@ -120,5 +98,5 @@ export function createFx({ ctx, W, H, vo, accentAt }) {
     grain(ctx, W, H, frame, 0.085);
   }
 
-  return { drawBackdrop, drawParticles, drawWipe, drawBrackets, drawPost, pulseAt };
+  return { drawBackdrop, drawWipe, drawBrackets, drawPost, pulseAt };
 }

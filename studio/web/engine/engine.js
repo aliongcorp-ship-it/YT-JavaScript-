@@ -28,7 +28,6 @@ export function createEngine({ ctx, W, H, vo, scenesModule, assets }) {
     ctx.translate(-W / 2, -CY);
     scenes.draw(t);
     ctx.restore();
-    fx.drawParticles(t);
     fx.drawWipe(t);
     fx.drawPost(t, frame);
     hud.draw(t);
