@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "slug": "snapdragon-vs-dimensity",
+    "title": "Snapdragon vs MediaTek Dimensity di HP 4 Jutaan: Pilih yang Mana?",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.3,
+    "chapterGap": 1,
+    "tail": 4,
+    "file": "snapdragon-vs-mediatek-dimensity-di-hp-4-jutaan-pilih-yang-mana.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Snapdragon vs Dimensity", "di HP 4 jutaan"],
+      "accent": "#ff6b4a",
+      "sentences": [
+        { "id": "c1s1", "label": "HP 4 JUTAAN", "text": "Mau beli HP [empat jutaan|4 jutaan], pasti kamu dengar: yang ini Snapdragon, yang itu Dimensity." },
+        { "id": "c1s2", "label": "PILIH MANA?", "text": "Mana yang lebih kencang? Dan banyak yang mengira Snapdragon selalu lebih unggul." },
+        { "id": "c1s3", "label": "BUKAN SOAL MEREK", "text": "Jawabannya tidak sesederhana mereknya." },
+        { "id": "c1s4", "label": "BONGKAR", "text": "Di video ini kita bandingkan langsung, supaya kamu tidak salah beli." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Kelas 4 jutaan:", "isi chip-nya apa?"],
+      "accent": "#4da3ff",
+      "sentences": [
+        { "id": "c2s1", "label": "SNAPDRAGON", "text": "Di kelas [empat jutaan|4 jutaan], Snapdragon diwakili oleh [tujuh s gen tiga|7s Gen 3] dan [enam gen tiga|6 Gen 3]." },
+        { "id": "c2s2", "label": "DIMENSITY", "text": "Dimensity diwakili oleh [tujuh ribu tiga ratus|7300], [tujuh ribu empat ratus|7400], dan [delapan ribu tiga ratus lima puluh|8350]." },
+        { "id": "c2s3", "label": "CONTOH HP", "text": "Chip ini ada di HP seperti [POCO X tujuh|POCO X7], [Galaxy A tiga enam|A36], [Redmi Note empat belas Pro|Redmi Note 14 Pro], dan [Infinix GT tiga puluh Pro|GT 30 Pro]." },
+        { "id": "c2s4", "label": "HARGA MIRIP", "text": "Kisaran harganya sekitar [empat juta|4 juta], tergantung varian dan promo." },
+        { "id": "c2s5", "label": "BANDINGKAN KELASNYA", "text": "Harganya mirip, tapi performanya bisa beda jauh. Kuncinya: jangan bandingkan mereknya, bandingkan kelasnya." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Bongkar chip:", "CPU, GPU, ISP, modem"],
+      "accent": "#b08cff",
+      "sentences": [
+        { "id": "c3s1", "label": "BONGKAR CHIP", "text": "Sekarang kita buka chip-nya." },
+        { "id": "c3s2", "label": "CPU & GPU", "text": "Semua chipset punya bagian yang sama: [CPU|CPU] untuk aplikasi, [GPU|GPU] untuk grafis dan game." },
+        { "id": "c3s3", "label": "ISP & MODEM", "text": "[ISP|ISP] untuk mengolah foto, dan modem untuk sinyal." },
+        { "id": "c3s4", "label": "ADRENO vs MALI", "text": "Snapdragon memakai GPU [Adreno|Adreno], Dimensity memakai [Mali|Mali]." },
+        { "id": "c3s5", "label": "4 NM & 5G", "text": "Keduanya sudah [empat nano meter|4 nm] dan mendukung jaringan [lima G|5G]." },
+        { "id": "c3s6", "label": "BEDA DI INTI", "text": "Bedanya ada di jumlah inti, kecepatan clock, dan jenis GPU. [Adreno|Adreno] dikenal punya optimasi game yang matang, [Mali|Mali] sering lebih hemat baterai." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Siapa lebih kencang?", "Lihat skor AnTuTu"],
+      "accent": "#ffb547",
+      "sentences": [
+        { "id": "c4s1", "label": "ANTUTU", "text": "Untuk melihat siapa yang lebih kencang, lihat skor [AnTuTu|AnTuTu]." },
+        { "id": "c4s2", "label": "8350: 1,4 JUTA", "text": "[Dimensity delapan ribu tiga ratus lima puluh|8350] ada di sekitar [satu koma empat juta|1,4 juta]." },
+        { "id": "c4s3", "label": "7S GEN 3: 800 RIBU", "text": "[Snapdragon tujuh s gen tiga|7s Gen 3] sekitar [delapan ratus ribu|800 ribu]." },
+        { "id": "c4s4", "label": "7400 & 6 GEN 3", "text": "[Dimensity tujuh ribu empat ratus|7400] sekitar [tujuh ratus ribu|700 ribu], dan [Snapdragon enam gen tiga|6 Gen 3] sekitar [enam ratus ribu|600 ribu]." },
+        { "id": "c4s5", "label": "ANGKA KISARAN", "text": "Angka ini rata-rata dari banyak pengujian, jadi bisa sedikit berbeda di tiap HP." },
+        { "id": "c4s6", "label": "8350 MENANG", "text": "Jadi [Dimensity delapan ribu tiga ratus lima puluh|8350] menang telak, bahkan dari Snapdragon yang lebih mahal." },
+        { "id": "c4s7", "label": "7S GEN 3 > 7300", "text": "Tapi [Snapdragon tujuh s gen tiga|7s Gen 3] menang dari [Dimensity tujuh ribu tiga ratus|7300]." },
+        { "id": "c4s8", "label": "KELAS > MEREK", "text": "Kesimpulannya: yang penting kelas chip-nya, bukan mereknya." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Bukan cuma skor:", "gaming, kamera, baterai"],
+      "accent": "#3ddc97",
+      "sentences": [
+        { "id": "c5s1", "label": "SKOR ≠ SEGALANYA", "text": "Tapi skor bukan segalanya." },
+        { "id": "c5s2", "label": "GAMING", "text": "Untuk [gaming|gaming], yang menentukan adalah GPU dan pendinginan HP-nya. Game berat lebih stabil di chip dengan GPU kuat dan pendingin besar." },
+        { "id": "c5s3", "label": "KAMERA", "text": "Untuk [kamera|kamera], yang menentukan adalah sensor dan optimasi software, bukan hanya ISP." },
+        { "id": "c5s4", "label": "BATERAI", "text": "Untuk [baterai|baterai], efisiensi chip dan kapasitas baterai sama pentingnya. Jadi jangan hanya melihat angka [mAh|mAh]." },
+        { "id": "c5s5", "label": "HARIAN: LANCAR", "text": "Dan untuk pemakaian harian, semua chip ini sudah lancar." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Jadi, pilih mana?", "Ringkasan"],
+      "accent": "#ff5d73",
+      "sentences": [
+        { "id": "c6s1", "label": "PILIH MANA?", "text": "Jadi, pilih mana?" },
+        { "id": "c6s2", "label": "PILIH SNAPDRAGON", "text": "Pilih [Snapdragon|Snapdragon] kalau kamu mau game yang paling stabil dan dukungan aplikasi paling luas." },
+        { "id": "c6s3", "label": "PILIH DIMENSITY", "text": "Pilih [Dimensity|Dimensity] kalau kamu mau performa paling tinggi per rupiah." },
+        { "id": "c6s4", "label": "BANDINGKAN SEKELAS", "text": "Yang paling penting: bandingkan chip yang sekelas, lalu lihat HP-nya secara utuh." },
+        { "id": "c6s5", "label": "KELAS & HP", "text": "Sekarang kamu tahu: yang menang bukan mereknya, tapi kelas chip dan HP yang tepat." },
+        { "id": "c6s6", "label": "KOMENTAR", "text": "Kamu pakai chip apa di HP sekarang? Tulis di komentar!" }
+      ]
+    }
+  ]
+}
