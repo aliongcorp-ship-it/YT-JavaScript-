@@ -53,8 +53,18 @@ the tag `studio-out-<run-id>` holds only the JSON reports (the mp4 is never comm
 1. `studio/topics/<slug>/script.json`: `meta` (`slug`, `title`, `voice`, `rate`, `fps`, `lead`, `gap`, `chapterGap`, `tail`, `file`) and `chapters` (`id`, `title: [line1, line2]`, `accent`, `sentences: [{id, label, text}]`).
    In `text`, `[spoken|display]` sets how a token is spoken versus shown (`[Nol koma satu|0.1]`). `^` starts a superscript in captions (`10^-17`).
 2. Run mode `vo`. Check the printed duration; adjust `gap`, `chapterGap`, `tail` or the script until it is inside 2:30–2:59. Commit the VO.
-3. Write `scenes.js`, `kit.js` and `c1.js … cN.js`. A block is `{ a, b, draw }` over the first and last sentence id. Use `s0(id)`, `w0(id, unitIndex)` for timing and `ev(type, t)` for sound effects (`pop`, `keypop`, `tick`, `ding`, `thud`, `error`, `chime`, `whoosh`, `click`).
-4. `preview` → `stills` → `full`. QA must be green before delivery.
+3. Write `scenes.js`, `kit.js` and `c1.js … cN.js`. Copy the structure of the newest finished topic
+   (`studio/topics/baterai-hp-tidak-bisa-dilepas/`, then `hp-mode-pesawat/`): every chapter module is
+   `cN(K, ST)` returning `{ draw(t), over(t) }`, `over()` is drawn after the HUD (use it for anything in the
+   bottom scrim, y 1330–1500), and `kit.js` is `createKit({ ctx, W, H, vo, G, ev, hud, assets })`.
+   Timing: `s0(id)` for a sentence, `K.wt(id, word, nth)` for the moment a word is spoken, `ev(type, t)` for
+   sound effects (`pop`, `keypop`, `tick`, `ding`, `thud`, `error`, `chime`, `whoosh`, `click`).
+   Engine v4 (shared by every topic): `gfx.js` adds `spring, shake, count, trace, card, gauge, beam, dust,
+   bloom, chroma, grade`; `fx.js` is `createFx(...)` → `{ drawBackdrop, drawWipe, drawBrackets, drawPost,
+   pulseAt }` (lens stack: bloom + streak, chromatic aberration, grade, vignette, grain); `hud.js` is
+   `createHud(...)` → `{ draw, accentAt, chunks, labels }` with a thin progress bar.
+4. `preview` → `stills` → `full`. QA must be green before delivery. The preview is the first real-browser
+   check (about 11 minutes, one frame every 2 s); the full render takes about 25 minutes with 8 shards.
 
 ## Lessons that cost time
 
@@ -68,3 +78,11 @@ the tag `studio-out-<run-id>` holds only the JSON reports (the mp4 is never comm
 - A 1080×1920 render with grain reached 107 MB at CRF 18, over the 100 MB limit of GitHub and the Drive connector. The final encode uses CRF 20 and `qa.py` fails above 100 MB.
 - The render job can fail after the mp4 is built (snapshot or release step). Read the reason from the check-run annotations: `gh api /repos/<owner>/<repo>/check-runs/<job-id>/annotations`; job logs are not always downloadable.
 - `reuse_run=<run-id>` re-runs only the assemble job from an earlier render. It needs `actions: read` and `actions/download-artifact` with `run-id`; `gh run download` was unreliable in the runner.
+- `K.wt(id, word, nth)` **throws** when the word is not in that sentence, so a `?? fallback` never runs. List the words of a sentence before using it:
+  `python3 -c "import json;v=json.load(open('topics/<slug>/vo/vo.json'));[print(s['id'],' '.join('%s@%.2f'%(u['show'],u['s']) for u in s['units'])) for c in v['chapters'] for s in c['sentences']]"` (from `studio/`).
+- `spring`, `shake` and `count` are `gfx.js` helpers (`G.count`), not kit methods. `G.burst` accepts only `n, life, r, s, seed`. InterTight has no `→` (tofu box): use plain words, `K.arrow`, or JetBrains Mono.
+- Scene state carries over between shots: `ST.begin()` hides groups but does not reset positions or the phone screen. Set positions in every shot, and call `setScreen` in every shot that shows the phone, otherwise `still.mjs` and the first frame of a shard differ from the sequential render.
+- `still.mjs` jumps straight to a time; the preview and full renders play through. When a still disagrees with the preview, look for state left by an earlier shot before changing the scene.
+- `still.mjs --sheet` only writes the sheet, and a sheet is too small to judge overlaps. Render single frames (`--t 104.6`) and crop them before accepting a layout.
+- Python patch scripts that `assert` on exact text abort on a whitespace mismatch and write nothing. Check for `ok` in the output before assuming a patch landed.
+- `git pull --rebase` refuses to run with unstaged engine changes: `git stash push <files>` → pull → `git stash pop`.

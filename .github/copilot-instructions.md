@@ -14,7 +14,7 @@ Vertical YouTube Shorts about JavaScript, rendered from code. Read `AGENTS.md` f
 ## Where things are
 
 - `studio/` is the current pipeline; `video/` is the older v1 pipeline kept for reference only.
-- Engine: `studio/web/engine/` (`gfx.js`, `hud.js`, `fx.js`, `engine.js`, `main.js`).
+- Engine: `studio/web/engine/` (`gfx.js`, `hud.js`, `fx.js`, `engine.js`, `main.js`). v4 adds the lens stack in `fx.js` (bloom, streak, chromatic aberration, grade, vignette, grain), the HUD progress bar, and the `spring, shake, count, trace, card, gauge, beam, dust` helpers in `gfx.js`.
 - Topic: `studio/topics/<slug>/` (`script.json`, `vo/`, `kit.js`, `scenes.js`, `c1.js … cN.js`, `release-notes.md`, `youtube.md`).
 - Pipeline: `studio/pipeline/` (`vo.py`, `render.mjs`, `assemble.py`, `qa.py`).
 - Workflow: `.github/workflows/studio.yml` (`vo`, `preview`, `stills`, `full`).
@@ -34,7 +34,8 @@ gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards
 
 ## Style
 
-- Scene code: one block per idea, keyed to sentence ids; keep text large (≥ 40 px at 1080 wide) and high contrast.
+- Scene code: one block per idea, keyed to sentence ids (`s0(id)`, `K.wt(id, word, nth)`); keep text large (≥ 40 px at 1080 wide) and high contrast.
+- Chapter modules return `{ draw(t), over(t) }`. Draw anything in the bottom scrim (y 1330–1500) in `over()`, and set object positions and the phone screen in every shot, because `ST.begin()` does not reset them.
 - Keep the channel identity: dark navy stage, chapter title top-left, yellow current-word captions, accent pill labels, `JavaScript-28` watermark.
 - Verify any number shown on screen with `node -e` first.
 - Keep instructions and docs short; prefer editing existing files over adding new ones.
