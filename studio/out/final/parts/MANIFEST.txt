@@ -1,0 +1,4 @@
+file=snapdragon-vs-mediatek-dimensity-di-hp-4-jutaan-pilih-yang-mana.mp4
+size=102323288
+sha256=47878ec82aa78585d620ff3e20b0bc2a1808f946947d09251a8b5a9085983ae8
+parts=part00 part01 part02 
