@@ -51,10 +51,12 @@ export function c4(K, ST) {
   // a faint reflection only: the bars sit on the floor below the cell
   const CELLF = { r0: 2.6, r1: 7, reflect: 0.14 };
 
-  const cellCam = (t, a, b, cy = 0.55) =>
+  // one continuous path for the whole chapter, so nothing jumps when the rows give way to the pattern
+  const cellCam = (t, cy) =>
     cam(t, [
-      [a, { c: [0, cy, 0], yaw: 0.04, pitch: 0.22, dist: 14 }],
-      [b, { c: [0, cy, 0], yaw: -0.04, pitch: 0.24, dist: 13.8 }],
+      [A0, { c: [0, cy, 0], yaw: 0.06, pitch: 0.215, dist: 14.05 }],
+      [E0, { c: [0, cy, 0], yaw: 0.04, pitch: 0.22, dist: 14 }],
+      [E1, { c: [0, cy, 0], yaw: -0.04, pitch: 0.24, dist: 13.8 }],
     ]);
 
   /** One bar row: voltage on the left, cycle range on the right, the range drawn on a 0–2.000 track. */
@@ -107,7 +109,9 @@ export function c4(K, ST) {
     const inE = t >= E0 - 0.2;
     ST.begin({ phone: false, cell: true });
     U.update(t, socAt(t), 0);
-    K.draw3d(ST.root, inE ? cellCam(t, E0, E1, 0.78) : cellCam(t, A0, E0), { floor: CELLF });
+    // the cell eases down while the rows leave, so the pattern can sit under it
+    const cy = lerp(0.55, 0.78, E.inOutCubic(prog(t, E0 - 0.2, E0 + 0.7)));
+    K.draw3d(ST.root, cellCam(t, cy), { floor: CELLF });
     // ---- A: how many times can it be recharged?
     const kA = 1 - prog(t, B0 - 0.35, B0);
     if (kA > 0) {
@@ -120,7 +124,7 @@ export function c4(K, ST) {
           ['bisa diisi ulang?', acc],
         ],
         540,
-        1185,
+        1140,
         prog(t, tBerapa - 0.3, tBerapa + 0.6),
         { size: 76, lh: 86, align: 'center' },
       );
@@ -146,7 +150,7 @@ export function c4(K, ST) {
           ['baterai lebih awet', acc],
         ],
         540,
-        1140,
+        1190,
         prog(t, tRendah - 0.4, tRendah + 0.5),
         { size: 76, lh: 86, align: 'center' },
       );
