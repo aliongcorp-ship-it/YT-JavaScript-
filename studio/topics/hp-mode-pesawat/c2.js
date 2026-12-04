@@ -77,7 +77,7 @@ export function c2(K, ST) {
     const mid = P(...ST.at(B, 0.252, 1.3, 0));
     const left = P(...ST.at(B, -0.42, 0.1, 0.18));
     callout('Besar', left.x, left.y, 70, left.y - 70, C.ink, prog(t, tBesar - 0.15, tBesar + 0.4), { sub: 'TEBAL & BERAT', right: false, size: 34 });
-    callout('Antena panjang', mid.x, mid.y, mid.x + 150, mid.y + 40, C.ink, prog(t, tAntena - 0.15, tAntena + 0.4), { sub: '8 CM', right: false, size: 32 });
+    callout('Antena panjang', mid.x, mid.y, mid.x + 150, mid.y + 40, C.ink, prog(t, tAntena - 0.15, tAntena + 0.4), { sub: 'EKSTERNAL', right: false, size: 32 });
     const ks = prog(t, tSinyal - 0.2, tSinyal + 0.4);
     if (ks > 0 && tip.vis) {
       ctx.save();

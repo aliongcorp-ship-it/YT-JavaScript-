@@ -231,15 +231,15 @@ export function c3(K, ST) {
   }
 
   // ------------------------------------------------------------ C: the exception — 5G next to the radio altimeter
-  function sceneC(t, dim = 1) {
+  function sceneC(t, dim = 1, o = {}) {
     ST.begin({ phone: false, plane: true, towers: true });
     const u = prog(t, C0, E1);
-    A.position.set(lerp(-2.2, 1.6, u), 4.15 + 0.08 * Math.sin(t * 0.9), 0);
+    A.position.set(lerp(-2.2, 1.6, u), (o.y ?? 4.15) + 0.08 * Math.sin(t * 0.9), 0);
     A.rotation.set(0, Math.PI / 2, -0.06);
-    A.scale.setScalar(0.4);
+    A.scale.setScalar(o.scale ?? 0.4);
     A.userData.update(t, 1);
     const tw = T[1];
-    T.forEach((o, i) => (o.visible = i === 1));
+    T.forEach((ob, i) => (ob.visible = i === 1 && o.tower !== false));
     tw.position.set(-1.35, 0, 0.2);
     tw.scale.setScalar(1);
     tw.userData.update(t, 0.6);
@@ -538,7 +538,7 @@ export function c3(K, ST) {
 
   // ------------------------------------------------------------ E: the risk is real but small
   function shotE(t) {
-    sceneC(t, 0.3);
+    sceneC(t, 0.3, { y: 3.78, scale: 0.36, tower: false });
     kick('JADI', 540, 372, acc, rise(t, s0('c3s5') + 0.05, 0.5), { size: 26, align: 'center' });
     head(
       [
@@ -553,12 +553,12 @@ export function c3(K, ST) {
     const kg = prog(t, E0 + 0.3, E0 + 1.0);
     const f = lerp(0.72, 0.1, E.inOutCubic(prog(t, tKecil2 - 0.5, tKecil2 + 0.3)));
     const col = f > 0.4 ? AMB : C.green;
-    gauge(540, 960, 270, f, col, kg, { label: f > 0.4 ? 'ADA' : 'KECIL', sub: 'RISIKO' });
+    gauge(540, 1000, 236, f, col, kg, { label: f > 0.4 ? 'ADA' : 'KECIL', sub: 'RISIKO' });
     if (kg > 0) {
       ctx.save();
       ctx.globalAlpha *= clamp(kg * 2.2);
-      mono('0', 232, 1180, 26, C.dim, { align: 'center' });
-      mono('100', 848, 1180, 26, C.dim, { align: 'center' });
+      mono('0', 262, 1210, 26, C.dim, { align: 'center' });
+      mono('100', 818, 1210, 26, C.dim, { align: 'center' });
       ctx.restore();
     }
   }

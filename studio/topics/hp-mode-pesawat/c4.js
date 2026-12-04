@@ -189,7 +189,7 @@ export function c4(K, ST) {
       ctx.globalAlpha *= clamp(kw * 2);
       K.rings(pl.x, pl.y, t * 1.3, C.green, { n: 3, r0: 26, r1: 150, lw: 5, alpha: 0.9 });
       ctx.restore();
-      chip('WiFi ON', pl.x, pl.y - 170, C.green, kw, { align: 'center', size: 26 });
+      chip('WiFi ON', pl.x, pl.y + 196, C.green, kw, { align: 'center', size: 26 });
     }
     // the two ways the internet reaches the aircraft
     const ks = prog(t, tSatelit - 0.4, tSatelit + 0.3);

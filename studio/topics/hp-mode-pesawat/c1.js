@@ -99,6 +99,7 @@ export function c1(K, ST) {
   // ------------------------------------------------------------ C: older than the phone
   function shotC(t) {
     ST.begin({ phone: true, brick: true });
+    M.userData.setScreen(modeOn);
     const u = E.inOutCubic(prog(t, C0, C0 + 1.3));
     M.position.set(lerp(0, 1.08, u), baseM, 0.25);
     M.rotation.set(0, lerp(-0.2, -0.36, u), 0);
@@ -119,7 +120,6 @@ export function c1(K, ST) {
       num(Math.round(y), 60, 516 + (1 - E.outExpo(kn)) * 60, 172, acc, { shadow: true });
       ctx.restore();
     }
-    timeline(t);
   }
   // timeline under the two phones (drawn above the HUD scrim)
   function timeline(t) {
@@ -178,7 +178,6 @@ export function c1(K, ST) {
     T.forEach((tw, i) => tw.position.set((i - 2) * 1.2, 0, i % 2 ? 0.35 : -0.25));
     const load = prog(t, tJaringan - 0.2, tJaringan + 0.6);
     T.forEach((tw, i) => tw.userData.update(t + i * 0.13, load * 0.7));
-    timeline(t);
     const c = cam(t, [
       [D0, { c: [0, 2.2, 0], yaw: 0.06, pitch: 0.09, dist: 22.5 }],
       [D1, { c: [0, 2.2, 0], yaw: 0.14, pitch: 0.1, dist: 21.5 }],
