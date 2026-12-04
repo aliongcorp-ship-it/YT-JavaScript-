@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "slug": "cas-hp-semalaman",
+    "channel": "JavaScript-28",
+    "title": "Kenapa HP Tidak Boleh Dicharge Semalaman?",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 60,
+    "lead": 0.45,
+    "gap": 0.4,
+    "chapterGap": 1.3,
+    "tail": 4,
+    "look": 2,
+    "file": "kenapa-hp-tidak-boleh-dicharge-semalaman.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Cas HP", "semalaman?"],
+      "accent": "#ff7a45",
+      "sentences": [
+        { "id": "c1s1", "label": "SEBELUM TIDUR", "text": "Kamu pasti pernah mengisi daya HP sampai penuh, lalu ditinggal tidur semalaman." },
+        { "id": "c1s2", "label": "TERNYATA", "text": "Kebiasaan itu memang praktis. Tapi ternyata, ia memperpendek umur baterai HP kamu." },
+        { "id": "c1s3", "label": "BUKAN BATERAINYA", "text": "Masalahnya bukan pada baterainya, tapi pada cara kamu mengisi dayanya." },
+        { "id": "c1s4", "label": "KABAR BAIK", "text": "Dan kabar baiknya, cara memperbaikinya sangat mudah." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Saat penuh", "Baterai ikut stres"],
+      "accent": "#ffc53d",
+      "sentences": [
+        { "id": "c2s1", "label": "LITHIUM ION", "text": "Baterai HP kamu adalah baterai lithium ion. Di dalamnya, ion lithium bergerak bolak-balik antara dua elektroda." },
+        { "id": "c2s2", "label": "4,2 VOLT", "text": "Saat baterai terisi penuh, tegangan selnya naik ke [empat koma dua volt|4,2 V]." },
+        { "id": "c2s3", "label": "TEGANGAN TINGGI", "text": "Tegangan di atas [empat koma satu volt|4,10 V] per sel sudah tergolong tinggi, dan membuat baterai menua lebih cepat." },
+        { "id": "c2s4", "label": "SUHU", "text": "Suhu juga berpengaruh. Di atas [tiga puluh derajat|30 °C], suhu sudah tergolong tinggi." },
+        { "id": "c2s5", "label": "KONDISI TERBURUK", "text": "Jadi, kondisi terburuk adalah baterai penuh yang sekaligus panas." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Satu tahun", "Kapasitasnya turun"],
+      "accent": "#4da3ff",
+      "sentences": [
+        { "id": "c3s1", "label": "BATTERY UNIVERSITY", "text": "Seberapa besar bedanya? Battery University menghitungnya." },
+        { "id": "c3s2", "label": "PENUH: 80 %", "text": "Pada suhu [dua puluh lima derajat|25 °C], baterai yang dibiarkan penuh selama setahun hanya menyisakan [delapan puluh persen|80 %] kapasitas." },
+        { "id": "c3s3", "label": "40 %: 96 %", "text": "Tapi baterai yang disimpan di [empat puluh persen|40 %] saja masih punya [sembilan puluh enam persen|96 %]." },
+        { "id": "c3s4", "label": "SUHU 40 °C", "text": "Kalau suhunya [empat puluh derajat|40 °C], bedanya lebih lebar lagi: [enam puluh lima persen|65 %] dibanding [delapan puluh lima persen|85 %]." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Tegangan", "Menentukan umur baterai"],
+      "accent": "#34d399",
+      "sentences": [
+        { "id": "c4s1", "label": "SIKLUS", "text": "Tegangan juga menentukan berapa kali baterai bisa diisi ulang." },
+        { "id": "c4s2", "label": "4,20 V", "text": "Pada [empat koma dua volt|4,20 V] per sel, baterai bertahan sekitar [tiga ratus sampai lima ratus|300–500] siklus." },
+        { "id": "c4s3", "label": "4,10 V", "text": "Turunkan sedikit ke [empat koma satu volt|4,10 V], umurnya naik menjadi [enam ratus sampai seribu|600–1.000] siklus." },
+        { "id": "c4s4", "label": "4,0 V", "text": "Di [empat volt|4,0 V], baterainya bisa bertahan [seribu dua ratus sampai dua ribu|1.200–2.000] siklus." },
+        { "id": "c4s5", "label": "POLANYA", "text": "Angkanya dari Battery University, dan tergantung pada jenis baterai. Tapi polanya jelas: tegangan lebih rendah, baterai lebih awet." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Jangan cas", "di bawah bantal"],
+      "accent": "#a78bfa",
+      "sentences": [
+        { "id": "c5s1", "label": "PANAS", "text": "Ada satu bahaya lain yang lebih serius: panas yang terperangkap." },
+        { "id": "c5s2", "label": "PERINGATAN", "text": "Petugas pemadam kebakaran berulang kali memperingatkan: jangan pernah mengisi daya HP di bawah bantal, selimut, atau kasur." },
+        { "id": "c5s3", "label": "PERMUKAAN KERAS", "text": "Gunakan permukaan yang keras dan datar, dan cabut pengisi daya sebelum tidur." },
+        { "id": "c5s4", "label": "CHARGER ASLI", "text": "Gunakan juga pengisi daya asli dari pabrikan. Baterai lithium ion memang bisa terbakar jika terjadi hubung singkat." },
+        { "id": "c5s5", "label": "ANGKA", "text": "Baterai lithium ion bahkan dikaitkan dengan sekitar [seratus sembilan puluh delapan ribu|198.000] kebakaran bangunan di Amerika Serikat sejak [dua ribu sebelas|2011]." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Solusinya", "Batasi di 80 %"],
+      "accent": "#f472b6",
+      "sentences": [
+        { "id": "c6s1", "label": "FITUR HP", "text": "Kabar baiknya, kamu tidak perlu repot. HP modern sudah punya pengatur sendiri." },
+        { "id": "c6s2", "label": "IPHONE", "text": "Di iPhone, kamu bisa membatasi pengisian daya sampai [delapan puluh persen|80 %], atau memilih batas lain." },
+        { "id": "c6s3", "label": "SAMSUNG", "text": "Di Samsung, ada mode [maksimum|Maximum] yang berhenti di [delapan puluh persen|80 %], dan mode [adaptif|Adaptive] yang menunda sampai kamu bangun." },
+        { "id": "c6s4", "label": "TANPA EFEK MEMORI", "text": "Baterai lithium ion juga tidak punya efek memori. Jadi, mengisi daya sedikit demi sedikit justru tidak masalah." },
+        { "id": "c6s5", "label": "MULAI MALAM INI", "text": "Jadi, mulai malam ini: isi daya secukupnya, di tempat yang sejuk, dan jangan di bawah bantal." },
+        { "id": "c6s6", "label": "KOMENTAR", "text": "Kamu biasanya mengisi daya HP sampai berapa persen? Tulis di komentar!" }
+      ]
+    }
+  ]
+}

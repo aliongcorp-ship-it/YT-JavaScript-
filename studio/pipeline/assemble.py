@@ -447,7 +447,8 @@ def main():
         print("audio:", json.dumps(report), flush=True)
         return
 
-    segs = sorted(glob.glob(str(OUT / "seg_*.mp4")))
+    # seg_10.mp4 must come after seg_9.mp4: sort by the shard number, not as text
+    segs = sorted(glob.glob(str(OUT / "seg_*.mp4")), key=lambda p: int(re.search(r"seg_(\d+)\.mp4$", p).group(1)))
     if len(segs) < 2:
         sys.exit(f"expected segments, found {len(segs)}")
     lst = OUT / "list.txt"
@@ -459,6 +460,13 @@ def main():
     print("audio:", json.dumps(report), flush=True)
     fname = meta.get("file") or f"{meta['slug']}.mp4"
     out = FINAL / fname
+    fps = int(vo["fps"])
+    vopt = ["-c:v", "libx264", "-preset", "slow", "-crf", "20" if fps < 60 else "21", "-pix_fmt", "yuv420p", "-profile:v", "high"]
+    if fps >= 60:
+        # twice the frames at 60 fps: cap the bitrate so the file stays under the 100 MB limit of GitHub and Drive
+        kbps = int(88e6 * 8 / total / 1000)
+        vopt += ["-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k"]
+        print(f"encode: 60 fps, crf 21, maxrate {kbps}k", flush=True)
     n = int(round(total * SR))
     run(
         [
@@ -466,8 +474,8 @@ def main():
             "-f", "concat", "-safe", "0", "-i", str(lst),
             "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
             "-map", "0:v:0", "-map", "1:a:0",
-            "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high",
-            "-r", str(vo["fps"]), "-g", str(vo["fps"] * 2),
+            *vopt,
+            "-r", str(fps), "-g", str(fps * 2),
             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
             "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
             "-movflags", "+faststart",

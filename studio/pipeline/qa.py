@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Quality gate for a rendered topic. Writes out/final/qa.json and exits non-zero on failure.
 
-Checks: duration window, 1080x1920 @ 30 fps, AAC audio, loudness and true peak, no long silence,
+Checks: duration window, 1080x1920 at the topic's frame rate (30 or 60 fps), AAC audio, loudness and true peak, no long silence,
 speech-to-music ratio, caption timing sanity, and that sampled frames have no white bars and are not black.
 """
 import argparse
@@ -122,7 +122,8 @@ def main():
         size = Path(mp4).stat().st_size
         check("file size", size < 100 * 1024 * 1024, f"{size / 1e6:.1f} MB (must stay under 100 MB for Drive and GitHub)")
         check("duration", MIN_S < dur <= MAX_S, f"{dur:.2f}s")
-        check("video stream", bool(v) and v.group(1) == "h264" and (v.group(2), v.group(3)) == ("1080", "1920") and abs(float(v.group(4)) - 30) < 0.01, v.group(0)[:90] if v else "missing")
+        fps = int(vo.get("fps", 30))
+        check("video stream", bool(v) and v.group(1) == "h264" and (v.group(2), v.group(3)) == ("1080", "1920") and abs(float(v.group(4)) - fps) < 0.01, f"{v.group(0)[:80]} (expected {fps} fps)" if v else "missing")
         check("audio stream", bool(a) and a.group(1) == "aac" and a.group(2) == "48000" and a.group(3) == "stereo", a.group(0)[:70] if a else "missing")
         r = subprocess.run([FFMPEG, "-hide_banner", "-nostats", "-i", mp4, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
         summ = r.stderr[r.stderr.rfind("Summary:") :]

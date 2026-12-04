@@ -13,7 +13,7 @@ on:
         options: [vo, preview, stills, full]
         default: preview
       shards:
-        description: Parallel render shards
+        description: Parallel render shards (8 for 30 fps, 16 for 60 fps)
         type: string
         default: '8'
       frames:

@@ -215,7 +215,7 @@ def main():
         }
         vj.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         vm.write_text(
-            json.dumps({"hash": h, "engine": engine, "voice": meta["voice"], "rate": meta["rate"], "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=1),
+            json.dumps({"hash": h, "engine": engine, "voice": meta["voice"], "rate": meta["rate"], "fps": fps, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=1),
             encoding="utf-8",
         )
 
@@ -237,6 +237,14 @@ def main():
                 se["label"] = ss["label"]
         data["title"] = meta.get("title", "")
         data["channel"] = meta.get("channel", "JavaScript-28")
+        if int(data.get("fps", 30)) != fps:
+            # same narration on a new frame grid: the audio and the word timings stay, only the frame count changes
+            total = math.ceil(float(data["total"]) * fps) / fps
+            data["fps"] = fps
+            data["total"] = total
+            data["frames"] = int(round(total * fps))
+            data["chapters"][-1]["end"] = total
+            vm.write_text(json.dumps({**old, "fps": fps}, indent=1), encoding="utf-8")
         vj.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"vo: reuse {mp3.relative_to(ROOT)} ({data['total']:.2f}s, {data['frames']} frames, {data['engine']})", flush=True)
         return

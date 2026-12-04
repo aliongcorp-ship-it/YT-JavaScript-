@@ -132,7 +132,9 @@ export function createFx({ ctx, W, H, vo, accentAt }) {
     bloom(ctx, W, H, { a: 0.38, lo: 0.66, streak: 0.42, lo2: 0.8 });
     grade(ctx, W, H);
     vignette(ctx, W, H, 0.42, 860);
-    grain(ctx, W, H, frame, 0.055);
+    // film grain: at 60 fps the pattern is held for two frames (30 Hz grain), so the encoder
+    // does not pay twice for noise that looks the same
+    grain(ctx, W, H, Math.floor(frame / (vo.fps >= 60 ? 2 : 1)), 0.055);
   }
 
   return { drawBackdrop, drawWipe, drawBrackets, drawPost, pulseAt };
