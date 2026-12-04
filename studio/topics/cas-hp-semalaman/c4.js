@@ -120,7 +120,7 @@ export function c4(K, ST) {
           ['bisa diisi ulang?', acc],
         ],
         540,
-        1140,
+        1185,
         prog(t, tBerapa - 0.3, tBerapa + 0.6),
         { size: 76, lh: 86, align: 'center' },
       );

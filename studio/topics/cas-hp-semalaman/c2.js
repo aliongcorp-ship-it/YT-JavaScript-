@@ -31,7 +31,7 @@ export function c2(K, ST) {
   const E0 = s0('c2s5') - 0.3;
   const E1 = ch.end + 0.6;
 
-  ev('pop', tLithium - 0.1, { gain: 0.7 });
+  ev('pop', A0 + 1.5, { gain: 0.7 });
   ev('whoosh', B1, { gain: 0.6 });
   ev('keypop', tBalik, { gain: 0.7 });
   ev('pop', tElektroda, { gain: 0.7 });
@@ -67,8 +67,8 @@ export function c2(K, ST) {
     ]);
     K.draw3d(ST.root, c);
     kick('BATERAI HP', 64, 372, acc, rise(t, A0 + 0.3, 0.5), { size: 26 });
-    const bp = P(...ST.at(M.userData.P.battery, 0, 0.1, 0));
-    callout('Baterai lithium-ion', bp.x, bp.y, bp.x + 150, bp.y - 210, acc, prog(t, tLithium - 0.2, tLithium + 0.5), { size: 32, sub: 'ISI ULANG', right: false });
+    const bp = P(...ST.at(M.userData.P.battery, -0.5, 0.12, 0));
+    callout('Baterai lithium-ion', bp.x, bp.y, bp.x + 190, bp.y - 50, acc, prog(t, A0 + 1.4, A0 + 2.1), { size: 32, sub: 'ISI ULANG', right: false });
   }
 
   // ------------------------------------------------------------ A2: ions shuttle between two electrodes

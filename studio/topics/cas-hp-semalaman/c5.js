@@ -56,8 +56,8 @@ export function c5(K, ST) {
     M.scale.setScalar(0.85);
     M.position.set(0.1, B.top + 0.09, -1.3);
     M.rotation.set(-Math.PI / 2, 0, 0.1);
-    B.pillow.position.set(B.pillowPos[0] - 2.0 * lift, B.pillowPos[1] + 0.16 * lift, B.pillowPos[2] - 0.25 * lift);
-    B.pillow.rotation.set(0, 0, 1.0 * lift);
+    B.pillow.position.set(B.pillowPos[0] - 2.2 * lift, B.pillowPos[1] + 0.12 * lift, B.pillowPos[2] + 0.5 * lift);
+    B.pillow.rotation.set(0, 0, 0.35 * lift);
     CH.position.set(2.55, 0, 0.3);
     CH.rotation.set(0, -Math.PI / 2, 0);
     const port = ST.at(CH, ...CH.userData.port);

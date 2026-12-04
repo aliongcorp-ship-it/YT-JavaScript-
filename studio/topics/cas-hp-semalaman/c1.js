@@ -147,8 +147,8 @@ export function c1(K, ST) {
     ]);
     K.draw3d(ST.root, c, { floor: NIGHT });
     kick('MASALAHNYA', 64, 372, acc, rise(t, s0('c1s3') + 0.05, 0.5), { size: 26 });
-    strike('Baterainya', 64, 462, 60, prog(t, tBukan - 0.5, tBukan - 0.05), prog(t, tBukan + 0.1, tBukan + 0.5), C.ink, { strikeColor: C.red });
-    head([['Cara mengisi daya', acc]], 64, 548, prog(t, tCara - 0.15, tCara + 0.6), { size: 80 });
+    strike('Baterainya', 64, 452, 60, prog(t, tBukan - 0.5, tBukan - 0.05), prog(t, tBukan + 0.1, tBukan + 0.5), C.ink, { strikeColor: C.red });
+    head([['Cara mengisi daya', acc]], 64, 536, prog(t, tCara - 0.15, tCara + 0.6), { size: 80 });
     const mid = P(...CAB.userData.point(0.5));
     if (mid.vis) callout('Pengisi daya', mid.x, mid.y, mid.x + 190, mid.y + 96, acc, prog(t, tCara + 0.3, tCara + 1.0), { size: 30 });
   }
