@@ -69,13 +69,13 @@ export function chapter2(K, ST) {
       const push = E.inOutCubic(prog(t, s0('c2s1'), tHP));
       draw3d(ST.root, [0, lerp(18.2, 17.2, push), lerp(12.8, 12.0, push)], CHIP_TGT, { floor: { r0: 3.4, r1: 8.5, reflect: 0.35 } });
       // price counter: fills the stage from the first word until the first chip is named
-      const kp = pop(t, s0('c2s1') - 0.12, 0.4) * (1 - E.inCubic(prog(t, tSnap - 0.45, tSnap - 0.15)));
+      const kp = pop(t, s0('c2s1') - 0.12, 0.4) * (1 - E.inCubic(prog(t, t7s - 0.5, t7s - 0.2)));
       if (kp > 0) {
         const pc = clamp(prog(t, s0('c2s1') + 0.1, t4 + 0.6)) * 4;
         const n = 1 + Math.min(3, Math.floor(pc));
         const hop = pc < 4 ? (1 - (pc % 1)) * 22 : 0;
         ctx.save();
-        ctx.translate(540, 770);
+        ctx.translate(540, 860);
         ctx.scale(kp, kp);
         card(-450, -230, 900, 460, { glow: acc, glowA: 0.35 });
         sans('KELAS HARGA', 0, -138, 46, 'rgba(255,255,255,0.78)', { align: 'center', baseline: 'middle', font: `800 46px ${SANS}` });
@@ -105,7 +105,7 @@ export function chapter2(K, ST) {
     }
   };
   const chipsOver = (t) => {
-    bigPill('KELAS HARGA ± Rp 4 JUTA', 540, 1396, acc, pop(t, tSnap - 0.2, 0.4), { fs: 36, h: 72 });
+    bigPill('KELAS HARGA ± Rp 4 JUTA', 540, 1396, acc, pop(t, t7s - 0.3, 0.4), { fs: 36, h: 72 });
   };
 
   // ---- phones on a ring: each one comes to the front when it is named
@@ -140,17 +140,19 @@ export function chapter2(K, ST) {
           ctx.save();
           ctx.globalAlpha *= clamp(up * 2);
           ctx.strokeStyle = BRAND[p.brand];
-          ctx.lineWidth = 8;
           ctx.lineCap = 'round';
-          ctx.setLineDash([4, 14]);
+          const grad = ctx.createLinearGradient(0, a.y, 0, b.y);
+          grad.addColorStop(0, rgba(BRAND[p.brand], 0.25));
+          grad.addColorStop(1, rgba(BRAND[p.brand], 1));
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 7;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.stroke();
-          ctx.setLineDash([]);
           ctx.fillStyle = BRAND[p.brand];
           ctx.beginPath();
-          ctx.arc(a.x, a.y, 9, 0, TAU);
+          ctx.arc(a.x, a.y, 11, 0, TAU);
           ctx.fill();
           ctx.restore();
         });
