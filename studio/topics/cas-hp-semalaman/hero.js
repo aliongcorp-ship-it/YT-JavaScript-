@@ -1,21 +1,14 @@
-// Stage objects for "Kenapa HP Tidak Boleh Dipakai di Pesawat?": the modern phone, the 1991 brick,
-// the airliner, a row of cell towers and a satellite, plus the screen UIs of the modern phone.
+// Stage objects for "Kenapa HP Tidak Boleh Dicharge Semalaman?": the modern phone, a wall charger with a
+// cable, a bedside table, a bed with a pillow and a cut-away battery cell, plus the screen UIs.
 import { THREE, tex } from '../../web/engine/pro3d.js';
-import { buildPhone, buildBrick, buildAirliner, buildTower, buildSatellite, DIM, SCREEN_PX } from './models.js';
+import { buildPhone, DIM, SCREEN_PX } from './models.js';
+import { buildCharger, buildCable, buildTable, buildBed, buildCell } from './props.js';
 
-/** Height of the phone's bottom edge above the floor when it stands. */
+/** Height of the phone's bottom edge above the floor when it floats. */
 export const FLOAT = 0.14;
-/** Tower positions (x, z) of the ground network used in chapters 2 and 3. */
-export const TOWERS = [
-  [-3.1, -0.5],
-  [-1.55, 0.35],
-  [0, -0.2],
-  [1.55, 0.35],
-  [3.1, -0.5],
-];
 
 export function buildStage(K) {
-  const { r3d, mkCanvas, setFloorTex, SANS, MONO, DISPLAY, TAU } = K;
+  const { mkCanvas, setFloorTex, SANS, MONO, DISPLAY, TAU } = K;
   // mottled studio floor
   {
     const c = mkCanvas(512, 512);
@@ -40,28 +33,12 @@ export function buildStage(K) {
 
   const root = new THREE.Group();
   const M = buildPhone();
-  const B = buildBrick();
-  const A = buildAirliner();
-  const SAT = buildSatellite();
-  const T = TOWERS.map(([x, z]) => {
-    const t = buildTower({ h: 2.2 });
-    t.position.set(x, 0, z);
-    return t;
-  });
-  // a crowd of phones that share the hero phone's meshes and materials
-  const crowd = [];
-  for (let i = 0; i < 9; i++) {
-    const ud = M.userData;
-    M.userData = {};
-    const c = M.clone(true);
-    M.userData = ud;
-    c.userData = {};
-    c.visible = false;
-    crowd.push(c);
-    root.add(c);
-  }
-  root.add(M, B, A, SAT);
-  for (const t of T) root.add(t);
+  const CH = buildCharger();
+  const CAB = buildCable();
+  const TB = buildTable();
+  const BED = buildBed();
+  const CELL = buildCell();
+  root.add(M, CH, CAB, TB, BED, CELL);
   const baseM = DIM.h / 2 + FLOAT;
   const v3 = new THREE.Vector3();
   /** World position of a point given in the local frame of obj. */
@@ -79,26 +56,30 @@ export function buildStage(K) {
     o.rotation.set(0, 0, 0);
     o.scale.setScalar(1);
   };
+  let screenKey = null;
+  /** Redraw the phone screen only when the key changes (the texture is a snapshot of the canvas). */
+  const screen = (key, draw) => {
+    if (key === screenKey) return;
+    screenKey = key;
+    M.userData.setScreen(draw);
+  };
 
   /**
-   * Reset the stage. By default only the modern phone is shown, standing at the origin.
-   * o = { phone, brick, plane, towers, sat, towerScale }
+   * Reset the stage. By default only the modern phone is shown, floating at the origin.
+   * o = { phone, charger, cable, table, bed, cell }
    */
   function begin(o = {}) {
     show(M, o.phone ?? true);
-    for (const c of crowd) {
-      show(c, false);
-      reset(c);
-    }
-    show(B, o.brick ?? false);
-    show(A, o.plane ?? false);
-    show(SAT, o.sat ?? false);
-    for (const t of T) show(t, o.towers ?? false);
+    show(CH, o.charger ?? false);
+    show(CAB, o.cable ?? false);
+    show(TB, o.table ?? false);
+    show(BED, o.bed ?? false);
+    show(CELL, o.cell ?? false);
     reset(M);
-    reset(B);
-    reset(A);
-    A.rotation.order = 'YXZ';
-    reset(SAT);
+    reset(CH);
+    reset(TB);
+    reset(BED);
+    reset(CELL);
     M.position.set(0, baseM, 0);
     M.userData.explode(0);
     M.userData.liftBack(0);
@@ -108,17 +89,16 @@ export function buildStage(K) {
       M.userData.L[k].position.set(0, 0, 0);
       M.userData.L[k].rotation.set(0, 0, 0);
     }
-    const ts = o.towerScale ?? 1;
-    T.forEach((t, i) => {
-      t.position.set(TOWERS[i][0], 0, TOWERS[i][1]);
-      t.rotation.set(0, 0, 0);
-      t.scale.setScalar(ts);
-      t.userData.update(0, 0);
-    });
-    A.userData.update(0, 0);
-    r3d.thermal = 0;
-    r3d.heat = [];
-    r3d.thermoIso = 0;
+    const B = BED.userData;
+    B.pillow.position.set(...B.pillowPos);
+    B.pillow.rotation.set(0, 0, 0);
+    CELL.userData.update(0, 0.5, 0);
+    CAB.userData.setPath([
+      [0, 0.02, 0],
+      [0, 0.03, 0],
+      [0, 0.04, 0],
+    ]);
+    screenKey = null;
   }
 
   // ---------------------------------------------------------------- screen UIs (360 x 776)
@@ -137,346 +117,273 @@ export function buildStage(K) {
     g.textAlign = 'left';
     g.fillStyle = 'rgba(255,255,255,0.94)';
     g.font = `700 21px ${SANS}`;
-    g.fillText(o.time || '07:40', 30, 34);
+    g.fillText(o.time || '23:00', 30, 34);
     const lv = o.signal ?? 4;
     for (let i = 0; i < 4; i++) {
       g.fillStyle = i < lv ? 'rgba(255,255,255,0.94)' : 'rgba(255,255,255,0.25)';
-      g.fillRect(232 + i * 11, 44 - (8 + i * 5), 8, 8 + i * 5);
+      g.fillRect(222 + i * 11, 44 - (8 + i * 5), 8, 8 + i * 5);
     }
-    if (o.plane) {
-      // airplane glyph in the status bar
-      g.save();
-      g.translate(290, 34);
-      g.fillStyle = '#ff9f0a';
-      g.beginPath();
-      g.moveTo(0, -11);
-      g.lineTo(3, -6);
-      g.lineTo(12, 3);
-      g.lineTo(12, 6);
-      g.lineTo(3, 3);
-      g.lineTo(2.5, 8);
-      g.lineTo(6, 10.5);
-      g.lineTo(6, 12);
-      g.lineTo(0, 10.5);
-      g.lineTo(-6, 12);
-      g.lineTo(-6, 10.5);
-      g.lineTo(-2.5, 8);
-      g.lineTo(-3, 3);
-      g.lineTo(-12, 6);
-      g.lineTo(-12, 3);
-      g.lineTo(-3, -6);
-      g.closePath();
-      g.fill();
-      g.restore();
-    } else {
-      g.strokeStyle = 'rgba(255,255,255,0.94)';
-      g.lineWidth = 2.5;
-      g.lineCap = 'round';
-      for (const r of [9, 17]) {
-        g.beginPath();
-        g.arc(290, 44, r, -Math.PI * 0.78, -Math.PI * 0.22);
-        g.stroke();
-      }
-    }
-    g.fillStyle = 'rgba(255,255,255,0.94)';
+    const pct = o.pct ?? 100;
     g.strokeStyle = 'rgba(255,255,255,0.94)';
     g.lineWidth = 2.5;
-    rr(g, 312, 23, 30, 20, 5);
+    rr(g, 300, 23, 32, 20, 5);
     g.stroke();
-    g.fillRect(315, 26, 19, 14);
-    g.fillRect(344, 29, 3, 8);
+    g.fillStyle = o.charging ? '#30d158' : 'rgba(255,255,255,0.94)';
+    g.fillRect(303, 26, Math.max(2, (26 * pct) / 100), 14);
+    g.fillStyle = 'rgba(255,255,255,0.94)';
+    g.fillRect(334, 29, 3, 8);
     g.fillStyle = '#05060a';
     g.beginPath();
     g.arc(w / 2, 32, 10, 0, TAU);
     g.fill();
   }
 
-  /** Lock screen. */
-  function uiLock(g, w, h) {
+  const bolt = (g, x, y, s, col) => {
+    g.save();
+    g.translate(x, y);
+    g.scale(s, s);
+    g.fillStyle = col;
+    g.beginPath();
+    g.moveTo(2, -10);
+    g.lineTo(-6, 2);
+    g.lineTo(-0.5, 2);
+    g.lineTo(-2.5, 10);
+    g.lineTo(6, -2);
+    g.lineTo(0.5, -2);
+    g.closePath();
+    g.fill();
+    g.restore();
+  };
+
+  /** Night lock screen while charging. o = { time: '23:00', pct: 0..100 } */
+  function uiCharge(g, w, h, o = {}) {
+    const pct = o.pct ?? 100;
+    const full = pct >= 99.5;
+    const col = full ? '#30d158' : '#64d2ff';
     g.save();
     rr(g, 0, 0, w, h, 38);
     g.clip();
-    const bg = g.createLinearGradient(0, 0, w * 0.5, h);
-    bg.addColorStop(0, '#0a1a4f');
-    bg.addColorStop(0.5, '#3b2a8f');
-    bg.addColorStop(1, '#e8654f');
+    const bg = g.createLinearGradient(0, 0, w * 0.4, h);
+    bg.addColorStop(0, '#070b24');
+    bg.addColorStop(0.55, '#141a4a');
+    bg.addColorStop(1, '#2a1c55');
     g.fillStyle = bg;
     g.fillRect(0, 0, w, h);
-    for (const [x, y, r, c] of [
-      [250, 180, 200, 'rgba(255,170,90,0.5)'],
-      [70, 540, 220, 'rgba(90,120,255,0.5)'],
-      [310, 660, 180, 'rgba(255,90,150,0.32)'],
-    ]) {
-      const gr = g.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, c);
-      gr.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = gr;
-      g.fillRect(0, 0, w, h);
-    }
+    const gr = g.createRadialGradient(w / 2, 440, 0, w / 2, 440, 300);
+    gr.addColorStop(0, full ? 'rgba(48,209,88,0.30)' : 'rgba(100,210,255,0.28)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
     g.textBaseline = 'middle';
     g.textAlign = 'center';
     g.fillStyle = '#ffffff';
-    g.font = `800 116px ${DISPLAY}`;
-    g.fillText('07:40', w / 2, 196);
-    g.font = `600 25px ${SANS}`;
-    g.fillStyle = 'rgba(255,255,255,0.88)';
-    g.fillText('Jumat, 4 Desember', w / 2, 272);
-    const card = (y, title, body, col) => {
-      rr(g, 22, y, w - 44, 96, 26);
-      g.fillStyle = 'rgba(10,14,30,0.5)';
-      g.fill();
-      rr(g, 40, y + 22, 52, 52, 14);
-      g.fillStyle = col;
-      g.fill();
-      g.textAlign = 'left';
-      g.fillStyle = '#ffffff';
-      g.font = `700 22px ${SANS}`;
-      g.fillText(title, 108, y + 36);
-      g.fillStyle = 'rgba(255,255,255,0.72)';
-      g.font = `500 19px ${SANS}`;
-      g.fillText(body, 108, y + 66);
-    };
-    card(424, 'Penerbangan', 'Gate 12 · 07:55', '#ff9f0a');
-    card(536, 'Cuaca', 'Cerah · 29°C', '#5ac8fa');
-    for (const x of [62, w - 62]) {
-      g.beginPath();
-      g.arc(x, h - 96, 30, 0, TAU);
-      g.fillStyle = 'rgba(10,14,30,0.5)';
-      g.fill();
+    g.font = `800 104px ${DISPLAY}`;
+    g.fillText(o.time || '23:00', w / 2, 176);
+    g.font = `600 23px ${SANS}`;
+    g.fillStyle = 'rgba(255,255,255,0.7)';
+    g.fillText('Malam · Pengisian daya', w / 2, 246);
+    const cx = w / 2;
+    const cy = 440;
+    const r = 118;
+    g.lineCap = 'round';
+    g.lineWidth = 22;
+    g.strokeStyle = 'rgba(255,255,255,0.12)';
+    g.beginPath();
+    g.arc(cx, cy, r, 0, TAU);
+    g.stroke();
+    g.strokeStyle = col;
+    g.beginPath();
+    g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (TAU * pct) / 100);
+    g.stroke();
+    const label = String(Math.round(pct));
+    g.font = `800 78px ${DISPLAY}`;
+    const lw = g.measureText(label).width;
+    g.fillStyle = '#ffffff';
+    g.fillText(label, cx - 12, cy - 2);
+    g.font = `700 30px ${DISPLAY}`;
+    g.fillStyle = 'rgba(255,255,255,0.75)';
+    g.fillText('%', cx - 12 + lw / 2 + 14, cy + 12);
+    bolt(g, cx, cy - 86, 1.6, col);
+    g.font = `700 25px ${SANS}`;
+    g.fillStyle = col;
+    g.fillText(full ? 'Terisi penuh' : 'Mengisi daya…', cx, 622);
+    if (full) {
+      g.fillStyle = 'rgba(255,255,255,0.6)';
+      g.font = `600 20px ${SANS}`;
+      g.fillText('Tertahan di 100 %', cx, 656);
     }
     rr(g, w / 2 - 60, h - 24, 120, 6, 3);
     g.fillStyle = 'rgba(255,255,255,0.9)';
     g.fill();
-    statusBar(g, w, { signal: 4 });
+    statusBar(g, w, { time: o.time || '23:00', pct, charging: true });
     g.restore();
   }
 
-  const ROWS = [
-    ['cell', 'Seluler', '#64d2ff'],
-    ['wifi', 'WiFi', '#30d158'],
-    ['bt', 'Bluetooth', '#5aa9ff'],
-    ['gps', 'GPS', '#ffd60a'],
-  ];
-  const rowIcon = (g, name, x, y, col) => {
+  /** iPhone-style charge limit screen. o = { limit: 80..100 } */
+  function uiLimit(g, w, h, o = {}) {
+    const lim = o.limit ?? 80;
     g.save();
-    g.strokeStyle = col;
-    g.fillStyle = col;
+    rr(g, 0, 0, w, h, 38);
+    g.clip();
+    const bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#101426');
+    bg.addColorStop(1, '#070912');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+    g.textBaseline = 'middle';
+    g.textAlign = 'left';
+    g.strokeStyle = '#64d2ff';
     g.lineWidth = 3;
     g.lineCap = 'round';
     g.lineJoin = 'round';
     g.beginPath();
-    if (name === 'cell') {
-      g.moveTo(x, y - 5);
-      g.lineTo(x, y + 12);
-      g.moveTo(x - 6, y + 12);
-      g.lineTo(x + 6, y + 12);
-      g.stroke();
-      g.beginPath();
-      g.arc(x, y - 6, 2.6, 0, TAU);
-      g.fill();
-      for (const r of [8, 14]) {
-        g.beginPath();
-        g.arc(x, y - 6, r, -Math.PI * 0.32, Math.PI * 0.32);
-        g.stroke();
-        g.beginPath();
-        g.arc(x, y - 6, r, Math.PI * 0.68, Math.PI * 1.32);
-        g.stroke();
-      }
-    } else if (name === 'wifi') {
-      for (const r of [7, 13, 19]) {
-        g.beginPath();
-        g.arc(x, y + 9, r, -Math.PI * 0.75, -Math.PI * 0.25);
-        g.stroke();
-      }
-      g.beginPath();
-      g.arc(x, y + 9, 2.8, 0, TAU);
-      g.fill();
-    } else if (name === 'bt') {
-      g.moveTo(x - 7, y - 8);
-      g.lineTo(x + 7, y + 7);
-      g.lineTo(x, y + 15);
-      g.lineTo(x, y - 15);
-      g.lineTo(x + 7, y - 7);
-      g.lineTo(x - 7, y + 8);
-      g.stroke();
-    } else {
-      g.moveTo(x, y + 15);
-      g.bezierCurveTo(x - 17, y - 2, x - 10, y - 15, x, y - 15);
-      g.bezierCurveTo(x + 10, y - 15, x + 17, y - 2, x, y + 15);
-      g.closePath();
-      g.stroke();
-      g.beginPath();
-      g.arc(x, y - 5, 3.6, 0, TAU);
-      g.fill();
-    }
-    g.restore();
-  };
-
-  /**
-   * Airplane-mode settings. o = { on: 0..1 (main switch), rows: [cell, wifi, bt, gps] each 0 off .. 1 on }
-   */
-  function uiMode(g, w, h, o = {}) {
-    const on = o.on ?? 1;
-    const rows = o.rows || [0, 0, 0, 1];
-    g.save();
-    rr(g, 0, 0, w, h, 38);
-    g.clip();
-    const bg = g.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#1b2760');
-    bg.addColorStop(1, '#0c1230');
-    g.fillStyle = bg;
-    g.fillRect(0, 0, w, h);
-    if (on > 0) {
-      const gr = g.createRadialGradient(w / 2, 150, 0, w / 2, 150, 330);
-      gr.addColorStop(0, `rgba(255,159,10,${0.34 * on})`);
-      gr.addColorStop(1, 'rgba(255,159,10,0)');
-      g.fillStyle = gr;
-      g.fillRect(0, 0, w, h);
-    }
-    g.textBaseline = 'middle';
-    g.textAlign = 'left';
-    g.fillStyle = 'rgba(255,255,255,0.6)';
-    g.font = `600 20px ${SANS}`;
-    g.fillText('Pengaturan', 30, 92);
+    g.moveTo(38, 78);
+    g.lineTo(30, 86);
+    g.lineTo(38, 94);
+    g.stroke();
+    g.fillStyle = '#64d2ff';
+    g.font = `600 21px ${SANS}`;
+    g.fillText('Pengaturan', 48, 87);
     g.fillStyle = '#ffffff';
-    g.font = `800 46px ${DISPLAY}`;
-    g.fillText('Mode pesawat', 30, 140);
-    // hero switch card
-    rr(g, 22, 184, w - 44, 118, 30);
-    g.fillStyle = 'rgba(255,255,255,0.08)';
-    g.fill();
-    // plane glyph
-    g.save();
-    g.translate(74, 243);
-    g.scale(2.1, 2.1);
-    g.fillStyle = on > 0.5 ? '#ff9f0a' : 'rgba(255,255,255,0.55)';
-    g.beginPath();
-    g.moveTo(0, -11);
-    g.lineTo(3, -6);
-    g.lineTo(12, 3);
-    g.lineTo(12, 6);
-    g.lineTo(3, 3);
-    g.lineTo(2.5, 8);
-    g.lineTo(6, 10.5);
-    g.lineTo(6, 12);
-    g.lineTo(0, 10.5);
-    g.lineTo(-6, 12);
-    g.lineTo(-6, 10.5);
-    g.lineTo(-2.5, 8);
-    g.lineTo(-3, 3);
-    g.lineTo(-12, 6);
-    g.lineTo(-12, 3);
-    g.lineTo(-3, -6);
-    g.closePath();
-    g.fill();
-    g.restore();
-    g.fillStyle = '#ffffff';
-    g.font = `700 25px ${SANS}`;
-    g.fillText(on > 0.5 ? 'Aktif' : 'Nonaktif', 116, 231);
-    g.fillStyle = 'rgba(255,255,255,0.6)';
-    g.font = `500 18px ${SANS}`;
-    g.fillText(on > 0.5 ? 'Pemancar mati' : 'Pemancar hidup', 116, 260);
-    // switch
-    const sw = 84;
-    const sh = 50;
-    const sx = w - 44 - sw;
-    const sy = 243 - sh / 2;
-    rr(g, sx, sy, sw, sh, sh / 2);
-    g.fillStyle = on > 0.5 ? '#ff9f0a' : 'rgba(255,255,255,0.18)';
-    g.fill();
-    g.beginPath();
-    g.arc(sx + sh / 2 + (sw - sh) * on, 243, sh * 0.4, 0, TAU);
-    g.fillStyle = '#ffffff';
-    g.fill();
-    // rows
-    ROWS.forEach(([ic, name, col], i) => {
-      const y = 332 + i * 96;
-      rr(g, 22, y, w - 44, 84, 24);
-      g.fillStyle = 'rgba(255,255,255,0.06)';
-      g.fill();
-      const v = rows[i];
-      rowIcon(g, ic, 62, y + 42, v > 0.5 ? col : 'rgba(255,255,255,0.4)');
-      g.textAlign = 'left';
-      g.fillStyle = v > 0.5 ? '#ffffff' : 'rgba(255,255,255,0.5)';
-      g.font = `700 24px ${SANS}`;
-      g.fillText(name, 100, y + 42);
-      g.textAlign = 'right';
-      g.fillStyle = v > 0.5 ? col : 'rgba(255,255,255,0.4)';
-      g.font = `700 19px ${SANS}`;
-      g.fillText(v > 0.5 ? (ic === 'gps' ? 'Menerima' : 'Aktif') : 'Mati', w - 46, y + 42);
-    });
-    rr(g, w / 2 - 60, h - 24, 120, 6, 3);
-    g.fillStyle = 'rgba(255,255,255,0.9)';
-    g.fill();
-    statusBar(g, w, { signal: on > 0.5 ? 0 : 4, plane: on > 0.5 });
-    g.restore();
-  }
-
-  /** "Searching for signal" screen (chapter 5). t drives the animation. */
-  function uiSearch(g, w, h, t) {
-    g.save();
-    rr(g, 0, 0, w, h, 38);
-    g.clip();
-    const bg = g.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#101a3c');
-    bg.addColorStop(1, '#070a18');
-    g.fillStyle = bg;
-    g.fillRect(0, 0, w, h);
-    g.textBaseline = 'middle';
-    g.textAlign = 'center';
-    // radar sweep
+    g.font = `800 40px ${DISPLAY}`;
+    g.fillText('Baterai', 28, 140);
     const cx = w / 2;
-    const cy = 300;
-    for (const r of [46, 92, 138]) {
-      g.beginPath();
-      g.arc(cx, cy, r, 0, TAU);
-      g.strokeStyle = 'rgba(255,255,255,0.14)';
-      g.lineWidth = 2;
-      g.stroke();
-    }
-    const a = t * 2.6;
-    const gr = g.createConicGradient(a, cx, cy);
-    gr.addColorStop(0, 'rgba(255,93,115,0.55)');
-    gr.addColorStop(0.18, 'rgba(255,93,115,0)');
-    gr.addColorStop(1, 'rgba(255,93,115,0)');
+    const cy = 318;
+    const r = 98;
+    const col = '#30d158';
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, 240);
+    gr.addColorStop(0, 'rgba(48,209,88,0.22)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
+    g.lineWidth = 20;
+    g.strokeStyle = 'rgba(255,255,255,0.12)';
     g.beginPath();
-    g.arc(cx, cy, 138, 0, TAU);
-    g.fill();
+    g.arc(cx, cy, r, 0, TAU);
+    g.stroke();
+    g.strokeStyle = col;
+    g.beginPath();
+    g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (TAU * lim) / 100);
+    g.stroke();
+    g.textAlign = 'center';
+    const label = String(Math.round(lim));
+    g.font = `800 66px ${DISPLAY}`;
+    const lw = g.measureText(label).width;
     g.fillStyle = '#ffffff';
-    g.font = `800 34px ${DISPLAY}`;
-    g.fillText('Mencari sinyal…', cx, 492);
-    // empty bars
-    for (let i = 0; i < 4; i++) {
-      const bh = 22 + i * 16;
-      rr(g, cx - 78 + i * 42, 600 - bh, 30, bh, 6);
-      g.fillStyle = 'rgba(255,255,255,0.16)';
-      g.fill();
-    }
-    g.fillStyle = '#ff5d73';
-    g.font = `700 22px ${SANS}`;
-    g.fillText('Tidak ada jaringan', cx, 650);
-    // a message bubble
-    rr(g, 22, 688, w - 44, 60, 22);
+    g.fillText(label, cx - 10, cy - 2);
+    g.font = `700 26px ${DISPLAY}`;
+    g.fillStyle = 'rgba(255,255,255,0.7)';
+    g.fillText('%', cx - 10 + lw / 2 + 12, cy + 10);
+    rr(g, 22, 486, w - 44, 168, 28);
     g.fillStyle = 'rgba(255,255,255,0.07)';
     g.fill();
-    g.fillStyle = 'rgba(255,255,255,0.7)';
-    g.font = `600 19px ${SANS}`;
-    g.fillText('Tekan mode pesawat', cx, 718);
+    g.textAlign = 'left';
+    g.fillStyle = '#ffffff';
+    g.font = `700 23px ${SANS}`;
+    g.fillText('Batas Pengisian Daya', 44, 526);
+    const sx = 48;
+    const sw = w - 96;
+    const sy = 584;
+    const f = (lim - 80) / 20;
+    rr(g, sx, sy - 5, sw, 10, 5);
+    g.fillStyle = 'rgba(255,255,255,0.18)';
+    g.fill();
+    rr(g, sx, sy - 5, Math.max(10, sw * f), 10, 5);
+    g.fillStyle = col;
+    g.fill();
+    g.beginPath();
+    g.arc(sx + sw * f, sy, 15, 0, TAU);
+    g.fillStyle = '#ffffff';
+    g.fill();
+    g.font = `600 17px ${SANS}`;
+    g.fillStyle = 'rgba(255,255,255,0.55)';
+    g.textAlign = 'left';
+    g.fillText('80', sx, sy + 36);
+    g.textAlign = 'right';
+    g.fillText('100', sx + sw, sy + 36);
+    g.textAlign = 'left';
+    g.fillStyle = 'rgba(255,255,255,0.6)';
+    g.font = `500 18px ${SANS}`;
+    g.fillText('Pengisian berhenti di batas ini.', 44, 690);
     rr(g, w / 2 - 60, h - 24, 120, 6, 3);
     g.fillStyle = 'rgba(255,255,255,0.9)';
     g.fill();
-    statusBar(g, w, { signal: 0 });
+    statusBar(g, w, { time: '23:00', pct: lim, charging: true });
     g.restore();
   }
 
-  /** In-flight call screen for the closing question. */
-  function uiCall(g, w, h, t) {
+  /** Samsung-style battery protection screen. o = { sel: 0 Dasar | 1 Adaptif | 2 Maksimum } */
+  function uiProtect(g, w, h, o = {}) {
+    const sel = o.sel ?? 2;
     g.save();
     rr(g, 0, 0, w, h, 38);
     g.clip();
     const bg = g.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#1a1040');
+    bg.addColorStop(0, '#0f1a22');
+    bg.addColorStop(1, '#070a10');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+    g.textBaseline = 'middle';
+    g.textAlign = 'left';
+    g.fillStyle = '#ffffff';
+    g.font = `800 38px ${DISPLAY}`;
+    g.fillText('Proteksi Baterai', 28, 104);
+    g.fillStyle = 'rgba(255,255,255,0.6)';
+    g.font = `500 19px ${SANS}`;
+    g.fillText('Pilih cara mengisi daya', 28, 146);
+    const rows = [
+      ['Dasar', 'Berhenti di 100 %'],
+      ['Adaptif', 'Ditunda sampai kamu bangun'],
+      ['Maksimum', 'Berhenti di 80 %'],
+    ];
+    rows.forEach(([name, sub], i) => {
+      const y = 196 + i * 132;
+      const on = i === sel;
+      rr(g, 22, y, w - 44, 112, 26);
+      g.fillStyle = on ? 'rgba(48,209,88,0.16)' : 'rgba(255,255,255,0.06)';
+      g.fill();
+      if (on) {
+        g.strokeStyle = 'rgba(48,209,88,0.8)';
+        g.lineWidth = 2.5;
+        g.stroke();
+      }
+      g.textAlign = 'left';
+      g.fillStyle = on ? '#ffffff' : 'rgba(255,255,255,0.62)';
+      g.font = `700 25px ${SANS}`;
+      g.fillText(name, 46, y + 42);
+      g.fillStyle = on ? 'rgba(255,255,255,0.78)' : 'rgba(255,255,255,0.42)';
+      g.font = `500 18px ${SANS}`;
+      g.fillText(sub, 46, y + 76);
+      g.strokeStyle = on ? '#30d158' : 'rgba(255,255,255,0.4)';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.arc(w - 62, y + 56, 14, 0, TAU);
+      g.stroke();
+      if (on) {
+        g.fillStyle = '#30d158';
+        g.beginPath();
+        g.arc(w - 62, y + 56, 8, 0, TAU);
+        g.fill();
+      }
+    });
+    g.textAlign = 'left';
+    g.fillStyle = 'rgba(255,255,255,0.6)';
+    g.font = `500 18px ${SANS}`;
+    g.fillText('Lebih awet, kapasitas sedikit turun.', 28, 622);
+    rr(g, w / 2 - 60, h - 24, 120, 6, 3);
+    g.fillStyle = 'rgba(255,255,255,0.9)';
+    g.fill();
+    statusBar(g, w, { time: '23:00', pct: sel === 2 ? 80 : 100, charging: true });
+    g.restore();
+  }
+
+  /** Closing question screen. */
+  function uiAsk(g, w, h, t) {
+    g.save();
+    rr(g, 0, 0, w, h, 38);
+    g.clip();
+    const bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#2a1040');
     bg.addColorStop(1, '#070a18');
     g.fillStyle = bg;
     g.fillRect(0, 0, w, h);
@@ -484,48 +391,38 @@ export function buildStage(K) {
     g.textAlign = 'center';
     g.fillStyle = 'rgba(255,255,255,0.6)';
     g.font = `600 20px ${SANS}`;
-    g.fillText('Panggilan', w / 2, 120);
+    g.fillText('Kebiasaanmu', w / 2, 120);
     g.fillStyle = '#ffffff';
-    g.font = `800 54px ${DISPLAY}`;
-    g.fillText('Di pesawat?', w / 2, 190);
-    g.fillStyle = '#ff5d73';
-    g.font = `700 24px ${SANS}`;
-    g.fillText('Sinyal tidak tersedia', w / 2, 250);
-    // pulsing rings around the handset
+    g.font = `800 46px ${DISPLAY}`;
+    g.fillText('Sampai berapa', w / 2, 178);
+    g.fillStyle = '#f472b6';
+    g.fillText('persen?', w / 2, 232);
     const cx = w / 2;
     const cy = 430;
     for (let i = 0; i < 3; i++) {
       const f = ((t * 0.7 + i / 3) % 1 + 1) % 1;
       g.beginPath();
-      g.arc(cx, cy, 60 + f * 90, 0, TAU);
-      g.strokeStyle = `rgba(255,93,115,${0.5 * (1 - f)})`;
+      g.arc(cx, cy, 70 + f * 90, 0, TAU);
+      g.strokeStyle = `rgba(244,114,182,${0.5 * (1 - f)})`;
       g.lineWidth = 3;
       g.stroke();
     }
     g.beginPath();
-    g.arc(cx, cy, 62, 0, TAU);
-    g.fillStyle = '#ff5d73';
+    g.arc(cx, cy, 70, 0, TAU);
+    g.fillStyle = '#f472b6';
     g.fill();
-    g.save();
-    g.translate(cx, cy);
-    g.rotate(-0.6);
     g.fillStyle = '#ffffff';
-    rr(g, -30, -9, 60, 18, 9);
-    g.fill();
-    rr(g, -30, -22, 18, 44, 8);
-    g.fill();
-    rr(g, 12, -22, 18, 44, 8);
-    g.fill();
-    g.restore();
-    g.fillStyle = 'rgba(255,255,255,0.55)';
-    g.font = `600 19px ${SANS}`;
-    g.fillText('Mode pesawat aktif', w / 2, 620);
+    g.font = `800 84px ${DISPLAY}`;
+    g.fillText('?', cx, cy + 4);
+    g.fillStyle = 'rgba(255,255,255,0.7)';
+    g.font = `600 22px ${SANS}`;
+    g.fillText('Tulis di komentar', cx, 620);
     rr(g, w / 2 - 60, h - 24, 120, 6, 3);
     g.fillStyle = 'rgba(255,255,255,0.9)';
     g.fill();
-    statusBar(g, w, { signal: 0, plane: true });
+    statusBar(g, w, { time: '23:00', pct: 80 });
     g.restore();
   }
 
-  return { root, M, B, A, SAT, T, crowd, baseM, begin, at, uiLock, uiMode, uiSearch, uiCall, DIM, SCREEN_PX, TOWERS };
+  return { root, M, CH, CAB, TB, BED, CELL, baseM, begin, at, screen, uiCharge, uiLimit, uiProtect, uiAsk, DIM, SCREEN_PX };
 }

@@ -1,4 +1,4 @@
-// Shared scene kit for "Kenapa HP Tidak Boleh Dipakai di Pesawat?".
+// Shared scene kit for "Kenapa HP Tidak Boleh Dicharge Semalaman?".
 // 2D helpers are vector-drawn with one typographic system (Inter Tight display, Inter text,
 // JetBrains Mono data); the 3D layer is a software-rasterised three.js scene with textured,
 // lit materials, a reflective floor and a bloom pass (see web/engine/pro3d.js).
@@ -843,6 +843,36 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
       ctx.moveTo(x - h * 0.82, y);
       ctx.lineTo(x + h * 0.82, y);
       ctx.stroke();
+    } else if (name === 'bolt') {
+      ctx.moveTo(x + h * 0.2, y - h * 0.88);
+      ctx.lineTo(x - h * 0.52, y + h * 0.14);
+      ctx.lineTo(x - h * 0.04, y + h * 0.14);
+      ctx.lineTo(x - h * 0.22, y + h * 0.88);
+      ctx.lineTo(x + h * 0.52, y - h * 0.18);
+      ctx.lineTo(x + h * 0.04, y - h * 0.18);
+      ctx.closePath();
+      ctx.fill();
+    } else if (name === 'plug') {
+      rr(ctx, x - h * 0.44, y - h * 0.2, s * 0.44, s * 0.5, s * 0.1);
+      ctx.moveTo(x - h * 0.2, y - h * 0.2);
+      ctx.lineTo(x - h * 0.2, y - h * 0.8);
+      ctx.moveTo(x + h * 0.2, y - h * 0.2);
+      ctx.lineTo(x + h * 0.2, y - h * 0.8);
+      ctx.moveTo(x, y + h * 0.3);
+      ctx.lineTo(x, y + h * 0.86);
+      ctx.stroke();
+    } else if (name === 'moon') {
+      ctx.arc(x, y, h * 0.8, 0, TAU);
+      ctx.arc(x + h * 0.38, y - h * 0.12, h * 0.68, 0, TAU);
+      ctx.fill('evenodd');
+    } else if (name === 'bed') {
+      ctx.moveTo(x - h * 0.82, y - h * 0.56);
+      ctx.lineTo(x - h * 0.82, y + h * 0.7);
+      ctx.moveTo(x - h * 0.82, y + h * 0.24);
+      ctx.lineTo(x + h * 0.82, y + h * 0.24);
+      ctx.lineTo(x + h * 0.82, y + h * 0.7);
+      rr(ctx, x - h * 0.64, y - h * 0.12, s * 0.32, s * 0.17, s * 0.06);
+      ctx.stroke();
     }
     ctx.restore();
   }
@@ -1316,10 +1346,127 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     ctx.restore();
   }
 
+  // ------------------------------------------------------------------ #8 helpers
+  /** Vertical thermometer: (x, y) is the bottom of the tube, the bulb hangs below; frac 0..1 is the fill. */
+  function thermo(x, y, h, frac, color, k, o = {}) {
+    if (k <= 0) return;
+    const e = E.outExpo(clamp(k));
+    const r = o.r ?? h * 0.075;
+    const bulb = r * 1.75;
+    ctx.save();
+    ctx.globalAlpha *= clamp(k * 2.2);
+    ctx.translate(x, y + (1 - e) * 30);
+    rr(ctx, -r, -h, r * 2, h, r);
+    ctx.fillStyle = 'rgba(7,10,20,0.82)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, bulb * 0.5, bulb, 0, TAU);
+    ctx.fillStyle = 'rgba(7,10,20,0.82)';
+    ctx.fill();
+    ctx.stroke();
+    const f = clamp(frac);
+    const top = -h + (h - bulb) * (1 - f);
+    ctx.fillStyle = color;
+    ctx.shadowColor = rgba(color, 0.7);
+    ctx.shadowBlur = 18;
+    ctx.beginPath();
+    ctx.arc(0, bulb * 0.5, bulb * 0.72, 0, TAU);
+    ctx.fill();
+    rr(ctx, -r * 0.52, top, r * 1.04, bulb * 0.5 - top, r * 0.52);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i <= 5; i++) {
+      const yy = -h + r + ((h - bulb - r) * i) / 5;
+      ctx.beginPath();
+      ctx.moveTo(r + 8, yy);
+      ctx.lineTo(r + (i % 5 === 0 ? 26 : 16), yy);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /**
+   * Battery-shaped vertical bar: (x, y) is the bottom centre. frac 0..1 is the fill; lost 0..1 marks the
+   * part that is gone (drawn in red above the fill) once it has appeared.
+   */
+  function vbar(x, y, w, h, frac, color, k, o = {}) {
+    if (k <= 0) return;
+    const e = E.outExpo(clamp(k));
+    ctx.save();
+    ctx.globalAlpha *= clamp(k * 2.2);
+    const capH = w * 0.12;
+    rr(ctx, x - w * 0.18, y - h - capH - 4, w * 0.36, capH + 6, capH * 0.4);
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.fill();
+    rr(ctx, x - w / 2, y - h, w, h, w * 0.16);
+    ctx.fillStyle = 'rgba(7,10,20,0.72)';
+    ctx.fill();
+    ctx.strokeStyle = o.stroke || 'rgba(255,255,255,0.42)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    const pad = w * 0.09;
+    const ih = h - pad * 2;
+    const f = clamp(frac);
+    if (o.lost > 0.001 && f < 1) {
+      const y0 = y - pad - ih * f;
+      const y1 = y - pad - ih * Math.min(1, f + o.lost);
+      if (y0 - y1 > 2) {
+        rr(ctx, x - w / 2 + pad, y1, w - pad * 2, y0 - y1, w * 0.08);
+        ctx.fillStyle = rgba(C.red, 0.34);
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        ctx.strokeStyle = rgba(C.red, 0.8);
+        ctx.lineWidth = 3;
+        for (let yy = y0 + 8; yy > y1 - w; yy -= 16) {
+          ctx.beginPath();
+          ctx.moveTo(x - w / 2, yy);
+          ctx.lineTo(x + w / 2, yy - w * 0.5);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+    const fh = ih * f * e;
+    if (fh > 2) {
+      rr(ctx, x - w / 2 + pad, y - pad - fh, w - pad * 2, fh, w * 0.1);
+      ctx.fillStyle = color;
+      ctx.shadowColor = rgba(color, 0.6);
+      ctx.shadowBlur = 20;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /** Horizontal slider with a white knob; returns the knob x. */
+  function slider(x, y, w, frac, color, k, o = {}) {
+    if (k <= 0) return x;
+    const e = E.outExpo(clamp(k));
+    ctx.save();
+    ctx.globalAlpha *= clamp(k * 2.2);
+    const h = o.h ?? 14;
+    meter(x, y - h / 2, w, h, frac, color, { track: 'rgba(255,255,255,0.16)' });
+    const kx = x + w * clamp(frac);
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 3;
+    ctx.beginPath();
+    ctx.arc(kx, y, (o.knob ?? 22) * (0.6 + 0.4 * e), 0, TAU);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.restore();
+    return kx;
+  }
+
   return {
     ctx, W, H, G, ev, vo, hud, assets, C, S, CH, s0, s1, w0, w1, wt, cx, CY, prog, fade, win, E, clamp, lerp, rr, rgba, glow, burst, pop, TAU, SANS, MONO, DISPLAY, icon,
     kf, rise, span, impact, shot, corners, sweep, fontOf, measure, fit, disp, sans, mono, kick, head, num, word, strike, list, rule, outlineNum, callout, dim, panel, chip, arrow, pulse, ico, badge, verdict, timer, meter,
-    waves, rings, toggle, row, stamp, gauge, seats, bubble, link,
+    waves, rings, toggle, row, stamp, gauge, seats, bubble, link, thermo, vbar, slider,
     textWidth: G.textWidth, drawText, hash: G.hash,
     r3d, THREE, P, mkCanvas, texOf, mat, lin, tex, draw3d, orbit, cam, setFloorTex,
   };

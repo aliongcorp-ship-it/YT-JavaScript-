@@ -1,4 +1,4 @@
-// Scene wiring for "Kenapa HP Tidak Boleh Dipakai di Pesawat?".
+// Scene wiring for "Kenapa HP Tidak Boleh Dicharge Semalaman?".
 // Every chapter is a sequence of shots (3D in draw, typography in over) that cuts under the chapter wipe.
 import { createKit } from './kit.js';
 import { buildStage } from './hero.js';

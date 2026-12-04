@@ -68,7 +68,7 @@
         { "id": "c5s1", "label": "PANAS", "text": "Ada satu bahaya lain yang lebih serius: panas yang terperangkap." },
         { "id": "c5s2", "label": "PERINGATAN", "text": "Petugas pemadam kebakaran berulang kali memperingatkan: jangan pernah mengisi daya HP di bawah bantal, selimut, atau kasur." },
         { "id": "c5s3", "label": "PERMUKAAN KERAS", "text": "Gunakan permukaan yang keras dan datar, dan cabut pengisi daya sebelum tidur." },
-        { "id": "c5s4", "label": "CHARGER ASLI", "text": "Gunakan juga pengisi daya asli dari pabrikan. Baterai lithium ion memang bisa terbakar jika terjadi hubung singkat." },
+        { "id": "c5s4", "label": "PENGISI DAYA ASLI", "text": "Gunakan juga pengisi daya asli dari pabrikan. Baterai lithium ion memang bisa terbakar jika terjadi hubung singkat." },
         { "id": "c5s5", "label": "ANGKA", "text": "Baterai lithium ion bahkan dikaitkan dengan sekitar [seratus sembilan puluh delapan ribu|198.000] kebakaran bangunan di Amerika Serikat sejak [dua ribu sebelas|2011]." }
       ]
     },

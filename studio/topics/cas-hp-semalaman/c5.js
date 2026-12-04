@@ -1,279 +1,227 @@
-// Chapter 5 — why it is still banned: the risk is small but the stakes are large (hundreds of people),
-// and the simpler reason — you should hear the safety briefing instead of hunting for signal.
+// Chapter 5 — heat: never charge under a pillow, blanket or mattress; use a hard flat surface, unplug
+// before sleep, use the original charger; lithium-ion batteries are linked to an estimated 198,000
+// US structure fires since 2011 (NIST figure reported by US fire services).
 export function c5(K, ST) {
-  const { ctx, s0, wt, prog, E, lerp, clamp, P, C, rise, shot, cam, head, kick, num, chip, callout, disp, mono, sans, panel, waves, link, verdict, badge, ico, row, seats, rgba, glow, G, TAU, measure, W, H } = K;
-  const { M, A, baseM, DIM } = ST;
+  const { ctx, s0, wt, prog, E, lerp, clamp, P, C, rise, shot, cam, head, kick, num, stamp, callout, chip, disp, mono, sans, verdict, pulse, badge, waves, ico, measure, DISPLAY, lin, glow, G, TAU } = K;
+  const { M, CH, CAB, TB, BED, DIM } = ST;
   const ch = K.CH.c5;
   const acc = ch.accent;
   const ev = K.ev;
-  const RED = '#ff5d73';
-  const AMB = '#ffc53d';
-  const tDilarang = wt('c5s1', 'dilarang');
-  const tRisikonya = wt('c5s1', 'risikonya');
-  const tKecil = wt('c5s1', 'kecil');
-  const tTaruhannya = wt('c5s1', 'taruhannya');
-  const tBesar = wt('c5s1', 'besar');
-  const tRisiko = wt('c5s2', 'risiko');
-  const tSekecil = wt('c5s2', 'sekecil');
-  const tRatusan = wt('c5s2', 'ratusan');
-  const tOrang = wt('c5s2', 'orang');
-  const tSederhana = wt('c5s3', 'sederhana');
-  const tMendengar = wt('c5s3', 'mendengar');
-  const tPengumuman = wt('c5s3', 'pengumuman');
-  const tTidak2 = wt('c5s3', 'tidak');
-  const tMencari = wt('c5s3', 'mencari');
-  const tAktifkan = wt('c5s4', 'aktifkan');
-  const tMode = wt('c5s4', 'mode');
-  const tWiFi = wt('c5s4', 'WiFi');
+  const B = BED.userData;
+  const TOP = TB.userData.top;
+  const tBahaya = wt('c5s1', 'bahaya');
+  const tPanas = wt('c5s1', 'panas');
+  const tPetugas = wt('c5s2', 'Petugas');
+  const tJangan = wt('c5s2', 'jangan');
+  const tBantal = wt('c5s2', 'bantal');
+  const tSelimut = wt('c5s2', 'selimut');
+  const tKasur = wt('c5s2', 'kasur');
+  const tKeras = wt('c5s3', 'keras');
+  const tCabut = wt('c5s3', 'cabut');
+  const tAsli = wt('c5s4', 'asli');
+  const tTerbakar = wt('c5s4', 'terbakar');
+  const tHubung = wt('c5s4', 'hubung');
+  const t198 = wt('c5s5', '198.000');
+  const tAmerika = wt('c5s5', 'Amerika');
   const A0 = ch.start;
-  const B0 = s0('c5s2') - 0.35;
-  const C0 = s0('c5s3') - 0.35;
-  const D0 = s0('c5s4') - 0.35;
-  const D1 = ch.end + 0.6;
+  const B0 = s0('c5s2') - 0.3;
+  const C0 = s0('c5s3') - 0.3;
+  const D0 = s0('c5s4') - 0.3;
+  const E0 = s0('c5s5') - 0.3;
+  const E1 = ch.end + 0.6;
+  const NIGHT = { color: lin('#1b2350') };
 
-  ev('whoosh', A0 + 0.1, { gain: 0.7 });
-  ev('pop', tDilarang, { gain: 0.8 });
-  ev('tick', tKecil, { gain: 0.7 });
-  ev('thud', tBesar, { gain: 0.8 });
-  ev('whoosh', B0, { gain: 0.7 });
-  ev('pop', tRisiko, { gain: 0.6 });
-  for (let i = 0; i < 8; i++) ev('keypop', tRatusan + i * 0.07, { p: i * 2, gain: 0.55 });
-  ev('ding', tOrang, { gain: 0.7 });
-  ev('whoosh', C0, { gain: 0.7 });
-  ev('pop', tSederhana, { gain: 0.6 });
-  ev('chime', tMendengar, { gain: 0.7 });
-  ev('error', tTidak2 + 0.1, { gain: 0.5 });
-  ev('whoosh', D0, { gain: 0.7 });
-  ev('click', tMode, { gain: 0.9 });
-  ev('click', tWiFi, { p: 3, gain: 0.9 });
-  ev('chime', tWiFi + 0.3, { gain: 0.6 });
+  ev('thud', tBahaya, { gain: 0.6 });
+  ev('error', tPanas, { gain: 0.5 });
+  ev('whoosh', B0, { gain: 0.5 });
+  ev('pop', tPetugas, { gain: 0.6 });
+  ev('error', tJangan, { gain: 0.7 });
+  ev('pop', tBantal, { gain: 0.7 });
+  ev('pop', tSelimut, { p: 2, gain: 0.7 });
+  ev('pop', tKasur, { p: 4, gain: 0.7 });
+  ev('whoosh', C0, { gain: 0.6 });
+  ev('ding', tKeras, { gain: 0.7 });
+  ev('pop', tCabut, { gain: 0.8 });
+  ev('whoosh', D0, { gain: 0.6 });
+  ev('ding', tAsli, { gain: 0.7 });
+  ev('error', tTerbakar, { gain: 0.7 });
+  ev('pop', tHubung, { gain: 0.7 });
+  ev('whoosh', E0, { gain: 0.6 });
+  for (let i = 0; i < 6; i++) ev('tick', t198 - 0.3 + i * 0.2, { p: i, gain: 0.5 });
+  ev('thud', t198 + 1.0, { gain: 0.7 });
 
-  // ------------------------------------------------------------ A: small risk, big stakes
-  function plane(t, o = {}) {
-    ST.begin({ phone: false, plane: true });
-    const u = prog(t, A0, D1);
-    A.position.set(lerp(-0.6, 0.5, u) + 0.1 * Math.sin(t * 0.6), (o.y ?? 4.2) + 0.08 * Math.sin(t * 0.9), 0);
-    A.rotation.set(-0.03, Math.PI / 2 - 0.3 + (o.yaw ?? 0), -0.08);
-    A.scale.setScalar(o.scale ?? 0.42);
-    A.userData.update(t, 1);
-    const c = cam(t, [
-      [A0, { c: [0, o.cy ?? 2.6, 0], yaw: 0.03, pitch: 0.1, dist: o.dist ?? 24.5 }],
-      [D1, { c: [0, o.cy ?? 2.6, 0], yaw: 0.1, pitch: 0.11, dist: (o.dist ?? 24.5) - 1 }],
+  /** Phone under the pillow, screen up, charger on the floor beside the bed. */
+  function bedScene(t, lift = 0) {
+    ST.begin({ phone: true, bed: true, charger: true, cable: true });
+    M.scale.setScalar(0.85);
+    M.position.set(0.1, B.top + 0.09, -1.3);
+    M.rotation.set(-Math.PI / 2, 0, 0.1);
+    B.pillow.position.set(B.pillowPos[0] - 2.0 * lift, B.pillowPos[1] + 0.16 * lift, B.pillowPos[2] - 0.25 * lift);
+    B.pillow.rotation.set(0, 0, 1.0 * lift);
+    CH.position.set(2.55, 0, 0.3);
+    CH.rotation.set(0, -Math.PI / 2, 0);
+    const port = ST.at(CH, ...CH.userData.port);
+    const bot = ST.at(M, 0, -DIM.h / 2 - 0.05, 0);
+    CAB.userData.setPath([port, [2.25, 0.2, 0.32], [2.05, 0.75, 0.3], [1.6, B.top + 0.03, 0.2], [0.6, B.top + 0.06, -0.05], bot]);
+    ST.screen('chg:full', (g, w, h) => ST.uiCharge(g, w, h, { time: '02:00', pct: 100 }));
+  }
+  const bedCam = (t, a, b) =>
+    cam(t, [
+      [a, { c: [0, 1.25, -1.15], yaw: 0.24, pitch: 0.5, dist: 10.8 }],
+      [b, { c: [0, 1.3, -1.15], yaw: 0.12, pitch: 0.54, dist: 10.4 }],
     ]);
-    K.draw3d(ST.root, c, { floor: false, shadow: 0, alpha: o.alpha ?? 1 });
+  /** Red heat on top of the 3D layer (the phone glows through the pillow). */
+  function heat(t, a) {
+    const p = P(...ST.at(M, 0, 0.2, 0.1));
+    if (!p.vis || a <= 0) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    glow(ctx, p.x, p.y, 300, C.red, 0.34 * a * (0.8 + 0.2 * Math.sin(t * 4)));
+    ctx.restore();
+    waves(p.x - 70, p.y - 150, -Math.PI / 2, t * 0.9, C.orange, { n: 4, r0: 56, gap: 52, spread: 0.55, lw: 8, alpha: 0.9 * a });
+    waves(p.x + 100, p.y - 120, -Math.PI / 2, t * 0.9 + 0.5, C.red, { n: 4, r0: 56, gap: 52, spread: 0.55, lw: 8, alpha: 0.85 * a });
   }
 
+  // ------------------------------------------------------------ A: trapped heat
   function shotA(t) {
-    plane(t, { y: 4.5, cy: 2.9, scale: 0.55 });
-    kick('JADI KENAPA', 540, 372, acc, rise(t, s0('c5s1') + 0.05, 0.5), { size: 26, align: 'center' });
-    head([['Masih dilarang?', acc]], 540, 468, prog(t, tDilarang - 0.5, tDilarang + 0.3), { size: 84, align: 'center' });
-    // the balance: a small weight against a large one
-    const cx = 540;
-    const py = 880;
-    const tilt = lerp(0, 0.2, E.inOutCubic(prog(t, tBesar - 0.35, tBesar + 0.25))) - 0.06 * E.outCubic(prog(t, tKecil - 0.2, tKecil + 0.3)) * (1 - prog(t, tBesar - 0.35, tBesar));
-    const k0 = prog(t, tRisikonya - 0.5, tRisikonya + 0.2);
-    ctx.save();
-    ctx.globalAlpha *= clamp(k0 * 2.2);
-    ctx.strokeStyle = 'rgba(255,255,255,0.8)';
-    ctx.lineWidth = 8;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(cx, py);
-    ctx.lineTo(cx, py + 300);
-    ctx.moveTo(cx - 110, py + 300);
-    ctx.lineTo(cx + 110, py + 300);
-    ctx.stroke();
-    ctx.translate(cx, py);
-    ctx.rotate(tilt);
-    ctx.beginPath();
-    ctx.moveTo(-370, 0);
-    ctx.lineTo(370, 0);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(0, 0, 16, 0, TAU);
-    ctx.fillStyle = '#ffffff';
-    ctx.fill();
-    const pan = (sx, r, col, label, sub, k, big) => {
-      if (k <= 0) return;
-      const e = E.outBack(clamp(k));
-      ctx.save();
-      ctx.translate(sx * 370, 0);
-      ctx.rotate(-tilt);
-      ctx.globalAlpha *= clamp(k * 2.4);
-      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(-r, 150);
-      ctx.moveTo(0, 0);
-      ctx.lineTo(r, 150);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 150 - r * 0.62, r * e, 0, TAU);
-      ctx.fillStyle = rgba(col, 0.2);
-      ctx.fill();
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 4;
-      ctx.stroke();
-      if (big) G.icon(ctx, 'users', 0, 150 - r * 0.62, r * 0.9, col, 5);
-      ctx.restore();
-      // labels stay upright
-      ctx.save();
-      ctx.translate(sx * 370, 0);
-      ctx.rotate(-tilt);
-      ctx.globalAlpha *= clamp(k * 2.4);
-      disp(label, 0, 232, big ? 40 : 34, C.ink, { align: 'center', weight: 800, shadow: 'rgba(0,0,0,0.8)', blur: 14 });
-      mono(sub, 0, 270, 22, col, { align: 'center', ls: 3 });
-      ctx.restore();
-    };
-    pan(-1, 50, C.green, 'Risiko kecil', 'KECIL', prog(t, tKecil - 0.25, tKecil + 0.25), false);
-    pan(1, 104, AMB, 'Taruhan besar', 'BESAR', prog(t, tTaruhannya - 0.1, tTaruhannya + 0.4), true);
-    ctx.restore();
+    bedScene(t, 0);
+    K.draw3d(ST.root, bedCam(t, A0, B0), { floor: NIGHT, shadow: 0.5, bloom: 0.2, bloomLo: 0.86 });
+    heat(t, prog(t, A0 + 0.2, A0 + 1.2));
+    kick('BAHAYA LAIN', 64, 372, acc, rise(t, A0 + 0.3, 0.5), { size: 26 });
+    head([['Panas yang terperangkap', C.ink]], 540, 470, prog(t, tPanas - 0.5, tPanas + 0.4), { size: 72, align: 'center' });
   }
 
-  // ------------------------------------------------------------ B: hundreds of people
+  // ------------------------------------------------------------ B: fire services: never under a pillow, blanket or mattress
   function shotB(t) {
-    plane(t, { y: 4.25, cy: 2.9, scale: 0.55 });
-    kick('TIDAK ADA YANG MAU', 64, 336, acc, rise(t, s0('c5s2') + 0.05, 0.5), { size: 26 });
-    head(
-      [
-        ['Risiko sekecil', C.ink],
-        ['apa pun.', acc],
-      ],
-      64,
-      420,
-      prog(t, tRisiko - 0.6, tRisiko + 0.3),
-      { size: 60, lh: 64 },
-    );
-    const cols = 12;
-    const rows = 15;
-    const dx = 46;
-    const dy = 31;
-    const x0 = 540 - ((cols - 1) * dx) / 2;
-    const y0 = 760;
-    const k = prog(t, tRatusan - 0.3, tOrang + 0.5);
-    const kp = prog(t, B0 + 0.2, B0 + 0.9);
-    ctx.save();
-    ctx.globalAlpha *= clamp(kp * 2.2);
-    panel(230, 700, 620, 600, { r: 40 });
-    mono('KABIN PENUMPANG', 270, 752, 22, C.dim, { ls: 3 });
-    ctx.restore();
-    seats(x0, y0 + 30, cols, rows, k, acc, { dx, dy, r: 12 });
-    const kn = prog(t, tRatusan - 0.2, tRatusan + 0.3);
-    if (kn > 0) {
-      const n = Math.round(G.count(t, tRatusan - 0.2, 1.2, 0, 180));
-      ctx.save();
-      ctx.globalAlpha *= clamp(kn * 2.4);
-      const nw = measure(String(n), 800, 64, K.DISPLAY, -1.9);
-      num(n, 808 - nw, 766, 64, acc, { shadow: true });
-      mono('ORANG', 808, 800, 20, C.dim, { align: 'right', ls: 3 });
-      ctx.restore();
-    }
-    if (kp > 0) chip('RISIKO KECIL', 270, 1250, C.green, prog(t, tSekecil - 0.2, tSekecil + 0.3), { size: 22 });
+    const lift = E.inOutCubic(prog(t, B0 + 0.2, B0 + 1.5));
+    bedScene(t, lift);
+    K.draw3d(ST.root, bedCam(t, B0, C0), { floor: NIGHT, shadow: 0.5, bloom: 0.2, bloomLo: 0.86 });
+    heat(t, 1);
+    kick('PETUGAS PEMADAM KEBAKARAN', 64, 372, acc, rise(t, tPetugas - 0.2, 0.5), { size: 26 });
+    stamp('DILARANG', 540, 478, 64, C.red, prog(t, tJangan - 0.1, tJangan + 0.4));
+    const pp = P(...ST.at(M, 0, 0.5, 0.1));
+    callout('HP di bawah bantal', pp.x, pp.y, pp.x + 60, pp.y - 110, C.red, prog(t, tJangan + 0.5, tJangan + 1.2), { size: 32, right: false });
+    [
+      ['BANTAL', 220, tBantal],
+      ['SELIMUT', 540, tSelimut],
+      ['KASUR', 860, tKasur],
+    ].forEach(([name, x, t0]) => {
+      const k = prog(t, t0 - 0.2, t0 + 0.3);
+      badge('no', x, 1176, 30, k, C.red, { fill: 'rgba(255,93,115,0.14)' });
+      chip(name, x, 1256, C.red, k, { size: 26, align: 'center' });
+    });
   }
 
-  // ------------------------------------------------------------ C: hear the briefing, don't hunt for signal
+  /** Phone hovering above the bedside table, charger on the table, cable between them. */
+  function tableScene(t, unplug = 0) {
+    ST.begin({ phone: true, charger: true, cable: true, table: true });
+    M.position.set(-0.5, TOP + 0.34 + DIM.h / 2, 0);
+    M.rotation.set(-0.08, 0.14, 0);
+    CH.position.set(1.12, TOP, 0.18);
+    CH.rotation.set(0, -Math.PI / 2 - 0.25, 0);
+    const port = ST.at(CH, ...CH.userData.port);
+    const b0 = ST.at(M, 0, -DIM.h / 2 + 0.02, 0.02);
+    const bot = [lerp(b0[0], b0[0] + 0.62, unplug), lerp(b0[1], TOP + 0.07, unplug), lerp(b0[2], b0[2] + 0.5, unplug)];
+    CAB.userData.setPath([port, [port[0] - 0.28, TOP + 0.12, 0.42], [0.1, TOP + 0.05, 0.62], [-0.3, TOP + 0.07, 0.52], [bot[0] + 0.02, bot[1] - 0.2 * (1 - unplug), bot[2] + 0.16 * (1 - unplug)], bot]);
+    ST.screen(unplug > 0.5 ? 'chg:full' : 'chg:80', (g, w, h) => ST.uiCharge(g, w, h, { time: '22:30', pct: unplug > 0.5 ? 100 : 80 }));
+    return bot;
+  }
+
+  // ------------------------------------------------------------ C: hard flat surface, unplug before sleep
   function shotC(t) {
-    ST.begin({ phone: true });
-    M.userData.setScreen((g, w, h) => ST.uiSearch(g, w, h, t));
-    M.position.set(-0.95, baseM, 0);
-    M.rotation.set(0, 0.36 + 0.04 * Math.sin(t * 0.8), 0);
+    const unplug = E.inOutCubic(prog(t, tCabut - 0.3, tCabut + 0.4));
+    const bot = tableScene(t, unplug);
     const c = cam(t, [
-      [C0, { c: [0.25, 1.5, 0], yaw: 0.0, pitch: 0.06, dist: 14.4 }],
-      [D0, { c: [0.25, 1.5, 0], yaw: 0.05, pitch: 0.07, dist: 13.9 }],
+      [C0, { c: [0.1, 2.86, 0], yaw: 0.08, pitch: 0.12, dist: 13.8 }],
+      [D0, { c: [0.1, 2.8, 0], yaw: -0.03, pitch: 0.14, dist: 13.3 }],
     ]);
     K.draw3d(ST.root, c);
-    kick('ALASAN LEBIH SEDERHANA', 64, 372, acc, rise(t, s0('c5s3') + 0.05, 0.5), { size: 26 });
-    head(
-      [
-        ['Agar kamu', C.ink],
-        ['mendengar.', acc],
-      ],
-      64,
-      462,
-      prog(t, tMendengar - 0.6, tMendengar + 0.3),
-      { size: 66, lh: 72 },
-    );
-    // the announcement
-    const ka = prog(t, tPengumuman - 0.3, tPengumuman + 0.4);
-    if (ka > 0) {
-      const e = E.outExpo(ka);
+    kick('GUNAKAN', 64, 372, acc, rise(t, C0 + 0.2, 0.5), { size: 26 });
+    // one rule at a time, above the phone
+    const k1 = prog(t, tKeras - 0.4, tKeras + 0.1) * (1 - prog(t, tCabut - 0.5, tCabut - 0.2));
+    const k2 = prog(t, tCabut - 0.2, tCabut + 0.3);
+    verdict('check', 92, 452, 28, t, tKeras - 0.1, C.green);
+    disp('Permukaan keras & datar', 140, 468, 48, C.ink, { weight: 700, alpha: clamp(k1 * 2) });
+    verdict('check', 92, 452, 28, t, tCabut + 0.1, acc);
+    disp('Cabut sebelum tidur', 140, 468, 48, C.ink, { weight: 700, alpha: clamp(k2 * 2) });
+    const tp = P(...ST.at(TB, 0.5, TOP, 0.8));
+    if (tp.vis) pulse(tp.x, tp.y, t, tKeras, C.green, { r0: 20, r1: 180, lw: 5, life: 0.7 });
+    const bp = P(bot[0], bot[1] - 0.05, bot[2]);
+    if (bp.vis) pulse(bp.x, bp.y, t, tCabut, acc, { r0: 20, r1: 160, lw: 5, life: 0.7 });
+  }
+
+  // ------------------------------------------------------------ D: the original charger; a short circuit can burn
+  function shotD(t) {
+    ST.begin({ phone: true, charger: true, cable: true });
+    M.position.set(-0.95, 2.5, 0);
+    M.rotation.set(-0.05, 0.42, 0);
+    CH.position.set(0.72, 2.2, 0.3);
+    CH.rotation.set(0, -Math.PI / 2 - 0.35, 0);
+    CH.scale.setScalar(1.5);
+    const port = ST.at(CH, ...CH.userData.port);
+    const bot = ST.at(M, 0, -DIM.h / 2 + 0.02, 0.02);
+    CAB.userData.setPath([port, [port[0] - 0.4, port[1] - 0.55, 0.5], [0.0, 1.35, 0.66], [-0.62, 1.3, 0.5], [bot[0] + 0.02, bot[1] - 0.22, bot[2] + 0.16], bot]);
+    ST.screen('chg:full', (g, w, h) => ST.uiCharge(g, w, h, { time: '22:30', pct: 100 }));
+    const hot = prog(t, tTerbakar - 0.3, tTerbakar + 0.5);
+    const c = cam(t, [
+      [D0, { c: [0, 2.3, 0], yaw: 0.03, pitch: 0.1, dist: 12.6 }],
+      [E0, { c: [0, 2.3, 0], yaw: -0.05, pitch: 0.12, dist: 12.2 }],
+    ]);
+    K.draw3d(ST.root, c, { bloom: 0.42 + 0.2 * hot });
+    kick('PENGISI DAYA', 64, 372, acc, rise(t, D0 + 0.2, 0.5), { size: 26 });
+    const cp = P(...ST.at(CH, 0, 0.39, 0.34));
+    verdict('check', cp.x, cp.y, 30, t, tAsli - 0.1, C.green);
+    callout('Charger asli', cp.x, cp.y, cp.x + 120, cp.y - 230, C.green, prog(t, tAsli - 0.2, tAsli + 0.4), { size: 34, sub: 'DARI PABRIKAN' });
+    if (hot > 0) {
+      const pp = P(...ST.at(M, 0, 0, 0.1));
       ctx.save();
-      ctx.globalAlpha *= clamp(ka * 2.4);
-      ctx.translate((1 - e) * 70, 0);
-      panel(440, 620, 580, 300, { r: 36, glow: rgba(acc, 0.6), glowA: 0.35 });
-      badge('speaker', 530, 730, 48, E.outBack(ka), acc, { fill: rgba(acc, 0.12), lw: 3 });
-      waves(580, 730, 0, t * 1.4, acc, { n: 4, r0: 22, gap: 24, spread: 0.55, lw: 5 });
-      disp('Pengumuman', 620, 842, 44, C.ink, { weight: 800 });
-      disp('keselamatan', 620, 892, 44, acc, { weight: 800 });
+      ctx.globalCompositeOperation = 'lighter';
+      glow(ctx, pp.x, pp.y, 380, C.red, 0.3 * hot * (0.8 + 0.2 * Math.sin(t * 5)));
       ctx.restore();
+      badge('flame', 716, 906, 32, prog(t, tTerbakar - 0.1, tTerbakar + 0.3), C.orange, { fill: 'rgba(255,159,10,0.16)' });
+      disp('Bisa terbakar', 768, 924, 50, C.ink, { weight: 700 });
     }
-    const ke = prog(t, tMendengar - 0.1, tMendengar + 0.4);
-    if (ke > 0) {
-      ctx.save();
-      ctx.globalAlpha *= clamp(ke * 2.4);
-      ctx.translate((1 - E.outExpo(ke)) * 70, 0);
-      panel(440, 950, 580, 150, { r: 32 });
-      badge('ear', 530, 1025, 42, E.outBack(ke), C.green, { fill: rgba(C.green, 0.12), lw: 3 });
-      disp('Mendengar', 610, 1038, 46, C.ink, { weight: 800 });
-      ctx.restore();
-      verdict('check', 950, 1025, 30, t, tMendengar + 0.3, C.green);
-    }
-    // the phone, busy hunting for signal
-    const side = P(...ST.at(M, DIM.w / 2, 0.1, DIM.d / 2));
-    const ks = prog(t, tTidak2 - 0.1, tTidak2 + 0.5);
-    if (ks > 0 && side.vis) {
-      callout('Sibuk mencari sinyal', side.x, side.y, 450, 1236, RED, ks, { sub: 'TIDAK MENDENGAR', right: false, size: 32 });
-      verdict('cross', side.x, side.y, 28, t, tMencari, RED);
+    const mid = P(...CAB.userData.point(0.55));
+    if (mid.vis) {
+      pulse(mid.x, mid.y, t, tHubung, C.red, { r0: 16, r1: 170, lw: 6, life: 0.7 });
+      callout('Hubung singkat', mid.x, mid.y, mid.x + 200, mid.y + 104, C.red, prog(t, tHubung - 0.1, tHubung + 0.5), { size: 32, right: false });
     }
   }
 
-  // ------------------------------------------------------------ D: the safest routine
-  function shotD(t) {
-    ST.begin({ phone: true });
-    const on = E.inOutCubic(prog(t, tMode - 0.2, tMode + 0.1));
-    const wf = E.inOutCubic(prog(t, tWiFi - 0.2, tWiFi + 0.1));
-    M.userData.setScreen((g, w, h) => ST.uiMode(g, w, h, { on, rows: [1 - on, wf, 1 - on, 1] }));
-    M.position.set(-0.9, baseM, 0);
-    M.rotation.set(0, 0.32 + 0.04 * Math.sin(t * 0.8), 0);
-    const c = cam(t, [
-      [D0, { c: [0.25, 1.5, 0], yaw: 0.0, pitch: 0.06, dist: 14.4 }],
-      [D1, { c: [0.25, 1.5, 0], yaw: 0.05, pitch: 0.07, dist: 13.9 }],
-    ]);
-    K.draw3d(ST.root, c);
-    kick('CARA PALING AMAN', 64, 372, acc, rise(t, s0('c5s4') + 0.05, 0.5), { size: 26 });
-    head(
-      [
-        ['Caranya', C.ink],
-        ['tetap sama.', acc],
-      ],
-      64,
-      462,
-      prog(t, tAktifkan - 0.6, tAktifkan + 0.3),
-      { size: 66, lh: 72 },
-    );
-    row(440, 700, 580, { icon: 'plane', title: 'Mode pesawat', sub: 'Aktifkan sebelum lepas landas', color: '#ff9f0a', on, onColor: '#ff9f0a', k: prog(t, tAktifkan - 0.2, tAktifkan + 0.4), h: 136, tag: '1' });
-    row(440, 870, 580, { icon: 'wifi', title: 'WiFi', sub: 'Nyalakan jika perlu', color: C.green, on: wf, onColor: C.green, k: prog(t, tWiFi - 0.9, tWiFi - 0.3), h: 136, tag: '2' });
-    const kv = prog(t, tWiFi + 0.3, tWiFi + 0.9);
-    if (kv > 0) {
+  // ------------------------------------------------------------ E: the number
+  function shotE(t) {
+    ST.begin({ phone: false });
+    kick('BATERAI LITHIUM ION', 64, 372, acc, rise(t, E0 + 0.2, 0.5), { size: 26 });
+    const v = Math.round(G.count(t, t198 - 0.3, 1.4, 0, 198000));
+    const s = v.toLocaleString('id-ID');
+    const w = measure(s, 800, 190, DISPLAY, -5.7);
+    num(s, 540 - w / 2, 800, 190, acc);
+    disp('kebakaran bangunan', 540, 906, 54, C.ink, { align: 'center', weight: 700 });
+    const k2 = prog(t, tAmerika - 0.3, tAmerika + 0.3);
+    if (k2 > 0) {
       ctx.save();
-      ctx.globalAlpha *= clamp(kv * 2.4);
-      ctx.translate((1 - E.outExpo(kv)) * 60, 0);
-      panel(440, 1010, 580, 250, { r: 36, glow: rgba(C.green, 0.6), glowA: 0.35 });
-      badge('shield', 540, 1135, 52, E.outBack(kv), C.green, { fill: rgba(C.green, 0.12), lw: 3 });
-      disp('Paling aman', 620, 1122, 46, C.ink, { weight: 800 });
-      mono('RISIKO KECIL', 622, 1166, 22, C.green, { ls: 3 });
+      ctx.globalAlpha *= clamp(k2 * 2.2);
+      sans('di Amerika Serikat sejak 2011', 540, 972, 36, C.dim, { align: 'center', weight: 600 });
+      chip('ESTIMASI NIST', 540, 1052, C.dim, 1, { size: 22, align: 'center' });
       ctx.restore();
-      verdict('check', 950, 1135, 32, t, tWiFi + 0.6, C.green);
     }
-    K.sweep(K.corners(M, DIM.w, DIM.h, DIM.d), prog(t, tWiFi + 0.9, tWiFi + 1.8), { r: DIM.r, h: DIM.h, alpha: 0.3 });
+    // a row of flames that lights up with the counter
+    const n = 18;
+    const lit = (v / 198000) * n;
+    for (let i = 0; i < n; i++) {
+      const k = clamp(lit - i);
+      const x = 114 + i * 50;
+      const y = 1210 - 8 * Math.sin(t * 5 + i * 0.9) * k;
+      ico('flame', x, y, 40, k > 0 ? C.orange : 'rgba(255,255,255,0.2)', 3, k);
+    }
   }
 
   function draw(t) {
-    shot(t, A0 - 0.5, B0 + 0.2, () => shotA(t), 0.2, 0.35);
-    shot(t, B0 - 0.2, C0 + 0.2, () => shotB(t), 0.35, 0.35);
-    shot(t, C0 - 0.2, D0 + 0.2, () => shotC(t), 0.35, 0.35);
-    shot(t, D0 - 0.2, D1 + 1, () => shotD(t), 0.35, 0.01);
+    shot(t, A0 - 0.5, B0 + 0.2, () => shotA(t), 0.2, 0.3);
+    shot(t, B0 - 0.2, C0 + 0.2, () => shotB(t), 0.3, 0.3);
+    shot(t, C0 - 0.2, D0 + 0.2, () => shotC(t), 0.3, 0.3);
+    shot(t, D0 - 0.2, E0 + 0.2, () => shotD(t), 0.3, 0.3);
+    shot(t, E0 - 0.2, E1 + 1, () => shotE(t), 0.3, 0.01);
   }
 
   return { draw, over() {} };
