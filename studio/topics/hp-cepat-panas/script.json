@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "slug": "hp-cepat-panas",
+    "channel": "JavaScript-28",
+    "title": "Kenapa HP Cepat Panas? Ini yang Terjadi di Dalamnya",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.3,
+    "chapterGap": 1,
+    "tail": 4,
+    "file": "kenapa-hp-cepat-panas-ini-yang-terjadi-di-dalamnya.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["HP cepat panas?", "Normal atau bahaya?"],
+      "accent": "#ff7a45",
+      "sentences": [
+        { "id": "c1s1", "label": "HP PANAS?", "text": "HP kamu cepat panas? Tenang, itu tidak selalu berbahaya." },
+        { "id": "c1s2", "label": "40°C", "text": "Tapi ada alasannya kenapa suhunya bisa menembus [empat puluh derajat|40°C]." },
+        { "id": "c1s3", "label": "BEDAH", "text": "Kita bedah: dari mana panasnya, ke mana perginya, dan kapan harus khawatir." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Dari mana panasnya?", "Empat sumber"],
+      "accent": "#ffb547",
+      "sentences": [
+        { "id": "c2s1", "label": "4 SUMBER", "text": "Panas tidak muncul begitu saja. Ada empat sumber di dalam HP." },
+        { "id": "c2s2", "label": "1. CHIP", "text": "Yang terbesar adalah chip. Saat main game, CPU dan GPU bekerja keras, dan hampir semua dayanya jadi panas." },
+        { "id": "c2s3", "label": "2. BATERAI", "text": "Kedua, baterai. Saat dicas, sebagian energinya memang berubah menjadi panas." },
+        { "id": "c2s4", "label": "3. LAYAR", "text": "Ketiga, layar. Makin terang, makin banyak daya yang dipakai." },
+        { "id": "c2s5", "label": "4. MODEM", "text": "Keempat, modem. Saat sinyal lemah, HP menaikkan daya pancarnya." },
+        { "id": "c2s6", "label": "KE MANA?", "text": "Jadi hampir semua komponen menghasilkan panas. Yang penting, ke mana panasnya pergi." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Kenapa bisa panas?", "Energi jadi panas"],
+      "accent": "#4da3ff",
+      "sentences": [
+        { "id": "c3s1", "label": "HUKUM ENERGI", "text": "Jawabannya ada di fisika sederhana: energi tidak bisa hilang." },
+        { "id": "c3s2", "label": "KERJA + PANAS", "text": "Daya listrik yang masuk ke HP berubah jadi dua hal: kerja yang berguna, dan panas." },
+        { "id": "c3s3", "label": "3-6 W", "text": "Saat main game berat, satu HP bisa menghabiskan [tiga sampai enam watt|3-6 W], dan hampir semuanya jadi panas." },
+        { "id": "c3s4", "label": "TEGANGAN", "text": "Itu sebabnya HP yang makin kencang juga makin panas: transistor yang lebih cepat butuh tegangan lebih tinggi, dan dayanya melonjak." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Ke mana perginya?", "Konduksi, konveksi"],
+      "accent": "#3ddc97",
+      "sentences": [
+        { "id": "c4s1", "label": "TANPA KIPAS", "text": "HP tidak punya kipas. Panas harus merambat ke seluruh bodi, baru keluar ke udara." },
+        { "id": "c4s2", "label": "KONDUKSI", "text": "Di dalam, panas merambat lewat konduksi: dari chip, ke pelat logam, sampai ke permukaan." },
+        { "id": "c4s3", "label": "VAPOR CHAMBER", "text": "Di sinilah vapor chamber bekerja. Pelat tembaga tipis ini berisi sedikit cairan." },
+        { "id": "c4s4", "label": "UAP DAN EMBUN", "text": "Di dekat chip, cairan itu menguap, menyebar ke seluruh pelat, lalu mengembun di bagian yang lebih dingin." },
+        { "id": "c4s5", "label": "SEBAR MERATA", "text": "Dengan begitu, panas dari satu titik kecil tersebar jauh lebih cepat daripada tembaga biasa." },
+        { "id": "c4s6", "label": "KONVEKSI", "text": "Setelah sampai di permukaan, panas pindah ke udara. Proses ini disebut konveksi." },
+        { "id": "c4s7", "label": "TERTAHAN", "text": "Karena itu, casing tebal atau bantal bisa menahan panas." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Kapan bahaya?", "Baterai dan throttling"],
+      "accent": "#ff5d73",
+      "sentences": [
+        { "id": "c5s1", "label": "DAMPAK", "text": "Panas yang dibiarkan terus-menerus punya dampak." },
+        { "id": "c5s2", "label": "BATERAI MENUA", "text": "Yang paling rentan adalah baterai. Suhu tinggi mempercepat reaksi kimianya, sehingga kapasitasnya turun lebih cepat." },
+        { "id": "c5s3", "label": "BATAS 35°C", "text": "Apple, misalnya, menyarankan HP dipakai di suhu udara di bawah [tiga puluh lima derajat|35°C]." },
+        { "id": "c5s4", "label": "THROTTLING", "text": "Chip juga punya pengaman. Saat terlalu panas, HP menurunkan kecepatan procesor. Itulah sebabnya game bisa tersendat." },
+        { "id": "c5s5", "label": "PEMICU", "text": "HP paling cepat panas saat main game sambil dicas, di ruangan panas, atau saat baterai sudah tua." },
+        { "id": "c5s6", "label": "TANDA BAHAYA", "text": "Kalau muncul peringatan suhu atau baterai menggembung, berhenti pakai dan bawa ke tempat servis." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Cara biar adem", "Kebiasaan kecil"],
+      "accent": "#b08cff",
+      "sentences": [
+        { "id": "c6s1", "label": "SOLUSI", "text": "Kabar baiknya, beberapa kebiasaan sederhana bisa membantu." },
+        { "id": "c6s2", "label": "LEPAS CASING", "text": "Lepas casing saat main game berat atau mengisi daya." },
+        { "id": "c6s3", "label": "JANGAN TERTUTUP", "text": "Jangan mengisi daya di bawah bantal atau di tempat tertutup." },
+        { "id": "c6s4", "label": "KURANGI BEBAN", "text": "Turunkan kecerahan layar, dan matikan fitur yang tidak dipakai." },
+        { "id": "c6s5", "label": "MODE PESAWAT", "text": "Di tempat tanpa sinyal, aktifkan mode pesawat." },
+        { "id": "c6s6", "label": "KESIMPULAN", "text": "Jadi, HP cepat panas itu normal, selama panasnya masih bisa keluar." },
+        { "id": "c6s7", "label": "KOMENTAR", "text": "HP kamu sering panas? Tulis di komentar!" }
+      ]
+    }
+  ]
+}
