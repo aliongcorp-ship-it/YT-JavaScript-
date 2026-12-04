@@ -10,9 +10,10 @@ Follow the standing rules in `AGENTS.md` (no generated images, no WAV, male Indo
 
 ## 1. Topic and script
 
-Pick a topic with broad, evergreen demand (a surprising JavaScript behaviour that beginners meet). Write `studio/topics/<slug>/script.json`:
+Pick a topic with broad, evergreen demand and a title people search for; the recent videos answer everyday HP and battery questions in Indonesian. Write `studio/topics/<slug>/script.json`:
 
-- 6 chapters, 30–40 sentences, about 350 spoken words. Open with the surprise in the first sentence.
+- 6 chapters, 25–35 sentences, about 300–350 spoken words. Open with the surprise in the first sentence.
+- `meta.fps` is 30 by default; set 60 when the request asks for 60 fps.
 - `text` uses `[spoken|display]` so numbers are spoken naturally (`[Nol koma satu|0.1]`) and `^` for superscripts in captions.
 - One `label` per sentence (short uppercase pill). `title` is two lines; `accent` is a hex colour.
 
@@ -26,24 +27,25 @@ Check the printed duration. If it is outside 2:30–2:59, change `gap`, `chapter
 
 ## 3. Scenes
 
-Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `script.json`. Use the newest finished topic as the reference implementation (`studio/topics/baterai-hp-tidak-bisa-dilepas/`, then `hp-mode-pesawat/`), not the oldest one.
+Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `script.json`. Use the newest finished topic as the reference implementation (`studio/topics/cas-hp-semalaman/`, 60 fps, props in `props.js`), not the oldest one.
 
 - Each chapter module is `cN(K, ST)` → `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in the bottom scrim (y 1330–1500) belongs there.
 - Timing: `s0(id)` for a sentence and `K.wt(id, word, nth)` for the moment a word is spoken. `wt` throws if the word is not in that sentence, so check `vo.json` first.
 - Sound: `ev('pop' | 'keypop' | 'tick' | 'ding' | 'thud' | 'error' | 'chime' | 'whoosh' | 'click', t)`.
 - Engine v4 is shared: `G.spring/shake/count/trace/card/gauge/beam/dust`, `G.burst` (`n, life, r, s, seed`), `fx` lens stack, HUD progress bar. Set object positions and the phone screen in every shot; `ST.begin()` hides groups but does not reset them.
 - Iterate locally: `cd studio && node tools/still.mjs <slug> --t 1,5,9 --sheet 3 --scale 0.4 --out /tmp/stills`. Check overlaps on single full-size frames (`--t 104.6`), not on the sheet.
+- Common fixes: text in `draw()` is covered by the 3D model (use `over()`); white props blow out under bloom (lower albedo, env, coat); callouts clip at the frame edge or cross a model (anchor on the part's edge, `right: false`); moving props must clear the label line at y ≈ 372.
 
 ## 4. Render and verify
 
 ```bash
 gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=preview -f shards=4   # contact sheets
 gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=stills -f frames=1,9.3,13.2
-gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8
+gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8   # 16 for 60 fps
 gh run watch <run-id> --exit-status
 ```
 
-`qa.py` must be green. Look at every preview sheet before starting the full render: it is the first real-browser check and takes about 11 minutes, while the full render takes about 25. If a later step fails, read the check-run annotations for the assemble job:
+`qa.py` must be green. Look at every preview sheet before starting the full render: it is the first real-browser check and takes about 6 minutes, while the full render takes about 25. The `vo` job can recommit `vo.json` during a run, so `git pull --rebase origin <branch>` before pushing. If a later step fails, read the check-run annotations for the assemble job:
 `gh api /repos/<owner>/<repo>/check-runs/<job-id>/annotations`.
 Fetch the mp4 from the release: `gh release download studio-<slug> --dir studio/out/final`. The tag `studio-out-<run-id>` holds only the JSON reports.
 

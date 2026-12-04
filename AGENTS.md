@@ -8,7 +8,7 @@ videos entirely from code: script → persisted voice-over → code-drawn scenes
 - **No generated or downloaded images.** Every visual is drawn with code (Canvas 2D). Textures are procedural.
 - **Audio deliverables are final formats only** (MP3 for the voice-over, AAC inside the MP4). The pipeline never writes a WAV file.
 - **Voice-over:** male, Indonesian, `id-ID-ArdiNeural` (edge-tts), rate `+4%`. It must stay clearly audible: speech ≥ 12 dB above music (QA enforces it).
-- **Every video:** `2:30 < duration ≤ 2:59`, 1080×1920, 30 fps, full frame. No white bars at the top, bottom or sides (QA samples frames).
+- **Every video:** `2:30 < duration ≤ 2:59`, 1080×1920, full frame. 30 fps by default; 60 fps when the request asks for it (`meta.fps: 60` in `script.json`, `-f shards=16`). No white bars at the top, bottom or sides (QA samples frames).
 - **Visual identity:** dark navy stage, two-line chapter title top-left (white, then accent), karaoke captions in a dark box with the current word in yellow, accent pill labels, viewfinder brackets, `JavaScript-28` watermark.
 - **One timing source.** Captions, animations and sound effects are driven by `vo.json`, which is generated together with the voice-over.
 - **Persist the voice-over.** Once it is final, `studio/topics/<slug>/vo/` (MP3 + JSON) is committed and reused on every later run; it is only rebuilt when the spoken text, voice or pacing changes.
@@ -40,7 +40,7 @@ python studio/pipeline/assemble.py --topic <slug> --mode preview|stills|full [--
 python studio/pipeline/qa.py --topic <slug> --mode preview|stills|full
 
 # GitHub Actions (the real renderer)
-gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8
+gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8   # 16 shards for 60 fps
 gh run watch <run-id> --exit-status
 git fetch origin tag studio-out-<run-id>          # output snapshot (mp4, vo.json, qa.json)
 ```
@@ -54,7 +54,7 @@ the tag `studio-out-<run-id>` holds only the JSON reports (the mp4 is never comm
    In `text`, `[spoken|display]` sets how a token is spoken versus shown (`[Nol koma satu|0.1]`). `^` starts a superscript in captions (`10^-17`).
 2. Run mode `vo`. Check the printed duration; adjust `gap`, `chapterGap`, `tail` or the script until it is inside 2:30–2:59. Commit the VO.
 3. Write `scenes.js`, `kit.js` and `c1.js … cN.js`. Copy the structure of the newest finished topic
-   (`studio/topics/baterai-hp-tidak-bisa-dilepas/`, then `hp-mode-pesawat/`): every chapter module is
+   (`studio/topics/cas-hp-semalaman/`, the first 60 fps topic; props live in `props.js`, which `models.js` re-exports): every chapter module is
    `cN(K, ST)` returning `{ draw(t), over(t) }`, `over()` is drawn after the HUD (use it for anything in the
    bottom scrim, y 1330–1500), and `kit.js` is `createKit({ ctx, W, H, vo, G, ev, hud, assets })`.
    Timing: `s0(id)` for a sentence, `K.wt(id, word, nth)` for the moment a word is spoken, `ev(type, t)` for
@@ -64,7 +64,8 @@ the tag `studio-out-<run-id>` holds only the JSON reports (the mp4 is never comm
    pulseAt }` (lens stack: bloom + streak, chromatic aberration, grade, vignette, grain); `hud.js` is
    `createHud(...)` → `{ draw, accentAt, chunks, labels }` with a thin progress bar.
 4. `preview` → `stills` → `full`. QA must be green before delivery. The preview is the first real-browser
-   check (about 11 minutes, one frame every 2 s); the full render takes about 25 minutes with 8 shards.
+   check (about 6 minutes, one frame every 2 s); the full render takes about 25 minutes with 8 shards at 30 fps
+   and 16 shards at 60 fps.
 
 ## Lessons that cost time
 
@@ -86,3 +87,11 @@ the tag `studio-out-<run-id>` holds only the JSON reports (the mp4 is never comm
 - `still.mjs --sheet` only writes the sheet, and a sheet is too small to judge overlaps. Render single frames (`--t 104.6`) and crop them before accepting a layout.
 - Python patch scripts that `assert` on exact text abort on a whitespace mismatch and write nothing. Check for `ok` in the output before assuming a patch landed.
 - `git pull --rebase` refuses to run with unstaged engine changes: `git stash push <files>` → pull → `git stash pop`.
+- 60 fps (`meta.fps: 60`) touches every stage: `qa.py` hard-coded 30, `vo.py` did not rewrite `fps`/`frames` when only `meta.fps` changed, and `assemble.py` sorted `seg_*.mp4` as text so `seg_10` came before `seg_2`. All three are fixed. Use `-f shards=16`; render time and file size roughly double, and the encoder caps the bitrate so the mp4 stays under 100 MB.
+- `K.wt(id, word)` needs the full caption unit: pass `4,2 V`, `30 °C`, `80 %`, `300–500`, not `4,2`.
+- White props under bloom blow out to pure white. Lower albedo, env and coat for chargers, cables, bedding and table tops.
+- The default floor reflection is too strong for read-outs under a model: pass `floor: { r0, r1, reflect: 0.14 }`.
+- Text drawn in `draw()` is painted over by the 3D layer. Put labels that sit on or under a model in `over()`.
+- A callout that crosses a model edge looks sloppy: anchor it on the part's edge (`ST.at(part, -0.5, 0.12, 0)`), put the text in empty space, and pass `right: false` to left-align it at the label point.
+- Moving props must clear the label line (y ≈ 372) and the title. Check the settled frame, not only a mid-motion one.
+- Preview sheets are 1440×1920 with 12 cells of 360×640 and the time label in the bottom-right corner of each cell. Crop a cell before judging an overlap.
