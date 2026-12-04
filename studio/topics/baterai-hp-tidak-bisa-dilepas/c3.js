@@ -85,8 +85,8 @@ export function c3(K, ST) {
     const c = cam(t, [
       [B0, { c: [0, 1.4, 0], yaw: 0.0, pitch: 0.1, dist: 13.6 }],
       [tC, { c: [0, 1.4, 0], yaw: 0.03, pitch: 0.1, dist: 13.2 }],
-      [tC + 1.0, { c: [0.25, 1.12, 0], yaw: 0.1, pitch: 0.08, dist: 9.4 }],
-      [C0 + 0.3, { c: [0.25, 1.12, 0], yaw: 0.16, pitch: 0.08, dist: 9.0 }],
+      [tC + 1.0, { c: [-0.14, 1.12, 0], yaw: 0.1, pitch: 0.08, dist: 9.6 }],
+      [C0 + 0.3, { c: [-0.14, 1.12, 0], yaw: 0.16, pitch: 0.08, dist: 9.2 }],
     ]);
     K.draw3d(ST.root, c);
     const pr = (p) => P(p[0], p[1], p[2]);
@@ -102,9 +102,9 @@ export function c3(K, ST) {
     callout('Lem', a.x, a.y, 720, 1300, acc, prog(t, tLem - 0.2, tLem + 0.4) * out, { sub: 'DI SEKELILING', size: 38, right: false });
     // pouch cell
     const b = pr(ST.at(M.userData.P.battery, -0.3, 0.05, -0.03));
-    callout('Baterai kantong', b.x, b.y, 590, 600, acc, prog(t, tTipis - 0.2, tTipis + 0.45), { sub: 'TIPIS · TANPA RUMAH', size: 42, right: false });
+    callout('Baterai kantong', b.x, b.y, 650, 600, acc, prog(t, tTipis - 0.2, tTipis + 0.45), { sub: 'TIPIS · TANPA RUMAH', size: 42, right: false });
     const d = pr(ST.at(M.userData.P.battery, -0.3, -0.8, -0.03));
-    callout('Menempel di rangka', d.x, d.y, 590, 1180, C.ink, prog(t, tTempel - 0.2, tTempel + 0.45), { sub: 'TANPA PENGUNCI', size: 36, right: false });
+    callout('Menempel di rangka', d.x, d.y, 650, 1180, C.ink, prog(t, tTempel - 0.2, tTempel + 0.45), { sub: 'TANPA PENGUNCI', size: 36, right: false });
   }
 
   // ------------------------------------------------------------ C: no latch, no cover, no gap

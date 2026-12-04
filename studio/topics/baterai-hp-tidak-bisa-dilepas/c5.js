@@ -299,7 +299,7 @@ export function c5(K, ST) {
     let a = pr(ST.at(M.userData.P.battery, 0.3, -0.6, -0.03));
     callout('Direkat lem', a.x, a.y, 64, 1290, C.ink, prog(t, tDirekat - 0.15, tDirekat + 0.4) * (1 - prog(t, tPanas - 0.5, tPanas - 0.1)), { sub: 'DI BAWAH SEL', size: 36, right: false });
     a = pr(ST.at(pad, 0, 0.2, -0.05));
-    callout('Panas', a.x, a.y, 700, 520, C.orange, prog(t, tPanas - 0.4, tPanas + 0.1) * (1 - prog(t, tTarik - 0.1, tTarik + 0.2)), { sub: 'LEMBUTKAN LEM', size: 38, right: false });
+    callout('Panas', a.x, a.y, 620, 430, C.orange, prog(t, tPanas - 0.4, tPanas + 0.1) * (1 - prog(t, tTarik - 0.1, tTarik + 0.2)), { sub: 'LEMBUTKAN LEM', size: 38, right: false });
     a = pr(ST.at(M.userData.P.battery, 0, -1.2, 0.03));
     callout('Tarik pelan-pelan', a.x, a.y, 64, 1290, acc, prog(t, tTarik, tTarik + 0.5) * out, { sub: 'LEWAT TAB', size: 36, right: false });
     // puncture mark
@@ -378,12 +378,12 @@ export function c5(K, ST) {
   // ------------------------------------------------------------ D2: often only the battery is faulty
   function shotD2(t) {
     ST.begin();
-    M.position.set(0.26, baseM, 0);
+    M.position.set(0.16, baseM, 0);
     M.rotation.y = Math.PI + 1.2 + 0.04 * Math.sin(t * 0.6);
     M.userData.explode(E.inOutCubic(prog(t, D2 - 0.2, D2 + 0.8)) * 0.7);
     const c = cam(t, [
-      [D2, { c: [0, 1.4, 0], yaw: 0.0, pitch: 0.1, dist: 14.2 }],
-      [E0, { c: [0, 1.4, 0], yaw: 0.04, pitch: 0.1, dist: 13.8 }],
+      [D2, { c: [0.06, 1.4, 0], yaw: 0.0, pitch: 0.1, dist: 14.9 }],
+      [E0, { c: [0.06, 1.4, 0], yaw: 0.04, pitch: 0.1, dist: 14.5 }],
     ]);
     K.draw3d(ST.root, c);
     kick('PADAHAL', 64, 440, acc, rise(t, tPadahal, 0.5));
@@ -428,8 +428,8 @@ export function c5(K, ST) {
     head([['Umur pakai', C.ink], ['lebih pendek.', acc]], 64, 566, prog(t, tUmur - 0.2, tUmur + 0.7), { size: 70, lh: 76 });
     const x0 = 100;
     const x1 = 980;
-    const y = 900;
-    const cut = lerp(x0, 560, E.outCubic(prog(t, tUmur + 0.2, tUmur + 1.1)));
+    const y = 930;
+    const cut = lerp(x0 + 0.38 * (560 - x0), 560, E.outCubic(prog(t, tUmur + 0.1, tUmur + 1.0)));
     const rest = lerp(cut, x1, E.outCubic(prog(t, tPendek - 0.3, tPendek + 0.5)));
     ctx.save();
     ctx.globalAlpha *= clamp(k * 2);
@@ -439,23 +439,23 @@ export function c5(K, ST) {
     mono('UMUR PAKAI', x0, y + 204, 22, C.dim, { ls: 5 });
     // battery bar
     mono('BATERAI', x0, y - 30, 22, C.amber, { ls: 5 });
-    meter(x0, y - 12, cut - x0, 34, 1, C.amber);
+    meter(x0, y - 14, cut - x0, 40, 1, C.amber);
     // phone bar: solid until the battery dies, wasted after
     mono('HP', x0, y + 62, 22, C.ink, { ls: 5 });
-    meter(x0, y + 80, cut - x0, 34, 1, C.blue);
+    meter(x0, y + 80, cut - x0, 40, 1, C.blue);
     if (rest > cut + 2) {
       ctx.save();
       ctx.globalAlpha *= 0.5;
-      rr(ctx, cut + 6, y + 80, rest - cut - 6, 34, 17);
+      rr(ctx, cut + 6, y + 80, rest - cut - 6, 40, 20);
       ctx.clip();
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      ctx.fillRect(cut, y + 80, rest - cut, 34);
+      ctx.fillRect(cut, y + 80, rest - cut, 40);
       ctx.strokeStyle = 'rgba(255,255,255,0.4)';
       ctx.lineWidth = 5;
       for (let x = cut - 40; x < rest + 40; x += 22) {
         ctx.beginPath();
-        ctx.moveTo(x, y + 118);
-        ctx.lineTo(x + 40, y + 76);
+        ctx.moveTo(x, y + 124);
+        ctx.lineTo(x + 44, y + 76);
         ctx.stroke();
       }
       ctx.restore();
@@ -470,11 +470,11 @@ export function c5(K, ST) {
       ctx.shadowColor = C.red;
       ctx.shadowBlur = 20;
       ctx.beginPath();
-      ctx.moveTo(cut, y - 30);
-      ctx.lineTo(cut, y + 130);
+      ctx.moveTo(cut, y - 34);
+      ctx.lineTo(cut, y + 134);
       ctx.stroke();
       ctx.shadowBlur = 0;
-      mono('BATERAI HABIS', cut, y - 48, 22, C.red, { align: 'center', ls: 3 });
+      mono('BATERAI HABIS', cut, y - 52, 22, C.red, { align: 'center', ls: 3 });
     }
     ctx.restore();
   }
@@ -489,12 +489,12 @@ export function c5(K, ST) {
     R.userData.cover(kc * 0.5);
     R.userData.P.cover.position.x = -0.78 * kc;
     R.userData.P.cover.position.y = -0.3 * kc;
-    R.userData.P.cover.rotation.z = 0.12 * kc;
+    R.userData.P.cover.rotation.z = 0.06 * kc;
     const kb = E.inOutCubic(prog(t, tSendiri - 0.3, tSendiri + 0.5));
     R.userData.battery(kb * 0.8);
     const c = cam(t, [
-      [F0, { c: [0.1, 1.33, 0], yaw: 0.0, pitch: 0.07, dist: 14.9 }],
-      [F1, { c: [0.1, 1.33, 0], yaw: 0.04, pitch: 0.08, dist: 14.4 }],
+      [F0, { c: [0.2, 1.33, 0], yaw: 0.0, pitch: 0.07, dist: 14.9 }],
+      [F1, { c: [0.2, 1.33, 0], yaw: 0.04, pitch: 0.08, dist: 14.6 }],
     ]);
     K.draw3d(ST.root, c);
     kick('MULAI', 64, 470, acc, rise(t, t6 + 0.05, 0.5));

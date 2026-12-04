@@ -336,6 +336,13 @@ export function c4(K, ST) {
   // ------------------------------------------------------------ E: reason 2, the stack morphs
   function shotE(t) {
     if (t < tRumah - 0.5) {
+      // the sealed phone stays on stage while the reason is named
+      ST.begin();
+      M.userData.setScreen(lock);
+      M.position.set(0.74, baseM, 0);
+      M.rotation.y = 0.1;
+      const c = cam(t, [[E0, { c: [0, 1.4, 0], yaw: 0.03, pitch: 0.07, dist: 12.4 }]]);
+      K.draw3d(ST.root, c, { alpha: 1 - prog(t, tRumah - 0.8, tRumah - 0.5) });
       reasonCard(t, 2, [['Ruang', acc]], t5, 560);
       return;
     }

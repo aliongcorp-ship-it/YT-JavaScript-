@@ -211,8 +211,8 @@ export function c2(K, ST) {
     const lift = 0.14 * open;
     R.userData.cover(lift);
     const c = cam(t, [
-      [D0, { c: [-0.3, 1.0, 0], yaw: -0.9, pitch: 0.16, dist: 8.3 }],
-      [D1, { c: [-0.3, 1.0, 0], yaw: -0.8, pitch: 0.17, dist: 7.8 }],
+      [D0, { c: [-0.3, 1.37, 0], yaw: -0.9, pitch: 0.16, dist: 9.9 }],
+      [D1, { c: [-0.3, 1.37, 0], yaw: -0.8, pitch: 0.17, dist: 9.4 }],
     ]);
     K.draw3d(ST.root, c);
     // the seam: the gap between the body and the lifted cover
@@ -290,7 +290,7 @@ export function c2(K, ST) {
       }
     }
     const s = seam[6];
-    callout('Celah', s.x, s.y, 70, 560, C.red, prog(t, tCelah - 0.1, tCelah + 0.45), { sub: 'AIR · DEBU · TEKANAN', size: 46, subSize: 22, right: false });
+    callout('Celah', s.x, s.y, 70, 690, C.red, prog(t, tCelah - 0.1, tCelah + 0.45), { sub: 'AIR · DEBU · TEKANAN', size: 46, subSize: 22, right: false });
   }
 
   function draw(t) {
