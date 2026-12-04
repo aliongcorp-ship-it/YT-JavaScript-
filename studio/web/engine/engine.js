@@ -3,14 +3,14 @@ import * as G from './gfx.js';
 import { createHud } from './hud.js';
 import { createFx } from './fx.js';
 
-export function createEngine({ ctx, W, H, vo, scenesModule }) {
+export function createEngine({ ctx, W, H, vo, scenesModule, assets }) {
   const events = [];
   const ev = (type, t, o = {}) => {
     if (t >= 0 && t < vo.total) events.push({ type, t: Math.round(t * 1000) / 1000, ...o });
   };
   const hud = createHud({ ctx, W, H, vo });
   const fx = createFx({ ctx, W, H, vo, accentAt: hud.accentAt });
-  const scenes = scenesModule.createScenes({ ctx, W, H, vo, G, ev, hud });
+  const scenes = scenesModule.createScenes({ ctx, W, H, vo, G, ev, hud, assets });
   const CY = 860;
 
   function draw(t, frame = Math.round(t * vo.fps)) {

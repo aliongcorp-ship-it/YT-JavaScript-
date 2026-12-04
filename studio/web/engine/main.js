@@ -45,7 +45,8 @@ async function boot() {
   if (!res.ok) throw new Error(`vo.json ${res.status}`);
   const vo = await res.json();
   const scenesModule = await import(`/studio/topics/${topic}/scenes.js`);
-  const engine = createEngine({ ctx, W, H, vo, scenesModule });
+  const assets = scenesModule.loadAssets ? await scenesModule.loadAssets(`/studio/topics/${topic}/assets/`) : null;
+  const engine = createEngine({ ctx, W, H, vo, scenesModule, assets });
   window.getInfo = () => engine.info;
   window.renderFrame = (n) => {
     engine.draw(n / vo.fps, n);

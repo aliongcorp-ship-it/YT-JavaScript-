@@ -471,7 +471,7 @@ def main():
             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
             "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
             "-movflags", "+faststart",
-            "-metadata", f"title={meta.get('title', '')}", "-metadata", "artist=JavaScript-28",
+            "-metadata", f"title={meta.get('title', '')}", "-metadata", f"artist={meta.get('channel', 'JavaScript-28')}",
             str(out),
         ],
         input=pcm(norm[:n]),

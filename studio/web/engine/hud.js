@@ -86,7 +86,7 @@ export function createHud({ ctx, W, H, vo }) {
   }
 
   function drawWatermark() {
-    const text = 'JavaScript-28';
+    const text = vo.channel || 'JavaScript-28';
     ctx.save();
     ctx.font = `800 32px ${SANS}`;
     const tw = ctx.measureText(text).width;

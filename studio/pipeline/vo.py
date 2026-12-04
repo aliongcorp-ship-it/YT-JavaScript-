@@ -204,6 +204,7 @@ def main():
         out = {
             "topic": args.topic,
             "title": meta.get("title", ""),
+            "channel": meta.get("channel", "JavaScript-28"),
             "fps": fps,
             "voice": meta["voice"],
             "rate": meta["rate"],
@@ -235,6 +236,7 @@ def main():
             for se, ss in zip(ch["sentences"], src["sentences"]):
                 se["label"] = ss["label"]
         data["title"] = meta.get("title", "")
+        data["channel"] = meta.get("channel", "JavaScript-28")
         vj.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"vo: reuse {mp3.relative_to(ROOT)} ({data['total']:.2f}s, {data['frames']} frames, {data['engine']})", flush=True)
         return
