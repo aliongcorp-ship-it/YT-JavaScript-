@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "slug": "hp-mode-pesawat",
+    "channel": "JavaScript-28",
+    "title": "Kenapa HP Tidak Boleh Dipakai di Pesawat?",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.4,
+    "chapterGap": 1.3,
+    "tail": 4,
+    "look": 2,
+    "file": "kenapa-hp-tidak-boleh-dipakai-di-pesawat.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Kenapa HP", "Harus mode pesawat?"],
+      "accent": "#ff7a45",
+      "sentences": [
+        { "id": "c1s1", "label": "SEBELUM TERBANG", "text": "Sebentar lagi lepas landas. HP kamu diminta masuk mode pesawat." },
+        { "id": "c1s2", "label": "KENAPA?", "text": "Kamu ikut saja. Tapi sebenarnya, kenapa harus begitu?" },
+        { "id": "c1s3", "label": "LEBIH TUA", "text": "Jawabannya lebih tua dari HP kamu sendiri. Aturannya bahkan sudah ada sebelum HP kamu lahir." },
+        { "id": "c1s4", "label": "JARINGAN DARAT", "text": "Dan alasan utamanya bukan soal keamanan pesawat, tapi soal jaringan di darat." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Dulu", "Sinyal HP terlalu kuat"],
+      "accent": "#ffc53d",
+      "sentences": [
+        { "id": "c2s1", "label": "TAHUN 1991", "text": "Tahun [sembilan belas sembilan puluh satu|1991], HP masih barang baru. Ukurannya besar, antenanya panjang, dan sinyalnya kuat." },
+        { "id": "c2s2", "label": "BANYAK MENARA", "text": "Jaringannya dirancang untuk HP yang diam di satu tempat. Bayangkan: dari udara, satu HP bisa terlihat oleh banyak menara sekaligus." },
+        { "id": "c2s3", "label": "JARINGAN KACAU", "text": "HP itu juga berpindah-pindah dengan cepat. Jaringan di darat bisa kacau. Karena itu, regulator Amerika Serikat melarang HP dipakai selama terbang." },
+        { "id": "c2s4", "label": "TIDAK DICABUT", "text": "Negara lain mengikuti. Dan aturan itu tidak pernah dicabut, bahkan sampai hari ini." },
+        { "id": "c2s5", "label": "HAMPIR TIDAK BERLAKU", "text": "Padahal, alasan itu sudah hampir tidak berlaku." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Sekarang", "Sinyal HP sudah pintar"],
+      "accent": "#4da3ff",
+      "sentences": [
+        { "id": "c3s1", "label": "LEBIH PINTAR", "text": "Sekarang, HP jauh lebih pintar. Sinyalnya kecil, dan satu menara bisa mengatur ratusan HP sekaligus." },
+        { "id": "c3s2", "label": "HAMPIR TIDAK", "text": "Riset juga menunjukkan, HP modern hampir tidak mengganggu alat navigasi pesawat." },
+        { "id": "c3s3", "label": "RADIO ALTIMETER", "text": "Tapi ada satu pengecualian. Di Amerika Serikat, sinyal [lima ge|5G] bekerja di frekuensi yang berdekatan dengan radio altimeter, alat ukur ketinggian." },
+        { "id": "c3s4", "label": "DIBATASI", "text": "Karena itu, maskapai diminta memperbarui altimeter, dan sinyal [lima ge|5G] dibatasi di sekitar bandara." },
+        { "id": "c3s5", "label": "RISIKO KECIL", "text": "Jadi, risikonya memang ada, tapi kecil." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Mode pesawat", "Apa yang dimatikan"],
+      "accent": "#34d399",
+      "sentences": [
+        { "id": "c4s1", "label": "PEMANCAR", "text": "Mode pesawat mematikan semua pemancar: seluler, [wifi|WiFi], dan Bluetooth." },
+        { "id": "c4s2", "label": "GPS TETAP", "text": "Yang tidak dimatikan adalah [ge pe es|GPS]. HP masih bisa menerima sinyal satelit, tapi tidak bisa memancarkan." },
+        { "id": "c4s3", "label": "INTERNET PESAWAT", "text": "Setelah terbang, kamu boleh menyalakan [wifi|WiFi] lagi. Internet di pesawat datang dari satelit atau jaringan darat, bukan dari menara seluler biasa." },
+        { "id": "c4s4", "label": "HANYA PEMANCAR", "text": "Jadi, mode pesawat tidak mematikan HP kamu. Ia hanya mematikan pemancarnya." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Jadi", "Kenapa masih dilarang?"],
+      "accent": "#a78bfa",
+      "sentences": [
+        { "id": "c5s1", "label": "RISIKO KECIL", "text": "Jadi kenapa masih dilarang? Karena risikonya kecil, tapi taruhannya besar." },
+        { "id": "c5s2", "label": "TARUHAN BESAR", "text": "Tidak ada yang mau mengambil risiko, sekecil apa pun, dengan ratusan orang di dalam pesawat." },
+        { "id": "c5s3", "label": "DENGAR PENGUMUMAN", "text": "Dan ada alasan yang lebih sederhana: agar kamu mendengar pengumuman keselamatan, dan tidak sibuk mencari sinyal." },
+        { "id": "c5s4", "label": "CARA AMAN", "text": "Cara paling aman tetap sama: aktifkan mode pesawat, lalu nyalakan [wifi|WiFi] jika perlu." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Ke depannya", "Aturannya mulai longgar"],
+      "accent": "#f472b6",
+      "sentences": [
+        { "id": "c6s1", "label": "EROPA", "text": "Di Eropa, maskapai sudah boleh menyediakan jaringan [lima ge|5G] di dalam pesawat, dengan pemancar kecil di kabin." },
+        { "id": "c6s2", "label": "KESIMPULAN", "text": "Jadi, lain kali kamu diminta masuk mode pesawat, ingat: ini aturan lama yang masih dipakai, demi keamanan." },
+        { "id": "c6s3", "label": "KOMENTAR", "text": "Kamu pernah mencoba menelepon di pesawat? Tulis di komentar!" }
+      ]
+    }
+  ]
+}
