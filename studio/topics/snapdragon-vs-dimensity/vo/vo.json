@@ -1,0 +1,2500 @@
+{
+ "topic": "snapdragon-vs-dimensity",
+ "title": "Snapdragon vs MediaTek Dimensity di HP 4 Jutaan: Pilih yang Mana?",
+ "fps": 30,
+ "voice": "id-ID-ArdiNeural",
+ "rate": "+4%",
+ "engine": "edge-tts",
+ "mp3_offset": 0,
+ "units_exact": false,
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Snapdragon vs Dimensity",
+    "di HP 4 jutaan"
+   ],
+   "accent": "#ff6b4a",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "HP 4 JUTAAN",
+     "start": 0.45,
+     "end": 5.7149,
+     "units": [
+      {
+       "say": "Mau",
+       "show": "Mau",
+       "s": 0.45,
+       "e": 0.5771
+      },
+      {
+       "say": "beli",
+       "show": "beli",
+       "s": 0.5771,
+       "e": 0.7574
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 0.7574,
+       "e": 0.9617
+      },
+      {
+       "say": "empat jutaan",
+       "show": "4 jutaan",
+       "s": 0.9617,
+       "e": 1.767
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 2.0554,
+       "e": 2.0554
+      },
+      {
+       "say": "pasti",
+       "show": "pasti",
+       "s": 2.0554,
+       "e": 2.3559
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 2.3559,
+       "e": 2.5482
+      },
+      {
+       "say": "dengar:",
+       "show": "dengar:",
+       "s": 2.5482,
+       "e": 3.005
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 3.2333,
+       "e": 3.4256
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 3.4256,
+       "e": 3.5939
+      },
+      {
+       "say": "Snapdragon,",
+       "show": "Snapdragon,",
+       "s": 3.5939,
+       "e": 4.3271
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 4.5674,
+       "e": 4.7357
+      },
+      {
+       "say": "itu",
+       "show": "itu",
+       "s": 4.7357,
+       "e": 4.9521
+      },
+      {
+       "say": "Dimensity.",
+       "show": "Dimensity.",
+       "s": 4.9521,
+       "e": 5.6852
+      }
+     ]
+    },
+    {
+     "id": "c1s2",
+     "label": "PILIH MANA?",
+     "start": 6.0149,
+     "end": 10.3891,
+     "units": [
+      {
+       "say": "Mana",
+       "show": "Mana",
+       "s": 6.0149,
+       "e": 6.2144
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 6.2144,
+       "e": 6.3346
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 6.3346,
+       "e": 6.5269
+      },
+      {
+       "say": "kencang?",
+       "show": "kencang?",
+       "s": 6.5269,
+       "e": 7.0197
+      },
+      {
+       "say": "Dan",
+       "show": "Dan",
+       "s": 7.8221,
+       "e": 8.0625
+      },
+      {
+       "say": "banyak",
+       "show": "banyak",
+       "s": 8.0625,
+       "e": 8.375
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 8.375,
+       "e": 8.4831
+      },
+      {
+       "say": "mengira",
+       "show": "mengira",
+       "s": 8.4831,
+       "e": 8.7115
+      },
+      {
+       "say": "Snapdragon",
+       "show": "Snapdragon",
+       "s": 8.7115,
+       "e": 9.3125
+      },
+      {
+       "say": "selalu",
+       "show": "selalu",
+       "s": 9.3125,
+       "e": 9.649
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 9.649,
+       "e": 9.8533
+      },
+      {
+       "say": "unggul.",
+       "show": "unggul.",
+       "s": 9.8533,
+       "e": 10.3581
+      }
+     ]
+    },
+    {
+     "id": "c1s3",
+     "label": "BUKAN SOAL MEREK",
+     "start": 10.6891,
+     "end": 12.6368,
+     "units": [
+      {
+       "say": "Jawabannya",
+       "show": "Jawabannya",
+       "s": 10.6891,
+       "e": 11.2645
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 11.2645,
+       "e": 11.5048
+      },
+      {
+       "say": "sesederhana",
+       "show": "sesederhana",
+       "s": 11.5049,
+       "e": 12.0217
+      },
+      {
+       "say": "mereknya.",
+       "show": "mereknya.",
+       "s": 12.0217,
+       "e": 12.6106
+      }
+     ]
+    },
+    {
+     "id": "c1s4",
+     "label": "BONGKAR",
+     "start": 12.9368,
+     "end": 16.3987,
+     "units": [
+      {
+       "say": "Di",
+       "show": "Di",
+       "s": 12.9368,
+       "e": 13.0072
+      },
+      {
+       "say": "video",
+       "show": "video",
+       "s": 13.0072,
+       "e": 13.2837
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 13.2837,
+       "e": 13.5481
+      },
+      {
+       "say": "kita",
+       "show": "kita",
+       "s": 13.5481,
+       "e": 13.7644
+      },
+      {
+       "say": "bandingkan",
+       "show": "bandingkan",
+       "s": 13.7644,
+       "e": 14.1491
+      },
+      {
+       "say": "langsung,",
+       "show": "langsung,",
+       "s": 14.1491,
+       "e": 14.6899
+      },
+      {
+       "say": "supaya",
+       "show": "supaya",
+       "s": 14.9303,
+       "e": 15.351
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 15.351,
+       "e": 15.5553
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 15.5553,
+       "e": 15.7837
+      },
+      {
+       "say": "salah",
+       "show": "salah",
+       "s": 15.7837,
+       "e": 15.988
+      },
+      {
+       "say": "beli.",
+       "show": "beli.",
+       "s": 15.988,
+       "e": 16.3726
+      }
+     ]
+    }
+   ],
+   "start": 0.0,
+   "end": 16.8986875
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Kelas 4 jutaan:",
+    "isi chip-nya apa?"
+   ],
+   "accent": "#4da3ff",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "SNAPDRAGON",
+     "start": 17.3987,
+     "end": 22.0781,
+     "units": [
+      {
+       "say": "Di",
+       "show": "Di",
+       "s": 17.3987,
+       "e": 17.4689
+      },
+      {
+       "say": "kelas",
+       "show": "kelas",
+       "s": 17.4689,
+       "e": 17.6972
+      },
+      {
+       "say": "empat jutaan",
+       "show": "4 jutaan",
+       "s": 17.6972,
+       "e": 18.4785
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 18.7789,
+       "e": 18.7789
+      },
+      {
+       "say": "Snapdragon",
+       "show": "Snapdragon",
+       "s": 18.7789,
+       "e": 19.2597
+      },
+      {
+       "say": "diwakili",
+       "show": "diwakili",
+       "s": 19.2597,
+       "e": 19.6684
+      },
+      {
+       "say": "oleh",
+       "show": "oleh",
+       "s": 19.6684,
+       "e": 19.8486
+      },
+      {
+       "say": "tujuh s gen tiga",
+       "show": "7s Gen 3",
+       "s": 19.8486,
+       "e": 20.8823
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 20.8823,
+       "e": 21.0866
+      },
+      {
+       "say": "enam gen tiga",
+       "show": "6 Gen 3",
+       "s": 21.0866,
+       "e": 21.5554
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 21.5554,
+       "e": 22.0361
+      }
+     ]
+    },
+    {
+     "id": "c2s2",
+     "label": "DIMENSITY",
+     "start": 22.3781,
+     "end": 28.0368,
+     "units": [
+      {
+       "say": "Dimensity",
+       "show": "Dimensity",
+       "s": 22.3781,
+       "e": 22.8602
+      },
+      {
+       "say": "diwakili",
+       "show": "diwakili",
+       "s": 22.8602,
+       "e": 23.305
+      },
+      {
+       "say": "oleh",
+       "show": "oleh",
+       "s": 23.305,
+       "e": 23.4972
+      },
+      {
+       "say": "tujuh ribu tiga ratus",
+       "show": "7300",
+       "s": 23.4972,
+       "e": 24.579
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 24.8675,
+       "e": 24.8675
+      },
+      {
+       "say": "tujuh ribu empat ratus",
+       "show": "7400",
+       "s": 24.8675,
+       "e": 25.9973
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 26.2737,
+       "e": 26.2737
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 26.2737,
+       "e": 26.49
+      },
+      {
+       "say": "delapan ribu tiga ratus lima puluh",
+       "show": "8350",
+       "s": 26.49,
+       "e": 27.6198
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 27.6198,
+       "e": 28.0368
+      }
+     ]
+    },
+    {
+     "id": "c2s3",
+     "label": "CONTOH HP",
+     "start": 28.3368,
+     "end": 35.673,
+     "units": [
+      {
+       "say": "Chip",
+       "show": "Chip",
+       "s": 28.3368,
+       "e": 28.4202
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 28.4202,
+       "e": 28.6726
+      },
+      {
+       "say": "ada",
+       "show": "ada",
+       "s": 28.6726,
+       "e": 28.8409
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 28.8409,
+       "e": 28.913
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 28.913,
+       "e": 29.1895
+      },
+      {
+       "say": "seperti",
+       "show": "seperti",
+       "s": 29.1895,
+       "e": 29.526
+      },
+      {
+       "say": "POCO X tujuh",
+       "show": "POCO X7",
+       "s": 29.526,
+       "e": 30.4876
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 30.752,
+       "e": 30.752
+      },
+      {
+       "say": "Galaxy A tiga enam",
+       "show": "A36",
+       "s": 30.752,
+       "e": 31.9059
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 32.1702,
+       "e": 32.1702
+      },
+      {
+       "say": "Redmi Note empat belas Pro",
+       "show": "Redmi Note 14 Pro",
+       "s": 32.1702,
+       "e": 33.5044
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 33.7568,
+       "e": 33.7568
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 33.7568,
+       "e": 33.9611
+      },
+      {
+       "say": "Infinix GT tiga puluh Pro",
+       "show": "GT 30 Pro",
+       "s": 33.9611,
+       "e": 35.2712
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 35.2712,
+       "e": 35.6438
+      }
+     ]
+    },
+    {
+     "id": "c2s4",
+     "label": "HARGA MIRIP",
+     "start": 35.973,
+     "end": 39.4745,
+     "units": [
+      {
+       "say": "Kisaran",
+       "show": "Kisaran",
+       "s": 35.973,
+       "e": 36.2387
+      },
+      {
+       "say": "harganya",
+       "show": "harganya",
+       "s": 36.2387,
+       "e": 36.6473
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 36.6473,
+       "e": 36.9959
+      },
+      {
+       "say": "empat juta",
+       "show": "4 juta",
+       "s": 36.9959,
+       "e": 37.717
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 37.9815,
+       "e": 37.9815
+      },
+      {
+       "say": "tergantung",
+       "show": "tergantung",
+       "s": 37.9815,
+       "e": 38.4022
+      },
+      {
+       "say": "varian",
+       "show": "varian",
+       "s": 38.4022,
+       "e": 38.7868
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 38.7868,
+       "e": 38.9671
+      },
+      {
+       "say": "promo.",
+       "show": "promo.",
+       "s": 38.9671,
+       "e": 39.4478
+      }
+     ]
+    },
+    {
+     "id": "c2s5",
+     "label": "BANDINGKAN KELASNYA",
+     "start": 39.7745,
+     "end": 46.8902,
+     "units": [
+      {
+       "say": "Harganya",
+       "show": "Harganya",
+       "s": 39.7745,
+       "e": 40.1092
+      },
+      {
+       "say": "mirip,",
+       "show": "mirip,",
+       "s": 40.1092,
+       "e": 40.5659
+      },
+      {
+       "say": "tapi",
+       "show": "tapi",
+       "s": 40.8063,
+       "e": 41.0347
+      },
+      {
+       "say": "performanya",
+       "show": "performanya",
+       "s": 41.0347,
+       "e": 41.5635
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 41.5635,
+       "e": 41.7678
+      },
+      {
+       "say": "beda",
+       "show": "beda",
+       "s": 41.7678,
+       "e": 41.9842
+      },
+      {
+       "say": "jauh.",
+       "show": "jauh.",
+       "s": 41.9842,
+       "e": 42.4649
+      },
+      {
+       "say": "Kuncinya:",
+       "show": "Kuncinya:",
+       "s": 43.2678,
+       "e": 43.977
+      },
+      {
+       "say": "jangan",
+       "show": "jangan",
+       "s": 44.2414,
+       "e": 44.614
+      },
+      {
+       "say": "bandingkan",
+       "show": "bandingkan",
+       "s": 44.614,
+       "e": 44.9865
+      },
+      {
+       "say": "mereknya,",
+       "show": "mereknya,",
+       "s": 44.9866,
+       "e": 45.5275
+      },
+      {
+       "say": "bandingkan",
+       "show": "bandingkan",
+       "s": 45.7678,
+       "e": 46.2847
+      },
+      {
+       "say": "kelasnya.",
+       "show": "kelasnya.",
+       "s": 46.2847,
+       "e": 46.8616
+      }
+     ]
+    }
+   ],
+   "start": 16.8986875,
+   "end": 47.390229166666664
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Bongkar chip:",
+    "CPU, GPU, ISP, modem"
+   ],
+   "accent": "#b08cff",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "BONGKAR CHIP",
+     "start": 47.8902,
+     "end": 49.2143,
+     "units": [
+      {
+       "say": "Sekarang",
+       "show": "Sekarang",
+       "s": 47.8902,
+       "e": 48.2389
+      },
+      {
+       "say": "kita",
+       "show": "kita",
+       "s": 48.2389,
+       "e": 48.4552
+      },
+      {
+       "say": "buka",
+       "show": "buka",
+       "s": 48.4552,
+       "e": 48.6475
+      },
+      {
+       "say": "chip-nya.",
+       "show": "chip-nya.",
+       "s": 48.6476,
+       "e": 49.1884
+      }
+     ]
+    },
+    {
+     "id": "c3s2",
+     "label": "CPU & GPU",
+     "start": 49.5143,
+     "end": 54.6951,
+     "units": [
+      {
+       "say": "Semua",
+       "show": "Semua",
+       "s": 49.5143,
+       "e": 49.7137
+      },
+      {
+       "say": "chipset",
+       "show": "chipset",
+       "s": 49.7137,
+       "e": 50.0863
+      },
+      {
+       "say": "punya",
+       "show": "punya",
+       "s": 50.0863,
+       "e": 50.2906
+      },
+      {
+       "say": "bagian",
+       "show": "bagian",
+       "s": 50.2906,
+       "e": 50.5791
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 50.5791,
+       "e": 50.6993
+      },
+      {
+       "say": "sama:",
+       "show": "sama:",
+       "s": 50.6993,
+       "e": 51.18
+      },
+      {
+       "say": "CPU",
+       "show": "CPU",
+       "s": 51.4325,
+       "e": 51.8171
+      },
+      {
+       "say": "untuk",
+       "show": "untuk",
+       "s": 51.8171,
+       "e": 52.0094
+      },
+      {
+       "say": "aplikasi,",
+       "show": "aplikasi,",
+       "s": 52.0094,
+       "e": 52.7305
+      },
+      {
+       "say": "GPU",
+       "show": "GPU",
+       "s": 52.983,
+       "e": 53.4277
+      },
+      {
+       "say": "untuk",
+       "show": "untuk",
+       "s": 53.4277,
+       "e": 53.608
+      },
+      {
+       "say": "grafis",
+       "show": "grafis",
+       "s": 53.608,
+       "e": 54.0527
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 54.0527,
+       "e": 54.269
+      },
+      {
+       "say": "game.",
+       "show": "game.",
+       "s": 54.269,
+       "e": 54.6536
+      }
+     ]
+    },
+    {
+     "id": "c3s3",
+     "label": "ISP & MODEM",
+     "start": 54.9951,
+     "end": 57.9311,
+     "units": [
+      {
+       "say": "ISP",
+       "show": "ISP",
+       "s": 54.9951,
+       "e": 55.3991
+      },
+      {
+       "say": "untuk",
+       "show": "untuk",
+       "s": 55.3991,
+       "e": 55.6035
+      },
+      {
+       "say": "mengolah",
+       "show": "mengolah",
+       "s": 55.6035,
+       "e": 55.8679
+      },
+      {
+       "say": "foto,",
+       "show": "foto,",
+       "s": 55.8679,
+       "e": 56.3727
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 56.6491,
+       "e": 56.8535
+      },
+      {
+       "say": "modem",
+       "show": "modem",
+       "s": 56.8535,
+       "e": 57.166
+      },
+      {
+       "say": "untuk",
+       "show": "untuk",
+       "s": 57.166,
+       "e": 57.3823
+      },
+      {
+       "say": "sinyal.",
+       "show": "sinyal.",
+       "s": 57.3824,
+       "e": 57.8992
+      }
+     ]
+    },
+    {
+     "id": "c3s4",
+     "label": "ADRENO vs MALI",
+     "start": 58.2311,
+     "end": 61.6976,
+     "units": [
+      {
+       "say": "Snapdragon",
+       "show": "Snapdragon",
+       "s": 58.2311,
+       "e": 58.7394
+      },
+      {
+       "say": "memakai",
+       "show": "memakai",
+       "s": 58.7394,
+       "e": 59.088
+      },
+      {
+       "say": "GPU",
+       "show": "GPU",
+       "s": 59.088,
+       "e": 59.4245
+      },
+      {
+       "say": "Adreno",
+       "show": "Adreno",
+       "s": 59.4245,
+       "e": 60.0375
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 60.3139,
+       "e": 60.3139
+      },
+      {
+       "say": "Dimensity",
+       "show": "Dimensity",
+       "s": 60.3139,
+       "e": 60.8789
+      },
+      {
+       "say": "memakai",
+       "show": "memakai",
+       "s": 60.8789,
+       "e": 61.2154
+      },
+      {
+       "say": "Mali",
+       "show": "Mali",
+       "s": 61.2154,
+       "e": 61.2154
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 61.2154,
+       "e": 61.6721
+      }
+     ]
+    },
+    {
+     "id": "c3s5",
+     "label": "4 NM & 5G",
+     "start": 61.9976,
+     "end": 64.868,
+     "units": [
+      {
+       "say": "Keduanya",
+       "show": "Keduanya",
+       "s": 61.9976,
+       "e": 62.3565
+      },
+      {
+       "say": "sudah",
+       "show": "sudah",
+       "s": 62.3565,
+       "e": 62.5969
+      },
+      {
+       "say": "empat nano meter",
+       "show": "4 nm",
+       "s": 62.5969,
+       "e": 63.33
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 63.33,
+       "e": 63.5103
+      },
+      {
+       "say": "mendukung",
+       "show": "mendukung",
+       "s": 63.5103,
+       "e": 63.8829
+      },
+      {
+       "say": "jaringan",
+       "show": "jaringan",
+       "s": 63.8829,
+       "e": 64.2435
+      },
+      {
+       "say": "lima G",
+       "show": "5G",
+       "s": 64.2435,
+       "e": 64.4839
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 64.4839,
+       "e": 64.8324
+      }
+     ]
+    },
+    {
+     "id": "c3s6",
+     "label": "BEDA DI INTI",
+     "start": 65.168,
+     "end": 74.0261,
+     "units": [
+      {
+       "say": "Bedanya",
+       "show": "Bedanya",
+       "s": 65.168,
+       "e": 65.58
+      },
+      {
+       "say": "ada",
+       "show": "ada",
+       "s": 65.58,
+       "e": 65.8204
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 65.8204,
+       "e": 65.9165
+      },
+      {
+       "say": "jumlah",
+       "show": "jumlah",
+       "s": 65.9165,
+       "e": 66.1929
+      },
+      {
+       "say": "inti,",
+       "show": "inti,",
+       "s": 66.1929,
+       "e": 66.6857
+      },
+      {
+       "say": "kecepatan",
+       "show": "kecepatan",
+       "s": 66.9501,
+       "e": 67.4309
+      },
+      {
+       "say": "clock,",
+       "show": "clock,",
+       "s": 67.4309,
+       "e": 67.7554
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 67.9598,
+       "e": 68.2001
+      },
+      {
+       "say": "jenis",
+       "show": "jenis",
+       "s": 68.2001,
+       "e": 68.5126
+      },
+      {
+       "say": "GPU.",
+       "show": "GPU.",
+       "s": 68.5126,
+       "e": 69.1016
+      },
+      {
+       "say": "Adreno",
+       "show": "Adreno",
+       "s": 69.905,
+       "e": 70.3497
+      },
+      {
+       "say": "dikenal",
+       "show": "dikenal",
+       "s": 70.3497,
+       "e": 70.6862
+      },
+      {
+       "say": "punya",
+       "show": "punya",
+       "s": 70.6862,
+       "e": 70.8906
+      },
+      {
+       "say": "optimasi",
+       "show": "optimasi",
+       "s": 70.8906,
+       "e": 71.3232
+      },
+      {
+       "say": "game",
+       "show": "game",
+       "s": 71.3232,
+       "e": 71.5276
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 71.5276,
+       "e": 71.6718
+      },
+      {
+       "say": "matang,",
+       "show": "matang,",
+       "s": 71.6718,
+       "e": 72.1886
+      },
+      {
+       "say": "Mali",
+       "show": "Mali",
+       "s": 72.4771,
+       "e": 72.7415
+      },
+      {
+       "say": "sering",
+       "show": "sering",
+       "s": 72.7415,
+       "e": 72.9939
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 72.9939,
+       "e": 73.1862
+      },
+      {
+       "say": "hemat",
+       "show": "hemat",
+       "s": 73.1862,
+       "e": 73.4026
+      },
+      {
+       "say": "baterai.",
+       "show": "baterai.",
+       "s": 73.4026,
+       "e": 73.9915
+      }
+     ]
+    }
+   ],
+   "start": 47.390229166666664,
+   "end": 74.52608333333332
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Siapa lebih kencang?",
+    "Lihat skor AnTuTu"
+   ],
+   "accent": "#ffb547",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "ANTUTU",
+     "start": 75.0261,
+     "end": 78.0224,
+     "units": [
+      {
+       "say": "Untuk",
+       "show": "Untuk",
+       "s": 75.0261,
+       "e": 75.2206
+      },
+      {
+       "say": "melihat",
+       "show": "melihat",
+       "s": 75.2206,
+       "e": 75.485
+      },
+      {
+       "say": "siapa",
+       "show": "siapa",
+       "s": 75.485,
+       "e": 75.7374
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 75.7374,
+       "e": 75.8576
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 75.8576,
+       "e": 76.0499
+      },
+      {
+       "say": "kencang,",
+       "show": "kencang,",
+       "s": 76.0499,
+       "e": 76.5547
+      },
+      {
+       "say": "lihat",
+       "show": "lihat",
+       "s": 76.8191,
+       "e": 77.1076
+      },
+      {
+       "say": "skor",
+       "show": "skor",
+       "s": 77.1076,
+       "e": 77.384
+      },
+      {
+       "say": "AnTuTu",
+       "show": "AnTuTu",
+       "s": 77.384,
+       "e": 77.384
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 77.384,
+       "e": 77.997
+      }
+     ]
+    },
+    {
+     "id": "c4s2",
+     "label": "8350: 1,4 JUTA",
+     "start": 78.3224,
+     "end": 82.3157,
+     "units": [
+      {
+       "say": "Dimensity delapan ribu tiga ratus lima puluh",
+       "show": "8350",
+       "s": 78.3224,
+       "e": 80.2529
+      },
+      {
+       "say": "ada",
+       "show": "ada",
+       "s": 80.2529,
+       "e": 80.5654
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 80.5654,
+       "e": 80.6375
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 80.6375,
+       "e": 80.9981
+      },
+      {
+       "say": "satu koma empat juta",
+       "show": "1,4 juta",
+       "s": 80.9981,
+       "e": 81.7914
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 81.7914,
+       "e": 82.2842
+      }
+     ]
+    },
+    {
+     "id": "c4s3",
+     "label": "7S GEN 3: 800 RIBU",
+     "start": 82.6157,
+     "end": 85.54,
+     "units": [
+      {
+       "say": "Snapdragon tujuh s gen tiga",
+       "show": "7s Gen 3",
+       "s": 82.6157,
+       "e": 84.1565
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 84.1566,
+       "e": 84.5412
+      },
+      {
+       "say": "delapan ratus ribu",
+       "show": "800 ribu",
+       "s": 84.5412,
+       "e": 85.082
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 85.082,
+       "e": 85.5147
+      }
+     ]
+    },
+    {
+     "id": "c4s4",
+     "label": "7400 & 6 GEN 3",
+     "start": 85.84,
+     "end": 91.6836,
+     "units": [
+      {
+       "say": "Dimensity tujuh ribu empat ratus",
+       "show": "7400",
+       "s": 85.84,
+       "e": 87.3273
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 87.3273,
+       "e": 87.6518
+      },
+      {
+       "say": "tujuh ratus ribu",
+       "show": "700 ribu",
+       "s": 87.6518,
+       "e": 88.6134
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 88.9018,
+       "e": 88.9018
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 88.9018,
+       "e": 89.1182
+      },
+      {
+       "say": "Snapdragon enam gen tiga",
+       "show": "6 Gen 3",
+       "s": 89.1182,
+       "e": 90.3802
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 90.3802,
+       "e": 90.7648
+      },
+      {
+       "say": "enam ratus ribu",
+       "show": "600 ribu",
+       "s": 90.7648,
+       "e": 91.2215
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 91.2215,
+       "e": 91.6422
+      }
+     ]
+    },
+    {
+     "id": "c4s5",
+     "label": "ANGKA KISARAN",
+     "start": 91.9836,
+     "end": 96.2269,
+     "units": [
+      {
+       "say": "Angka",
+       "show": "Angka",
+       "s": 91.9836,
+       "e": 92.1338
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 92.1338,
+       "e": 92.3501
+      },
+      {
+       "say": "rata-rata",
+       "show": "rata-rata",
+       "s": 92.3501,
+       "e": 92.7588
+      },
+      {
+       "say": "dari",
+       "show": "dari",
+       "s": 92.7588,
+       "e": 92.927
+      },
+      {
+       "say": "banyak",
+       "show": "banyak",
+       "s": 92.9271,
+       "e": 93.1794
+      },
+      {
+       "say": "pengujian,",
+       "show": "pengujian,",
+       "s": 93.1794,
+       "e": 93.8525
+      },
+      {
+       "say": "jadi",
+       "show": "jadi",
+       "s": 94.153,
+       "e": 94.4415
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 94.4415,
+       "e": 94.6578
+      },
+      {
+       "say": "sedikit",
+       "show": "sedikit",
+       "s": 94.6578,
+       "e": 94.9823
+      },
+      {
+       "say": "berbeda",
+       "show": "berbeda",
+       "s": 94.9824,
+       "e": 95.415
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 95.415,
+       "e": 95.5112
+      },
+      {
+       "say": "tiap",
+       "show": "tiap",
+       "s": 95.5112,
+       "e": 95.7155
+      },
+      {
+       "say": "HP.",
+       "show": "HP.",
+       "s": 95.7155,
+       "e": 96.1963
+      }
+     ]
+    },
+    {
+     "id": "c4s6",
+     "label": "8350 MENANG",
+     "start": 96.5269,
+     "end": 101.4053,
+     "units": [
+      {
+       "say": "Jadi",
+       "show": "Jadi",
+       "s": 96.5269,
+       "e": 96.7983
+      },
+      {
+       "say": "Dimensity delapan ribu tiga ratus lima puluh",
+       "show": "8350",
+       "s": 96.7983,
+       "e": 98.6012
+      },
+      {
+       "say": "menang",
+       "show": "menang",
+       "s": 98.6012,
+       "e": 98.7935
+      },
+      {
+       "say": "telak,",
+       "show": "telak,",
+       "s": 98.7935,
+       "e": 99.2142
+      },
+      {
+       "say": "bahkan",
+       "show": "bahkan",
+       "s": 99.4906,
+       "e": 99.8512
+      },
+      {
+       "say": "dari",
+       "show": "dari",
+       "s": 99.8512,
+       "e": 99.9834
+      },
+      {
+       "say": "Snapdragon",
+       "show": "Snapdragon",
+       "s": 99.9834,
+       "e": 100.5483
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 100.5483,
+       "e": 100.6925
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 100.6925,
+       "e": 100.8848
+      },
+      {
+       "say": "mahal.",
+       "show": "mahal.",
+       "s": 100.8849,
+       "e": 101.3897
+      }
+     ]
+    },
+    {
+     "id": "c4s7",
+     "label": "7S GEN 3 > 7300",
+     "start": 101.7053,
+     "end": 105.639,
+     "units": [
+      {
+       "say": "Tapi",
+       "show": "Tapi",
+       "s": 101.7053,
+       "e": 101.8981
+      },
+      {
+       "say": "Snapdragon tujuh s gen tiga",
+       "show": "7s Gen 3",
+       "s": 101.8981,
+       "e": 103.3284
+      },
+      {
+       "say": "menang",
+       "show": "menang",
+       "s": 103.3284,
+       "e": 103.6649
+      },
+      {
+       "say": "dari",
+       "show": "dari",
+       "s": 103.6649,
+       "e": 103.8452
+      },
+      {
+       "say": "Dimensity tujuh ribu tiga ratus",
+       "show": "7300",
+       "s": 103.8452,
+       "e": 105.0831
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 105.0831,
+       "e": 105.612
+      }
+     ]
+    },
+    {
+     "id": "c4s8",
+     "label": "KELAS > MEREK",
+     "start": 105.939,
+     "end": 109.309,
+     "units": [
+      {
+       "say": "Kesimpulannya:",
+       "show": "Kesimpulannya:",
+       "s": 105.939,
+       "e": 106.73
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 106.9944,
+       "e": 107.2107
+      },
+      {
+       "say": "penting",
+       "show": "penting",
+       "s": 107.2107,
+       "e": 107.4632
+      },
+      {
+       "say": "kelas",
+       "show": "kelas",
+       "s": 107.4632,
+       "e": 107.6555
+      },
+      {
+       "say": "chip-nya,",
+       "show": "chip-nya,",
+       "s": 107.6555,
+       "e": 108.1963
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 108.3766,
+       "e": 108.7132
+      },
+      {
+       "say": "mereknya.",
+       "show": "mereknya.",
+       "s": 108.7132,
+       "e": 109.2781
+      }
+     ]
+    }
+   ],
+   "start": 74.52608333333332,
+   "end": 109.8089583333333
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Bukan cuma skor:",
+    "gaming, kamera, baterai"
+   ],
+   "accent": "#3ddc97",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "SKOR ≠ SEGALANYA",
+     "start": 110.309,
+     "end": 111.7157,
+     "units": [
+      {
+       "say": "Tapi",
+       "show": "Tapi",
+       "s": 110.309,
+       "e": 110.4811
+      },
+      {
+       "say": "skor",
+       "show": "skor",
+       "s": 110.4811,
+       "e": 110.7575
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 110.7575,
+       "e": 111.0099
+      },
+      {
+       "say": "segalanya.",
+       "show": "segalanya.",
+       "s": 111.0099,
+       "e": 111.695
+      }
+     ]
+    },
+    {
+     "id": "c5s2",
+     "label": "GAMING",
+     "start": 112.0157,
+     "end": 119.5366,
+     "units": [
+      {
+       "say": "Untuk",
+       "show": "Untuk",
+       "s": 112.0157,
+       "e": 112.1971
+      },
+      {
+       "say": "gaming",
+       "show": "gaming",
+       "s": 112.1971,
+       "e": 112.6899
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 112.9663,
+       "e": 112.9663
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 112.9663,
+       "e": 113.1466
+      },
+      {
+       "say": "menentukan",
+       "show": "menentukan",
+       "s": 113.1466,
+       "e": 113.6033
+      },
+      {
+       "say": "adalah",
+       "show": "adalah",
+       "s": 113.6033,
+       "e": 113.8797
+      },
+      {
+       "say": "GPU",
+       "show": "GPU",
+       "s": 113.8797,
+       "e": 114.3244
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 114.3244,
+       "e": 114.5047
+      },
+      {
+       "say": "pendinginan",
+       "show": "pendinginan",
+       "s": 114.5047,
+       "e": 114.9374
+      },
+      {
+       "say": "HP-nya.",
+       "show": "HP-nya.",
+       "s": 114.9374,
+       "e": 115.5504
+      },
+      {
+       "say": "Game",
+       "show": "Game",
+       "s": 116.3538,
+       "e": 116.6422
+      },
+      {
+       "say": "berat",
+       "show": "berat",
+       "s": 116.6422,
+       "e": 116.8466
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 116.8466,
+       "e": 117.0028
+      },
+      {
+       "say": "stabil",
+       "show": "stabil",
+       "s": 117.0028,
+       "e": 117.3514
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 117.3514,
+       "e": 117.4595
+      },
+      {
+       "say": "chip",
+       "show": "chip",
+       "s": 117.4596,
+       "e": 117.6999
+      },
+      {
+       "say": "dengan",
+       "show": "dengan",
+       "s": 117.6999,
+       "e": 117.9283
+      },
+      {
+       "say": "GPU",
+       "show": "GPU",
+       "s": 117.9283,
+       "e": 118.2288
+      },
+      {
+       "say": "kuat",
+       "show": "kuat",
+       "s": 118.2288,
+       "e": 118.5052
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 118.5052,
+       "e": 118.6975
+      },
+      {
+       "say": "pendingin",
+       "show": "pendingin",
+       "s": 118.6975,
+       "e": 119.022
+      },
+      {
+       "say": "besar.",
+       "show": "besar.",
+       "s": 119.0221,
+       "e": 119.5149
+      }
+     ]
+    },
+    {
+     "id": "c5s3",
+     "label": "KAMERA",
+     "start": 119.8366,
+     "end": 124.6629,
+     "units": [
+      {
+       "say": "Untuk",
+       "show": "Untuk",
+       "s": 119.8366,
+       "e": 120.0022
+      },
+      {
+       "say": "kamera",
+       "show": "kamera",
+       "s": 120.0023,
+       "e": 120.5672
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 120.8436,
+       "e": 120.8436
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 120.8436,
+       "e": 121.0239
+      },
+      {
+       "say": "menentukan",
+       "show": "menentukan",
+       "s": 121.0239,
+       "e": 121.4446
+      },
+      {
+       "say": "adalah",
+       "show": "adalah",
+       "s": 121.4446,
+       "e": 121.697
+      },
+      {
+       "say": "sensor",
+       "show": "sensor",
+       "s": 121.697,
+       "e": 122.0936
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 122.0936,
+       "e": 122.2499
+      },
+      {
+       "say": "optimasi",
+       "show": "optimasi",
+       "s": 122.2499,
+       "e": 122.6705
+      },
+      {
+       "say": "software,",
+       "show": "software,",
+       "s": 122.6705,
+       "e": 123.2475
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 123.4518,
+       "e": 123.7402
+      },
+      {
+       "say": "hanya",
+       "show": "hanya",
+       "s": 123.7402,
+       "e": 123.9927
+      },
+      {
+       "say": "ISP.",
+       "show": "ISP.",
+       "s": 123.9927,
+       "e": 124.6297
+      }
+     ]
+    },
+    {
+     "id": "c5s4",
+     "label": "BATERAI",
+     "start": 124.9629,
+     "end": 131.492,
+     "units": [
+      {
+       "say": "Untuk",
+       "show": "Untuk",
+       "s": 124.9629,
+       "e": 125.1214
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 125.1214,
+       "e": 125.7104
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 125.9868,
+       "e": 125.9868
+      },
+      {
+       "say": "efisiensi",
+       "show": "efisiensi",
+       "s": 125.9868,
+       "e": 126.5517
+      },
+      {
+       "say": "chip",
+       "show": "chip",
+       "s": 126.5517,
+       "e": 126.78
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 126.78,
+       "e": 126.9483
+      },
+      {
+       "say": "kapasitas",
+       "show": "kapasitas",
+       "s": 126.9483,
+       "e": 127.4291
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 127.4291,
+       "e": 127.8137
+      },
+      {
+       "say": "sama",
+       "show": "sama",
+       "s": 127.8137,
+       "e": 128.0661
+      },
+      {
+       "say": "pentingnya.",
+       "show": "pentingnya.",
+       "s": 128.0661,
+       "e": 128.6791
+      },
+      {
+       "say": "Jadi",
+       "show": "Jadi",
+       "s": 129.4824,
+       "e": 129.819
+      },
+      {
+       "say": "jangan",
+       "show": "jangan",
+       "s": 129.819,
+       "e": 130.1194
+      },
+      {
+       "say": "hanya",
+       "show": "hanya",
+       "s": 130.1194,
+       "e": 130.3358
+      },
+      {
+       "say": "melihat",
+       "show": "melihat",
+       "s": 130.3358,
+       "e": 130.6603
+      },
+      {
+       "say": "angka",
+       "show": "angka",
+       "s": 130.6603,
+       "e": 130.9007
+      },
+      {
+       "say": "mAh",
+       "show": "mAh",
+       "s": 130.9007,
+       "e": 130.9007
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 130.9007,
+       "e": 131.4656
+      }
+     ]
+    },
+    {
+     "id": "c5s5",
+     "label": "HARIAN: LANCAR",
+     "start": 131.792,
+     "end": 134.8292,
+     "units": [
+      {
+       "say": "Dan",
+       "show": "Dan",
+       "s": 131.792,
+       "e": 131.9276
+      },
+      {
+       "say": "untuk",
+       "show": "untuk",
+       "s": 131.9277,
+       "e": 132.132
+      },
+      {
+       "say": "pemakaian",
+       "show": "pemakaian",
+       "s": 132.132,
+       "e": 132.5286
+      },
+      {
+       "say": "harian,",
+       "show": "harian,",
+       "s": 132.5286,
+       "e": 133.0575
+      },
+      {
+       "say": "semua",
+       "show": "semua",
+       "s": 133.3219,
+       "e": 133.6224
+      },
+      {
+       "say": "chip",
+       "show": "chip",
+       "s": 133.6224,
+       "e": 133.7906
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 133.7906,
+       "e": 134.007
+      },
+      {
+       "say": "sudah",
+       "show": "sudah",
+       "s": 134.007,
+       "e": 134.2474
+      },
+      {
+       "say": "lancar.",
+       "show": "lancar.",
+       "s": 134.2474,
+       "e": 134.8003
+      }
+     ]
+    }
+   ],
+   "start": 109.8089583333333,
+   "end": 135.32924999999994
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Jadi, pilih mana?",
+    "Ringkasan"
+   ],
+   "accent": "#ff5d73",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "PILIH MANA?",
+     "start": 135.8292,
+     "end": 137.3597,
+     "units": [
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 135.8292,
+       "e": 136.3535
+      },
+      {
+       "say": "pilih",
+       "show": "pilih",
+       "s": 136.5939,
+       "e": 136.8704
+      },
+      {
+       "say": "mana?",
+       "show": "mana?",
+       "s": 136.8704,
+       "e": 137.3391
+      }
+     ]
+    },
+    {
+     "id": "c6s2",
+     "label": "PILIH SNAPDRAGON",
+     "start": 137.6597,
+     "end": 141.549,
+     "units": [
+      {
+       "say": "Pilih",
+       "show": "Pilih",
+       "s": 137.6597,
+       "e": 137.8029
+      },
+      {
+       "say": "Snapdragon",
+       "show": "Snapdragon",
+       "s": 137.8029,
+       "e": 138.3798
+      },
+      {
+       "say": "kalau",
+       "show": "kalau",
+       "s": 138.3798,
+       "e": 138.5721
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 138.5721,
+       "e": 138.7524
+      },
+      {
+       "say": "mau",
+       "show": "mau",
+       "s": 138.7524,
+       "e": 138.9327
+      },
+      {
+       "say": "game",
+       "show": "game",
+       "s": 138.9327,
+       "e": 139.137
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 139.137,
+       "e": 139.2692
+      },
+      {
+       "say": "paling",
+       "show": "paling",
+       "s": 139.2692,
+       "e": 139.4615
+      },
+      {
+       "say": "stabil",
+       "show": "stabil",
+       "s": 139.4616,
+       "e": 139.9183
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 139.9183,
+       "e": 140.0625
+      },
+      {
+       "say": "dukungan",
+       "show": "dukungan",
+       "s": 140.0625,
+       "e": 140.363
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 140.363,
+       "e": 140.8317
+      },
+      {
+       "say": "paling",
+       "show": "paling",
+       "s": 140.8317,
+       "e": 141.0481
+      },
+      {
+       "say": "luas.",
+       "show": "luas.",
+       "s": 141.0481,
+       "e": 141.5169
+      }
+     ]
+    },
+    {
+     "id": "c6s3",
+     "label": "PILIH DIMENSITY",
+     "start": 141.849,
+     "end": 144.7365,
+     "units": [
+      {
+       "say": "Pilih",
+       "show": "Pilih",
+       "s": 141.849,
+       "e": 142.028
+      },
+      {
+       "say": "Dimensity",
+       "show": "Dimensity",
+       "s": 142.028,
+       "e": 142.5809
+      },
+      {
+       "say": "kalau",
+       "show": "kalau",
+       "s": 142.5809,
+       "e": 142.7972
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 142.7972,
+       "e": 143.0135
+      },
+      {
+       "say": "mau",
+       "show": "mau",
+       "s": 143.0135,
+       "e": 143.1578
+      },
+      {
+       "say": "performa",
+       "show": "performa",
+       "s": 143.1578,
+       "e": 143.5784
+      },
+      {
+       "say": "paling",
+       "show": "paling",
+       "s": 143.5784,
+       "e": 143.8188
+      },
+      {
+       "say": "tinggi",
+       "show": "tinggi",
+       "s": 143.8188,
+       "e": 144.0832
+      },
+      {
+       "say": "per",
+       "show": "per",
+       "s": 144.0832,
+       "e": 144.2034
+      },
+      {
+       "say": "rupiah.",
+       "show": "rupiah.",
+       "s": 144.2034,
+       "e": 144.7365
+      }
+     ]
+    },
+    {
+     "id": "c6s4",
+     "label": "BANDINGKAN SEKELAS",
+     "start": 145.0365,
+     "end": 149.1742,
+     "units": [
+      {
+       "say": "Yang",
+       "show": "Yang",
+       "s": 145.0365,
+       "e": 145.1452
+      },
+      {
+       "say": "paling",
+       "show": "paling",
+       "s": 145.1452,
+       "e": 145.3495
+      },
+      {
+       "say": "penting:",
+       "show": "penting:",
+       "s": 145.3495,
+       "e": 145.8664
+      },
+      {
+       "say": "bandingkan",
+       "show": "bandingkan",
+       "s": 146.1308,
+       "e": 146.6115
+      },
+      {
+       "say": "chip",
+       "show": "chip",
+       "s": 146.6115,
+       "e": 146.7798
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 146.7798,
+       "e": 146.888
+      },
+      {
+       "say": "sekelas,",
+       "show": "sekelas,",
+       "s": 146.888,
+       "e": 147.4289
+      },
+      {
+       "say": "lalu",
+       "show": "lalu",
+       "s": 147.6332,
+       "e": 147.8735
+      },
+      {
+       "say": "lihat",
+       "show": "lihat",
+       "s": 147.8736,
+       "e": 148.1019
+      },
+      {
+       "say": "HP-nya",
+       "show": "HP-nya",
+       "s": 148.1019,
+       "e": 148.4625
+      },
+      {
+       "say": "secara",
+       "show": "secara",
+       "s": 148.4625,
+       "e": 148.739
+      },
+      {
+       "say": "utuh.",
+       "show": "utuh.",
+       "s": 148.739,
+       "e": 149.1742
+      }
+     ]
+    },
+    {
+     "id": "c6s5",
+     "label": "KELAS & HP",
+     "start": 149.4742,
+     "end": 153.6909,
+     "units": [
+      {
+       "say": "Sekarang",
+       "show": "Sekarang",
+       "s": 149.4742,
+       "e": 149.7532
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 149.7532,
+       "e": 149.9094
+      },
+      {
+       "say": "tahu:",
+       "show": "tahu:",
+       "s": 149.9094,
+       "e": 150.3782
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 150.6426,
+       "e": 150.8108
+      },
+      {
+       "say": "menang",
+       "show": "menang",
+       "s": 150.8109,
+       "e": 151.0272
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 151.0272,
+       "e": 151.2195
+      },
+      {
+       "say": "mereknya,",
+       "show": "mereknya,",
+       "s": 151.2195,
+       "e": 151.7724
+      },
+      {
+       "say": "tapi",
+       "show": "tapi",
+       "s": 152.0248,
+       "e": 152.2652
+      },
+      {
+       "say": "kelas",
+       "show": "kelas",
+       "s": 152.2652,
+       "e": 152.5056
+      },
+      {
+       "say": "chip",
+       "show": "chip",
+       "s": 152.5056,
+       "e": 152.7099
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 152.7099,
+       "e": 152.8662
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 152.8662,
+       "e": 153.1546
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 153.1546,
+       "e": 153.2868
+      },
+      {
+       "say": "tepat.",
+       "show": "tepat.",
+       "s": 153.2868,
+       "e": 153.6835
+      }
+     ]
+    },
+    {
+     "id": "c6s6",
+     "label": "KOMENTAR",
+     "start": 153.9909,
+     "end": 157.4701,
+     "units": [
+      {
+       "say": "Kamu",
+       "show": "Kamu",
+       "s": 153.9909,
+       "e": 154.1512
+      },
+      {
+       "say": "pakai",
+       "show": "pakai",
+       "s": 154.1512,
+       "e": 154.3915
+      },
+      {
+       "say": "chip",
+       "show": "chip",
+       "s": 154.3915,
+       "e": 154.5478
+      },
+      {
+       "say": "apa",
+       "show": "apa",
+       "s": 154.5478,
+       "e": 154.7882
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 154.7882,
+       "e": 154.8723
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 154.8723,
+       "e": 155.0526
+      },
+      {
+       "say": "sekarang?",
+       "show": "sekarang?",
+       "s": 155.0526,
+       "e": 155.5815
+      },
+      {
+       "say": "Tulis",
+       "show": "Tulis",
+       "s": 156.3853,
+       "e": 156.7338
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 156.7339,
+       "e": 156.818
+      },
+      {
+       "say": "komentar!",
+       "show": "komentar!",
+       "s": 156.818,
+       "e": 157.467
+      }
+     ]
+    }
+   ],
+   "start": 135.32924999999994,
+   "end": 161.5
+  }
+ ],
+ "total": 161.5,
+ "frames": 4845
+}
