@@ -2,6 +2,7 @@
 // Everything is drawn with code; no bitmap assets are used anywhere.
 
 export const SANS = 'Inter';
+export const DISPLAY = 'InterTight'; // headlines and captions
 export const MONO = 'JBMono';
 export const TAU = Math.PI * 2;
 
@@ -18,6 +19,9 @@ export const E = {
   inOutCubic: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
   outQuart: (x) => 1 - Math.pow(1 - x, 4),
   inQuart: (x) => x * x * x * x,
+  inOutQuart: (x) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2),
+  outQuint: (x) => 1 - Math.pow(1 - x, 5),
+  inOutQuint: (x) => (x < 0.5 ? 16 * x * x * x * x * x : 1 - Math.pow(-2 * x + 2, 5) / 2),
   outExpo: (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x)),
   inExpo: (x) => (x <= 0 ? 0 : Math.pow(2, 10 * x - 10)),
   outBack: (x) => 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2),

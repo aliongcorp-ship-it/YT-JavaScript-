@@ -1,7 +1,11 @@
-// Persistent HUD: chapter title, watermark, insight label and karaoke captions.
+// Persistent HUD (v3): chapter lockup, channel mark, section kicker and captions.
 // No progress bar and no page numbers: the picture carries the pacing, not a timeline.
 // All text comes from vo.json, so captions are always the words that were spoken.
-import { SANS, MONO, clamp, prog, E, rr, rgba, drawText, pill, pop, richRuns } from './gfx.js';
+import { SANS, MONO, DISPLAY, clamp, prog, E, rr, rgba, drawText, richRuns } from './gfx.js';
+
+const TITLE_X = 56;
+const TITLE_SIZE = 60;
+const CAP_W = 940;
 
 export function createHud({ ctx, W, H, vo }) {
   const chunks = [];
@@ -45,21 +49,57 @@ export function createHud({ ctx, W, H, vo }) {
     return a;
   };
 
+  /** Largest size (<= fs) at which str fits maxW in the display face. */
+  function fitLine(str, maxW, fs, weight = 800) {
+    ctx.save();
+    ctx.font = `${weight} ${fs}px ${DISPLAY}`;
+    ctx.letterSpacing = '-1px';
+    const w = ctx.measureText(str).width;
+    ctx.restore();
+    return w <= maxW ? fs : Math.floor((fs * maxW) / w);
+  }
+
   function drawTitle(t) {
-    for (let i = 0; i < chapters.length; i++) {
+    const n = chapters.length;
+    for (let i = 0; i < n; i++) {
       const ch = chapters[i];
-      if (t < ch.start - 0.05 || t > ch.end + 0.3) continue;
-      const a = Math.min(i === 0 ? prog(t, 0.1, 0.45) : prog(t, ch.start, ch.start + 0.35), 1 - prog(t, ch.end - 0.22, ch.end));
-      if (a <= 0) continue;
-      const dx = (1 - E.outCubic(i === 0 ? prog(t, 0.1, 0.55) : prog(t, ch.start, ch.start + 0.45))) * -40;
+      const t0 = i === 0 ? 0.12 : ch.start + 0.04;
+      if (t < t0 || t > ch.end + 0.06) continue;
+      const out = prog(t, ch.end - 0.2, ch.end + 0.04);
+      if (out >= 1) continue;
+      const dx = -26 * E.inCubic(out);
       ctx.save();
-      ctx.globalAlpha = a;
-      // accent bar beside the title (static: not a progress indicator)
+      ctx.globalAlpha = 1 - E.inCubic(out);
+      // kicker: chapter index and a rule that draws on
+      const k0 = E.outExpo(prog(t, t0, t0 + 0.55));
+      const idx = String(i + 1).padStart(2, '0');
+      const tot = '/ ' + String(n).padStart(2, '0');
+      ctx.font = `700 22px ${MONO}`;
+      ctx.letterSpacing = '2px';
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'left';
       ctx.fillStyle = ch.accent;
-      rr(ctx, 56 + dx, 118, 8, 124, 4);
-      ctx.fill();
-      drawText(ctx, ch.title[0], 84 + dx, 172, { size: 60, color: '#ffffff', shadow: 'rgba(0,0,0,0.85)', blur: 22, sy: 4 });
-      drawText(ctx, ch.title[1], 84 + dx, 242, { size: 60, color: ch.accent, shadow: 'rgba(0,0,0,0.85)', blur: 22, sy: 4 });
+      ctx.fillText(idx, TITLE_X + dx, 108 + (1 - k0) * 10);
+      const w0 = ctx.measureText(idx).width;
+      ctx.fillStyle = 'rgba(255,255,255,0.42)';
+      ctx.fillText(tot, TITLE_X + dx + w0 + 12, 108 + (1 - k0) * 10);
+      const w1 = ctx.measureText(tot).width;
+      ctx.fillStyle = rgba(ch.accent, 0.75);
+      ctx.fillRect(TITLE_X + dx + w0 + w1 + 30, 99, 76 * k0, 2);
+      ctx.letterSpacing = '0px';
+      // headline: each line rises out of its own mask
+      ch.title.forEach((line, j) => {
+        const k = E.outExpo(prog(t, t0 + 0.06 + j * 0.09, t0 + 0.7 + j * 0.09));
+        if (k <= 0) return;
+        const size = fitLine(line, 900, TITLE_SIZE);
+        const by = 180 + j * 66;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, by - size * 0.98, W, size * 1.28);
+        ctx.clip();
+        drawText(ctx, line, TITLE_X + dx, by + (1 - k) * size * 1.16, { font: `800 ${size}px ${DISPLAY}`, ls: -1, color: j === 0 ? '#ffffff' : ch.accent, shadow: 'rgba(0,0,0,0.8)', blur: 18, sy: 3 });
+        ctx.restore();
+      });
       ctx.restore();
     }
   }
@@ -67,32 +107,26 @@ export function createHud({ ctx, W, H, vo }) {
   function drawWatermark() {
     const text = vo.channel || 'JavaScript-28';
     ctx.save();
-    ctx.font = `800 32px ${SANS}`;
+    ctx.font = `700 26px ${DISPLAY}`;
     const tw = ctx.measureText(text).width;
-    const w = tw + 86;
-    const x = W - 48 - w;
-    const y = 62;
-    rr(ctx, x, y, w, 58, 16);
-    ctx.fillStyle = 'rgba(10,12,22,0.82)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    rr(ctx, x + 10, y + 9, 40, 40, 10);
+    const x = W - 56 - (tw + 46);
+    const y = 78;
+    rr(ctx, x, y, 34, 34, 9);
     ctx.fillStyle = '#ffd60a';
     ctx.fill();
-    ctx.fillStyle = '#111';
-    ctx.font = `900 22px ${SANS}`;
+    ctx.fillStyle = '#0b0d14';
+    ctx.font = `900 18px ${SANS}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('JS', x + 30, y + 30);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `800 32px ${SANS}`;
+    ctx.fillText('JS', x + 17, y + 18);
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = `700 26px ${DISPLAY}`;
     ctx.textAlign = 'left';
-    ctx.fillText(text, x + 62, y + 31);
+    ctx.fillText(text, x + 46, y + 18);
     ctx.restore();
   }
 
+  /** Section kicker above the captions: a small accent square and tracked mono caps. */
   function drawLabel(t) {
     let lb = null;
     for (const l of labels) {
@@ -102,14 +136,26 @@ export function createHud({ ctx, W, H, vo }) {
       }
     }
     if (!lb) return;
-    const k = prog(t, lb.start, lb.start + 0.3);
-    const sc = 0.72 + 0.28 * E.outBack(k);
+    const k = prog(t, lb.start, lb.start + 0.36);
+    if (k <= 0) return;
+    const e = E.outExpo(k);
+    const y = 1490;
     ctx.save();
-    ctx.globalAlpha = clamp(k * 1.8);
-    ctx.translate(56, 1470 + 32);
-    ctx.scale(sc, sc);
-    ctx.translate(-56, -(1470 + 32));
-    pill(ctx, 56, 1470, lb.text, lb.color);
+    ctx.globalAlpha = clamp(k * 2.2);
+    ctx.fillStyle = lb.color;
+    const s = 14 * (0.4 + 0.6 * e);
+    rr(ctx, 56 + (14 - s) / 2, y - s / 2, s, s, 3);
+    ctx.fill();
+    ctx.font = `700 23px ${MONO}`;
+    ctx.letterSpacing = '3px';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    const tw = ctx.measureText(lb.text).width;
+    ctx.beginPath();
+    ctx.rect(84, y - 24, (tw + 10) * e, 48);
+    ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,0.86)';
+    ctx.fillText(lb.text, 84 - (1 - e) * 16, y + 1);
     ctx.restore();
   }
 
@@ -122,15 +168,15 @@ export function createHud({ ctx, W, H, vo }) {
       }
     }
     if (!c) return;
-    const k = prog(t, c.show, c.show + 0.14);
-    const sp = 16;
+    const k = prog(t, c.show, c.show + 0.16);
+    const sp = 15;
     const n = c.words.length;
     ctx.save();
     const runs = c.words.map((w) => richRuns(w.w));
     const measure = (fs) =>
       runs.map((rs) =>
         rs.reduce((a, r) => {
-          ctx.font = `800 ${r.sup ? fs * 0.6 : fs}px ${SANS}`;
+          ctx.font = `700 ${r.sup ? fs * 0.6 : fs}px ${DISPLAY}`;
           return a + ctx.measureText(r.t).width;
         }, 0),
       );
@@ -141,78 +187,62 @@ export function createHud({ ctx, W, H, vo }) {
     let fs = 56;
     let ws = measure(fs);
     let totalW = lineW(ws, 0, n);
-    if (totalW > 940) {
-      fs = Math.max(44, Math.floor((fs * 940) / totalW));
+    if (totalW > CAP_W) {
+      fs = Math.max(44, Math.floor((fs * CAP_W) / totalW));
       ws = measure(fs);
       totalW = lineW(ws, 0, n);
     }
     let cuts = [0, n];
-    if (totalW > 940 && n > 1) {
+    if (totalW > CAP_W && n > 1) {
       // still too long for one line: split into two balanced lines
       let best = null;
       for (let i = 1; i < n; i++) {
         const m = Math.max(lineW(ws, 0, i), lineW(ws, i, n));
         if (!best || m < best.m) best = { i, m };
       }
-      fs = Math.max(38, Math.floor(fs * Math.min(1, 940 / best.m)));
+      fs = Math.max(40, Math.floor(fs * Math.min(1, CAP_W / best.m)));
       ws = measure(fs);
       cuts = [0, best.i, n];
     }
     const lh = 68;
-    const bh = cuts.length === 3 ? 104 + lh : 104;
-    const bw = Math.max(...cuts.slice(1).map((b, j) => lineW(ws, cuts[j], b))) + 72;
-    const bx = (W - bw) / 2;
-    const by = 1556;
+    const two = cuts.length === 3;
+    const cy0 = two ? 1576 : 1610;
     ctx.globalAlpha = clamp(k * 1.6);
-    ctx.translate(0, (1 - E.outCubic(k)) * 18);
-    ctx.shadowColor = 'rgba(0,0,0,0.6)';
-    ctx.shadowBlur = 34;
-    ctx.shadowOffsetY = 12;
-    rr(ctx, bx, by, bw, bh, 28);
-    ctx.fillStyle = 'rgba(8,10,19,0.93)';
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
-    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
+    ctx.translate(0, (1 - E.outCubic(k)) * 14);
     let active = -1;
     c.words.forEach((w, i) => {
-      // the first word waits for the caption to be fully visible, so its dark-on-yellow highlight never fades in
+      // the first word waits for the caption to be fully visible, so its highlight never fades in
       if (t >= w.s - 0.05 && (i > 0 || k >= 1)) active = i;
     });
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
+    ctx.shadowColor = 'rgba(0,0,0,0.75)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 3;
     for (let li = 0; li + 1 < cuts.length; li++) {
       const a = cuts[li];
       const b = cuts[li + 1];
-      const cy = by + 52 + li * lh;
-      let x = bx + (bw - lineW(ws, a, b)) / 2;
+      const cy = cy0 + li * lh;
+      let x = (W - lineW(ws, a, b)) / 2;
       for (let i = a; i < b; i++) {
-        if (i === active) {
-          const pk = pop(t, c.words[i].s - 0.05, 0.22);
-          const pad = 10;
+        const on = i === active;
+        if (on) {
+          // the spoken word lifts slightly and takes the channel yellow
+          const pk = prog(t, c.words[i].s - 0.05, c.words[i].s + 0.2);
+          const sc = 1 + 0.07 * Math.sin(Math.PI * pk);
           ctx.save();
           ctx.translate(x + ws[i] / 2, cy);
-          ctx.scale(0.9 + 0.1 * pk, 0.9 + 0.1 * pk);
-          ctx.shadowColor = 'rgba(255,214,10,0.55)';
-          ctx.shadowBlur = 22;
-          rr(ctx, -ws[i] / 2 - pad, -35, ws[i] + pad * 2, 70, 14);
+          ctx.scale(sc, sc);
+          ctx.translate(-(x + ws[i] / 2), -cy);
           ctx.fillStyle = '#ffd60a';
-          ctx.fill();
-          ctx.restore();
-          ctx.fillStyle = '#0b0d14';
-        } else {
-          ctx.fillStyle = i < active ? '#ffffff' : 'rgba(255,255,255,0.92)';
-        }
+        } else ctx.fillStyle = i < active ? '#ffffff' : 'rgba(255,255,255,0.5)';
         let rx = x;
         for (const r of runs[i]) {
-          ctx.font = `800 ${r.sup ? fs * 0.6 : fs}px ${SANS}`;
-          ctx.fillText(r.t, rx, cy + 3 - (r.sup ? fs * 0.36 : 0));
+          ctx.font = `700 ${r.sup ? fs * 0.6 : fs}px ${DISPLAY}`;
+          ctx.fillText(r.t, rx, cy + 2 - (r.sup ? fs * 0.36 : 0));
           rx += ctx.measureText(r.t).width;
         }
-        ctx.font = `800 ${fs}px ${SANS}`;
+        if (on) ctx.restore();
         x += ws[i] + gapAfter(i);
       }
     }
@@ -222,18 +252,18 @@ export function createHud({ ctx, W, H, vo }) {
   function draw(t) {
     ctx.save();
     // dark scrims keep the title and captions legible on any scene (never white)
-    let g = ctx.createLinearGradient(0, 0, 0, 380);
-    g.addColorStop(0, 'rgba(4,6,14,0.86)');
-    g.addColorStop(0.6, 'rgba(4,6,14,0.5)');
-    g.addColorStop(1, 'rgba(4,6,14,0)');
+    let g = ctx.createLinearGradient(0, 0, 0, 360);
+    g.addColorStop(0, 'rgba(3,5,11,0.9)');
+    g.addColorStop(0.62, 'rgba(3,5,11,0.5)');
+    g.addColorStop(1, 'rgba(3,5,11,0)');
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, 380);
-    g = ctx.createLinearGradient(0, 1240, 0, 1500);
-    g.addColorStop(0, 'rgba(4,6,14,0)');
-    g.addColorStop(1, 'rgba(4,6,14,0.92)');
+    ctx.fillRect(0, 0, W, 360);
+    g = ctx.createLinearGradient(0, 1330, 0, 1500);
+    g.addColorStop(0, 'rgba(3,5,11,0)');
+    g.addColorStop(1, 'rgba(3,5,11,0.94)');
     ctx.fillStyle = g;
-    ctx.fillRect(0, 1240, W, 260);
-    ctx.fillStyle = 'rgba(4,6,14,0.92)';
+    ctx.fillRect(0, 1330, W, 170);
+    ctx.fillStyle = 'rgba(3,5,11,0.94)';
     ctx.fillRect(0, 1500, W, H - 1500);
     drawTitle(t);
     drawWatermark();

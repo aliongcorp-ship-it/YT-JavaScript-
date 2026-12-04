@@ -994,7 +994,29 @@ export class Raster {
       }
       (o.material.floor ? floor : list).push(o);
     });
-    list.sort((a, b) => (a.material.alpha >= 1 ? 0 : 1) - (b.material.alpha >= 1 ? 0 : 1));
+    // opaque first, and nearest first inside each group: hidden pixels are then rejected by the
+    // depth test before they are shaded (layered models cost far less)
+    const Ve = this.V.elements;
+    const depthOf = (o) => {
+      const g = o.geometry;
+      if (!g.boundingBox) g.computeBoundingBox();
+      const c = g.boundingBox.getCenter(_v);
+      c.applyMatrix4(o.matrixWorld).applyMatrix4(this.V);
+      return c.z;
+    };
+    const dcache = new Map();
+    for (const o of list) dcache.set(o, depthOf(o));
+    list.sort((a, b) => {
+      const oa = a.material.alpha >= 1 ? 0 : 1;
+      const ob = b.material.alpha >= 1 ? 0 : 1;
+      if (oa !== ob) return oa - ob;
+      const da = dcache.get(a);
+      const db = dcache.get(b);
+      // view-space z is negative in front of the camera, so a larger z is nearer;
+      // blended surfaces need the opposite order (far to near)
+      return oa === 0 ? db - da : da - db;
+    });
+    void Ve;
     // shadows (half res)
     this.sh.fill(0);
     if (shadow > 0) for (const o of list) if (!o.userData.noShadow && o.material.alpha >= 1) this._mesh(o, 3, floorY);

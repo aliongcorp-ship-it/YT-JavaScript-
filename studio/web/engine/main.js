@@ -15,6 +15,11 @@ const FONTS = [
   ['Inter', 'inter/files/inter-latin-700-normal.woff2', '700'],
   ['Inter', 'inter/files/inter-latin-800-normal.woff2', '800'],
   ['Inter', 'inter/files/inter-latin-900-normal.woff2', '900'],
+  ['InterTight', 'inter-tight/files/inter-tight-latin-500-normal.woff2', '500'],
+  ['InterTight', 'inter-tight/files/inter-tight-latin-600-normal.woff2', '600'],
+  ['InterTight', 'inter-tight/files/inter-tight-latin-700-normal.woff2', '700'],
+  ['InterTight', 'inter-tight/files/inter-tight-latin-800-normal.woff2', '800'],
+  ['InterTight', 'inter-tight/files/inter-tight-latin-900-normal.woff2', '900'],
   ['JBMono', 'jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2', '400'],
   ['JBMono', 'jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2', '500'],
   ['JBMono', 'jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2', '700'],
@@ -35,6 +40,8 @@ async function loadFonts() {
   if (Math.abs(w - 276) > 2) throw new Error(`font guard failed: JBMono 10M = ${w}px`);
   ctx.font = '800 46px Inter';
   if (ctx.measureText('JavaScript').width < 150) throw new Error('font guard failed: Inter');
+  ctx.font = '800 46px InterTight';
+  if (ctx.measureText('JavaScript').width < 150) throw new Error('font guard failed: InterTight');
   window.__diag.fonts = FONTS.map(([f, , w2]) => `${f}|${w2}`);
 }
 

@@ -53,6 +53,7 @@ globalThis.document = { createElement: () => createCanvas(8, 8) };
 const fd = path.join(ROOT, 'node_modules/@fontsource');
 for (const [alias, dir, weights] of [
   ['Inter', 'inter/files', [400, 500, 600, 700, 800, 900]],
+  ['InterTight', 'inter-tight/files', [500, 600, 700, 800, 900]],
   ['JBMono', 'jetbrains-mono/files', [400, 500, 700, 800]],
 ]) {
   for (const w of weights) {
@@ -66,6 +67,17 @@ const mod = await import(pathToFileURL(path.resolve(modPath)).href);
 const model = mod[fnName](JSON.parse(arg('args', '{}')));
 if (explode != null && model.userData && model.userData.explode) model.userData.explode(parseFloat(explode));
 if (model.userData && model.userData.update) model.userData.update(tArg);
+// --hide back,graph hides those layers (model.userData.L.<name>.visible = false)
+for (const name of String(arg('hide', '')).split(',').filter(Boolean)) {
+  if (!model.userData || !model.userData.L || !model.userData.L[name]) throw new Error('no layer ' + name);
+  model.userData.L[name].visible = false;
+}
+// --call 'cover:1,battery:0.5' calls model.userData.<name>(<number>) in order
+for (const call of String(arg('call', '')).split(',').filter(Boolean)) {
+  const [name, val] = call.split(':');
+  if (!model.userData || typeof model.userData[name] !== 'function') throw new Error('no userData.' + name);
+  model.userData[name](parseFloat(val));
+}
 
 const root = new THREE.Group();
 root.add(model);

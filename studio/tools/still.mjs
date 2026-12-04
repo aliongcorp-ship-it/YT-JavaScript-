@@ -24,6 +24,7 @@ globalThis.document = { createElement: () => createCanvas(8, 8) };
 const fd = path.join(ROOT, 'node_modules/@fontsource');
 for (const [alias, dir, weights] of [
   ['Inter', 'inter/files', [400, 500, 600, 700, 800, 900]],
+  ['InterTight', 'inter-tight/files', [500, 600, 700, 800, 900]],
   ['JBMono', 'jetbrains-mono/files', [400, 500, 700, 800]],
 ]) {
   for (const w of weights) {
