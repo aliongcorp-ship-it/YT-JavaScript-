@@ -89,10 +89,11 @@ export function chapter6(K, ST) {
     front(R);
     const kl = pop(t, s0('c6s1') - 0.2, 0.5);
     const kr = pop(t, s0('c6s1') - 0.1, 0.5);
+    const out = 1 - E.inCubic(prog(t, tAOut - 0.3, tAOut));
     const focusL = E.inOutCubic(prog(t, tSnap - 0.1, tSnap + 0.4)) * (1 - E.inOutCubic(prog(t, tDim - 0.1, tDim + 0.4)));
     const focusR = E.inOutCubic(prog(t, tDim - 0.1, tDim + 0.4));
-    ST.stand(L, -1.15 - 0.12 * focusL + 0.1 * focusR, 0.2 * focusL, 0.34 + Math.sin(t * 0.8) * 0.05, 0.62 * kl * (1 + 0.1 * focusL), 0);
-    ST.stand(R, 1.15 + 0.12 * focusR - 0.1 * focusL, 0.2 * focusR, -0.34 + Math.sin(t * 0.8 + 1) * 0.05, 0.62 * kr * (1 + 0.1 * focusR), 0);
+    ST.stand(L, -1.15 - 0.12 * focusL + 0.1 * focusR, 0.2 * focusL, 0.34 + Math.sin(t * 0.8) * 0.05, 0.62 * kl * (1 + 0.1 * focusL) * out, 0);
+    ST.stand(R, 1.15 + 0.12 * focusR - 0.1 * focusL, 0.2 * focusR, -0.34 + Math.sin(t * 0.8 + 1) * 0.05, 0.62 * kr * (1 + 0.1 * focusR) * out, 0);
     const [cam, tgt] = camFor(8, lerp(14.2, 13.4, E.inOutCubic(prog(t, s0('c6s1'), s1('c6s3')))), 930);
     draw3d(ST.root, cam, tgt, { floor: { r0: 2.8, r1: 7.5, reflect: 0.5 } });
     bigPill('SNAPDRAGON', 270, 356, BRAND.S, pop(t, s0('c6s1') + 0.15, 0.4), { fs: 36, h: 68 });
@@ -142,9 +143,13 @@ export function chapter6(K, ST) {
   };
 
   // ---- B: compare chips of the same tier, then look at the whole phone
-  const PAIRS = [['6g3', -1.5, -1.0], ['7300', -0.2, -1.0], ['7s3', -1.5, 1.0], ['7400', -0.2, 1.0]];
-  const TOPX = 1.35;
-  const PX = [-1.98, -0.99, 0, 0.99, 1.98];
+  const PAIRS = [['6g3', -1.32, -1.0], ['7300', -0.15, -1.0], ['7s3', -1.32, 1.0], ['7400', -0.15, 1.0]];
+  const TOPX = 1.28;
+  const PX = [-1.72, -0.86, 0, 0.86, 1.72];
+  const PSC = 0.62; // scale of the four tier chips
+  const TSC = 0.8; // scale of the 8350 above them
+  const tB0 = s0('c6s4') - 0.1; // stage start of this block
+  const tAOut = tB0 - 0.32; // block A hands over here: its phones shrink away first
   const shut = (ch) => {
     ch.userData.explode(0);
     for (const k in ch.userData.blocks) ch.userData.blocks[k].material.alpha = 0;
@@ -154,11 +159,11 @@ export function chapter6(K, ST) {
     ST.hideAll();
     PAIRS.forEach(([key, x, z], i) => {
       const ch = ST.chips[key];
-      ST.place(ch, x, z, 0.72 * pop(t, tBandingkan - 0.25 + i * 0.08, 0.42), 0);
+      ST.place(ch, x, z, PSC * pop(t, tB0 - 0.28 + i * 0.07, 0.42), 0);
       shut(ch);
     });
     const top = ST.chips['8350'];
-    ST.place(top, TOPX, 0, 0.9 * pop(t, tBandingkan + 0.15, 0.42), 0);
+    ST.place(top, TOPX, 0, TSC * pop(t, tBandingkan + 0.15, 0.42), 0);
     shut(top);
     ST.PHONES.forEach((p, i) => {
       const ph = ST.phones[p.key];
@@ -167,14 +172,14 @@ export function chapter6(K, ST) {
       ST.stand(ph, PX[i], -2.2, -PX[i] * 0.06, s, 0);
     });
     const push = E.inOutCubic(prog(t, s0('c6s4'), s1('c6s4')));
-    const [cam, tgt] = camFor(30, lerp(16.6, 15.5, push), 900);
+    const [cam, tgt] = camFor(30, lerp(17.0, 16.0, push), 900);
     draw3d(ST.root, cam, tgt, { floor: { r0: 3.6, r1: 9, reflect: 0.45 } });
     bigPill('BANDINGKAN YANG SETARA', 540, 372, acc, pop(t, tBandingkan, 0.4), { fs: 40, h: 76 });
     // "≈" between the two chips of a tier
     for (const z of [-1.0, 1.0]) {
       const k = pop(t, tSekelas - 0.05, 0.36);
       if (k <= 0) continue;
-      const q = P(-0.85, 0.1, z);
+      const q = P(-0.735, 0.1, z);
       ctx.save();
       ctx.translate(q.x, q.y - 2);
       ctx.scale(k, k);
@@ -182,7 +187,7 @@ export function chapter6(K, ST) {
       ctx.restore();
     }
     // chip names
-    for (const [key, x, z, sc, dt] of [...PAIRS.map(([key, x, z], i) => [key, x, z, 0.72, tBandingkan - 0.1 + i * 0.08]), ['8350', TOPX, 0, 0.9, tBandingkan + 0.3]]) {
+    for (const [key, x, z, sc, dt] of [...PAIRS.map(([key, x, z], i) => [key, x, z, PSC, tBandingkan - 0.1 + i * 0.08]), ['8350', TOPX, 0, TSC, tBandingkan + 0.3]]) {
       const kn = pop(t, dt, 0.36);
       if (kn <= 0) continue;
       const q = P(x, 0, z + 0.75 * sc);
@@ -282,7 +287,7 @@ export function chapter6(K, ST) {
   };
 
   return [
-    block('c6s1', 'c6s3', [s0('c6s1') - 0.3, s0('c6s4') - 0.1], {}, a3d, aOver),
+    block('c6s1', 'c6s3', [s0('c6s1') - 0.3, tAOut], {}, a3d, aOver),
     block('c6s4', 'c6s4', [s0('c6s4') - 0.1, s0('c6s5') - 0.1], {}, b3d, bOver),
     block('c6s5', 'c6s5', [s0('c6s5') - 0.1, s0('c6s6') - 0.1], {}, c3d, cOver),
     block('c6s6', 'c6s6', [s0('c6s6') - 0.1, END], { hold: true, until: END }, d3d, dOver),

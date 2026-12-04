@@ -1,6 +1,6 @@
 // Chapter 2 — the Rp 4 million class: which chips, which phones, what price.
 export function chapter2(K, ST) {
-  const { ctx, W, G, ev, C, CH, s0, s1, wt, stage, block, sans, stamp, callout, ring, pop, prog, E, clamp, lerp, rgba, P, bigPill, strikePill, tag, draw3d, BRAND, BRAND_NAME, SANS, TAU, SCORE } = K;
+  const { ctx, W, G, ev, C, CH, s0, s1, wt, stage, block, sans, stamp, callout, ring, pop, prog, E, clamp, lerp, rgba, P, bigPill, strikePill, tag, draw3d, card, rr, BRAND, BRAND_NAME, SANS, TAU, SCORE } = K;
   const acc = CH.c2.accent;
   const t4 = wt('c2s1', '4 jutaan');
   const tSnap = wt('c2s1', 'Snapdragon');
@@ -22,6 +22,8 @@ export function chapter2(K, ST) {
   const tMerek = wt('c2s5', 'mereknya,');
   const tKelas = wt('c2s5', 'kelasnya');
 
+  ev('pop', s0('c2s1') - 0.1, { gain: 0.6 });
+  [1, 2, 3].forEach((k) => ev('click', s0('c2s1') + 0.1 + ((t4 + 0.6 - s0('c2s1') - 0.1) * k) / 4, { gain: 0.35 }));
   ev('pop', t4, { gain: 0.7 });
   ev('pop', tSnap, { gain: 0.7 });
   ev('thud', t7s, { gain: 0.7 });
@@ -66,6 +68,23 @@ export function chapter2(K, ST) {
       }
       const push = E.inOutCubic(prog(t, s0('c2s1'), tHP));
       draw3d(ST.root, [0, lerp(18.2, 17.2, push), lerp(12.8, 12.0, push)], CHIP_TGT, { floor: { r0: 3.4, r1: 8.5, reflect: 0.35 } });
+      // price counter: fills the stage from the first word until the first chip is named
+      const kp = pop(t, s0('c2s1') - 0.12, 0.4) * (1 - E.inCubic(prog(t, tSnap - 0.45, tSnap - 0.15)));
+      if (kp > 0) {
+        const pc = clamp(prog(t, s0('c2s1') + 0.1, t4 + 0.6)) * 4;
+        const n = 1 + Math.min(3, Math.floor(pc));
+        const hop = pc < 4 ? (1 - (pc % 1)) * 22 : 0;
+        ctx.save();
+        ctx.translate(540, 770);
+        ctx.scale(kp, kp);
+        card(-450, -230, 900, 460, { glow: acc, glowA: 0.35 });
+        sans('KELAS HARGA', 0, -138, 46, 'rgba(255,255,255,0.78)', { align: 'center', baseline: 'middle', font: `800 46px ${SANS}` });
+        sans(`Rp ${n} JUTAAN`, 0, 36 - hop, 118, '#ffffff', { align: 'center', baseline: 'middle', font: `900 118px ${SANS}` });
+        ctx.fillStyle = acc;
+        rr(ctx, -150, 150, 300, 10, 5);
+        ctx.fill();
+        ctx.restore();
+      }
       // brand headers
       const ps = P(0, 0, ROW_S - 1.2);
       bigPill('SNAPDRAGON', ps.x, ps.y - 6, BRAND.S, pop(t, tSnap, 0.4), { fs: 40, h: 76 });
@@ -86,7 +105,7 @@ export function chapter2(K, ST) {
     }
   };
   const chipsOver = (t) => {
-    bigPill('KELAS HARGA ± Rp 4 JUTA', 540, 1396, acc, pop(t, t4, 0.4), { fs: 36, h: 72 });
+    bigPill('KELAS HARGA ± Rp 4 JUTA', 540, 1396, acc, pop(t, tSnap - 0.2, 0.4), { fs: 36, h: 72 });
   };
 
   // ---- phones on a ring: each one comes to the front when it is named

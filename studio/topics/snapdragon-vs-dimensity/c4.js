@@ -2,7 +2,7 @@
 import { BAR_X, BAR_W, BAR_K } from './hero.js';
 
 export function chapter4(K, ST) {
-  const { ctx, W, G, ev, C, CH, s0, s1, wt, stage, block, sans, stamp, callout, ring, pop, prog, E, clamp, lerp, rgba, P, bigPill, tag, draw3d, BRAND, BRAND_NAME, SANS, TAU, mono, drawText, SCORE, SCORE_RANGE } = K;
+  const { ctx, W, G, ev, C, CH, s0, s1, wt, stage, block, sans, stamp, callout, ring, pop, prog, E, clamp, lerp, rgba, P, bigPill, qBadge, tag, draw3d, BRAND, BRAND_NAME, SANS, TAU, mono, drawText, SCORE, SCORE_RANGE } = K;
   const acc = CH.c4.accent;
   const t8350 = wt('c4s2', '8350');
   const t7s = wt('c4s3', '7s Gen 3');
@@ -26,8 +26,17 @@ export function chapter4(K, ST) {
   for (const b of ST.BARS) H[b.key] = (SCORE[b.key] / 1000) * CH_K;
   const win = (t, a, b) => prog(t, a, a + 0.3) * (1 - prog(t, b - 0.25, b));
   const BASE_Y = 1130;
+  // every bar carries its chip: the chips wait on the floor, each bar lifts its own when its score is named
+  const CHIP_KEY = { '8350': '8350', '7s Gen 3': '7s3', '7400': '7400', '7300': '7300', '6 Gen 3': '6g3' };
+  const CHIP_S = 0.5;
+  const shut = (ch) => {
+    ch.userData.explode(0);
+    for (const k in ch.userData.blocks) ch.userData.blocks[k].material.alpha = 0;
+    ch.userData.setCores(0);
+  };
 
   ev('pop', s0('c4s1') + 0.1);
+  ev('whoosh', t8350 - 1.0, { gain: 0.5 });
   ev('whoosh', t8350 - 0.15);
   ev('thud', t8350 + 0.5, { gain: 0.9 });
   ev('ding', SCORE_T['8350'], { gain: 0.7 });
@@ -77,8 +86,25 @@ export function chapter4(K, ST) {
       if (b.key === '7s Gen 3') dim = lerp(dim, 1.25, k7);
       for (let o = 0; o < 3; o++) m.material.color[o] = m.userData.base[o] * dim;
     });
+    ST.BARS.forEach((b, i) => {
+      const ch = ST.chips[CHIP_KEY[b.key]];
+      const kr = E.outBack(prog(t, RISE[b.key], RISE[b.key] + 0.6));
+      const kc = pop(t, s0('c4s1') - 0.15 + i * 0.08, 0.45) * (1 - E.inCubic(prog(t, tRata - 0.5, tRata - 0.1)));
+      const up = clamp(kr);
+      ch.visible = kc > 0.001;
+      ch.scale.setScalar(Math.max(0.001, CHIP_S * kc));
+      ch.position.set(BAR_X[i], (H[b.key] * kr + 0.52) * up, 0);
+      ch.rotation.set(0.5 * up, 0, 0);
+      shut(ch);
+    });
     const push = E.inOutCubic(prog(t, s0('c4s1'), s1('c4s8')));
-    const [cam, tgt] = camFor(13, lerp(24.2, 23, push), BASE_Y, Math.sin(t * 0.35) * 0.4);
+    // intro: close on the five chips on the floor; then pull back to the chart view
+    const kCam = E.inOutCubic(prog(t, t8350 - 1.05, t8350 + 0.3));
+    const sway = Math.sin(t * 0.35) * 0.4;
+    const [c0, g0] = camFor(34, lerp(21.8, 21.2, E.outCubic(prog(t, s0('c4s1') - 0.3, t8350 - 0.6))), 840, sway);
+    const [c1, g1] = camFor(13, lerp(24.2, 23, push), BASE_Y, sway);
+    const cam = c0.map((v, j) => lerp(v, c1[j], kCam));
+    const tgt = g0.map((v, j) => lerp(v, g1[j], kCam));
     draw3d(ST.root, cam, tgt, { floor: { r0: 4.2, r1: 9, reflect: 0.45, alpha: 0.9 } });
     // the range behind every average: an I-beam on the bar top
     const kw = pop(t, tRata, 0.45);
@@ -129,6 +155,15 @@ export function chapter4(K, ST) {
       ctx.scale(ks, ks);
       sans(FMT[b.key], 0, 0, 28, '#ffffff', { align: 'center', baseline: 'middle', alpha: clamp(ks) * a, font: `900 28px ${SANS}`, shadow: 'rgba(0,0,0,0.55)', blur: 8 });
       ctx.restore();
+    });
+    // intro: five chips, one score, and a question mark over every chip until its bar rises
+    const kp = pop(t, wt('c4s1', 'siapa') - 0.1, 0.4) * (1 - prog(t, t8350 - 0.8, t8350 - 0.5));
+    if (kp > 0) bigPill('5 CHIP · 1 SKOR', 540, 470, acc, kp, { fs: 44, h: 84 });
+    ST.BARS.forEach((b, i) => {
+      const kq = pop(t, s0('c4s1') + 0.3 + i * 0.09, 0.4) * (1 - prog(t, RISE[b.key] - 0.35, RISE[b.key] - 0.1));
+      if (kq <= 0) return;
+      const q = P(BAR_X[i], 1.0, 0);
+      qBadge(q.x, q.y, 40, kq, acc, '?');
     });
     // legend
     const kl = pop(t, s0('c4s1') + 0.3, 0.4) * (1 - prog(t, tRata - 0.35, tRata - 0.1));

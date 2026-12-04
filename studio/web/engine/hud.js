@@ -20,7 +20,9 @@ export function createHud({ ctx, W, H, vo }) {
         cur.push({ w: u.show, s: u.s, e: u.e });
         const ends = /[.?!]$/.test(u.show);
         const gap = next ? next.s - u.e : 9;
-        if (!next || cur.length >= 6 || (ends && cur.length >= 2 && gap > 0.3) || gap > 0.7 || (cur.length >= 3 && u.show.length + (next ? next.show.length : 0) > 44)) flush();
+        // a lone punctuation mark stays with the word before it instead of becoming its own caption
+        const join = next && /^[.,!?;:]+$/.test(next.show);
+        if (!next || (!join && (cur.length >= 6 || (ends && cur.length >= 2 && gap > 0.3) || gap > 0.7 || (cur.length >= 3 && u.show.length + next.show.length > 44)))) flush();
       });
       flush();
       if (s.label) labels.push({ text: s.label, color: ch.accent, start: s.start + 0.05 });
@@ -197,7 +199,8 @@ export function createHud({ ctx, W, H, vo }) {
     ctx.stroke();
     let active = -1;
     c.words.forEach((w, i) => {
-      if (t >= w.s - 0.05) active = i;
+      // the first word waits for the caption to be fully visible, so its dark-on-yellow highlight never fades in
+      if (t >= w.s - 0.05 && (i > 0 || k >= 1)) active = i;
     });
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';

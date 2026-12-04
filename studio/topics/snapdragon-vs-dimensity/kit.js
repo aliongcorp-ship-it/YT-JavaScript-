@@ -256,6 +256,23 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     return w;
   }
 
+  /** Round badge with one character (a question mark over a chip), scaled by k. */
+  function qBadge(x, y, r, k, color, ch) {
+    if (k <= 0) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(k, k);
+    ctx.shadowColor = rgba(color, 0.8);
+    ctx.shadowBlur = 30;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, TAU);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    sans(ch, 0, 4, r * 1.25, '#0b0d14', { align: 'center', baseline: 'middle', font: `900 ${r * 1.25}px ${SANS}` });
+    ctx.restore();
+  }
+
   /** Dark pill whose text gets struck through with a red line as ks goes 0 -> 1. */
   function strikePill(str, cx, cy, k, ks, o = {}) {
     if (k <= 0) return;
@@ -450,7 +467,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
 
   return {
     ctx, W, H, G, ev, vo, hud, assets, C, S, CH, s0, s1, w0, w1, wt, cx, CY, type, pill, glassC, icon, drawText, prog, fade, win, E, clamp, lerp, rr, rgba, glow, burst, ring, pop,
-    textWidth: G.textWidth, SANS, MONO, TAU, impact, stage, block, mono, sans, fit, stamp, callout, verdict, arrow, card, bigPill, pillW, strikePill, tag, photo, bubble, meter, shine, glowStroke,
+    textWidth: G.textWidth, SANS, MONO, TAU, impact, stage, block, mono, sans, fit, stamp, callout, verdict, arrow, card, bigPill, qBadge, pillW, strikePill, tag, photo, bubble, meter, shine, glowStroke,
     r3d, THREE, P, mkCanvas, texOf, mat, lin, tex, draw3d, orbit, setFloorTex, BRAND, BRAND_NAME, SCORE, SCORE_RANGE,
   };
 }

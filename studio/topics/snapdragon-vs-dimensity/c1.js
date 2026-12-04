@@ -48,7 +48,7 @@ export function chapter1(K, ST) {
     const sway = Math.sin(t * 0.9) * 0.2;
     const sa = E.inOutCubic(prog(t, tSnap - 0.1, tSnap + 0.85));
     const sb = E.inOutCubic(prog(t, tDim - 0.1, tDim + 0.85));
-    const out = 1 - E.inCubic(prog(t, tVideo - 0.25, tVideo + 0.05));
+    const out = 1 - E.inCubic(prog(t, tVideo - 0.62, tVideo - 0.34)); // gone before the ring block starts fading in
     ST.stand(A, XA, 0, Math.PI + sway + sa * Math.PI, ka * out, 0);
     ST.stand(B, XB, 0, Math.PI - sway + sb * Math.PI, kb * out, 0);
     draw3d(ST.root, camAt(t), TGT, { floor: FLOOR });
@@ -126,18 +126,20 @@ export function chapter1(K, ST) {
     if (t > tMerek - 0.05) stamp('BUKAN CUMA MEREK', 540, 1320, t, tMerek, acc, { fs: 74, padX: 46 });
   };
 
+  const tRingOut = s0('c2s1') - 0.32; // the ring leaves before the next chapter takes the stage
   const ring3d = (t) => {
     {
       ST.hideAll();
       const base = 0.5 + (t - tVideo) * 0.42;
-      const show = ST.PHONES.map((p, i) => pop(t, tVideo + 0.08 + i * 0.09, 0.45));
-      ST.carousel(base, { show, back: false, R: 1.55 });
+      const leave = 1 - E.inCubic(prog(t, tRingOut - 0.32, tRingOut));
+      const show = ST.PHONES.map((p, i) => pop(t, tVideo - 0.3 + i * 0.08, 0.45));
+      ST.carousel(base, { show: show.map((k) => k * leave), back: false, R: 1.55 });
       draw3d(ST.root, [0, 2.15, 14.6], [0, 1.6, 0], { floor: FLOOR });
-      bigPill('KITA BANDINGKAN', 540, 356, acc, pop(t, tBandingkan, 0.42), { fs: 48, h: 90 });
+      bigPill('KITA BANDINGKAN', 540, 356, acc, pop(t, tBandingkan, 0.42) * (1 - prog(t, tRingOut - 0.3, tRingOut - 0.08)), { fs: 48, h: 90 });
     }
   };
   const ringOver = (t) => {
-    const ks = pop(t, tSalah + 0.1, 0.4);
+    const ks = pop(t, tSalah + 0.1, 0.4) * (1 - prog(t, tRingOut - 0.3, tRingOut - 0.08));
     if (ks > 0) tag('BIAR NGGAK SALAH BELI', '5 HP · 5 CHIP · 1 SKOR', 540, 1384, C.yellow, ks, { fs: 34, subFs: 24, maxW: 620 });
   };
 
