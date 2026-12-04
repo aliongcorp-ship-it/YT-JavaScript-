@@ -256,13 +256,25 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # the mp4 is kept in the snapshot only when it is safely under the 100 MB git limit;
-          # otherwise it lives in the final artifact and, for mode=full, in the release
+          # the mp4 is kept whole in the snapshot only when it is safely under the 100 MB git limit;
+          # a larger one is split into 45 MB parts (with a manifest) so it can still be fetched and joined
           SIZE=$(stat -c %s studio/out/final/*.mp4 2>/dev/null | head -1 || true)
           if [ -z "$SIZE" ] || [ "$SIZE" -ge 90000000 ]; then
             mkdir -p /tmp/final-mp4
             mv studio/out/final/*.mp4 /tmp/final-mp4/ 2>/dev/null || true
-            trap 'mv /tmp/final-mp4/*.mp4 studio/out/final/ 2>/dev/null || true' EXIT
+            trap 'rm -rf studio/out/final/parts; mv /tmp/final-mp4/*.mp4 studio/out/final/ 2>/dev/null || true' EXIT
+            if [ -n "$SIZE" ]; then
+              MP4=$(ls /tmp/final-mp4/*.mp4 | head -1)
+              mkdir -p studio/out/final/parts
+              split -b 45000000 -d -a 2 "$MP4" studio/out/final/parts/part
+              {
+                echo "file=$(basename "$MP4")"
+                echo "size=$SIZE"
+                echo "sha256=$(sha256sum "$MP4" | cut -d' ' -f1)"
+                echo "parts=$(cd studio/out/final/parts && ls part* | tr '\n' ' ')"
+              } > studio/out/final/parts/MANIFEST.txt
+              cat studio/out/final/parts/MANIFEST.txt
+            fi
           fi
           git add -f studio/out/final
           git commit -q -m "Studio output for run $GITHUB_RUN_ID" || true
