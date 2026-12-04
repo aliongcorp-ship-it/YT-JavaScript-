@@ -1,7 +1,7 @@
-// Persistent HUD (v3): chapter lockup, channel mark, section kicker and captions.
-// No progress bar and no page numbers: the picture carries the pacing, not a timeline.
+// Persistent HUD (v4): chapter lockup with a glint, channel mark, section kicker, captions and a
+// hairline progress bar. The lens stack in fx.js runs before this layer, so all text stays crisp.
 // All text comes from vo.json, so captions are always the words that were spoken.
-import { SANS, MONO, DISPLAY, clamp, prog, E, rr, rgba, drawText, richRuns } from './gfx.js';
+import { SANS, MONO, DISPLAY, clamp, prog, lerp, E, rr, rgba, glow, drawText, richRuns } from './gfx.js';
 
 const TITLE_X = 56;
 const TITLE_SIZE = 60;
@@ -98,6 +98,21 @@ export function createHud({ ctx, W, H, vo }) {
         ctx.rect(0, by - size * 0.98, W, size * 1.28);
         ctx.clip();
         drawText(ctx, line, TITLE_X + dx, by + (1 - k) * size * 1.16, { font: `800 ${size}px ${DISPLAY}`, ls: -1, color: j === 0 ? '#ffffff' : ch.accent, shadow: 'rgba(0,0,0,0.8)', blur: 18, sy: 3 });
+        // a glint runs across the accent line once the lockup has landed
+        if (j === 1) {
+          const sk = E.inOutCubic(prog(t, t0 + 0.5, t0 + 1.4));
+          if (sk > 0 && sk < 1) {
+            ctx.font = `800 ${size}px ${DISPLAY}`;
+            ctx.letterSpacing = '-1px';
+            const lw = ctx.measureText(line).width;
+            const xs = TITLE_X + dx + lerp(-170, lw + 170, sk);
+            const sg = ctx.createLinearGradient(xs - 120, 0, xs + 120, 0);
+            sg.addColorStop(0, 'rgba(255,255,255,0)');
+            sg.addColorStop(0.5, 'rgba(255,255,255,0.92)');
+            sg.addColorStop(1, 'rgba(255,255,255,0)');
+            drawText(ctx, line, TITLE_X + dx, by, { font: `800 ${size}px ${DISPLAY}`, ls: -1, color: sg });
+          }
+        }
         ctx.restore();
       });
       ctx.restore();
@@ -249,6 +264,21 @@ export function createHud({ ctx, W, H, vo }) {
     ctx.restore();
   }
 
+  /** Hairline progress bar with chapter ticks and a glowing head. */
+  function drawProgress(t) {
+    const acc = accentAt(t);
+    const k = clamp(t / total);
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.1)';
+    ctx.fillRect(0, 0, W, 6);
+    ctx.fillStyle = acc;
+    ctx.fillRect(0, 0, W * k, 6);
+    ctx.fillStyle = 'rgba(3,5,11,0.92)';
+    for (const ch of chapters) if (ch.start > 0) ctx.fillRect(W * (ch.start / total) - 1.5, 0, 3, 6);
+    glow(ctx, W * k, 3, 54, acc, 0.6);
+    ctx.restore();
+  }
+
   function draw(t) {
     ctx.save();
     // dark scrims keep the title and captions legible on any scene (never white)
@@ -267,6 +297,7 @@ export function createHud({ ctx, W, H, vo }) {
     ctx.fillRect(0, 1500, W, H - 1500);
     drawTitle(t);
     drawWatermark();
+    drawProgress(t);
     drawLabel(t);
     drawCaption(t);
     ctx.restore();

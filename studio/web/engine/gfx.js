@@ -635,3 +635,308 @@ export function richRuns(str) {
   });
   return out;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Studio v4: motion, atmosphere and lens
+// ---------------------------------------------------------------------------------------------
+
+/** Damped spring 0 -> 1 (overshoots, then settles). f = frequency in Hz, z = damping ratio. */
+export const spring = (t, t0, f = 3.2, z = 0.45) => {
+  const x = t - t0;
+  if (x <= 0) return 0;
+  const w = TAU * f;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * x) * (Math.cos(wd * x) + ((z * w) / wd) * Math.sin(wd * x));
+};
+
+/** Decaying shake after an impact at t0, in pixels. */
+export const shake = (t, t0, amp = 10, dur = 0.45) => {
+  const x = (t - t0) / dur;
+  if (x < 0 || x >= 1) return { x: 0, y: 0 };
+  const d = (1 - x) * (1 - x) * amp;
+  return { x: d * Math.sin(t * 97 + t0 * 13), y: d * Math.cos(t * 83 + t0 * 5) };
+};
+
+/** Eased counter between two values. */
+export const count = (t, t0, d, a, b, ease = E.outCubic) => a + (b - a) * ease(prog(t, t0, t0 + d));
+
+/** Polyline revealed along its length (k = 0..1); returns the tip. */
+export function trace(ctx, pts, k, o = {}) {
+  if (!pts.length) return { x: 0, y: 0 };
+  if (k <= 0) return pts[0];
+  const seg = [];
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const l = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    seg.push(l);
+    total += l;
+  }
+  let left = total * clamp(k);
+  let tip = pts[0];
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length && left > 0; i++) {
+    const u = Math.min(1, left / (seg[i - 1] || 1));
+    tip = { x: lerp(pts[i - 1].x, pts[i].x, u), y: lerp(pts[i - 1].y, pts[i].y, u) };
+    ctx.lineTo(tip.x, tip.y);
+    left -= seg[i - 1];
+  }
+  ctx.lineCap = o.cap || 'round';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = o.lw || 4;
+  ctx.strokeStyle = o.color || '#fff';
+  if (o.dash) ctx.setLineDash(o.dash);
+  if (o.glow) {
+    ctx.shadowColor = o.glow;
+    ctx.shadowBlur = o.blur ?? 16;
+  }
+  ctx.stroke();
+  ctx.restore();
+  return tip;
+}
+
+/** Glass card: soft shadow, top sheen and a gradient hairline. */
+export function card(ctx, x, y, w, h, o = {}) {
+  const r = o.r ?? 28;
+  const col = o.color || '#ffffff';
+  ctx.save();
+  ctx.globalAlpha *= o.a ?? 1;
+  ctx.shadowColor = 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = 40;
+  ctx.shadowOffsetY = 18;
+  rr(ctx, x, y, w, h, r);
+  ctx.fillStyle = o.fill || 'rgba(11,16,33,0.8)';
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, 'rgba(255,255,255,0.11)');
+  g.addColorStop(0.4, 'rgba(255,255,255,0.02)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  rr(ctx, x, y, w, h, r);
+  ctx.fillStyle = g;
+  ctx.fill();
+  const b = ctx.createLinearGradient(x, y, x + w, y + h);
+  b.addColorStop(0, rgba(col, 0.6));
+  b.addColorStop(0.5, 'rgba(255,255,255,0.08)');
+  b.addColorStop(1, rgba(col, 0.28));
+  rr(ctx, x + 1, y + 1, w - 2, h - 2, r - 1);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = b;
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** Ring gauge: track plus a glowing arc for k = 0..1. */
+export function gauge(ctx, x, y, r, k, o = {}) {
+  const a0 = o.a0 ?? -Math.PI / 2;
+  const span = o.span ?? TAU;
+  ctx.save();
+  ctx.lineCap = o.cap || 'round';
+  ctx.lineWidth = o.lw || 10;
+  ctx.strokeStyle = o.track || 'rgba(255,255,255,0.12)';
+  ctx.beginPath();
+  ctx.arc(x, y, r, a0, a0 + span);
+  ctx.stroke();
+  if (k > 0) {
+    ctx.strokeStyle = o.color || '#fff';
+    if (o.glow !== false) {
+      ctx.shadowColor = o.color || '#fff';
+      ctx.shadowBlur = o.blur ?? 18;
+    }
+    ctx.beginPath();
+    ctx.arc(x, y, r, a0, a0 + span * clamp(k));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** Soft light shaft from (x, y) along `ang`, fading out over `len`. */
+export function beam(ctx, x, y, len, wid, ang, color, a) {
+  if (a <= 0) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(ang);
+  for (const s of [1, 0.7, 0.45, 0.24]) {
+    const g = ctx.createLinearGradient(0, 0, len, 0);
+    g.addColorStop(0, rgba(color, a * 0.4));
+    g.addColorStop(1, rgba(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(0, (-wid * s) / 2);
+    ctx.lineTo(len, -wid * s);
+    ctx.lineTo(len, wid * s);
+    ctx.lineTo(0, (wid * s) / 2);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** Floating dust with depth: slow, soft, slightly out of focus. */
+export function dust(ctx, W, H, t, o = {}) {
+  const n = o.n ?? 36;
+  const color = o.color || '#9db8ff';
+  const a = o.a ?? 0.5;
+  ctx.save();
+  for (let i = 0; i < n; i++) {
+    const z = 0.3 + 0.7 * hash(i * 3.1 + 0.7);
+    const sp = (6 + 16 * z) * (o.speed ?? 1);
+    const x = (((hash(i * 7.7 + 1.3) * W + Math.sin(t * (0.12 + 0.2 * hash(i)) + i) * 40 * z + t * 3 * z) % W) + W) % W;
+    const y = H + 40 - ((hash(i * 5.3 + 2.1) * H + t * sp) % (H + 80));
+    const r = (1.2 + 5.5 * z * z) * (o.size ?? 1);
+    const tw = 0.55 + 0.45 * Math.sin(t * (0.7 + hash(i * 2.9)) + i * 1.7);
+    const al = a * tw * (0.25 + 0.75 * z);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4);
+    g.addColorStop(0, rgba(color, al));
+    g.addColorStop(0.4, rgba(color, al * 0.35));
+    g.addColorStop(1, rgba(color, 0));
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r * 2.4, y - r * 2.4, r * 4.8, r * 4.8);
+  }
+  ctx.restore();
+}
+
+const blurH = (src, dst, w, h, r) => {
+  const k = 1 / (2 * r + 1);
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    let acc = 0;
+    for (let x = -r; x <= r; x++) acc += src[row + (x < 0 ? 0 : x >= w ? w - 1 : x)];
+    for (let x = 0; x < w; x++) {
+      dst[row + x] = acc * k;
+      const a = x + r + 1;
+      const b = x - r;
+      acc += src[row + (a >= w ? w - 1 : a)] - src[row + (b < 0 ? 0 : b)];
+    }
+  }
+};
+const blurV = (src, dst, w, h, r) => {
+  const k = 1 / (2 * r + 1);
+  for (let x = 0; x < w; x++) {
+    let acc = 0;
+    for (let y = -r; y <= r; y++) acc += src[(y < 0 ? 0 : y >= h ? h - 1 : y) * w + x];
+    for (let y = 0; y < h; y++) {
+      dst[y * w + x] = acc * k;
+      const a = y + r + 1;
+      const b = y - r;
+      acc += src[(a >= h ? h - 1 : a) * w + x] - src[(b < 0 ? 0 : b) * w + x];
+    }
+  }
+};
+
+/**
+ * Lens bloom with an anamorphic streak, computed on a small copy of the frame.
+ * Only highlights above `lo` glow; `streak` is the horizontal blue flare.
+ */
+export function bloom(ctx, W, H, o = {}) {
+  const sc = o.scale ?? 6;
+  const w = Math.round(W / sc);
+  const h = Math.round(H / sc);
+  const n = w * h;
+  const c = sprite('v4bloom', w, h, () => {});
+  const g = c.getContext('2d');
+  g.globalCompositeOperation = 'copy';
+  g.imageSmoothingEnabled = true;
+  g.drawImage(ctx.canvas, 0, 0, w, h);
+  const img = g.getImageData(0, 0, w, h);
+  const d = img.data;
+  const lo = (o.lo ?? 0.62) * 255;
+  const lo2 = (o.lo2 ?? 0.8) * 255;
+  const ch = [new Float32Array(n), new Float32Array(n), new Float32Array(n)];
+  const st = [new Float32Array(n), new Float32Array(n), new Float32Array(n)];
+  for (let i = 0, j = 0; i < n; i++, j += 4) {
+    const m = Math.max(d[j], d[j + 1], d[j + 2]);
+    const k = m > lo ? (m - lo) / (255 - lo) : 0;
+    const k2 = m > lo2 ? (m - lo2) / (255 - lo2) : 0;
+    ch[0][i] = d[j] * k;
+    ch[1][i] = d[j + 1] * k;
+    ch[2][i] = d[j + 2] * k;
+    st[0][i] = d[j] * k2;
+    st[1][i] = d[j + 1] * k2;
+    st[2][i] = d[j + 2] * k2;
+  }
+  const tmp = new Float32Array(n);
+  const r = o.r ?? 3;
+  for (let q = 0; q < 3; q++) {
+    blurH(ch[q], tmp, w, h, r);
+    blurV(tmp, ch[q], w, h, r);
+    blurH(ch[q], tmp, w, h, r);
+    blurV(tmp, ch[q], w, h, r);
+    blurH(st[q], tmp, w, h, 16);
+    blurH(tmp, st[q], w, h, 16);
+  }
+  const tint = o.tint || [0.55, 0.78, 1];
+  const put = (src, mul) => {
+    for (let i = 0, j = 0; i < n; i++, j += 4) {
+      d[j] = src[0][i] * mul[0];
+      d[j + 1] = src[1][i] * mul[1];
+      d[j + 2] = src[2][i] * mul[2];
+      d[j + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = o.a ?? 0.5;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(c, 0, 0, W, H);
+    ctx.restore();
+  };
+  put(ch, [1, 1, 1]);
+  if ((o.streak ?? 0.3) > 0) put(st, tint);
+}
+
+/** Radial chromatic aberration: red is pushed outwards, blue inwards, nothing near the centre. */
+export function chroma(ctx, W, H, o = {}) {
+  const amt = o.amt ?? 1.2;
+  if (amt <= 0) return;
+  const img = ctx.getImageData(0, 0, W, H);
+  const d = img.data;
+  const src = new Uint8ClampedArray(d);
+  const cx = W / 2;
+  const cy = H * (o.cy ?? 0.45);
+  const ix = 1 / cx;
+  const iy = 1 / cy;
+  for (let y = 0; y < H; y++) {
+    const dy = (y - cy) * iy;
+    const row = y * W;
+    for (let x = 0; x < W; x++) {
+      const dx = (x - cx) * ix;
+      const r2 = dx * dx + dy * dy;
+      if (r2 < 0.14) continue;
+      const s = amt * (r2 - 0.14);
+      const sx = Math.round(dx * s);
+      const sy = Math.round(dy * s);
+      if (sx === 0 && sy === 0) continue;
+      const i = (row + x) * 4;
+      let xr = x + sx;
+      let yr = y + sy;
+      let xb = x - sx;
+      let yb = y - sy;
+      xr = xr < 0 ? 0 : xr >= W ? W - 1 : xr;
+      xb = xb < 0 ? 0 : xb >= W ? W - 1 : xb;
+      yr = yr < 0 ? 0 : yr >= H ? H - 1 : yr;
+      yb = yb < 0 ? 0 : yb >= H ? H - 1 : yb;
+      d[i] = src[(yr * W + xr) * 4];
+      d[i + 2] = src[(yb * W + xb) * 4 + 2];
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+/** Colour grade: cool shadows, warm highlights, a touch more contrast. */
+export function grade(ctx, W, H, o = {}) {
+  const k = o.k ?? 1;
+  ctx.save();
+  ctx.globalCompositeOperation = 'soft-light';
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, `rgba(70,112,255,${0.12 * k})`);
+  g.addColorStop(0.55, `rgba(130,130,170,${0.05 * k})`);
+  g.addColorStop(1, `rgba(255,150,80,${0.09 * k})`);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
