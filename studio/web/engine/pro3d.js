@@ -55,6 +55,7 @@ export const mat = (o = {}) => ({
   coatRough: o.coatRough ?? 0.03,
   bump: o.bump || null, // micro detail: { k: cells per world unit, a: normal jitter, axis: 'x' | 'y' | 'z' }
   heat: o.heat ?? true, // takes part in the thermal view
+  thermal: o.thermal ?? null, // per-material strength of the thermal view (0..1); null = follow the scene
   spec: o.spec ?? 1, // scale of the light highlights
 });
 
@@ -784,10 +785,18 @@ export class Raster {
       }
     }
     if (m.unlit) {
-      col[o] = r + m.emissive[0] + gr;
-      col[o + 1] = g + m.emissive[1] + gg;
-      col[o + 2] = b + m.emissive[2] + gb;
-      al[idx] = 1;
+      const A = m.alpha;
+      if (A >= 0.999) {
+        col[o] = r + m.emissive[0] + gr;
+        col[o + 1] = g + m.emissive[1] + gg;
+        col[o + 2] = b + m.emissive[2] + gb;
+        al[idx] = 1;
+      } else {
+        col[o] = col[o] * (1 - A) + (r + m.emissive[0] + gr) * A;
+        col[o + 1] = col[o + 1] * (1 - A) + (g + m.emissive[1] + gg) * A;
+        col[o + 2] = col[o + 2] * (1 - A) + (b + m.emissive[2] + gb) * A;
+        al[idx] = al[idx] + A * (1 - al[idx]);
+      }
       return;
     }
     let vx = this.cam.x - wx;
@@ -916,7 +925,8 @@ export class Raster {
       Gc = Gc * k + (E[1] + this.key.col[1] * sp) * Fc;
       B = B * k + (E[2] + this.key.col[2] * sp) * Fc;
     }
-    if (this.thermal > 0 && m.heat) {
+    const thK = m.thermal != null ? m.thermal : this.thermal;
+    if (thK > 0 && m.heat) {
       // false-colour view: temperature from the world-space sources
       let T = this.thermalBase;
       const hs = this.heat;
@@ -943,7 +953,7 @@ export class Raster {
           qb *= 0.7;
         }
       }
-      const th = this.thermal * 1.15;
+      const th = thK * 1.15;
       R += (qr - R) * th;
       Gc += (qg - Gc) * th;
       B += (qb - B) * th;

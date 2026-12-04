@@ -18,7 +18,7 @@ const vo = JSON.parse(fs.readFileSync(path.join(ROOT, 'topics', topic, 'vo/vo.js
 const scenesModule = await import(pathToFileURL(path.join(ROOT, 'topics', topic, 'scenes.js')).href);
 const canvas = createCanvas(1080, 1920);
 const ctx = canvas.getContext('2d');
-const assets = await scenesModule.loadAssets(`${path.join(ROOT, 'topics', topic, 'assets')}/`);
+const assets = scenesModule.loadAssets ? await scenesModule.loadAssets(`${path.join(ROOT, 'topics', topic, 'assets')}/`) : null;
 const engine = createEngine({ ctx, W: 1080, H: 1920, vo, scenesModule, assets });
 const t0 = Date.now();
 let ok = 0, bad = 0, first = null;

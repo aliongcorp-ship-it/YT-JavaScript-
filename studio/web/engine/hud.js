@@ -134,7 +134,10 @@ export function createHud({ ctx, W, H, vo }) {
           return a + ctx.measureText(r.t).width;
         }, 0),
       );
-    const lineW = (ws, a, b) => ws.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
+    // a punctuation-only word hugs the word before it (no gap)
+    const PUNCT = /^[.,!?;:]+$/;
+    const gapAfter = (i) => (i + 1 < n && PUNCT.test(c.words[i + 1].w) ? 0 : sp);
+    const lineW = (ws, a, b) => ws.slice(a, b).reduce((x, y) => x + y, 0) + (b - a > 1 ? Array.from({ length: b - a - 1 }, (_, j) => gapAfter(a + j)).reduce((x, y) => x + y, 0) : 0);
     let fs = 56;
     let ws = measure(fs);
     let totalW = lineW(ws, 0, n);
@@ -210,7 +213,7 @@ export function createHud({ ctx, W, H, vo }) {
           rx += ctx.measureText(r.t).width;
         }
         ctx.font = `800 ${fs}px ${SANS}`;
-        x += ws[i] + sp;
+        x += ws[i] + gapAfter(i);
       }
     }
     ctx.restore();

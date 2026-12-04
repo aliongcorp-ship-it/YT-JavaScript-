@@ -69,7 +69,7 @@
         { "id": "c5s1", "label": "DAMPAK", "text": "Panas yang dibiarkan terus-menerus punya dampak." },
         { "id": "c5s2", "label": "BATERAI MENUA", "text": "Yang paling rentan adalah baterai. Suhu tinggi mempercepat reaksi kimianya, sehingga kapasitasnya turun lebih cepat." },
         { "id": "c5s3", "label": "BATAS 35°C", "text": "Apple, misalnya, menyarankan HP dipakai di suhu udara di bawah [tiga puluh lima derajat|35°C]." },
-        { "id": "c5s4", "label": "THROTTLING", "text": "Chip juga punya pengaman. Saat terlalu panas, HP menurunkan kecepatan procesor. Itulah sebabnya game bisa tersendat." },
+        { "id": "c5s4", "label": "THROTTLING", "text": "Chip juga punya pengaman. Saat terlalu panas, HP menurunkan kecepatan prosesor. Itulah sebabnya game bisa tersendat." },
         { "id": "c5s5", "label": "PEMICU", "text": "HP paling cepat panas saat main game sambil dicas, di ruangan panas, atau saat baterai sudah tua." },
         { "id": "c5s6", "label": "TANDA BAHAYA", "text": "Kalau muncul peringatan suhu atau baterai menggembung, berhenti pakai dan bawa ke tempat servis." }
       ]

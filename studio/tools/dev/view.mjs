@@ -46,6 +46,8 @@ const distMul = parseFloat(arg('dist', '1'));
 const floatY = parseFloat(arg('float', '0'));
 const useFloor = arg('floor', '1') !== '0';
 const tArg = parseFloat(arg('t', '0'));
+const target = arg('target', null) ? JSON.parse(arg('target', null)) : null; // world-space look-at point for close-ups
+const fov = parseFloat(arg('fov', '28'));
 
 globalThis.document = { createElement: () => createCanvas(8, 8) };
 const fd = path.join(ROOT, 'node_modules/@fontsource');
@@ -93,8 +95,8 @@ names.forEach((n, i) => {
   const [yaw, pitch] = VIEWS[n] || VIEWS.q;
   const y = rad(yaw + yawAdd);
   const p = rad(pitch + pitchAdd);
-  const tgt = [centre.x, centre.y + (floatY ? 0 : -box.min.y), centre.z];
-  r.setCamera([tgt[0] + Math.sin(y) * Math.cos(p) * dist, tgt[1] + Math.sin(p) * dist, tgt[2] + Math.cos(y) * Math.cos(p) * dist], tgt, 28);
+  const tgt = target ? [target[0], target[1] + (floatY ? 0 : -box.min.y), target[2]] : [centre.x, centre.y + (floatY ? 0 : -box.min.y), centre.z];
+  r.setCamera([tgt[0] + Math.sin(y) * Math.cos(p) * dist, tgt[1] + Math.sin(p) * dist, tgt[2] + Math.cos(y) * Math.cos(p) * dist], tgt, fov);
   r.render(root, { floorY: 0, shadow: 0.6, blur: 6, reflectBlur: 3 });
   const c = createCanvas(cell, cell);
   const x = c.getContext('2d');
