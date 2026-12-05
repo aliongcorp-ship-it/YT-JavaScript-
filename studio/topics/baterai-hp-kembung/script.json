@@ -1,0 +1,228 @@
+{
+ "meta": {
+  "slug": "baterai-hp-kembung",
+  "channel": "JavaScript-28",
+  "title": "Baterai HP Kembung? Jangan Ditusuk! Ini yang Harus Dilakukan",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "fps": 30,
+  "lead": 0.45,
+  "gap": 0.36,
+  "chapterGap": 1.2,
+  "tail": 3.6,
+  "look": 3,
+  "file": "baterai-hp-kembung-jangan-ditusuk.mp4"
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Baterai HP kembung?",
+    "Jangan ditusuk!"
+   ],
+   "accent": "#d98200",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "BAHAYA TERSEMBUNYI",
+     "text": "Baterai HP yang kembung itu bukan sekadar rusak. Di dalamnya ada gas yang bisa terbakar."
+    },
+    {
+     "id": "c1s2",
+     "label": "MITOS JARUM",
+     "text": "Saran yang sering terdengar justru paling berbahaya: tusuk pakai jarum supaya gasnya keluar."
+    },
+    {
+     "id": "c1s3",
+     "label": "BISA API",
+     "text": "Begitu ditusuk, udara masuk ke dalam sel dan bereaksi dengan lithium. Hasilnya bisa api."
+    },
+    {
+     "id": "c1s4",
+     "label": "TENANG",
+     "text": "Tenang, ada langkah yang jauh lebih aman, dan bisa kamu lakukan sekarang."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Tanda-tandanya",
+    "Cek HP kamu"
+   ],
+   "accent": "#1766c9",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "LAYAR TERANGKAT",
+     "text": "Tanda paling jelas, layar atau penutup belakang terangkat, dan bodi HP jadi melengkung."
+    },
+    {
+     "id": "c2s2",
+     "label": "CELAH TIPIS",
+     "text": "Coba periksa pinggir bodi. Kalau ada celah tipis yang tidak biasanya, itu peringatan."
+    },
+    {
+     "id": "c2s3",
+     "label": "MEJA DATAR",
+     "text": "Letakkan HP di meja datar. Baterai yang gembung membuat HP tidak lagi rata dan bisa bergoyang."
+    },
+    {
+     "id": "c2s4",
+     "label": "PANAS & BAU",
+     "text": "Waspada juga kalau HP terasa panas, baterai cepat habis, atau muncul bau kimia yang manis."
+    },
+    {
+     "id": "c2s5",
+     "label": "MENDESIS",
+     "text": "Kalau sampai ada suara mendesis atau asap, itu bukan peringatan lagi, itu keadaan darurat."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Kenapa baterai",
+    "bisa kembung?"
+   ],
+   "accent": "#6b3fd4",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "ELEKTROLIT",
+     "text": "Di dalam baterai ada cairan elektrolit. Seiring waktu, cairan itu terurai menjadi gas."
+    },
+    {
+     "id": "c3s2",
+     "label": "TERJEBAK",
+     "text": "Gas itu terjebak di dalam sel yang rapat, sehingga baterai menggembung seperti balon."
+    },
+    {
+     "id": "c3s3",
+     "label": "CAS TERLALU LAMA",
+     "text": "Penyebab pertama, dicharge terlalu lama, apalagi dengan charger murahan. Tegangan sel bisa melewati [empat koma dua|4,2] volt."
+    },
+    {
+     "id": "c3s4",
+     "label": "SUHU PANAS",
+     "text": "Penyebab kedua, suhu panas. Di atas [empat puluh lima|45] derajat, reaksi penghasil gas makin cepat."
+    },
+    {
+     "id": "c3s5",
+     "label": "BATERAI TUA",
+     "text": "Penyebab ketiga, baterai yang sudah tua, pernah terbentur, atau lama disimpan dalam keadaan kosong."
+    },
+    {
+     "id": "c3s6",
+     "label": "PERMANEN",
+     "text": "Yang perlu diketahui, sekali kembung, gasnya tidak bisa dikembalikan. Kembung itu permanen."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Yang benar",
+    "Lakukan ini"
+   ],
+   "accent": "#0f8a4b",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "LANGKAH 1",
+     "text": "Pertama, berhenti memakai HP itu dan cabut dari charger."
+    },
+    {
+     "id": "c4s2",
+     "label": "LANGKAH 2",
+     "text": "Kedua, matikan HP, asal bisa dilakukan tanpa menekan bagian yang gembung."
+    },
+    {
+     "id": "c4s3",
+     "label": "LANGKAH 3",
+     "text": "Ketiga, lepas casing yang longgar, lalu letakkan HP di permukaan datar yang tidak mudah terbakar."
+    },
+    {
+     "id": "c4s4",
+     "label": "JAUHKAN",
+     "text": "Jauhkan dari panas, sinar matahari, anak-anak, dan hewan."
+    },
+    {
+     "id": "c4s5",
+     "label": "LANGKAH 4",
+     "text": "Keempat, hubungi service center resmi atau tempat daur ulang baterai, dan bawa ke sana sesuai petunjuk mereka."
+    },
+    {
+     "id": "c4s6",
+     "label": "TEKNISI",
+     "text": "Baterai yang kembung hanya boleh diganti oleh teknisi yang terlatih."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Jangan lakukan",
+    "ini"
+   ],
+   "accent": "#d92b1e",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "JANGAN DITEKAN",
+     "text": "Jangan ditekan, dijepit, atau ditumpuk lakban supaya layar kembali rapat."
+    },
+    {
+     "id": "c5s2",
+     "label": "JANGAN DITUSUK",
+     "text": "Jangan ditusuk, dibongkar paksa, atau dicas sekali lagi."
+    },
+    {
+     "id": "c5s3",
+     "label": "JANGAN DIRENDAM",
+     "text": "Jangan direndam air, dibekukan, atau dibuang ke tong sampah biasa."
+    },
+    {
+     "id": "c5s4",
+     "label": "JANGAN TERBANG",
+     "text": "Dan jangan dibawa naik pesawat. Baterai yang rusak tidak boleh ikut terbang."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Kalau sudah",
+    "terbakar"
+   ],
+   "accent": "#e8590c",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "MENJAUH",
+     "text": "Kalau HP sangat panas, mendesis, atau berasap, menjauhlah dan jangan disentuh."
+    },
+    {
+     "id": "c6s2",
+     "label": "LAYANAN DARURAT",
+     "text": "Jangan coba memadamkan sendiri. Panggil pemadam kebakaran atau layanan darurat."
+    },
+    {
+     "id": "c6s3",
+     "label": "PASIR",
+     "text": "Kalau tidak ada api, simpan di wadah berisi pasir atau pasir kucing sampai teknisi menjemputnya."
+    },
+    {
+     "id": "c6s4",
+     "label": "RINGKASAN",
+     "text": "Jadi ingat tiga hal ini."
+    },
+    {
+     "id": "c6s5",
+     "label": "TIGA HAL",
+     "text": "Berhenti memakai, jangan ditekan atau ditusuk, dan serahkan pada ahlinya."
+    }
+   ]
+  }
+ ]
+}
