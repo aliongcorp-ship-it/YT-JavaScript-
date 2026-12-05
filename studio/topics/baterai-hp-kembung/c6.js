@@ -46,12 +46,13 @@ export function c6(K, ST) {
   K.ev('pop', tSerahkan, { gain: 0.6 });
   K.ev('chime', s1('c6s5') + 0.5, { gain: 0.5 });
 
+  // pose only; the projected point has to be taken after draw3d, which is what sets the camera
   const hotPhone = (t) => {
     ST.begin({ phone: true });
     ST.lie(M, 0, 0, 0.25, 1, 0);
     ST.screen(M, 'off', null);
-    return P(...at(M, 0.3, 0, DIM.d / 2 + 0.06));
   };
+  const hotQ = () => P(...at(M, 0.3, 0, DIM.d / 2 + 0.06));
   const hiss = (t, q, k) => {
     if (k <= 0) return;
     ctx.save();
@@ -70,13 +71,14 @@ export function c6(K, ST) {
 
   // ------------------------------------------------------------ A: hot, hissing, smoking — step back, do not touch
   function shotA(t) {
-    const q = hotPhone(t);
+    hotPhone(t);
     const c = cam(t, [
       [A0, { c: [0, 0.75, 0], yaw: 1.0, pitch: 0.3, dist: 12.5 }],
       [tMenjauh - 0.3, { c: [0, 0.75, 0], yaw: 0.8, pitch: 0.32, dist: 12.5 }],
       [B0, { c: [0, 0.75, 0], yaw: 0.6, pitch: 0.36, dist: 15.5 }],
     ]);
     draw3d(ST.root, c);
+    const q = hotQ();
     const hot = prog(t, tPanas - 0.4, tPanas + 0.3);
     glowDot(ctx, q.x, q.y, 330, '255,80,20', 0.5 * hot * (0.8 + 0.2 * Math.sin(t * 9)));
     smoke(ctx, t, q.x, q.y - 20, { t0: tAsap - 0.3, n: 13, rise: 460, spread: 100, r: 42, a: 0.6, life: 2.8, seed: 33, drift: -70 });
@@ -96,12 +98,13 @@ export function c6(K, ST) {
 
   // ------------------------------------------------------------ B: do not put it out yourself — call the fire service
   function shotB(t) {
-    const q = hotPhone(t);
+    hotPhone(t);
     const c = cam(t, [
       [B0, { c: [0, 0.9, 0], yaw: 0.8, pitch: 0.38, dist: 14 }],
       [C0, { c: [0, 0.9, 0], yaw: 0.5, pitch: 0.42, dist: 14.5 }],
     ]);
     draw3d(ST.root, c);
+    const q = hotQ();
     glowDot(ctx, q.x, q.y, 340, '255,80,20', 0.45 * (0.8 + 0.2 * Math.sin(t * 9)));
     const kf = prog(t, tPadam - 0.4, tPadam + 0.3);
     fire(ctx, t, q.x - 10, q.y + 20, 300, 1.25, kf, 5, 9);
@@ -109,7 +112,7 @@ export function c6(K, ST) {
     const kp = prog(t, tPadam - 0.1, tPadam + 0.35);
     badge('drop', 200, 520, 86, kp, C.blue);
     ban(200, 520, 110, prog(t, tPadam + 0.1, tPadam + 0.5));
-    const a1 = 1 - prog(t, tPanggil - 0.3, tPanggil);
+    const a1 = 1 - prog(t, tPanggil - 0.5, tPanggil - 0.2);
     plate('JANGAN PADAMKAN SENDIRI', 600, 520, kp * a1, { align: 'center', fill: C.red, color: C.white, size: 34 });
     const kc = prog(t, tPanggil - 0.1, tPanggil + 0.4);
     if (kc > 0) {
