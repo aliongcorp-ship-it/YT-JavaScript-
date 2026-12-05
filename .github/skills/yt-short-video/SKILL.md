@@ -27,17 +27,18 @@ Check the printed duration. If it is outside 2:30–2:59, change `gap`, `chapter
 
 ## 3. Scenes
 
-Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `script.json`. Use the newest finished topic as the reference implementation (`studio/topics/cas-hp-semalaman/`, 60 fps, props in `props.js`), not the oldest one.
+Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `script.json`. Use the newest finished topic as the reference implementation (`studio/topics/hp-kena-air/`, 30 fps, models in `props.js`, stage in `hero.js`; `studio/topics/cas-hp-semalaman/` is the 60 fps one), not the oldest one.
 
 - Each chapter module is `cN(K, ST)` → `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in the bottom scrim (y 1330–1500) belongs there.
 - Timing: `s0(id)` for a sentence and `K.wt(id, word, nth)` for the moment a word is spoken. `wt` throws if the word is not in that sentence, so check `vo.json` first.
-- Sound: `ev('pop' | 'keypop' | 'tick' | 'ding' | 'thud' | 'error' | 'chime' | 'whoosh' | 'click', t)`.
-- Engine v5 is shared: `G.spring/shake/count/trace/card/gauge/beam/dust`, `G.burst` (`n, life, r, s, seed`), `fx` lens stack (kept low), HUD progress bar. Set object positions and the phone screen in every shot; `ST.begin()` hides groups but does not reset them.
+- Sound: `ev('pop' | 'keypop' | 'tick' | 'ding' | 'thud' | 'error' | 'chime' | 'whoosh' | 'click', t)`. An unknown kind fails the render at assembly; list them with `grep -ho "K.ev('[a-z]*'" c*.js | sort | uniq -c` before the full render.
+- Engine v5 is shared: `G.spring/shake/count/trace/card/gauge/beam/dust`, `G.burst` (`n, life, r, s, seed`), `fx` lens stack (kept low), HUD progress bar. Set object positions and the phone screen in every shot; `ST.begin()` hides groups but does not reset them, and a group is hidden only by an explicit `false` flag.
+- Helpers from `gfx.js` live on `G`, not on `K` (`G.mixHex`, `G.glow`, `G.pop`, `G.hash`, `G.count`). Run `node --check` on each scene file after a patch, and read the full stderr of a still run (`tail` hides the real error).
 - Look: neutral sweep, one soft key pool, muted props, no dust, light shafts, coloured glows or glowing cards. `draw3d` defaults to bloom 0.22 above 0.82 and floor reflection 0.3.
 - Geometry: nothing may intersect. Compute clearances for touching props (pillow over phone, plug at a lying phone, cable over a mattress edge), keep props inside both frame edges, and check the settled and mid-motion frames at full size.
 - Iterate locally: `cd studio && node tools/still.mjs <slug> --t 1,5,9 --sheet 3 --scale 0.4 --out /tmp/stills`. Check overlaps on single full-size frames (`--t 104.6`), not on the sheet.
 - Common fixes: text drawn before `K.draw3d` is covered by the model (draw it after, or use `over()` for the bottom scrim); white props blow out under bloom (lower albedo, env, coat); callouts clip at the frame edge or cross a model (anchor on the part's edge, `right: false`); moving props must clear the label line at y ≈ 372; a count-up must be right-aligned on its final width; a shot must not be empty between its headline and its first item, and two layouts must not overlap in a cross-fade.
-- One-frame pops: never switch state with `t >= X ? a : b` at a shot boundary (ease one continuous function instead); hide `L.graph` and `L.vc` with `L.back` when the cell is pulled out of the phone; start a section kicker at `s0(id) + 0.05` so it changes with the caption label.
+- One-frame pops: never switch state with `t >= X ? a : b` at a shot boundary (ease one continuous function instead), and never end a shot with a 0.01 s fade (it is a hard cut that the scan flags: use `shot(t, a, b, fn, 0.3, 0.3)`); hide `L.graph` and `L.vc` with `L.back` when the cell is pulled out of the phone; start a section kicker at `s0(id) + 0.05` so it changes with the caption label.
 
 ## 4. Render and verify
 
@@ -48,7 +49,7 @@ gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards
 gh run watch <run-id> --exit-status
 ```
 
-`qa.py` must be green. Look at every preview sheet before starting the full render: it is the first real-browser check and takes about 6 minutes, while the full render takes about 25. The `vo` job can recommit `vo.json` during a run, so `git pull --rebase origin <branch>` before pushing. If a later step fails, read the check-run annotations for the assemble job:
+`qa.py` must be green. Look at every preview sheet before starting the full render (`studio/out/final/sheet_NN.jpg` on the snapshot tag): it is the first real-browser check and takes about 6 minutes, while the full render takes about 25. The `vo` job can recommit `vo.json` during a run, so `git pull --rebase origin <branch>` before pushing. If a later step fails, read the check-run annotations for the assemble job:
 `gh api /repos/<owner>/<repo>/check-runs/<job-id>/annotations`.
 Fetch the mp4 from the release: `gh release download studio-<slug> --dir studio/out/final`, or from the snapshot tag when artifact downloads fail (`git fetch origin tag studio-out-<run-id>` then `git show <tag>:studio/out/final/<file>`).
 

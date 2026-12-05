@@ -58,7 +58,10 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
    In `text`, `[spoken|display]` sets how a token is spoken versus shown (`[Nol koma satu|0.1]`). `^` starts a superscript in captions (`10^-17`).
 2. Run mode `vo`. Check the printed duration; adjust `gap`, `chapterGap`, `tail` or the script until it is inside 2:30–2:59. Commit the VO.
 3. Write `scenes.js`, `kit.js` and `c1.js … cN.js`. Copy the structure of the newest finished topic
-   (`studio/topics/cas-hp-semalaman/`, the first 60 fps topic; props live in `props.js`, which `models.js` re-exports): every chapter module is
+   (`studio/topics/hp-kena-air/`, 30 fps; `studio/topics/cas-hp-semalaman/` is the 60 fps one): models live in
+   `props.js` (re-exported by `models.js`) and the stage in `hero.js` (`ST.begin({ phone, glass, … })` shows a
+   group unless its flag is `false`, `ST.screen(name, ui)` sets the phone screen, `ST.at(part, x, y, z)` maps a
+   point on a part to the screen). Every chapter module is
    `cN(K, ST)` returning `{ draw(t), over(t) }`, `over()` is drawn after the HUD (use it for anything in the
    bottom scrim, y 1330–1500), and `kit.js` is `createKit({ ctx, W, H, vo, G, ev, hud, assets })`.
    Timing: `s0(id)` for a sentence, `K.wt(id, word, nth)` for the moment a word is spoken, `ev(type, t)` for
@@ -69,9 +72,11 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
    bloom 0.14 above 0.82, chromatic aberration 0.45, grade 0.45, vignette, grain 0.04); `hud.js` is
    `createHud(...)` → `{ draw, accentAt, chunks, labels }` with a thin progress bar. `draw3d` defaults to
    bloom 0.22 above 0.82 and a floor reflection of 0.3; pass `floor: { reflect }` for read-outs under a model.
+   `pro3d.js` `mat()` takes `fresnel` (0..1: the rim and the reflections stay visible on a see-through body, for
+   glass and water) and a mesh can set `userData.shadow` (0..1) so a transparent prop casts a lighter shadow.
 4. `preview` → `stills` → `full`. QA must be green before delivery. The preview is the first real-browser
-   check (about 6 minutes, one frame every 2 s); the full render takes about 25 minutes with 8 shards at 30 fps
-   and 32 shards at 60 fps (about 30 minutes).
+   check (about 6 minutes, one frame every 2 s); the full render takes about 25 minutes with 8 shards at 30 fps,
+   about 15 minutes with 32 shards at 30 fps (5,231 frames) and about 30 minutes at 60 fps.
 
 ## Lessons that cost time
 
@@ -114,4 +119,15 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
 - A count-up centred on the current string jitters as digits are added: measure the final string and right-align.
 - Two layouts that overlap during a cross-fade read as a glitch: end one shot's fade at the boundary and start the next there. A frame that is empty between the headline and the first item reads as a hole: land the first row with the headline, or start the counter on the first frame of the shot.
 - A stretched `scale.y` on a thin tab, a cable with 44 segments and a 1.06 overlap, and flat saturated fabrics were all visible at full size. Render the changed scene at 1080×1920 and look at it before the long render.
+- A stage group is shown unless its flag is explicitly `false`: `ST.begin({ board: true })` still shows the phone. Write `ST.begin({ phone: false, board: true })`.
+- Run `node --check <file>` after every patch. A syntax error makes a still run produce no frames, and the reason disappears when the output is piped through `tail`: print the full stderr.
+- A name exported by both `K` and `ST` (the chapter table `CH` and a stage charger `CH`) is a `SyntaxError` as soon as both are destructured. Alias one of them.
+- Helpers that come from `gfx.js` are on `G`, not on `K` (`G.mixHex`, `G.glow`, `G.pop`, `G.hash`, `G.count`, `G.burst`). A missing `K.<name>` only fails at draw time, in the frame that uses it.
+- `assemble.py` raises on an unknown sound kind, so a typo in `K.ev('…')` fails the whole render after every shard is done. List the kinds before the full render: `grep -ho "K.ev('[a-z]*'" c*.js | sort | uniq -c`.
+- `callout()` keeps its sub-label under the title and only left-aligns it with `right: false`; there is no left-side or above variant. Place the label point so the whole block clears the model and the frame edge, and read the frame at full size: a label that looks fine on a contact sheet can run off the edge.
+- The phone screen survives across chapters. A shot that shows the phone without `ST.screen` keeps the last UI (a "waiting to dry" screen on a phone under water). Call `ST.screen` in every phone shot, even when the phone is only a prop.
+- The `preview` run writes contact sheets to `studio/out/final/sheet_NN.jpg` on the snapshot tag (one frame every 2 s, 12 cells per sheet, the time under each cell). View all of them before the full render: they are the only check of the real browser, and they catch stale state that stills from a clean start do not.
+- A shot that ends with a 0.01 s fade is a hard cut. The scan of video #9 flagged it as a one-frame jump at 52.13 s: the phone and the myth list vanished in one frame while the next shot was already fully in. Give the first shot of every chapter the same 0.3 s fade as the others (`shot(t, A0 - 0.5, B0 + 0.2, fn, 0.3, 0.3)`).
+- `scan.mjs` reads the frame rate from the file. It used to print `frame / 60`, which is half the real time on a 30 fps video, so every reported jump had to be converted before it could be found in the scenes.
+- The Drive connector rate-limits file uploads per reply: after the 51 MB MP4 of video #9 went up, the 4 KB package `.txt` in the same reply was rejected (`Merge is rate-limiting file uploads`). Upload the MP4 first, then the package; if the package is rejected, it has to wait for the next reply. `upload_file` takes its arguments in one `input` object (`file_path`, `name`, `parents`, `content_mime_type`, `target_mime_type`, `description`, `starred`, `fields`, `supports_all_drives`).
 - The sandbox can be re-provisioned mid-session: `/tmp` and `node_modules` are gone and the local clone sits at the base commit with the files untracked. The remote branch is intact: `git fetch origin <branch>` then `git reset --mixed origin/<branch>` (the working tree is kept), then `PUPPETEER_SKIP_DOWNLOAD=1 npm ci` in `studio/`.

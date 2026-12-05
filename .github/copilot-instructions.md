@@ -31,16 +31,18 @@ gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards
 ```
 
 `qa.py` must pass: duration window, stream format, −14 LUFS ± 0.6, true peak ≤ −1 dBTP, no silence ≥ 0.5 s, speech-to-music ≥ 12 dB, no white bars, not black.
-After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 32`. Stills and sheets cannot show them. The review list holds designed pops and caption-unit swaps (caption band only); check which band changed before treating an entry as a defect.
+After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 32` (exit 1 on a jump; the time comes from the file's frame rate). Stills and sheets cannot show them. The review list holds designed pops and caption-unit swaps (caption band only); check which band changed before treating an entry as a defect.
 
 ## Style
 
 - Scene code: one block per idea, keyed to sentence ids (`s0(id)`, `K.wt(id, word, nth)`); keep text large (≥ 40 px at 1080 wide) and high contrast.
-- Chapter modules return `{ draw(t), over(t) }`. Draw anything in the bottom scrim (y 1330–1500) in `over()`, and set object positions and the phone screen in every shot, because `ST.begin()` does not reset them.
+- Chapter modules return `{ draw(t), over(t) }`. Draw anything in the bottom scrim (y 1330–1500) in `over()`, and set object positions and the phone screen in every shot, because `ST.begin()` does not reset them (a group is hidden only by an explicit `false` flag).
+- `K` holds the kit helpers, `G` the `gfx.js` ones (`G.mixHex`, `G.glow`, `G.pop`, `G.count`, `G.burst`). Check a helper's source before using it. Run `node --check` on every scene file after a patch, and read the full stderr of a still run.
+- Sound kinds are limited to `pop, keypop, tick, ding, thud, error, chime, whoosh, click`; an unknown kind fails the render at assembly.
 - Keep the channel identity: dark navy stage, chapter title top-left, yellow current-word captions, accent pill labels, `JavaScript-28` watermark.
 - The look is a product film: neutral sweep, one soft key pool, no dust, light shafts, coloured glows or streaks, low bloom and grain, muted props. No neon, no glowing stamps or cards.
 - Nothing may pass through another object: compute clearances for props that touch (a pillow over a phone, a plug at a lying phone, a cable over a mattress edge) and check the settled and mid-motion frames at full size, including both frame edges.
-- Do not leave a frame empty while the narrator talks, and never let two layouts overlap during a cross-fade.
+- Do not leave a frame empty while the narrator talks, and never let two layouts overlap during a cross-fade. Every shot fades in and out over about 0.3 s; a 0.01 s fade is a hard cut and the scan flags it.
 - Verify any number shown on screen with `node -e` first.
 - Labels that sit on or under a 3D model belong in `over()`; text drawn in `draw()` is covered by the model. Keep white props dark enough not to blow out under bloom, and keep moving props out of the label line (y ≈ 372) and the title.
 - Commit `release-notes.md` before the full render: the release step reads it from the run's head commit.
