@@ -32,9 +32,11 @@ Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `
 - Each chapter module is `cN(K, ST)` → `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in the bottom scrim (y 1330–1500) belongs there.
 - Timing: `s0(id)` for a sentence and `K.wt(id, word, nth)` for the moment a word is spoken. `wt` throws if the word is not in that sentence, so check `vo.json` first.
 - Sound: `ev('pop' | 'keypop' | 'tick' | 'ding' | 'thud' | 'error' | 'chime' | 'whoosh' | 'click', t)`.
-- Engine v4 is shared: `G.spring/shake/count/trace/card/gauge/beam/dust`, `G.burst` (`n, life, r, s, seed`), `fx` lens stack, HUD progress bar. Set object positions and the phone screen in every shot; `ST.begin()` hides groups but does not reset them.
+- Engine v5 is shared: `G.spring/shake/count/trace/card/gauge/beam/dust`, `G.burst` (`n, life, r, s, seed`), `fx` lens stack (kept low), HUD progress bar. Set object positions and the phone screen in every shot; `ST.begin()` hides groups but does not reset them.
+- Look: neutral sweep, one soft key pool, muted props, no dust, light shafts, coloured glows or glowing cards. `draw3d` defaults to bloom 0.22 above 0.82 and floor reflection 0.3.
+- Geometry: nothing may intersect. Compute clearances for touching props (pillow over phone, plug at a lying phone, cable over a mattress edge), keep props inside both frame edges, and check the settled and mid-motion frames at full size.
 - Iterate locally: `cd studio && node tools/still.mjs <slug> --t 1,5,9 --sheet 3 --scale 0.4 --out /tmp/stills`. Check overlaps on single full-size frames (`--t 104.6`), not on the sheet.
-- Common fixes: text in `draw()` is covered by the 3D model (use `over()`); white props blow out under bloom (lower albedo, env, coat); callouts clip at the frame edge or cross a model (anchor on the part's edge, `right: false`); moving props must clear the label line at y ≈ 372.
+- Common fixes: text drawn before `K.draw3d` is covered by the model (draw it after, or use `over()` for the bottom scrim); white props blow out under bloom (lower albedo, env, coat); callouts clip at the frame edge or cross a model (anchor on the part's edge, `right: false`); moving props must clear the label line at y ≈ 372; a count-up must be right-aligned on its final width; a shot must not be empty between its headline and its first item, and two layouts must not overlap in a cross-fade.
 - One-frame pops: never switch state with `t >= X ? a : b` at a shot boundary (ease one continuous function instead); hide `L.graph` and `L.vc` with `L.back` when the cell is pulled out of the phone; start a section kicker at `s0(id) + 0.05` so it changes with the caption label.
 
 ## 4. Render and verify

@@ -10,6 +10,7 @@ videos entirely from code: script → persisted voice-over → code-drawn scenes
 - **Voice-over:** male, Indonesian, `id-ID-ArdiNeural` (edge-tts), rate `+4%`. It must stay clearly audible: speech ≥ 12 dB above music (QA enforces it).
 - **Every video:** `2:30 < duration ≤ 2:59`, 1080×1920, full frame. 30 fps by default; 60 fps when the request asks for it (`meta.fps: 60` in `script.json`, `-f shards=32`). No white bars at the top, bottom or sides (QA samples frames).
 - **Visual identity:** dark navy stage, two-line chapter title top-left (white, then accent), karaoke captions in a dark box with the current word in yellow, accent pill labels, viewfinder brackets, `JavaScript-28` watermark.
+- **Look: product film, not neon.** A neutral sweep with one soft key pool; no floating dust, light shafts, coloured glows or anamorphic streaks; bloom, grain and chromatic aberration kept low; muted props. The chapter colour is an accent on type and data, never a wash over the set.
 - **One timing source.** Captions, animations and sound effects are driven by `vo.json`, which is generated together with the voice-over.
 - **Persist the voice-over.** Once it is final, `studio/topics/<slug>/vo/` (MP3 + JSON) is committed and reused on every later run; it is only rebuilt when the spoken text, voice or pacing changes.
 - **Delivery.** After a render: upload to Google Drive and hand over title, description, hashtags and tags as one package.
@@ -62,10 +63,12 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
    bottom scrim, y 1330–1500), and `kit.js` is `createKit({ ctx, W, H, vo, G, ev, hud, assets })`.
    Timing: `s0(id)` for a sentence, `K.wt(id, word, nth)` for the moment a word is spoken, `ev(type, t)` for
    sound effects (`pop`, `keypop`, `tick`, `ding`, `thud`, `error`, `chime`, `whoosh`, `click`).
-   Engine v4 (shared by every topic): `gfx.js` adds `spring, shake, count, trace, card, gauge, beam, dust,
+   Engine v5 (shared by every topic): `gfx.js` adds `spring, shake, count, trace, card, gauge, beam, dust,
    bloom, chroma, grade`; `fx.js` is `createFx(...)` → `{ drawBackdrop, drawWipe, drawBrackets, drawPost,
-   pulseAt }` (lens stack: bloom + streak, chromatic aberration, grade, vignette, grain); `hud.js` is
-   `createHud(...)` → `{ draw, accentAt, chunks, labels }` with a thin progress bar.
+   pulseAt }` (neutral sweep, one dark chapter wipe with a hairline edge, restrained lens stack:
+   bloom 0.14 above 0.82, chromatic aberration 0.45, grade 0.45, vignette, grain 0.04); `hud.js` is
+   `createHud(...)` → `{ draw, accentAt, chunks, labels }` with a thin progress bar. `draw3d` defaults to
+   bloom 0.22 above 0.82 and a floor reflection of 0.3; pass `floor: { reflect }` for read-outs under a model.
 4. `preview` → `stills` → `full`. QA must be green before delivery. The preview is the first real-browser
    check (about 6 minutes, one frame every 2 s); the full render takes about 25 minutes with 8 shards at 30 fps
    and 32 shards at 60 fps (about 30 minutes).
@@ -104,4 +107,11 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
 - A section kicker and the caption label must change together: the HUD label switches at `s0(id) + 0.05`, so start the kicker there too.
 - A headline under a model must clear the model's base, not only its top: check the settled frame at full size.
 - Commit `release-notes.md` before starting the full render. The assemble job checks out the run's head commit, and `gh release create --notes-file` fails on a missing file, so the run ends with exit 1 after the mp4 is already built. The release step now falls back to generated notes and prints gh's error as an annotation.
+- Objects that pass through each other are the first thing a viewer notices. Compute clearances when props are placed: a phone under a pillow needs the pillow hinged on its far edge with its underside above the phone; a plug wider than a lying phone must stop outside the edge, in line with the phone's axis; a cable crossing a mattress edge must clear the mattress top and stay in front of the fold. Check the settled frame and one mid-motion frame at full size.
+- A prop can be cut by the frame edge without touching the centre of the shot (a phone at x = −0.95 with the camera 12.6 away). Check both side edges on the settled frame.
+- The 3D layer paints over text drawn before it, so a headline placed on a model must be drawn after `K.draw3d` in the same shot. `over()` is only needed for the bottom scrim.
+- Ions lined up along the view axis merge into blobs; stagger them in depth and raise the sphere resolution. A stretched bright pull tab reads as a white bar under the phone.
+- A count-up centred on the current string jitters as digits are added: measure the final string and right-align.
+- Two layouts that overlap during a cross-fade read as a glitch: end one shot's fade at the boundary and start the next there. A frame that is empty between the headline and the first item reads as a hole: land the first row with the headline, or start the counter on the first frame of the shot.
+- A stretched `scale.y` on a thin tab, a cable with 44 segments and a 1.06 overlap, and flat saturated fabrics were all visible at full size. Render the changed scene at 1080×1920 and look at it before the long render.
 - The sandbox can be re-provisioned mid-session: `/tmp` and `node_modules` are gone and the local clone sits at the base commit with the files untracked. The remote branch is intact: `git fetch origin <branch>` then `git reset --mixed origin/<branch>` (the working tree is kept), then `PUPPETEER_SKIP_DOWNLOAD=1 npm ci` in `studio/`.

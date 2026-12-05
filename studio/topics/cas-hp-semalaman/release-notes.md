@@ -14,8 +14,8 @@ Video kedelapan kanal **JavaScript-28**: penjelasan singkat (2:43) tentang kenap
 - Format: 1080×1920, 60 fps, H.264 + AAC, −14 LUFS.
 - Suara: `id-ID-ArdiNeural` (edge-tts, +4%), tersimpan di `studio/topics/cas-hp-semalaman/vo/vo.mp3`.
 - Visual: seluruh grafis digambar dengan kode — lapisan 3D dirasterisasi perangkat lunak (`studio/web/engine/pro3d.js`, three.js) dan lapisan 2D dengan Canvas 2D. Tidak ada foto atau gambar hasil unduhan maupun generasi AI.
-- Model 3D: HP dengan isi dalamnya (rangka, papan induk, kamera, baterai), pengisi daya dan kabel, meja nakas, tempat tidur dengan bantal dan selimut, serta sel baterai lithium-ion dengan ion yang bergerak; semuanya bertekstur dan berlampu studio.
-- Engine v4: lens stack (bloom + anamorphic streak, chromatic aberration, grade, vignette, grain), light sweep pada wipe bab, dan progress bar tipis di HUD.
+- Model 3D: HP dengan isi dalamnya (rangka, papan induk, kamera, baterai), pengisi daya dan kabel, meja nakas, tempat tidur dengan bantal dan selimut, serta sel baterai lithium-ion dengan ion yang bergerak; semuanya bertekstur dan berlampu studio. Tidak ada objek yang saling menembus: HP berada di atas kasur dengan bantal yang bertumpu di ujungnya.
+- Engine v5: tampilan product film (latar netral dengan satu key light, bloom, chromatic aberration, grade, vignette, dan grain yang ditahan), wipe bab yang bersih, dan progress bar tipis di HUD.
 - 60 fps: pertama kali memakai jalur render 60 fps (`meta.fps: 60`, 9.779 frame, 32 shard, grain ditahan 2 frame, bitrate dibatasi agar file di bawah 100 MB).
 - Tipografi: Inter Tight untuk judul, Inter untuk teks, JetBrains Mono untuk label data; caption karaoke dan animasi disinkronkan dari `vo/vo.json`.
 - Watermark JavaScript ada pada HUD.

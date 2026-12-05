@@ -14,7 +14,7 @@ Vertical YouTube Shorts about JavaScript, rendered from code. Read `AGENTS.md` f
 ## Where things are
 
 - `studio/` is the current pipeline; `video/` is the older v1 pipeline kept for reference only.
-- Engine: `studio/web/engine/` (`gfx.js`, `hud.js`, `fx.js`, `engine.js`, `main.js`). v4 adds the lens stack in `fx.js` (bloom, streak, chromatic aberration, grade, vignette, grain), the HUD progress bar, and the `spring, shake, count, trace, card, gauge, beam, dust` helpers in `gfx.js`.
+- Engine: `studio/web/engine/` (`gfx.js`, `hud.js`, `fx.js`, `engine.js`, `main.js`). v5 keeps the lens stack in `fx.js` (bloom, chromatic aberration, grade, vignette, grain) turned down to a product-film look, a neutral sweep without dust or light shafts, the HUD progress bar, and the `spring, shake, count, trace, card, gauge, beam, dust` helpers in `gfx.js`.
 - Topic: `studio/topics/<slug>/` (`script.json`, `vo/`, `kit.js`, `scenes.js`, `c1.js … cN.js`, `release-notes.md`, `youtube.md`).
 - Pipeline: `studio/pipeline/` (`vo.py`, `render.mjs`, `assemble.py`, `qa.py`).
 - Workflow: `.github/workflows/studio.yml` (`vo`, `preview`, `stills`, `full`).
@@ -38,6 +38,9 @@ After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/
 - Scene code: one block per idea, keyed to sentence ids (`s0(id)`, `K.wt(id, word, nth)`); keep text large (≥ 40 px at 1080 wide) and high contrast.
 - Chapter modules return `{ draw(t), over(t) }`. Draw anything in the bottom scrim (y 1330–1500) in `over()`, and set object positions and the phone screen in every shot, because `ST.begin()` does not reset them.
 - Keep the channel identity: dark navy stage, chapter title top-left, yellow current-word captions, accent pill labels, `JavaScript-28` watermark.
+- The look is a product film: neutral sweep, one soft key pool, no dust, light shafts, coloured glows or streaks, low bloom and grain, muted props. No neon, no glowing stamps or cards.
+- Nothing may pass through another object: compute clearances for props that touch (a pillow over a phone, a plug at a lying phone, a cable over a mattress edge) and check the settled and mid-motion frames at full size, including both frame edges.
+- Do not leave a frame empty while the narrator talks, and never let two layouts overlap during a cross-fade.
 - Verify any number shown on screen with `node -e` first.
 - Labels that sit on or under a 3D model belong in `over()`; text drawn in `draw()` is covered by the model. Keep white props dark enough not to blow out under bloom, and keep moving props out of the label line (y ≈ 372) and the title.
 - Commit `release-notes.md` before the full render: the release step reads it from the run's head commit.
