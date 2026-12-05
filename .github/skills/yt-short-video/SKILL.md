@@ -42,7 +42,7 @@ Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `
 ```bash
 gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=preview -f shards=4   # contact sheets
 gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=stills -f frames=1,9.3,13.2
-gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8   # 16 for 60 fps
+gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8   # 32 for 60 fps (about half the wall time of 16)
 gh run watch <run-id> --exit-status
 ```
 
@@ -53,7 +53,7 @@ Fetch the mp4 from the release: `gh release download studio-<slug> --dir studio/
 Then scan the finished file for one-frame jumps, which no still or sheet can show:
 
 ```bash
-FFMPEG=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())') node tools/scan.mjs <file.mp4> --shards 16
+FFMPEG=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())') node tools/scan.mjs <file.mp4> --shards 32
 ```
 
 Exit 1 means a jump (a camera or state switch that should have been eased). The review list holds designed pops (words, stamps, callouts). `node tools/still.mjs <slug> --diff 70.0,71.0` checks a range in-process before the long render.

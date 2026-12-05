@@ -7,7 +7,7 @@ Vertical YouTube Shorts about JavaScript, rendered from code. Read `AGENTS.md` f
 - Visuals are drawn with code only. Never generate, download or embed bitmap images.
 - Audio deliverables are MP3 (voice-over) and AAC in MP4. Never write or ship WAV files.
 - Voice-over: male Indonesian `id-ID-ArdiNeural` (edge-tts). It must be at least 12 dB above the music.
-- Duration: more than 2:30 and at most 2:59. 1080×1920, full frame, no white bars. 30 fps by default; 60 fps on request (`meta.fps: 60`, `shards=16`).
+- Duration: more than 2:30 and at most 2:59. 1080×1920, full frame, no white bars. 30 fps by default; 60 fps on request (`meta.fps: 60`, `shards=32`).
 - Captions, animation and sound effects must come from `studio/topics/<slug>/vo/vo.json`; never hand-time them.
 - The final voice-over is committed under `studio/topics/<slug>/vo/` and reused. Do not re-synthesize unless the spoken text, voice or pacing changed.
 
@@ -27,11 +27,11 @@ node tools/still.mjs <slug> --t 1.2,9.3 --sheet 3 --scale 0.4 --out /tmp/stills 
 python studio/pipeline/vo.py --topic <slug>                                         # build or reuse VO
 python studio/pipeline/assemble.py --topic <slug> --mode full --audio-only          # check the mix
 python studio/pipeline/qa.py --topic <slug> --mode full                             # quality gate
-gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8  # real render (16 shards for 60 fps)
+gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8  # real render (32 shards for 60 fps)
 ```
 
 `qa.py` must pass: duration window, stream format, −14 LUFS ± 0.6, true peak ≤ −1 dBTP, no silence ≥ 0.5 s, speech-to-music ≥ 12 dB, no white bars, not black.
-After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 16`. Stills and sheets cannot show them.
+After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 32`. Stills and sheets cannot show them.
 
 ## Style
 

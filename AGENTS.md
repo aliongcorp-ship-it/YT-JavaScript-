@@ -8,7 +8,7 @@ videos entirely from code: script → persisted voice-over → code-drawn scenes
 - **No generated or downloaded images.** Every visual is drawn with code (Canvas 2D). Textures are procedural.
 - **Audio deliverables are final formats only** (MP3 for the voice-over, AAC inside the MP4). The pipeline never writes a WAV file.
 - **Voice-over:** male, Indonesian, `id-ID-ArdiNeural` (edge-tts), rate `+4%`. It must stay clearly audible: speech ≥ 12 dB above music (QA enforces it).
-- **Every video:** `2:30 < duration ≤ 2:59`, 1080×1920, full frame. 30 fps by default; 60 fps when the request asks for it (`meta.fps: 60` in `script.json`, `-f shards=16`). No white bars at the top, bottom or sides (QA samples frames).
+- **Every video:** `2:30 < duration ≤ 2:59`, 1080×1920, full frame. 30 fps by default; 60 fps when the request asks for it (`meta.fps: 60` in `script.json`, `-f shards=32`). No white bars at the top, bottom or sides (QA samples frames).
 - **Visual identity:** dark navy stage, two-line chapter title top-left (white, then accent), karaoke captions in a dark box with the current word in yellow, accent pill labels, viewfinder brackets, `JavaScript-28` watermark.
 - **One timing source.** Captions, animations and sound effects are driven by `vo.json`, which is generated together with the voice-over.
 - **Persist the voice-over.** Once it is final, `studio/topics/<slug>/vo/` (MP3 + JSON) is committed and reused on every later run; it is only rebuilt when the spoken text, voice or pacing changes.
@@ -41,10 +41,10 @@ python studio/pipeline/assemble.py --topic <slug> --mode preview|stills|full [--
 python studio/pipeline/qa.py --topic <slug> --mode preview|stills|full
 
 # GitHub Actions (the real renderer)
-gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8   # 16 shards for 60 fps
+gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8   # 32 shards for 60 fps
 gh run watch <run-id> --exit-status
 git fetch origin tag studio-out-<run-id>          # output snapshot (mp4, vo.json, qa.json)
-FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 16   # one-frame jumps in the finished file
+FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 32   # one-frame jumps in the finished file
 ```
 
 Release assets live on the tag `studio-<slug>` (the mp4 is downloaded from there with `gh release download`).
@@ -68,7 +68,7 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
    `createHud(...)` → `{ draw, accentAt, chunks, labels }` with a thin progress bar.
 4. `preview` → `stills` → `full`. QA must be green before delivery. The preview is the first real-browser
    check (about 6 minutes, one frame every 2 s); the full render takes about 25 minutes with 8 shards at 30 fps
-   and 16 shards at 60 fps.
+   and 32 shards at 60 fps (about 30 minutes).
 
 ## Lessons that cost time
 
@@ -90,7 +90,7 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
 - `still.mjs --sheet` only writes the sheet, and a sheet is too small to judge overlaps. Render single frames (`--t 104.6`) and crop them before accepting a layout.
 - Python patch scripts that `assert` on exact text abort on a whitespace mismatch and write nothing. Check for `ok` in the output before assuming a patch landed.
 - `git pull --rebase` refuses to run with unstaged engine changes: `git stash push <files>` → pull → `git stash pop`.
-- 60 fps (`meta.fps: 60`) touches every stage: `qa.py` hard-coded 30, `vo.py` did not rewrite `fps`/`frames` when only `meta.fps` changed, and `assemble.py` sorted `seg_*.mp4` as text so `seg_10` came before `seg_2`. All three are fixed. Use `-f shards=16`; render time and file size roughly double, and the encoder caps the bitrate so the mp4 stays under 100 MB.
+- 60 fps (`meta.fps: 60`) touches every stage: `qa.py` hard-coded 30, `vo.py` did not rewrite `fps`/`frames` when only `meta.fps` changed, and `assemble.py` sorted `seg_*.mp4` as text so `seg_10` came before `seg_2`. All three are fixed. Render time and file size roughly double, and the encoder caps the bitrate so the mp4 stays under 100 MB. 16 shards took 59 min of wall time for 9,779 frames because one scene was slow; 32 shards took 26 min (20 jobs run at once, the rest queue). Use `-f shards=32` for 60 fps and scan the splices afterwards.
 - `K.wt(id, word)` needs the full caption unit: pass `4,2 V`, `30 °C`, `80 %`, `300–500`, not `4,2`.
 - White props under bloom blow out to pure white. Lower albedo, env and coat for chargers, cables, bedding and table tops.
 - The default floor reflection is too strong for read-outs under a model: pass `floor: { r0, r1, reflect: 0.14 }`.
