@@ -13,7 +13,7 @@ videos entirely from code: script → persisted voice-over → code-drawn scenes
 - **Look: product film, not neon.** A neutral sweep with one soft key pool; no floating dust, light shafts, coloured glows or anamorphic streaks; bloom, grain and chromatic aberration kept low; muted props. The chapter colour is an accent on type and data, never a wash over the set.
 - **One timing source.** Captions, animations and sound effects are driven by `vo.json`, which is generated together with the voice-over.
 - **Persist the voice-over.** Once it is final, `studio/topics/<slug>/vo/` (MP3 + JSON) is committed and reused on every later run; it is only rebuilt when the spoken text, voice or pacing changes.
-- **Delivery.** After a render: upload to Google Drive and hand over title, description, hashtags and tags as one package.
+- **Delivery.** After a render: upload to Google Drive and hand over title, description, hashtags and tags as one package. After a re-render, check the new upload's `md5Checksum` against the local file, then move the superseded MP4 to the Drive trash (`trash_file`) so the folder does not hold two files with the same name.
 
 ## Layout
 
@@ -101,7 +101,7 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
 - A callout that crosses a model edge looks sloppy: anchor it on the part's edge (`ST.at(part, -0.5, 0.12, 0)`), put the text in empty space, and pass `right: false` to left-align it at the label point.
 - Moving props must clear the label line (y ≈ 372) and the title. Check the settled frame, not only a mid-motion one.
 - Preview sheets are 1440×1920 with 12 cells of 360×640 and the time label in the bottom-right corner of each cell. Crop a cell before judging an overlap.
-- Stills and contact sheets cannot show a one-frame pop. Scan the finished mp4 with `tools/scan.mjs` before delivery (exit 1 on a jump; the review list holds designed pops such as words and stamps). For a suspicious range use `still.mjs --diff a,b` in-process.
+- Stills and contact sheets cannot show a one-frame pop. Scan the finished mp4 with `tools/scan.mjs` before delivery (exit 1 on a jump; the review list holds designed pops such as words and stamps). Most review entries are caption-unit swaps, which change the caption band (y > 1500) only: compare the caption and stage bands of the two frames before calling one a defect. `still.mjs --diff a,b` renders every frame in-process, so keep the range to about a second.
 - A state switch at a shot boundary pops in one frame: a camera picked with `t >= X ? … : …`, or a value written as `if (t < B0) wave; else settled`. Keep one continuous function across the boundary and ease over about a second.
 - The phone's graphite sheet, charging coil and vapor chamber sit in front of the cell. Hide `L.graph` and `L.vc` together with `L.back` when the cell is pulled out, otherwise it pops through them.
 - A section kicker and the caption label must change together: the HUD label switches at `s0(id) + 0.05`, so start the kicker there too.

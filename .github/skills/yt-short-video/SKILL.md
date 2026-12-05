@@ -58,10 +58,10 @@ Then scan the finished file for one-frame jumps, which no still or sheet can sho
 FFMPEG=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())') node tools/scan.mjs <file.mp4> --shards 32
 ```
 
-Exit 1 means a jump (a camera or state switch that should have been eased). The review list holds designed pops (words, stamps, callouts). `node tools/still.mjs <slug> --diff 70.0,71.0` checks a range in-process before the long render.
+Exit 1 means a jump (a camera or state switch that should have been eased). The review list holds designed pops (words, stamps, callouts) and caption-unit swaps, which change the caption band (y > 1500) only: compare the caption and stage bands of the two frames before calling an entry a defect. `node tools/still.mjs <slug> --diff 70.0,71.0` checks a range in-process before the long render; it renders every frame, so keep the range to about a second.
 
 ## 5. Deliver
 
 - Write `studio/topics/<slug>/youtube.md` (title ≤ 100 characters with the keyword first, description with chapter timestamps, hashtags, tags ≤ 500 characters) and `release-notes.md`, and commit the notes before the full render: the release step reads them from the run's head commit and fails without them.
-- Upload the MP4 to Google Drive and hand over the upload package together with the Drive link.
+- Upload the MP4 to Google Drive and hand over the upload package together with the Drive link. After a re-render, confirm the upload with `get_file` (`md5Checksum` against the local file), then move the superseded MP4 to the Drive trash with `trash_file`.
 - Record anything that cost time in `AGENTS.md` under "Lessons that cost time".

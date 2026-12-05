@@ -31,7 +31,7 @@ gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards
 ```
 
 `qa.py` must pass: duration window, stream format, −14 LUFS ± 0.6, true peak ≤ −1 dBTP, no silence ≥ 0.5 s, speech-to-music ≥ 12 dB, no white bars, not black.
-After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 32`. Stills and sheets cannot show them.
+After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 32`. Stills and sheets cannot show them. The review list holds designed pops and caption-unit swaps (caption band only); check which band changed before treating an entry as a defect.
 
 ## Style
 
