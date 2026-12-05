@@ -80,12 +80,12 @@ export function c3(K, ST) {
     const kL = prog(t, t25 - 0.5, t25);
     vbar(XL, BY, BW, BH, vL / 100, C.red, kL, { lost: 1 - vL / 100 });
     pct(vL, XL, 1150, 92, C.ink, kL);
-    chip('DISIMPAN PENUH', XL, BY - BH - 46, C.red, kL, { size: 24, align: 'center' });
+    chip('DISIMPAN PENUH', XL, BY - BH - 62, C.red, kL, { size: 24, align: 'center' });
     if (vL < 99.5) mono(`−${Math.round(100 - vL)} %`, XL, 838, 34, C.ink, { align: 'center', ls: 1 });
     // right: stored at 40 %
     vbar(XR, BY, BW, BH, vR / 100, C.green, kR, { lost: 1 - vR / 100 });
     pct(vR, XR, 1150, 92, C.ink, kR);
-    chip('DISIMPAN 40 %', XR, BY - BH - 46, C.green, kR, { size: 24, align: 'center' });
+    chip('DISIMPAN 40 %', XR, BY - BH - 62, C.green, kR, { size: 24, align: 'center' });
     if (vR < 99.5) mono(`−${Math.round(100 - vR)} %`, XR + BW / 2 + 14, 800, 28, C.green, { ls: 1 });
     // middle: temperature and time
     const deg = lerp(25, 40, E.inOutCubic(hot));

@@ -29,7 +29,7 @@ export function c5(K, ST) {
   const D0 = s0('c5s4') - 0.3;
   const E0 = s0('c5s5') - 0.3;
   const E1 = ch.end + 0.6;
-  const NIGHT = { color: lin('#1b2350') };
+  const NIGHT = { color: lin('#171c2c') };
 
   ev('thud', tBahaya, { gain: 0.6 });
   ev('error', tPanas, { gain: 0.5 });
@@ -50,33 +50,45 @@ export function c5(K, ST) {
   for (let i = 0; i < 6; i++) ev('tick', t198 - 0.3 + i * 0.2, { p: i, gain: 0.5 });
   ev('thud', t198 + 1.0, { gain: 0.7 });
 
-  /** Phone under the pillow, screen up, charger on the floor beside the bed. */
+  const TILT = 0.33; // the pillow is propped up by the far end of the phone
+  /**
+   * Phone flat on the mattress, screen up, with the pillow resting on its far end; charger on the floor
+   * beside the bed and the cable routed over the edge of the mattress. Nothing intersects: the pillow
+   * is hinged on its far edge and clears the phone by a centimetre.
+   */
   function bedScene(t, lift = 0) {
     ST.begin({ phone: true, bed: true, charger: true, cable: true });
-    M.scale.setScalar(0.85);
-    M.position.set(0.1, B.top + 0.09, -1.3);
+    M.scale.setScalar(0.8);
+    M.position.set(0.25, B.top + 0.056, -0.912);
     M.rotation.set(-Math.PI / 2, 0, 0.1);
-    B.pillow.position.set(B.pillowPos[0] - 2.2 * lift, B.pillowPos[1] + 0.12 * lift, B.pillowPos[2] + 0.5 * lift);
-    B.pillow.rotation.set(0, 0, 0.35 * lift);
+    const py = B.top + 0.2 * Math.cos(TILT) + 0.7 * Math.sin(TILT);
+    const pz = -2.3 + 0.7 * Math.cos(TILT) - 0.2 * Math.sin(TILT);
+    // lifted, the pillow is pulled clear out of frame, so nothing hangs over the phone
+    B.pillow.position.set(B.pillowPos[0] - 3.4 * lift, py + 0.3 * lift, pz + 0.1 * lift);
+    B.pillow.rotation.set(-TILT * (1 - lift), 0, 0.22 * lift);
     CH.position.set(2.55, 0, 0.3);
     CH.rotation.set(0, -Math.PI / 2, 0);
     const port = ST.at(CH, ...CH.userData.port);
-    const bot = ST.at(M, 0, -DIM.h / 2 - 0.05, 0);
-    CAB.userData.setPath([port, [2.25, 0.2, 0.32], [2.05, 0.75, 0.3], [1.6, B.top + 0.03, 0.2], [0.6, B.top + 0.06, -0.05], bot]);
+    // the plug is wider than the lying phone is thick, so the cable stops short of the edge and the
+    // plug sits outside it, in line with the phone's axis
+    const a2 = ST.at(M, 0, -DIM.h / 2 - 1.3, 0);
+    const pre = ST.at(M, 0, -DIM.h / 2 - 0.8, 0);
+    const bot = ST.at(M, 0, -DIM.h / 2 - 0.34, 0);
+    CAB.userData.setPath([port, [2.2, 0.3, 0.5], [2.08, 0.85, 0.6], [1.92, B.top + 0.26, 0.8], [1.5, B.top + 0.06, 1.0], [0.95, B.top + 0.05, 1.14], a2, pre, bot]);
     ST.screen('chg:full', (g, w, h) => ST.uiCharge(g, w, h, { time: '02:00', pct: 100 }));
   }
   const bedCam = (t, a, b) =>
     cam(t, [
-      [a, { c: [0, 1.25, -1.15], yaw: 0.24, pitch: 0.5, dist: 10.8 }],
-      [b, { c: [0, 1.3, -1.15], yaw: 0.12, pitch: 0.54, dist: 10.4 }],
+      [a, { c: [0.15, 1.3, -0.95], yaw: 0.16, pitch: 0.6, dist: 11.4 }],
+      [b, { c: [0.15, 1.34, -0.95], yaw: 0.08, pitch: 0.64, dist: 11.0 }],
     ]);
-  /** Red heat on top of the 3D layer (the phone glows through the pillow). */
+  /** Red heat on top of the 3D layer (the phone glows under the pillow). */
   function heat(t, a) {
     const p = P(...ST.at(M, 0, 0.2, 0.1));
     if (!p.vis || a <= 0) return;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    glow(ctx, p.x, p.y, 300, C.red, 0.34 * a * (0.8 + 0.2 * Math.sin(t * 4)));
+    glow(ctx, p.x, p.y, 300, C.red, 0.22 * a * (0.8 + 0.2 * Math.sin(t * 4)));
     ctx.restore();
     waves(p.x - 70, p.y - 150, -Math.PI / 2, t * 0.9, C.orange, { n: 4, r0: 56, gap: 52, spread: 0.55, lw: 8, alpha: 0.9 * a });
     waves(p.x + 100, p.y - 120, -Math.PI / 2, t * 0.9 + 0.5, C.red, { n: 4, r0: 56, gap: 52, spread: 0.55, lw: 8, alpha: 0.85 * a });
@@ -85,8 +97,9 @@ export function c5(K, ST) {
   // ------------------------------------------------------------ A: trapped heat
   function shotA(t) {
     bedScene(t, 0);
-    K.draw3d(ST.root, bedCam(t, A0, B0), { floor: NIGHT, shadow: 0.5, bloom: 0.2, bloomLo: 0.86 });
+    K.draw3d(ST.root, bedCam(t, A0, B0), { floor: NIGHT, shadow: 0.5, bloom: 0.14, bloomLo: 0.88 });
     heat(t, prog(t, A0 + 0.2, A0 + 1.2));
+    // type goes on top of the 3D layer, so the bed can never slice it
     kick('BAHAYA LAIN', 64, 372, acc, rise(t, A0 + 0.3, 0.5), { size: 26 });
     head([['Panas yang terperangkap', C.ink]], 540, 470, prog(t, tPanas - 0.5, tPanas + 0.4), { size: 72, align: 'center' });
   }
@@ -95,7 +108,7 @@ export function c5(K, ST) {
   function shotB(t) {
     const lift = E.inOutCubic(prog(t, B0 + 0.2, B0 + 1.5));
     bedScene(t, lift);
-    K.draw3d(ST.root, bedCam(t, B0, C0), { floor: NIGHT, shadow: 0.5, bloom: 0.2, bloomLo: 0.86 });
+    K.draw3d(ST.root, bedCam(t, B0, C0), { floor: NIGHT, shadow: 0.5, bloom: 0.14, bloomLo: 0.88 });
     heat(t, 1);
     kick('PETUGAS PEMADAM KEBAKARAN', 64, 372, acc, rise(t, tPetugas - 0.2, 0.5), { size: 26 });
     stamp('DILARANG', 540, 478, 64, C.red, prog(t, tJangan - 0.1, tJangan + 0.4));
@@ -153,9 +166,9 @@ export function c5(K, ST) {
   // ------------------------------------------------------------ D: the original charger; a short circuit can burn
   function shotD(t) {
     ST.begin({ phone: true, charger: true, cable: true });
-    M.position.set(-0.95, 2.5, 0);
+    M.position.set(-0.7, 2.5, 0);
     M.rotation.set(-0.05, 0.42, 0);
-    CH.position.set(0.72, 2.2, 0.3);
+    CH.position.set(0.92, 2.2, 0.3);
     CH.rotation.set(0, -Math.PI / 2 - 0.35, 0);
     CH.scale.setScalar(1.5);
     const port = ST.at(CH, ...CH.userData.port);
@@ -191,12 +204,21 @@ export function c5(K, ST) {
   // ------------------------------------------------------------ E: the number
   function shotE(t) {
     ST.begin({ phone: false });
-    kick('BATERAI LITHIUM ION', 64, 372, acc, rise(t, E0 + 0.2, 0.5), { size: 26 });
-    const v = Math.round(G.count(t, t198 - 0.3, 1.4, 0, 198000));
+    kick('BATERAI LITHIUM ION', 64, 372, acc, rise(t, E0 - 0.02, 0.5), { size: 26 });
+    // the count runs from the first frame of the shot and lands on the spoken figure
+    const v = Math.round(G.count(t, E0 + 0.15, t198 + 1.1 - (E0 + 0.15), 0, 198000));
     const s = v.toLocaleString('id-ID');
+    // laid out on the final width and right-aligned, so the figure grows to the left instead of jittering
+    const wf = measure('198.000', 800, 190, DISPLAY, -5.7);
     const w = measure(s, 800, 190, DISPLAY, -5.7);
-    num(s, 540 - w / 2, 800, 190, acc);
-    disp('kebakaran bangunan', 540, 906, 54, C.ink, { align: 'center', weight: 700 });
+    const kn = prog(t, E0 + 0.1, E0 + 0.45);
+    if (kn > 0) {
+      ctx.save();
+      ctx.globalAlpha *= clamp(kn * 2.2);
+      num(s, 540 - wf / 2 + (wf - w), 800 + (1 - E.outExpo(kn)) * 24, 190, acc);
+      disp('kebakaran bangunan', 540, 906, 54, C.ink, { align: 'center', weight: 700 });
+      ctx.restore();
+    }
     const k2 = prog(t, tAmerika - 0.3, tAmerika + 0.3);
     if (k2 > 0) {
       ctx.save();
@@ -220,8 +242,8 @@ export function c5(K, ST) {
     shot(t, A0 - 0.5, B0 + 0.2, () => shotA(t), 0.2, 0.3);
     shot(t, B0 - 0.2, C0 + 0.2, () => shotB(t), 0.3, 0.3);
     shot(t, C0 - 0.2, D0 + 0.2, () => shotC(t), 0.3, 0.3);
-    shot(t, D0 - 0.2, E0 + 0.2, () => shotD(t), 0.3, 0.3);
-    shot(t, E0 - 0.2, E1 + 1, () => shotE(t), 0.3, 0.01);
+    shot(t, D0 - 0.2, E0 + 0.06, () => shotD(t), 0.3, 0.3);
+    shot(t, E0 - 0.04, E1 + 1, () => shotE(t), 0.3, 0.01);
   }
 
   return { draw, over() {} };

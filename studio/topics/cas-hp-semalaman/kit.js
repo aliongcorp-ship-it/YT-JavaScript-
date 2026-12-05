@@ -5,7 +5,7 @@
 import { Raster, THREE, tex, mat, lin, floorQuad } from '../../web/engine/pro3d.js';
 
 export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
-  const { SANS, MONO, DISPLAY, TAU, clamp, lerp, prog, fade, win, E, pop, rr, rgba, glow, burst, drawText, icon } = G;
+  const { SANS, MONO, DISPLAY, TAU, clamp, lerp, prog, fade, win, E, pop, rr, rgba, mixHex, glow, burst, drawText, icon } = G;
   const C = {
     ink: '#f2f4fb',
     dim: '#a3abc4',
@@ -1071,13 +1071,13 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     if (o.floor === false) {
       floorMesh.visible = false;
     } else {
-      Object.assign(F, { cx: 0, cz: 0, r0: 2.2, r1: 6.5, color: lin('#27325a'), alpha: 0.96, reflect: 0.62, shadow: 0.75, uvScale: 6, tex: null }, o.floor || {});
+      Object.assign(F, { cx: 0, cz: 0, r0: 2.2, r1: 6.5, color: lin('#1c2130'), alpha: 0.96, reflect: 0.3, shadow: 0.75, uvScale: 6, tex: null }, o.floor || {});
       floorMesh.visible = true;
       if (floorMesh.parent !== root) root.add(floorMesh);
     }
     r3d.render(root, { floorY: o.floorY ?? 0, shadow: o.shadow ?? 0.6, blur: o.blur ?? 6, reflectBlur: o.reflectBlur ?? 3 });
     r3d.blit(ctx, { alpha: o.alpha ?? 1 });
-    if (o.bloom !== false) bloomPass(o.bloom ?? 0.42, o.bloomLo ?? 0.7);
+    if (o.bloom !== false) bloomPass(o.bloom ?? 0.22, o.bloomLo ?? 0.82);
   }
 
   const setFloorTex = (t) => {
@@ -1203,14 +1203,21 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     ctx.rotate(o.rot ?? -0.14);
     ctx.scale(sc, sc);
     ctx.globalAlpha *= clamp(e * 3);
-    rr(ctx, -w / 2, -h / 2, w, h, 14);
-    ctx.fillStyle = o.fill || 'rgba(7,10,20,0.72)';
+    // the ink sits on a dark plate, so it reads on any background without glowing
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.6)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+    rr(ctx, -w / 2, -h / 2, w, h, 12);
+    ctx.fillStyle = o.fill || 'rgba(8,10,18,0.9)';
     ctx.fill();
+    ctx.restore();
     ctx.strokeStyle = color;
-    ctx.lineWidth = 6;
+    ctx.lineWidth = 4;
+    rr(ctx, -w / 2, -h / 2, w, h, 12);
     ctx.stroke();
-    rr(ctx, -w / 2 + 11, -h / 2 + 11, w - 22, h - 22, 8);
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5;
+    rr(ctx, -w / 2 + 10, -h / 2 + 10, w - 20, h - 20, 6);
     ctx.stroke();
     disp(text, 0, 2, size, color, { align: 'center', baseline: 'middle', weight: 800, ls: size * 0.06 });
     ctx.restore();
@@ -1392,54 +1399,110 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
 
   /**
    * Battery-shaped vertical bar: (x, y) is the bottom centre. frac 0..1 is the fill; lost 0..1 marks the
-   * part that is gone (drawn in red above the fill) once it has appeared.
+   * part that is gone (drawn as a red hatch above the fill) once it has appeared.
+   * Drawn like a product render: metal terminal, dark glass body, charge drawn as ten cells with a
+   * soft top light, and a glass highlight along the left edge.
    */
   function vbar(x, y, w, h, frac, color, k, o = {}) {
     if (k <= 0) return;
     const e = E.outExpo(clamp(k));
     ctx.save();
     ctx.globalAlpha *= clamp(k * 2.2);
-    const capH = w * 0.12;
-    rr(ctx, x - w * 0.18, y - h - capH - 4, w * 0.36, capH + 6, capH * 0.4);
-    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    const capH = w * 0.11;
+    const capW = w * 0.4;
+    const rad = w * 0.17;
+    // terminal: brushed metal
+    {
+      const g = ctx.createLinearGradient(x - capW / 2, 0, x + capW / 2, 0);
+      g.addColorStop(0, '#59606e');
+      g.addColorStop(0.35, '#c3c9d4');
+      g.addColorStop(0.6, '#8b93a2');
+      g.addColorStop(1, '#4d5360');
+      ctx.fillStyle = g;
+      rr(ctx, x - capW / 2, y - h - capH + 3, capW, capH, capH * 0.38);
+      ctx.fill();
+    }
+    // body: drop shadow, dark glass, rim light
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowBlur = 34;
+    ctx.shadowOffsetY = 16;
+    rr(ctx, x - w / 2, y - h, w, h, rad);
+    ctx.fillStyle = '#0a0d16';
     ctx.fill();
-    rr(ctx, x - w / 2, y - h, w, h, w * 0.16);
-    ctx.fillStyle = 'rgba(7,10,20,0.72)';
+    ctx.restore();
+    const body = ctx.createLinearGradient(0, y - h, 0, y);
+    body.addColorStop(0, '#161b2a');
+    body.addColorStop(1, '#090b12');
+    rr(ctx, x - w / 2, y - h, w, h, rad);
+    ctx.fillStyle = body;
     ctx.fill();
-    ctx.strokeStyle = o.stroke || 'rgba(255,255,255,0.42)';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 1.5;
+    rr(ctx, x - w / 2 + 0.75, y - h + 0.75, w - 1.5, h - 1.5, rad - 0.75);
     ctx.stroke();
-    const pad = w * 0.09;
+    const pad = w * 0.085;
+    const iw = w - pad * 2;
     const ih = h - pad * 2;
     const f = clamp(frac);
+    const cells = 10;
+    const gap = 5;
+    const ch = (ih - gap * (cells - 1)) / cells;
+    const x0 = x - w / 2 + pad;
+    // capacity that is gone: red hatch over the cells above the fill
     if (o.lost > 0.001 && f < 1) {
-      const y0 = y - pad - ih * f;
+      const y0 = y - pad - ih * f - 2;
       const y1 = y - pad - ih * Math.min(1, f + o.lost);
       if (y0 - y1 > 2) {
-        rr(ctx, x - w / 2 + pad, y1, w - pad * 2, y0 - y1, w * 0.08);
-        ctx.fillStyle = rgba(C.red, 0.34);
-        ctx.fill();
         ctx.save();
+        rr(ctx, x0, y1, iw, y0 - y1, w * 0.07);
         ctx.clip();
-        ctx.strokeStyle = rgba(C.red, 0.8);
-        ctx.lineWidth = 3;
-        for (let yy = y0 + 8; yy > y1 - w; yy -= 16) {
+        ctx.fillStyle = rgba(C.red, 0.16);
+        ctx.fillRect(x0, y1, iw, y0 - y1);
+        ctx.strokeStyle = rgba(C.red, 0.62);
+        ctx.lineWidth = 2.5;
+        for (let yy = y0 + 10; yy > y1 - w; yy -= 15) {
           ctx.beginPath();
-          ctx.moveTo(x - w / 2, yy);
-          ctx.lineTo(x + w / 2, yy - w * 0.5);
+          ctx.moveTo(x0 - 4, yy);
+          ctx.lineTo(x0 + iw + 4, yy - iw * 0.62);
           ctx.stroke();
         }
         ctx.restore();
       }
     }
-    const fh = ih * f * e;
-    if (fh > 2) {
-      rr(ctx, x - w / 2 + pad, y - pad - fh, w - pad * 2, fh, w * 0.1);
-      ctx.fillStyle = color;
-      ctx.shadowColor = rgba(color, 0.6);
-      ctx.shadowBlur = 20;
-      ctx.fill();
+    // charge: ten cells, the lowest partial one fills from the bottom
+    const lit = f * cells * e;
+    for (let i = 0; i < cells; i++) {
+      const a = clamp(lit - i);
+      if (a <= 0) continue;
+      const cy1 = y - pad - i * (ch + gap);
+      const cy0 = cy1 - ch;
+      ctx.save();
+      rr(ctx, x0, cy1 - ch * a, iw, ch * a, Math.min(7, ch * 0.3));
+      ctx.clip();
+      const g = ctx.createLinearGradient(x0, 0, x0 + iw, 0);
+      g.addColorStop(0, mixHex(color, '#ffffff', 0.22));
+      g.addColorStop(0.5, color);
+      g.addColorStop(1, mixHex(color, '#000000', 0.28));
+      ctx.fillStyle = g;
+      ctx.fillRect(x0, cy0, iw, ch);
+      ctx.restore();
     }
+    // glass: a soft highlight down the left edge and a faint top light
+    ctx.save();
+    rr(ctx, x - w / 2, y - h, w, h, rad);
+    ctx.clip();
+    const hl = ctx.createLinearGradient(x - w / 2, 0, x - w / 2 + w * 0.34, 0);
+    hl.addColorStop(0, 'rgba(255,255,255,0.16)');
+    hl.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hl;
+    ctx.fillRect(x - w / 2, y - h, w * 0.34, h);
+    const tl = ctx.createLinearGradient(0, y - h, 0, y - h + h * 0.3);
+    tl.addColorStop(0, 'rgba(255,255,255,0.09)');
+    tl.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = tl;
+    ctx.fillRect(x - w / 2, y - h, w, h * 0.3);
+    ctx.restore();
     ctx.restore();
   }
 

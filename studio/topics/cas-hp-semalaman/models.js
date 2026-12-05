@@ -927,9 +927,10 @@ export function buildPhone(o = {}) {
     }
     const pullGeo = box(0.15, 0.3, 0.004);
     pullGeo.translate(0, -0.15, 0);
-    const pull = mk(pullGeo, mat({ color: lin('#e9f7ef'), rough: 0.6, env: 0.2 }));
+    // the pull tab stays short and muted: a long bright strip reads as a white bar under the phone
+    const pull = mk(pullGeo, mat({ color: lin('#7f8f88'), rough: 0.7, env: 0.1 }));
     pull.position.set(0, -0.965, 0.03);
-    pull.scale.y = 0.25;
+    pull.scale.y = 0.2;
     bat.add(pull);
     P.battery = bat;
     P.cell = cell;
@@ -1009,7 +1010,7 @@ export function buildPhone(o = {}) {
     },
     /** Pull the cell out of the frame along -z; the pull tab stretches first. */
     pullBattery(k, s = 1) {
-      P.pull.scale.y = PULL0 + k * 1.5 * s;
+      P.pull.scale.y = PULL0 + k * 0.42 * s;
       P.battery.position.z = BAT0.z - Math.max(0, k - 0.15) * 0.55 * s;
     },
     /** World position of a named part. */

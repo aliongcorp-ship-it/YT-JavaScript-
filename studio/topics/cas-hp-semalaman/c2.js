@@ -50,7 +50,7 @@ export function c2(K, ST) {
 
   const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
   // a faint reflection only: the read-outs sit on the floor below the cell
-  const CELLF = { r0: 2.6, r1: 7, reflect: 0.14 };
+  const CELLF = { r0: 2.6, r1: 7, reflect: 0.08 };
 
   // ------------------------------------------------------------ A1: the battery inside the phone
   function shotA1(t) {

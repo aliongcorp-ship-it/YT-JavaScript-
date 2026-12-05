@@ -49,7 +49,7 @@ export function c4(K, ST) {
   const X0 = 64;
   const XW = 952;
   // a faint reflection only: the bars sit on the floor below the cell
-  const CELLF = { r0: 2.6, r1: 7, reflect: 0.14 };
+  const CELLF = { r0: 2.6, r1: 7, reflect: 0.08 };
 
   // one continuous path for the whole chapter, so nothing jumps when the rows give way to the pattern
   const cellCam = (t, cy) =>

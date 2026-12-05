@@ -1,7 +1,7 @@
 // Chapter 6 — the fix: iPhone Charge Limit (80–100 % in 5 % steps), Samsung Battery protection
 // (Maximum 80 %, Adaptive), no memory effect, and the three rules for tonight.
 export function c6(K, ST) {
-  const { ctx, s0, wt, prog, E, lerp, clamp, P, C, rise, shot, cam, head, kick, num, stamp, chip, disp, mono, sans, meter, slider, list, verdict, pulse, bubble, ico, sweep, corners, G, TAU } = K;
+  const { ctx, s0, wt, prog, E, lerp, clamp, P, C, rise, shot, cam, head, kick, num, stamp, chip, disp, mono, sans, meter, slider, list, rule, verdict, pulse, bubble, ico, sweep, corners, G, TAU } = K;
   const { M, DIM } = ST;
   const ch = K.CH.c6;
   const acc = ch.accent;
@@ -177,16 +177,39 @@ export function c6(K, ST) {
     ['02', 'Tempat yang sejuk', 'permukaan keras & datar', tSejuk],
     ['03', 'Jangan di bawah bantal', 'panas terperangkap', tBantal],
   ];
+  /** Phone on the right third with the charge limit set, the rules in a column on the left. */
   function shotE(t) {
-    ST.begin({ phone: false });
+    ST.begin({ phone: true });
+    M.position.set(1.25, 2.62, 0);
+    M.rotation.set(-0.03, lerp(-0.5, -0.34, E.inOutCubic(prog(t, E0, E0 + 1.4))) + 0.03 * Math.sin(t * 0.9), 0);
+    const lim = Math.round(lerp(100, 80, E.inOutCubic(prog(t, tSecukupnya - 0.5, tSecukupnya + 0.4))) / 5) * 5;
+    ST.screen(`lim:${lim}`, (g, w, h) => ST.uiLimit(g, w, h, { limit: lim }));
+    const c = cam(t, [
+      [E0, { c: [0.1, 2.74, 0], yaw: 0.02, pitch: 0.06, dist: 13.8 }],
+      [F0, { c: [0.1, 2.72, 0], yaw: -0.02, pitch: 0.07, dist: 13.4 }],
+    ]);
+    K.draw3d(ST.root, c);
     kick('MULAI MALAM INI', 64, 372, acc, rise(t, E0 + 0.2, 0.5), { size: 26 });
     head([['Mulai malam ini', C.ink]], 64, 478, prog(t, tMalam - 0.3, tMalam + 0.4), { size: 80 });
     RULES.forEach(([idx, title, sub, t0], j) => {
       const y = 640 + j * 206;
-      const k = prog(t, t0 - 0.35, t0 + 0.3);
-      list([[idx, title, sub]], 64, y, k, { rh: 206, size: 64, w: 900, color: acc });
-      verdict('check', 964, y + 66, 32, t, t0 + 0.2, C.green);
+      // the first row lands with the headline, so the column is never empty; its check waits for the word
+      const tr = j === 0 ? tMalam + 0.3 : t0 - 0.35;
+      const k = prog(t, tr, tr + 0.65);
+      if (k <= 0) return;
+      const e = E.outExpo(k);
+      ctx.save();
+      ctx.globalAlpha *= clamp(k * 2.2);
+      rule(64, y, 560, k);
+      const dy = (1 - e) * 18;
+      mono(idx, 64, y + 40 + dy, 22, acc, { ls: 2 });
+      disp(title, 140, y + 98 + dy, 46, C.ink, { weight: 700, shadow: 'rgba(0,0,0,0.75)', blur: 16, sy: 3 });
+      sans(sub, 140, y + 138 + dy, 25, C.dim, { weight: 500 });
+      ctx.restore();
+      verdict('check', 96, y + 82, 24, t, t0 + 0.2, C.green);
     });
+    const ring = P(...ST.at(M, (180 / 360 - 0.5) * DIM.w, (0.5 - 318 / 776) * DIM.h, DIM.d / 2));
+    if (ring.vis) pulse(ring.x, ring.y, t, tSecukupnya + 0.3, C.green, { r0: 40, r1: 200, lw: 6, life: 0.8 });
   }
 
   // ------------------------------------------------------------ F: the question
