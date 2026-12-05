@@ -1,0 +1,72 @@
+{
+ "mode": "full",
+ "file": "baterai-hp-kembung-jangan-ditusuk.mp4",
+ "duration": 159.03,
+ "checks": [
+  {
+   "name": "script duration",
+   "ok": true,
+   "detail": "159.03s (window 150-179s)"
+  },
+  {
+   "name": "caption timings",
+   "ok": true,
+   "detail": "366 caption units, 0 out of order"
+  },
+  {
+   "name": "output file",
+   "ok": true,
+   "detail": "baterai-hp-kembung-jangan-ditusuk.mp4"
+  },
+  {
+   "name": "file size",
+   "ok": true,
+   "detail": "54.7 MB (must stay under 100 MB for Drive and GitHub)"
+  },
+  {
+   "name": "duration",
+   "ok": true,
+   "detail": "159.03s"
+  },
+  {
+   "name": "video stream",
+   "ok": true,
+   "detail": "Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progr (expected 30 fps)"
+  },
+  {
+   "name": "audio stream",
+   "ok": true,
+   "detail": "Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo"
+  },
+  {
+   "name": "loudness",
+   "ok": true,
+   "detail": "I -14.0 LUFS, LRA 2.2 LU"
+  },
+  {
+   "name": "true peak",
+   "ok": true,
+   "detail": "-1.8 dBTP"
+  },
+  {
+   "name": "no long silence",
+   "ok": true,
+   "detail": "0 silences >= 0.5s at -50 dB"
+  },
+  {
+   "name": "voice clarity",
+   "ok": true,
+   "detail": "speech-to-music 19.64 dB"
+  },
+  {
+   "name": "no white bars",
+   "ok": true,
+   "detail": "edge luma max 217.3, white fraction max 0"
+  },
+  {
+   "name": "not black",
+   "ok": true,
+   "detail": "darkest sampled frame mean luma 122.9"
+  }
+ ]
+}
