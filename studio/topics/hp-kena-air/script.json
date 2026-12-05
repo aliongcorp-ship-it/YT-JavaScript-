@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "slug": "hp-kena-air",
+    "channel": "JavaScript-28",
+    "title": "HP Kena Air? Ini yang Harus Dilakukan",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.34,
+    "chapterGap": 1.15,
+    "tail": 3.6,
+    "look": 2,
+    "file": "hp-kena-air-ini-yang-harus-dilakukan.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": [
+        "HP kena air?",
+        "Jangan panik dulu"
+      ],
+      "accent": "#4da3ff",
+      "sentences": [
+        {
+          "id": "c1s1",
+          "label": "JATUH KE AIR",
+          "text": "HP kamu jatuh ke air? Jangan panik, tapi jangan juga asal bertindak."
+        },
+        {
+          "id": "c1s2",
+          "label": "MITOS",
+          "text": "Banyak yang langsung menaruh HP di dalam beras. Padahal, itu justru bisa merusaknya."
+        },
+        {
+          "id": "c1s3",
+          "label": "KABAR BAIK",
+          "text": "Kabar baiknya, HP basah masih bisa diselamatkan, asal kamu tahu apa yang terjadi di dalamnya."
+        },
+        {
+          "id": "c1s4",
+          "label": "LANGKAH PERTAMA",
+          "text": "Dan yang paling penting: segera matikan HP kamu."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": [
+        "Air masuk",
+        "Apa jadinya?"
+      ],
+      "accent": "#ffc53d",
+      "sentences": [
+        {
+          "id": "c2s1",
+          "label": "AIR + MINERAL",
+          "text": "Begitu air masuk, air yang mengandung mineral langsung menghantarkan listrik."
+        },
+        {
+          "id": "c2s2",
+          "label": "HUBUNG SINGKAT",
+          "text": "Di papan induk yang jaraknya sangat rapat, air menjembatani dua jalur yang seharusnya tidak terhubung. Inilah hubung singkat."
+        },
+        {
+          "id": "c2s3",
+          "label": "MATIKAN",
+          "text": "Kalau HP masih menyala, arusnya lewat air dan komponennya bisa rusak seketika. Karena itu, segera matikan."
+        },
+        {
+          "id": "c2s4",
+          "label": "KARAT",
+          "text": "Setelah airnya kering, mineral yang tertinggal membuat logam berkarat, dan karat itu terus memakan jalur tembaga."
+        },
+        {
+          "id": "c2s5",
+          "label": "TERLAMBAT",
+          "text": "Makanya, HP yang tadi normal bisa mati mendadak beberapa hari kemudian."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": [
+        "Mitos",
+        "yang justru merusak"
+      ],
+      "accent": "#ff7a45",
+      "sentences": [
+        {
+          "id": "c3s1",
+          "label": "TIGA MITOS",
+          "text": "Sekarang, tiga mitos yang paling sering dipercaya."
+        },
+        {
+          "id": "c3s2",
+          "label": "MITOS 1",
+          "text": "Mitos pertama: beras. Dalam pengujian, beras kering justru menyerap air paling sedikit, dan partikelnya bisa menyumbat port."
+        },
+        {
+          "id": "c3s3",
+          "label": "MITOS 2",
+          "text": "Mitos kedua: pengering rambut. Panasnya bisa melelehkan lem pelapis dan mendorong air masuk lebih dalam."
+        },
+        {
+          "id": "c3s4",
+          "label": "MITOS 3",
+          "text": "Mitos ketiga: dijemur di bawah terik matahari. Panasnya sama saja merusak komponen dan baterai."
+        },
+        {
+          "id": "c3s5",
+          "label": "KATA PABRIKAN",
+          "text": "Apple dan Samsung menegaskan: jangan gunakan sumber panas. Apple juga bilang, jangan pakai beras."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": [
+        "Yang benar",
+        "Lakukan ini"
+      ],
+      "accent": "#34d399",
+      "sentences": [
+        {
+          "id": "c4s1",
+          "label": "LANGKAH 1",
+          "text": "Jadi, apa yang harus kamu lakukan? Pertama, matikan HP dan cabut semua kabel."
+        },
+        {
+          "id": "c4s2",
+          "label": "LANGKAH 2",
+          "text": "Kedua, lepaskan casing, lalu seka bagian luarnya dengan kain lembut."
+        },
+        {
+          "id": "c4s3",
+          "label": "LANGKAH 3",
+          "text": "Ketiga, tepuk-tepuk HP dengan port menghadap ke bawah, supaya air yang berlebih keluar."
+        },
+        {
+          "id": "c4s4",
+          "label": "LANGKAH 4",
+          "text": "Keempat, letakkan di tempat kering yang ada aliran udaranya, misalnya di depan kipas berudara sejuk."
+        },
+        {
+          "id": "c4s5",
+          "label": "LANGKAH 5",
+          "text": "Kelima, jangan dicas dulu. Tunggu sampai benar-benar kering: minimal [lima jam|5 jam], dan bisa sampai [satu hari|24 jam]."
+        },
+        {
+          "id": "c4s6",
+          "label": "AIR LAUT",
+          "text": "Kalau yang masuk air laut, bilas dulu dengan air bersih. Air garam paling cepat merusak."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": [
+        "IP67 dan IP68",
+        "Bukan jaminan"
+      ],
+      "accent": "#a78bfa",
+      "sentences": [
+        {
+          "id": "c5s1",
+          "label": "TAHAN AIR?",
+          "text": "Tapi bukankah HP modern sudah tahan air? Benar, tapi ada batasnya."
+        },
+        {
+          "id": "c5s2",
+          "label": "IP67",
+          "text": "Rating IP diuji dengan air bersih yang tenang. [I P enam puluh tujuh|IP67] berarti tahan direndam [satu meter|1 meter] selama [tiga puluh menit|30 menit]."
+        },
+        {
+          "id": "c5s3",
+          "label": "IP68",
+          "text": "[I P enam puluh delapan|IP68] lebih dalam lagi: Samsung [satu setengah meter|1,5 meter], Apple sampai [enam meter|6 meter]."
+        },
+        {
+          "id": "c5s4",
+          "label": "TIDAK PERMANEN",
+          "text": "Tapi ketahanannya tidak permanen. Lem dan karet pelapisnya menipis seiring umur, dan jatuh atau dibongkar bisa membuka celah."
+        },
+        {
+          "id": "c5s5",
+          "label": "GARANSI",
+          "text": "Yang paling penting: kerusakan akibat air tidak ditanggung garansi, bahkan untuk HP [I P enam puluh delapan|IP68]."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": [
+        "Ingat",
+        "tiga hal ini"
+      ],
+      "accent": "#f472b6",
+      "sentences": [
+        {
+          "id": "c6s1",
+          "label": "SATU",
+          "text": "Jadi, ingat tiga hal ini. Satu: matikan HP secepatnya, dan jangan dicas saat masih basah."
+        },
+        {
+          "id": "c6s2",
+          "label": "DUA",
+          "text": "Dua: keringkan dengan udara, bukan dengan panas, dan bukan dengan beras."
+        },
+        {
+          "id": "c6s3",
+          "label": "TIGA",
+          "text": "Tiga: kalau sudah kering tapi tetap bermasalah, bawa ke tempat servis resmi."
+        },
+        {
+          "id": "c6s4",
+          "label": "SIMPAN",
+          "text": "Simpan video ini, supaya kamu tidak panik saat HP kamu jatuh ke air."
+        },
+        {
+          "id": "c6s5",
+          "label": "KOMENTAR",
+          "text": "HP kamu pernah kena air? Ceritakan di komentar!"
+        }
+      ]
+    }
+  ]
+}
