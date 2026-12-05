@@ -59,6 +59,10 @@ export function c2(K, ST) {
     M.position.set(-0.62, baseM + 0.15, 0);
     M.rotation.set(0.04, lerp(2.45, 2.9, u), 0);
     M.userData.L.back.visible = false;
+    // the graphite sheet, its charging coil and the vapor chamber sit in front of the cell: left in place,
+    // the cell pops through them in one frame as it is pulled out
+    M.userData.L.graph.visible = false;
+    M.userData.L.vc.visible = false;
     M.userData.setScreen(null);
     M.userData.pullBattery(E.outCubic(prog(t, A0 + 0.25, A0 + 1.3)));
     const c = cam(t, [

@@ -50,6 +50,53 @@ if (flag('events')) {
   process.exit(0);
 }
 
+// --diff a,b: render every frame between a and b (seconds) and print the mean absolute difference to the
+// previous frame (90x160 gray, 0..255). A camera pop or a state switch shows up as one frame far above
+// its neighbours; stills and contact sheets cannot show that. The same check on the finished file is
+// tools/scan.mjs.
+const range = arg('diff', '');
+if (range) {
+  const [a, b] = range.split(',').map(Number);
+  const f0 = Math.round(a * vo.fps);
+  const f1 = Math.round(b * vo.fps);
+  const mid = createCanvas(270, 480);
+  const mg = mid.getContext('2d');
+  const small = createCanvas(90, 160);
+  const sg = small.getContext('2d');
+  const d = [];
+  let prev = null;
+  for (let f = f0; f <= f1; f++) {
+    engine.draw(f / vo.fps, f);
+    mg.drawImage(canvas, 0, 0, 270, 480);
+    sg.drawImage(mid, 0, 0, 90, 160);
+    const px = sg.getImageData(0, 0, 90, 160).data;
+    const cur = new Float32Array(90 * 160);
+    for (let i = 0; i < cur.length; i++) cur[i] = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
+    if (prev) {
+      let s = 0;
+      for (let i = 0; i < cur.length; i++) s += Math.abs(cur[i] - prev[i]);
+      d.push(s / cur.length);
+    }
+    prev = cur;
+  }
+  const local = (i, r = 8) => {
+    let m = 0;
+    let n = 0;
+    for (let k = Math.max(0, i - r); k <= Math.min(d.length - 1, i + r); k++) if (k !== i) { m += d[k]; n++; }
+    return n ? m / n : 0;
+  };
+  let worst = 0;
+  const rows = d.map((v, i) => {
+    const m = local(i);
+    const ratio = v / (m + 0.05);
+    if (v > 1 && ratio > worst) worst = ratio;
+    return `${f0 + i + 1}:${v.toFixed(2)}${v > 1 && ratio > 3 ? '*' : ''}`;
+  });
+  console.log(rows.join(' '));
+  console.log(`frames ${f0 + 1}-${f1}: max ${Math.max(...d).toFixed(2)}, largest spike ratio ${worst.toFixed(1)} (* = frame above 3x its neighbours)`);
+  process.exit(0);
+}
+
 if (sheet > 0) {
   const cols = sheet;
   const rows = Math.ceil(times.length / cols);

@@ -96,8 +96,10 @@ export function c4(K, ST) {
 
   /** Share of the ions at the anode for the voltage shown at time t. */
   const socAt = (t) => {
-    if (t < B0) return 0.5 + 0.4 * Math.sin((t - A0) * 1.4);
-    return lerp(lerp(1, 0.72, E.inOutCubic(prog(t, t410 - 0.4, t410 + 0.6))), 0.5, E.inOutCubic(prog(t, t40 - 0.4, t40 + 0.6)));
+    const wave = 0.5 + 0.4 * Math.sin((t - A0) * 1.4);
+    const settled = lerp(lerp(1, 0.72, E.inOutCubic(prog(t, t410 - 0.4, t410 + 0.6))), 0.5, E.inOutCubic(prog(t, t40 - 0.4, t40 + 0.6)));
+    // the shuttle eases into "full" around B0: a hard switch here pops the whole pattern in one frame
+    return lerp(wave, settled, E.inOutCubic(prog(t, B0 - 0.6, B0 + 0.6)));
   };
   const voltAt = (t) => {
     if (t < B0) return null;

@@ -98,7 +98,7 @@ export function c6(K, ST) {
     const lim = Math.round(lerp(100, 80, E.inOutCubic(prog(t, t80 - 0.6, t80 + 0.25))) / 5) * 5;
     ST.screen(`lim:${lim}`, (g, w, h) => ST.uiLimit(g, w, h, { limit: lim }));
     K.draw3d(ST.root, phoneLeft(t, 0.34));
-    kick('IPHONE', 64, 372, acc, rise(t, B0 + 0.2, 0.5), { size: 26 });
+    kick('IPHONE', 64, 372, acc, rise(t, s0('c6s2') + 0.05, 0.4), { size: 26 });
     chip('iPhone 15 ke atas', 520, 520, C.cyan, prog(t, tIphone - 0.2, tIphone + 0.3), { size: 24 });
     const kn = prog(t, t80 - 0.8, t80 - 0.3);
     if (kn > 0) {
@@ -125,7 +125,7 @@ export function c6(K, ST) {
     const sel = t >= tAdaptive - 0.1 ? 1 : 2;
     ST.screen(`prot:${sel}`, (g, w, h) => ST.uiProtect(g, w, h, { sel }));
     K.draw3d(ST.root, phoneLeft(t, 0.34));
-    kick('SAMSUNG', 64, 372, acc, rise(t, C0 + 0.2, 0.5), { size: 26 });
+    kick('SAMSUNG', 64, 372, acc, rise(t, s0('c6s3') + 0.05, 0.4), { size: 26 });
     chip('One UI 6.1 ke atas', 520, 520, C.cyan, prog(t, tSamsung - 0.2, tSamsung + 0.3), { size: 24 });
     const k1 = prog(t, tMaximum - 0.3, tMaximum + 0.2);
     if (k1 > 0) {

@@ -31,6 +31,7 @@ gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards
 ```
 
 `qa.py` must pass: duration window, stream format, −14 LUFS ± 0.6, true peak ≤ −1 dBTP, no silence ≥ 0.5 s, speech-to-music ≥ 12 dB, no white bars, not black.
+After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 16`. Stills and sheets cannot show them.
 
 ## Style
 
@@ -39,4 +40,5 @@ gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards
 - Keep the channel identity: dark navy stage, chapter title top-left, yellow current-word captions, accent pill labels, `JavaScript-28` watermark.
 - Verify any number shown on screen with `node -e` first.
 - Labels that sit on or under a 3D model belong in `over()`; text drawn in `draw()` is covered by the model. Keep white props dark enough not to blow out under bloom, and keep moving props out of the label line (y ≈ 372) and the title.
+- Commit `release-notes.md` before the full render: the release step reads it from the run's head commit.
 - Keep instructions and docs short; prefer editing existing files over adding new ones.

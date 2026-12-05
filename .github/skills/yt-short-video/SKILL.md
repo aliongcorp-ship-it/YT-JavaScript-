@@ -35,6 +35,7 @@ Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `
 - Engine v4 is shared: `G.spring/shake/count/trace/card/gauge/beam/dust`, `G.burst` (`n, life, r, s, seed`), `fx` lens stack, HUD progress bar. Set object positions and the phone screen in every shot; `ST.begin()` hides groups but does not reset them.
 - Iterate locally: `cd studio && node tools/still.mjs <slug> --t 1,5,9 --sheet 3 --scale 0.4 --out /tmp/stills`. Check overlaps on single full-size frames (`--t 104.6`), not on the sheet.
 - Common fixes: text in `draw()` is covered by the 3D model (use `over()`); white props blow out under bloom (lower albedo, env, coat); callouts clip at the frame edge or cross a model (anchor on the part's edge, `right: false`); moving props must clear the label line at y ≈ 372.
+- One-frame pops: never switch state with `t >= X ? a : b` at a shot boundary (ease one continuous function instead); hide `L.graph` and `L.vc` with `L.back` when the cell is pulled out of the phone; start a section kicker at `s0(id) + 0.05` so it changes with the caption label.
 
 ## 4. Render and verify
 
@@ -47,10 +48,18 @@ gh run watch <run-id> --exit-status
 
 `qa.py` must be green. Look at every preview sheet before starting the full render: it is the first real-browser check and takes about 6 minutes, while the full render takes about 25. The `vo` job can recommit `vo.json` during a run, so `git pull --rebase origin <branch>` before pushing. If a later step fails, read the check-run annotations for the assemble job:
 `gh api /repos/<owner>/<repo>/check-runs/<job-id>/annotations`.
-Fetch the mp4 from the release: `gh release download studio-<slug> --dir studio/out/final`. The tag `studio-out-<run-id>` holds only the JSON reports.
+Fetch the mp4 from the release: `gh release download studio-<slug> --dir studio/out/final`, or from the snapshot tag when artifact downloads fail (`git fetch origin tag studio-out-<run-id>` then `git show <tag>:studio/out/final/<file>`).
+
+Then scan the finished file for one-frame jumps, which no still or sheet can show:
+
+```bash
+FFMPEG=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())') node tools/scan.mjs <file.mp4> --shards 16
+```
+
+Exit 1 means a jump (a camera or state switch that should have been eased). The review list holds designed pops (words, stamps, callouts). `node tools/still.mjs <slug> --diff 70.0,71.0` checks a range in-process before the long render.
 
 ## 5. Deliver
 
-- Write `studio/topics/<slug>/youtube.md` (title ≤ 100 characters with the keyword first, description with chapter timestamps, hashtags, tags ≤ 500 characters) and `release-notes.md`.
+- Write `studio/topics/<slug>/youtube.md` (title ≤ 100 characters with the keyword first, description with chapter timestamps, hashtags, tags ≤ 500 characters) and `release-notes.md`, and commit the notes before the full render: the release step reads them from the run's head commit and fails without them.
 - Upload the MP4 to Google Drive and hand over the upload package together with the Drive link.
 - Record anything that cost time in `AGENTS.md` under "Lessons that cost time".

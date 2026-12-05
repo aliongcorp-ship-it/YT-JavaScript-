@@ -32,6 +32,7 @@ videos entirely from code: script → persisted voice-over → code-drawn scenes
 cd studio && PUPPETEER_SKIP_DOWNLOAD=1 npm install
 node tools/still.mjs <slug> --t 1.2,9.3,13.2 --sheet 3 --scale 0.4 --out /tmp/stills
 node tools/still.mjs <slug> --events --out /tmp/studio_out          # SFX event list
+node tools/still.mjs <slug> --diff 70.0,71.0                         # frame-to-frame diff of a range (in-process)
 
 # pipeline pieces (need ffmpeg; python needs numpy + imageio-ffmpeg, edge-tts, gTTS)
 python studio/pipeline/vo.py --topic <slug>
@@ -43,10 +44,12 @@ python studio/pipeline/qa.py --topic <slug> --mode preview|stills|full
 gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8   # 16 shards for 60 fps
 gh run watch <run-id> --exit-status
 git fetch origin tag studio-out-<run-id>          # output snapshot (mp4, vo.json, qa.json)
+FFMPEG=<ffmpeg> node tools/scan.mjs <file.mp4> --shards 16   # one-frame jumps in the finished file
 ```
 
-Release assets live on the tag `studio-<slug>` (the mp4 is downloaded from there with `gh release download`);
-the tag `studio-out-<run-id>` holds only the JSON reports (the mp4 is never committed to git).
+Release assets live on the tag `studio-<slug>` (the mp4 is downloaded from there with `gh release download`).
+The tag `studio-out-<run-id>` holds the JSON reports and the mp4 itself when it is under 90 MB (a larger one
+is split into 45 MB parts with a manifest), so it is the way to get the output when artifact downloads fail.
 
 ## Adding a topic
 
@@ -95,3 +98,10 @@ the tag `studio-out-<run-id>` holds only the JSON reports (the mp4 is never comm
 - A callout that crosses a model edge looks sloppy: anchor it on the part's edge (`ST.at(part, -0.5, 0.12, 0)`), put the text in empty space, and pass `right: false` to left-align it at the label point.
 - Moving props must clear the label line (y ≈ 372) and the title. Check the settled frame, not only a mid-motion one.
 - Preview sheets are 1440×1920 with 12 cells of 360×640 and the time label in the bottom-right corner of each cell. Crop a cell before judging an overlap.
+- Stills and contact sheets cannot show a one-frame pop. Scan the finished mp4 with `tools/scan.mjs` before delivery (exit 1 on a jump; the review list holds designed pops such as words and stamps). For a suspicious range use `still.mjs --diff a,b` in-process.
+- A state switch at a shot boundary pops in one frame: a camera picked with `t >= X ? … : …`, or a value written as `if (t < B0) wave; else settled`. Keep one continuous function across the boundary and ease over about a second.
+- The phone's graphite sheet, charging coil and vapor chamber sit in front of the cell. Hide `L.graph` and `L.vc` together with `L.back` when the cell is pulled out, otherwise it pops through them.
+- A section kicker and the caption label must change together: the HUD label switches at `s0(id) + 0.05`, so start the kicker there too.
+- A headline under a model must clear the model's base, not only its top: check the settled frame at full size.
+- Commit `release-notes.md` before starting the full render. The assemble job checks out the run's head commit, and `gh release create --notes-file` fails on a missing file, so the run ends with exit 1 after the mp4 is already built. The release step now falls back to generated notes and prints gh's error as an annotation.
+- The sandbox can be re-provisioned mid-session: `/tmp` and `node_modules` are gone and the local clone sits at the base commit with the files untracked. The remote branch is intact: `git fetch origin <branch>` then `git reset --mixed origin/<branch>` (the working tree is kept), then `PUPPETEER_SKIP_DOWNLOAD=1 npm ci` in `studio/`.

@@ -289,8 +289,16 @@ jobs:
           FILE=$(ls studio/out/final/*.mp4 | head -1)
           [ -n "$FILE" ] || { echo "::error title=Release failed::no mp4 in studio/out/final"; exit 1; }
           TAG="studio-$TOPIC"
+          TITLE=$(python3 -c "import json;print(json.load(open('studio/topics/$TOPIC/script.json'))['meta']['title'])")
+          # release-notes.md must be committed before the render starts: the job checks out the run's
+          # head commit, and gh fails without a message when --notes-file points at a missing file
+          NOTES="studio/topics/$TOPIC/release-notes.md"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$FILE" --clobber
+            gh release upload "$TAG" "$FILE" --clobber 2>&1 | tee /tmp/release.log
+          elif [ -f "$NOTES" ]; then
+            gh release create "$TAG" "$FILE" --title "$TITLE" --notes-file "$NOTES" --target "$GITHUB_SHA" 2>&1 | tee /tmp/release.log
           else
-            gh release create "$TAG" "$FILE" --title "$(python3 -c "import json;print(json.load(open('studio/topics/$TOPIC/script.json'))['meta']['title'])")" --notes-file "studio/topics/$TOPIC/release-notes.md" --target "$GITHUB_SHA"
+            echo "::warning title=Release notes missing::$NOTES is not in this commit, using generated notes"
+            gh release create "$TAG" "$FILE" --title "$TITLE" --generate-notes --target "$GITHUB_SHA" 2>&1 | tee /tmp/release.log
           fi
+          [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "::error title=Release failed::$(tail -c 2000 /tmp/release.log | tr '\n' '|')"; exit 1; }
