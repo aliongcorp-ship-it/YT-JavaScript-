@@ -57,6 +57,7 @@ export const mat = (o = {}) => ({
   heat: o.heat ?? true, // takes part in the thermal view
   thermal: o.thermal ?? null, // per-material strength of the thermal view (0..1); null = follow the scene
   spec: o.spec ?? 1, // scale of the light highlights
+  fresnel: o.fresnel ?? 0, // glass and water: edges and reflections stay visible on a see-through body
 });
 
 // Ironbow-style palette for the thermal view (linear RGB, 256 steps).
@@ -531,6 +532,7 @@ export class Raster {
     const bw = half ? this.hw : this.w;
     const bh = half ? this.hh : this.h;
     const depthTest = pass !== 3;
+    const shv = mesh.userData.shadow ?? 1;
     const cam = this.cam;
     for (let t = 0; t < n; t += 3) {
       const i0 = t * STR;
@@ -609,7 +611,8 @@ export class Raster {
             const iw = w0 * iw0 + w1 * iw1 + w2 * iw2;
             if (depthTest && iw <= zb[idx]) continue;
             if (pass === 3) {
-              al[idx] = 1;
+              // a see-through prop can cast a lighter shadow: mesh.userData.shadow = 0..1
+              if (shv > al[idx]) al[idx] = shv;
               continue;
             }
             const q = 1 / iw;
@@ -965,7 +968,20 @@ export class Raster {
       Gc *= fade;
       B *= fade;
     }
-    const A = m.alpha;
+    let A = m.alpha;
+    if (A < 0.999 && m.fresnel > 0) {
+      // glass and water: the body stays see-through while the rim and the reflections do not fade
+      const f = Math.pow(1 - ndv, 3);
+      A = A + (1 - A) * Math.min(1, m.fresnel * (0.1 + 0.9 * f));
+      const br = r * lr * dr + m.emissive[0] + gr;
+      const bg = g * lg * dr + m.emissive[1] + gg;
+      const bb = b * lb * dr + m.emissive[2] + gb;
+      col[o] = col[o] * (1 - A) + br * A + (R - br);
+      col[o + 1] = col[o + 1] * (1 - A) + bg * A + (Gc - bg);
+      col[o + 2] = col[o + 2] * (1 - A) + bb * A + (B - bb);
+      al[idx] = al[idx] + A * (1 - al[idx]);
+      return;
+    }
     if (A >= 0.999) {
       col[o] = R;
       col[o + 1] = Gc;
@@ -1019,7 +1035,7 @@ export class Raster {
     void Ve;
     // shadows (half res)
     this.sh.fill(0);
-    if (shadow > 0) for (const o of list) if (!o.userData.noShadow && o.material.alpha >= 1) this._mesh(o, 3, floorY);
+    if (shadow > 0) for (const o of list) if (!o.userData.noShadow && (o.material.alpha >= 1 || o.userData.shadow)) this._mesh(o, 3, floorY);
     this._blur(this.sh, blur);
     this._blur(this.sh, Math.max(1, blur >> 1));
     // mirror (half res)
