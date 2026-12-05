@@ -275,7 +275,7 @@ export function c4(K, ST) {
       sans('hanya oleh teknisi', 300, 540, 32, C.dim, { weight: 600 });
       ctx.restore();
     }
-    stamp('TEKNISI TERLATIH', 690, 1310, 62, acc, prog(t, tTeknisi - 0.1, tTeknisi + 0.35), { rot: -0.07 });
+    stamp('TEKNISI TERLATIH', 690, 1290, 62, acc, prog(t, tTeknisi - 0.1, tTeknisi + 0.35), { rot: -0.07 });
   }
 
   function draw(t) {

@@ -177,7 +177,7 @@ export function c6(K, ST) {
     if (ke > 0) {
       const q = P(...at(M, 0, 0, DIM.d / 2 + 0.1));
       pulse(q.x, q.y, t, s1('c6s5') + 0.5, acc, { r0: 80, r1: 360, life: 0.9, lw: 8 });
-      stamp('JANGAN DITUSUK', 690, 1310, 62, C.red, ke, { rot: -0.06 });
+      stamp('JANGAN DITUSUK', 690, 1290, 62, C.red, ke, { rot: -0.06 });
     }
   }
 

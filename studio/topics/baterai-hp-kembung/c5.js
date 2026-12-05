@@ -209,7 +209,7 @@ export function c5(K, ST) {
     const kb = prog(t, tPesawat - 0.1, tPesawat + 0.4);
     ban(q.x, q.y, 290, kb);
     plate('JANGAN NAIK PESAWAT', 540, 470, kb, { align: 'center', fill: C.red, color: C.white, size: 44 });
-    stamp('DILARANG TERBANG', 690, 1310, 60, C.red, prog(t, tTerbang - 0.15, tTerbang + 0.3), { rot: -0.06 });
+    stamp('DILARANG TERBANG', 690, 1290, 60, C.red, prog(t, tTerbang - 0.15, tTerbang + 0.3), { rot: -0.06 });
   }
 
   function draw(t) {

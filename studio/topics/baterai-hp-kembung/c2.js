@@ -267,7 +267,7 @@ export function c2(K, ST) {
       ctx.strokeRect(13, 360, W - 26, 1060);
       ctx.restore();
     }
-    stamp('DARURAT', 700, 1300, 96, C.red, prog(t, tDarurat - 0.1, tDarurat + 0.35), { rot: -0.06 });
+    stamp('DARURAT', 700, 1270, 96, C.red, prog(t, tDarurat - 0.1, tDarurat + 0.35), { rot: -0.06 });
   }
 
   function draw(t) {

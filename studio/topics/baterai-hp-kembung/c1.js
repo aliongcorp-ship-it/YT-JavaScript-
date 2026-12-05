@@ -97,7 +97,7 @@ export function c1(K, ST) {
     }
     const tip = P(0.15, tipY, 0.2);
     ban(tip.x, tip.y - 70, 130, prog(t, tJarum - 0.1, tJarum + 0.35));
-    stamp('PALING BERBAHAYA', 700, 1330, 54, C.red, prog(t, tJustru + 0.1, tJustru + 0.55), { rot: -0.08 });
+    stamp('PALING BERBAHAYA', 700, 1305, 54, C.red, prog(t, tJustru + 0.1, tJustru + 0.55), { rot: -0.08 });
   }
 
   // ------------------------------------------------------------ C: punctured, air meets lithium — fire

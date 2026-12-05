@@ -219,7 +219,7 @@ export function c3(K, ST) {
     glowDot(ctx, top.x, top.y + 60, 330, '255,90,30', 0.22 * hot);
     const deg = lerp(31, 52, hot);
     thermo(130, 1330, 560, (deg - 20) / 40, deg > 45 ? C.red : acc, prog(t, D0 + 0.5, D0 + 1.0));
-    bigNum(deg.toFixed(0), 210, 1300, 140, deg > 45 ? C.red : C.ink, { unit: '°C', unitK: 0.5 });
+    bigNum(deg.toFixed(0), 232, 1300, 140, deg > 45 ? C.red : C.ink, { unit: '°C', unitK: 0.5 });
     plate('DI ATAS 45°C', 780, 1330, prog(t, t45 - 0.05, t45 + 0.4), { align: 'center', size: 42, fill: C.red, color: C.white });
     const kc = prog(t, tCepat - 0.2, tCepat + 0.3);
     if (kc > 0) {
@@ -304,7 +304,7 @@ export function c3(K, ST) {
       }
       tag('TIDAK BISA DIKEMBALIKAN', 540, 440, prog(t, tKembali - 0.1, tKembali + 0.4), { align: 'center', size: 28, fill: C.red, color: C.white });
     }
-    stamp('PERMANEN', 700, 1300, 96, C.red, prog(t, tPermanen - 0.1, tPermanen + 0.35), { rot: -0.07 });
+    stamp('PERMANEN', 700, 1270, 96, C.red, prog(t, tPermanen - 0.1, tPermanen + 0.35), { rot: -0.07 });
   }
 
   function draw(t) {
