@@ -74,6 +74,7 @@ export function c1(K, ST) {
   // ------------------------------------------------------------ A: the phone falls into a glass of water
   function shotA(t) {
     ST.begin({ phone: true, glass: true });
+    ST.screen('home', ST.uiHome);
     const GX = -0.71;
     GLASS.position.set(GX, 0, 0);
     GLASS.scale.setScalar(0.64);
@@ -108,6 +109,7 @@ export function c1(K, ST) {
   // ------------------------------------------------------------ B: the rice myth
   function shotB(t) {
     ST.begin({ phone: true, bowl: true });
+    ST.screen('home', ST.uiHome);
     M.position.set(-0.72, 1.36, 0);
     M.rotation.set(-0.08, 0.35, 0.04);
     M.scale.setScalar(0.78);

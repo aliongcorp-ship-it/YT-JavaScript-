@@ -209,7 +209,7 @@ export function c2(K, ST) {
       head([['komponen rusak', C.red]], 64, 540, prog(t, tRusak - 0.3, tRusak + 0.3), { size: 76 });
       ctx.restore();
     }
-    callout('Komponen rusak', v.x, v.y - 14, v.x - 150, v.y - 196, C.red, prog(t, tRusak + 0.1, tRusak + 0.8) * (1 - prog(t, tMatikan - 0.5, tMatikan - 0.15)), { sub: 'SEKETIKA', size: 32, right: true });
+    callout('Komponen rusak', v.x - 10, v.y + 16, v.x - 110, v.y + 150, C.red, prog(t, tRusak + 0.1, tRusak + 0.8) * (1 - prog(t, tMatikan - 0.5, tMatikan - 0.15)), { sub: 'SEKETIKA', size: 32, right: true });
     const km = prog(t, tMatikan - 0.1, tMatikan + 0.5);
     if (km > 0) {
       kick('JADI', 64, 372, C.green, rise(t, tMatikan - 0.1, 0.5), { size: 26 });

@@ -47,6 +47,7 @@ export function c5(K, ST) {
   const mp = (x, y, z) => P(...ST.at(M, x, y, z));
   const tank = (t, depth) => {
     ST.begin({ phone: true, glass3: true });
+    ST.screen('home', ST.uiHome);
     GLASS3.position.set(-0.4, 0, 0);
     const g = GLASS3.userData;
     g.setLevel(SURF);
@@ -67,6 +68,7 @@ export function c5(K, ST) {
   // ------------------------------------------------------------ A: water resistant — within limits
   function shotA(t) {
     ST.begin({ phone: true });
+    ST.screen('home', ST.uiHome);
     M.position.set(-0.4, 1.62, 0);
     M.rotation.set(-0.05, 0.32 + 0.04 * Math.sin(t * 0.8), 0);
     M.scale.setScalar(0.82);
@@ -194,6 +196,7 @@ export function c5(K, ST) {
   // ------------------------------------------------------------ D: the seal wears out, a fall opens a gap
   function shotD(t) {
     ST.begin({ phone: true });
+    ST.screen('off', ST.uiOff);
     M.position.set(-0.45, 1.62, 0);
     M.rotation.set(-0.05, 0.62, 0);
     M.scale.setScalar(0.82);
@@ -282,6 +285,7 @@ export function c5(K, ST) {
   // ------------------------------------------------------------ E: water damage is not covered by warranty
   function shotE(t) {
     ST.begin({ phone: true });
+    ST.screen('off', ST.uiOff);
     M.position.set(-1.0, 1.5, 0);
     M.rotation.set(-0.05, 0.34, 0.03);
     M.scale.setScalar(0.74);
