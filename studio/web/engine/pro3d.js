@@ -689,14 +689,50 @@ export class Raster {
       if (F.tex) {
         const T = F.tex;
         const k2 = F.uvScale || 1;
-        let tx = Math.floor(u * T.w * k2) % T.w;
-        let ty = Math.floor(v * T.h * k2) % T.h;
-        if (tx < 0) tx += T.w;
-        if (ty < 0) ty += T.h;
-        const p = (ty * T.w + tx) * 4;
-        r *= S2L[T.d[p]];
-        g *= S2L[T.d[p + 1]];
-        b *= S2L[T.d[p + 2]];
+        if (F.mips) {
+          // Mip-mapped floor texture: the footprint of this sample on a grazing floor picks the level,
+          // so thin lines (a cutting-mat grid) do not shimmer or moire in the distance.
+          const ex = wx - this.cam.x;
+          const ey = wy - this.cam.y;
+          const ez = wz - this.cam.z;
+          const dist = Math.sqrt(ex * ex + ey * ey + ez * ez);
+          const sinT = Math.max(0.22, -ey / dist);
+          const ratio = (dist * F.texels) / (this.f * sinT);
+          let L = Math.log2(ratio > 1 ? ratio : 1) + 0.4;
+          const top = F.mips.length - 1;
+          if (L > top) L = top;
+          const l0 = L | 0;
+          const l1 = l0 < top ? l0 + 1 : top;
+          const fr = L - l0;
+          let r0 = 0;
+          let g0 = 0;
+          let b0 = 0;
+          for (let pass = 0; pass < 2; pass++) {
+            const M = F.mips[pass ? l1 : l0];
+            let tx = Math.floor(u * M.w * k2) % M.w;
+            let ty = Math.floor(v * M.h * k2) % M.h;
+            if (tx < 0) tx += M.w;
+            if (ty < 0) ty += M.h;
+            const p = (ty * M.w + tx) * 4;
+            const w = pass ? fr : 1 - fr;
+            r0 += S2L[M.d[p]] * w;
+            g0 += S2L[M.d[p + 1]] * w;
+            b0 += S2L[M.d[p + 2]] * w;
+            if (l0 === l1) break;
+          }
+          r *= r0;
+          g *= g0;
+          b *= b0;
+        } else {
+          let tx = Math.floor(u * T.w * k2) % T.w;
+          let ty = Math.floor(v * T.h * k2) % T.h;
+          if (tx < 0) tx += T.w;
+          if (ty < 0) ty += T.h;
+          const p = (ty * T.w + tx) * 4;
+          r *= S2L[T.d[p]];
+          g *= S2L[T.d[p + 1]];
+          b *= S2L[T.d[p + 2]];
+        }
       }
       // lighting on the floor (normal up)
       const kd = Math.max(0, this.key.dir[1]);

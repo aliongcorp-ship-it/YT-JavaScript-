@@ -8,8 +8,10 @@ export function createEngine({ ctx, W, H, vo, scenesModule, assets }) {
   const ev = (type, t, o = {}) => {
     if (t >= 0 && t < vo.total) events.push({ type, t: Math.round(t * 1000) / 1000, ...o });
   };
-  const hud = createHud({ ctx, W, H, vo });
-  const fx = createFx({ ctx, W, H, vo, accentAt: hud.accentAt });
+  // A topic may bring its own stage effects and HUD (scenes.js exports createFx / createHud);
+  // every topic that does not export them keeps the shared v5 product-film look.
+  const hud = scenesModule.createHud ? scenesModule.createHud({ ctx, W, H, vo }) : createHud({ ctx, W, H, vo });
+  const fx = scenesModule.createFx ? scenesModule.createFx({ ctx, W, H, vo, accentAt: hud.accentAt }) : createFx({ ctx, W, H, vo, accentAt: hud.accentAt });
   const scenes = scenesModule.createScenes({ ctx, W, H, vo, G, ev, hud, assets });
   const CY = 860;
 
