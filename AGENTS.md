@@ -58,7 +58,9 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
    In `text`, `[spoken|display]` sets how a token is spoken versus shown (`[Nol koma satu|0.1]`). `^` starts a superscript in captions (`10^-17`).
 2. Run mode `vo`. Check the printed duration; adjust `gap`, `chapterGap`, `tail` or the script until it is inside 2:30–2:59. Commit the VO.
 3. Write `scenes.js`, `kit.js` and `c1.js … cN.js`. Copy the structure of the newest finished topic
-   (`studio/topics/hp-kena-air/`, 30 fps; `studio/topics/cas-hp-semalaman/` is the 60 fps one): models live in
+   (`studio/topics/baterai-hp-kembung/`, 30 fps, a light teardown bench with its own HUD and stage
+   effects in `look.js`; `studio/topics/hp-kena-air/` is the dark-stage one and
+   `studio/topics/cas-hp-semalaman/` is the 60 fps one): models live in
    `props.js` (re-exported by `models.js`) and the stage in `hero.js` (`ST.begin({ phone, glass, … })` shows a
    group unless its flag is `false`, `ST.screen(name, ui)` sets the phone screen, `ST.at(part, x, y, z)` maps a
    point on a part to the screen). Every chapter module is
@@ -131,3 +133,11 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
 - `scan.mjs` reads the frame rate from the file. It used to print `frame / 60`, which is half the real time on a 30 fps video, so every reported jump had to be converted before it could be found in the scenes.
 - The Drive connector rate-limits file uploads per reply: after the 51 MB MP4 of video #9 went up, the 4 KB package `.txt` in the same reply was rejected (`Merge is rate-limiting file uploads`). Upload the MP4 first, then the package; if the package is rejected, it has to wait for the next reply. `upload_file` takes its arguments in one `input` object (`file_path`, `name`, `parents`, `content_mime_type`, `target_mime_type`, `description`, `starred`, `fields`, `supports_all_drives`).
 - The sandbox can be re-provisioned mid-session: `/tmp` and `node_modules` are gone and the local clone sits at the base commit with the files untracked. The remote branch is intact: `git fetch origin <branch>` then `git reset --mixed origin/<branch>` (the working tree is kept), then `PUPPETEER_SKIP_DOWNLOAD=1 npm ci` in `studio/`.
+- `P(x, y, z)` projects with the camera of the last `draw3d` call. A point taken before `draw3d` in the same shot lands on the previous frame's camera: invisible inside a shot, but the first frame of a shard (the page boots with a draw at t = 0) and the first still of a `still.mjs` run are wrong. Take projected points after `draw3d`.
+- The caption band's hazard stripe starts at y ≈ 1390, not 1500. A plate, tag or stamp that ends below about 1370 is hidden behind it (a stamp at y 1330 with a slight rotation was clipped). Keep signage above 1370, or draw it in `over()`.
+- `gh run download` fails in the sandbox: the redirect goes to a blob host that is not reachable (`EOF`). Use the snapshot tag: `git fetch origin tag studio-out-<run-id> --depth 1`, then `git archive <tag> studio/out/final | tar -x -C /tmp/out`.
+- The ffmpeg from imageio-ffmpeg 9 has no `-vsync`; extract frames with `-vf "select='between(n,a,b)'" -fps_mode passthrough`. `xstack` fails with 18 or more inputs, so build sheets with `-pattern_type glob -i 'f_*.jpg' -vf "scale=400:-1,tile=8x4" -frames:v 1`.
+- Two texts that swap in the same place must not cross-fade: finish the first fade before the second starts, or both are readable for two or three frames (a plate under a card at 141.9 s in video #10).
+- The bench mat texture repeats every 8 world units, so a second mat shows at the back of the stage on low camera angles. Put a card behind text that lands on it.
+- A topic can replace the shared HUD and stage effects: `scenes.js` re-exports `createHud` / `createFx` from `look.js` (`studio/topics/baterai-hp-kembung/`). Topics that do not export them keep the v5 look.
+- Kit signatures differ between topics. Read a helper before calling it: `badge(icon, x, y, r, k, color)` takes the icon name first, `thermo(x, y, h, frac, color, k)` takes absolute coordinates, `stamp()` is centred on `(x, y)` with a height of `size × 1.7`.

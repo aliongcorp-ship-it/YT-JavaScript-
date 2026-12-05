@@ -44,6 +44,7 @@ After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/
 - Nothing may pass through another object: compute clearances for props that touch (a pillow over a phone, a plug at a lying phone, a cable over a mattress edge) and check the settled and mid-motion frames at full size, including both frame edges.
 - Do not leave a frame empty while the narrator talks, and never let two layouts overlap during a cross-fade. Every shot fades in and out over about 0.3 s; a 0.01 s fade is a hard cut and the scan flags it.
 - Verify any number shown on screen with `node -e` first.
+- Take projected points (`P()`) after `draw3d`, which sets the camera, and keep signage above y 1370: the caption band starts at about 1390.
 - Labels that sit on or under a 3D model belong in `over()`; text drawn in `draw()` is covered by the model. Keep white props dark enough not to blow out under bloom, and keep moving props out of the label line (y ≈ 372) and the title.
 - Commit `release-notes.md` before the full render: the release step reads it from the run's head commit.
 - Keep instructions and docs short; prefer editing existing files over adding new ones.
