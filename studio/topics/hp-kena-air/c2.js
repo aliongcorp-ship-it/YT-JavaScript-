@@ -301,7 +301,7 @@ export function c2(K, ST) {
   }
 
   function draw(t) {
-    shot(t, A0 - 0.5, B0 + 0.2, () => shotA(t), 0.3, 0.01);
+    shot(t, A0 - 0.5, B0 + 0.2, () => shotA(t), 0.3, 0.3);
     shot(t, B0 - 0.2, C0 + 0.2, () => shotB(t), 0.35, 0.35);
     shot(t, C0 - 0.2, D0 + 0.2, () => shotC(t), 0.35, 0.35);
     shot(t, D0 - 0.2, E0 + 0.2, () => shotD(t), 0.35, 0.35);

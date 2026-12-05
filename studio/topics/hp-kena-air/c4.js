@@ -361,7 +361,7 @@ export function c4(K, ST) {
   }
 
   function draw(t) {
-    shot(t, ch.start - 0.5, B0 + 0.2, () => shot1(t), 0.3, 0.01);
+    shot(t, ch.start - 0.5, B0 + 0.2, () => shot1(t), 0.3, 0.3);
     shot(t, B0 - 0.2, C0 + 0.2, () => shot2(t), 0.35, 0.35);
     shot(t, C0 - 0.2, D0 + 0.2, () => shot3(t), 0.35, 0.35);
     shot(t, D0 - 0.2, E0 + 0.2, () => shot4(t), 0.35, 0.35);
