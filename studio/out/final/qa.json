@@ -1,0 +1,20 @@
+{
+ "mode": "preview",
+ "checks": [
+  {
+   "name": "script duration",
+   "ok": true,
+   "detail": "155.13s (window 150-179s)"
+  },
+  {
+   "name": "caption timings",
+   "ok": true,
+   "detail": "341 caption units, 0 out of order"
+  },
+  {
+   "name": "preview sheets",
+   "ok": true,
+   "detail": "7 sheets"
+  }
+ ]
+}
