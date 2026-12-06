@@ -24,12 +24,18 @@ const FONTS = [
   ['JBMono', 'jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2', '500'],
   ['JBMono', 'jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2', '700'],
   ['JBMono', 'jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2', '800'],
+  ['Spectral', 'spectral/files/spectral-latin-400-normal.woff2', '400'],
+  ['Spectral', 'spectral/files/spectral-latin-500-normal.woff2', '500'],
+  ['Spectral', 'spectral/files/spectral-latin-600-normal.woff2', '600'],
+  ['Spectral', 'spectral/files/spectral-latin-700-normal.woff2', '700'],
+  ['Spectral', 'spectral/files/spectral-latin-500-italic.woff2', '500', 'italic'],
+  ['Spectral', 'spectral/files/spectral-latin-600-italic.woff2', '600', 'italic'],
 ];
 
 async function loadFonts() {
   await Promise.all(
-    FONTS.map(async ([family, file, weight]) => {
-      const f = new FontFace(family, `url(/studio/node_modules/@fontsource/${file})`, { weight });
+    FONTS.map(async ([family, file, weight, style = 'normal']) => {
+      const f = new FontFace(family, `url(/studio/node_modules/@fontsource/${file})`, { weight, style });
       await f.load();
       document.fonts.add(f);
     }),
@@ -42,7 +48,11 @@ async function loadFonts() {
   if (ctx.measureText('JavaScript').width < 150) throw new Error('font guard failed: Inter');
   ctx.font = '800 46px InterTight';
   if (ctx.measureText('JavaScript').width < 150) throw new Error('font guard failed: InterTight');
-  window.__diag.fonts = FONTS.map(([f, , w2]) => `${f}|${w2}`);
+  ctx.font = '600 46px Spectral';
+  if (ctx.measureText('JavaScript').width < 150) throw new Error('font guard failed: Spectral');
+  ctx.font = 'italic 600 46px Spectral';
+  if (ctx.measureText('JavaScript').width < 150) throw new Error('font guard failed: Spectral italic');
+  window.__diag.fonts = FONTS.map(([f, , w2, st = 'normal']) => `${f}|${w2}|${st}`);
 }
 
 async function boot() {

@@ -22,13 +22,15 @@ const H = 1920;
 
 globalThis.document = { createElement: () => createCanvas(8, 8) };
 const fd = path.join(ROOT, 'node_modules/@fontsource');
-for (const [alias, dir, weights] of [
+for (const [alias, dir, weights, style = 'normal'] of [
   ['Inter', 'inter/files', [400, 500, 600, 700, 800, 900]],
   ['InterTight', 'inter-tight/files', [500, 600, 700, 800, 900]],
   ['JBMono', 'jetbrains-mono/files', [400, 500, 700, 800]],
+  ['Spectral', 'spectral/files', [400, 500, 600, 700]],
+  ['Spectral', 'spectral/files', [500, 600], 'italic'],
 ]) {
   for (const w of weights) {
-    const f = path.join(fd, dir, `${dir.split('/')[0]}-latin-${w}-normal.woff2`);
+    const f = path.join(fd, dir, `${dir.split('/')[0]}-latin-${w}-${style}.woff2`);
     if (!GlobalFonts.registerFromPath(f, alias)) throw new Error('font ' + f);
   }
 }

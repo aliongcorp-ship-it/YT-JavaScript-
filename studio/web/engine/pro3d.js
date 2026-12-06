@@ -69,11 +69,90 @@ export const lin = (hex) => {
   const c = new THREE.Color(hex);
   return [c.r, c.g, c.b];
 };
-export const tex = (canvas) => ({
-  w: canvas.width,
-  h: canvas.height,
-  d: canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data,
-});
+/** Box-filtered mip chain of a texture (level 0 is the texture itself). */
+function mipChain(T) {
+  const out = [];
+  let w = T.w;
+  let h = T.h;
+  let d = T.d;
+  while (w > 1 || h > 1) {
+    const nw = Math.max(1, w >> 1);
+    const nh = Math.max(1, h >> 1);
+    const nd = new Uint8ClampedArray(nw * nh * 4);
+    for (let y = 0; y < nh; y++) {
+      const y0 = Math.min(h - 1, y * 2) * w;
+      const y1 = Math.min(h - 1, y * 2 + 1) * w;
+      for (let x = 0; x < nw; x++) {
+        const x0 = Math.min(w - 1, x * 2);
+        const x1 = Math.min(w - 1, x * 2 + 1);
+        const p00 = (y0 + x0) * 4;
+        const p10 = (y0 + x1) * 4;
+        const p01 = (y1 + x0) * 4;
+        const p11 = (y1 + x1) * 4;
+        const o = (y * nw + x) * 4;
+        nd[o] = (d[p00] + d[p10] + d[p01] + d[p11] + 2) >> 2;
+        nd[o + 1] = (d[p00 + 1] + d[p10 + 1] + d[p01 + 1] + d[p11 + 1] + 2) >> 2;
+        nd[o + 2] = (d[p00 + 2] + d[p10 + 2] + d[p01 + 2] + d[p11 + 2] + 2) >> 2;
+        nd[o + 3] = (d[p00 + 3] + d[p10 + 3] + d[p01 + 3] + d[p11 + 3] + 2) >> 2;
+      }
+    }
+    out.push({ w: nw, h: nh, d: nd });
+    w = nw;
+    h = nh;
+    d = nd;
+  }
+  return out;
+}
+/**
+ * Texture from a canvas. o.mips builds a mip chain (stable detail at a distance, no shimmer);
+ * o.wrap repeats the texture outside 0..1 instead of clamping to its edge.
+ */
+export const tex = (canvas, o = {}) => {
+  const T = {
+    w: canvas.width,
+    h: canvas.height,
+    d: canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data,
+    wrap: !!o.wrap,
+    m: null,
+  };
+  if (o.mips) T.m = [T, ...mipChain(T)];
+  return T;
+};
+/**
+ * Tangent-space normal map from a height canvas (red channel): x follows +u, y follows +v (down the
+ * canvas). k is the slope gain. Always mip-mapped; wrap = the height tiles.
+ */
+export const normalMap = (canvas, k = 2, wrap = true) => {
+  const w = canvas.width;
+  const h = canvas.height;
+  const src = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+  const out = new Uint8ClampedArray(w * h * 4);
+  const H = (x, y) => {
+    if (wrap) {
+      x = (x + w) % w;
+      y = (y + h) % h;
+    } else {
+      x = x < 0 ? 0 : x >= w ? w - 1 : x;
+      y = y < 0 ? 0 : y >= h ? h - 1 : y;
+    }
+    return src[(y * w + x) * 4];
+  };
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const dx = ((H(x + 1, y) - H(x - 1, y)) / 255) * k;
+      const dy = ((H(x, y + 1) - H(x, y - 1)) / 255) * k;
+      const il = 1 / Math.sqrt(dx * dx + dy * dy + 1);
+      const o = (y * w + x) * 4;
+      out[o] = (-dx * il * 0.5 + 0.5) * 255;
+      out[o + 1] = (-dy * il * 0.5 + 0.5) * 255;
+      out[o + 2] = (il * 0.5 + 0.5) * 255;
+      out[o + 3] = 255;
+    }
+  }
+  const T = { w, h, d: out, wrap, m: null };
+  T.m = [T, ...mipChain(T)];
+  return T;
+};
 export const mat = (o = {}) => ({
   color: o.color || [0.8, 0.8, 0.8],
   tex: o.tex || null,
@@ -96,6 +175,13 @@ export const mat = (o = {}) => ({
   spec: o.spec ?? 1, // scale of the light highlights
   fresnel: o.fresnel ?? 0, // glass and water: edges and reflections stay visible on a see-through body
   texAlpha: !!o.texAlpha, // the texture's own alpha scales the opacity (fog on glass, decals)
+  // --- studio v4: real surface detail
+  nrm: o.nrm || null, // tangent-space normal map (see normalMap): brushed metal, grout, weave, knurling
+  nrmK: o.nrmK ?? 1, // strength of the normal map
+  nrmScale: o.nrmScale ?? 1, // uv repeat of the normal map
+  rgh: o.rgh || null, // roughness map (red channel): smudges, wear, polished and matte patches
+  rghK: o.rghK ?? 0.4, // how far the map pushes the roughness either way (0.5 = neutral)
+  rghScale: o.rghScale ?? 1, // uv repeat of the roughness map
 });
 
 // Ironbow-style palette for the thermal view (linear RGB, 256 steps).
@@ -435,6 +521,8 @@ export class Raster {
     this.exposure = 1.05;
     this.softboxes = SOFTBOXES;
     this._e = new Float32Array(3);
+    this._s4 = new Float32Array(4); // one texture sample
+    this._tf = new Float64Array(8); // tangent, bitangent and the uv footprint of a pixel for this triangle
     // thermal view: 0 = normal shading, 1 = false colour from the heat sources below
     this.thermal = 0;
     this.thermalBase = 0.16;
@@ -672,6 +760,79 @@ export class Raster {
         const B1 = (pa[a] - pa[c]) * ia;
         const A2 = (pa[a + 1] - pa[b + 1]) * ia;
         const B2 = (pa[b] - pa[a]) * ia;
+        if (m.nrm || m.rgh || (m.tex && m.tex.m)) {
+          // tangent frame from the positions and uvs, and the uv footprint of one raster pixel
+          const tf = this._tf;
+          const e1x = pa[b + 3] - pa[a + 3];
+          const e1y = pa[b + 4] - pa[a + 4];
+          const e1z = pa[b + 5] - pa[a + 5];
+          const e2x = pa[c + 3] - pa[a + 3];
+          const e2y = pa[c + 4] - pa[a + 4];
+          const e2z = pa[c + 5] - pa[a + 5];
+          const du1 = pa[b + 9] - pa[a + 9];
+          const dv1 = pa[b + 10] - pa[a + 10];
+          const du2 = pa[c + 9] - pa[a + 9];
+          const dv2 = pa[c + 10] - pa[a + 10];
+          const det = du1 * dv2 - du2 * dv1;
+          if (det > 1e-14 || det < -1e-14) {
+            const r = 1 / det;
+            let tx = (e1x * dv2 - e2x * dv1) * r;
+            let ty = (e1y * dv2 - e2y * dv1) * r;
+            let tz = (e1z * dv2 - e2z * dv1) * r;
+            let bx = (e2x * du1 - e1x * du2) * r;
+            let by = (e2y * du1 - e1y * du2) * r;
+            let bz = (e2z * du1 - e1z * du2) * r;
+            const tl = 1 / (Math.sqrt(tx * tx + ty * ty + tz * tz) || 1);
+            const bl = 1 / (Math.sqrt(bx * bx + by * by + bz * bz) || 1);
+            tf[0] = tx * tl;
+            tf[1] = ty * tl;
+            tf[2] = tz * tl;
+            tf[3] = bx * bl;
+            tf[4] = by * bl;
+            tf[5] = bz * bl;
+          } else {
+            // no usable uvs: any frame perpendicular to the normal
+            const nx0 = pa[a + 6];
+            const ny0 = pa[a + 7];
+            const nz0 = pa[a + 8];
+            let tx = nz0;
+            let ty = 0;
+            let tz = -nx0;
+            let tl = Math.hypot(tx, tz);
+            if (tl < 0.2) {
+              tx = 0;
+              ty = -nz0;
+              tz = ny0;
+              tl = Math.hypot(ty, tz);
+            }
+            tx /= tl || 1;
+            ty /= tl || 1;
+            tz /= tl || 1;
+            tf[0] = tx;
+            tf[1] = ty;
+            tf[2] = tz;
+            tf[3] = ny0 * tz - nz0 * ty;
+            tf[4] = nz0 * tx - nx0 * tz;
+            tf[5] = nx0 * ty - ny0 * tx;
+          }
+          const sx1 = pa[b] - pa[a];
+          const sy1 = pa[b + 1] - pa[a + 1];
+          const sx2 = pa[c] - pa[a];
+          const sy2 = pa[c + 1] - pa[a + 1];
+          const sd = sx1 * sy2 - sy1 * sx2;
+          if (sd > 1e-9 || sd < -1e-9) {
+            const q = 1 / sd;
+            const dudx = (du1 * sy2 - du2 * sy1) * q;
+            const dvdx = (dv1 * sy2 - dv2 * sy1) * q;
+            const dudy = (du2 * sx1 - du1 * sx2) * q;
+            const dvdy = (dv2 * sx1 - dv1 * sx2) * q;
+            tf[6] = Math.max(Math.abs(dudx), Math.abs(dudy));
+            tf[7] = Math.max(Math.abs(dvdx), Math.abs(dvdy));
+          } else {
+            tf[6] = 0;
+            tf[7] = 0;
+          }
+        }
         for (let y = y0; y <= y1; y++) {
           const py = y + 0.5;
           let w0 = (py - pa[b + 1]) * B0 + (x0 + 0.5 - pa[b]) * A0;
@@ -746,6 +907,55 @@ export class Raster {
     out[0] = r;
     out[1] = g;
     out[2] = b;
+  }
+
+  /** Bilinear (trilinear when the texture has mips) RGBA sample in 0..255; out must be zeroed by the caller. */
+  _tex(T, u, v, lod, out) {
+    const M = T.m;
+    const top = M.length - 1;
+    let L = lod > 0 ? lod : 0;
+    if (L > top) L = top;
+    const l0 = L | 0;
+    const l1 = l0 < top ? l0 + 1 : top;
+    const fr = L - l0;
+    for (let pass = 0; pass < 2; pass++) {
+      const w = pass ? fr : 1 - fr;
+      if (w <= 0) continue;
+      const Q = M[pass ? l1 : l0];
+      const fx = u * Q.w - 0.5;
+      const fy = v * Q.h - 0.5;
+      let x0 = Math.floor(fx);
+      let y0 = Math.floor(fy);
+      const ax = fx - x0;
+      const ay = fy - y0;
+      let x1 = x0 + 1;
+      let y1 = y0 + 1;
+      if (T.wrap) {
+        x0 = ((x0 % Q.w) + Q.w) % Q.w;
+        x1 = ((x1 % Q.w) + Q.w) % Q.w;
+        y0 = ((y0 % Q.h) + Q.h) % Q.h;
+        y1 = ((y1 % Q.h) + Q.h) % Q.h;
+      } else {
+        x0 = x0 < 0 ? 0 : x0 >= Q.w ? Q.w - 1 : x0;
+        x1 = x1 < 0 ? 0 : x1 >= Q.w ? Q.w - 1 : x1;
+        y0 = y0 < 0 ? 0 : y0 >= Q.h ? Q.h - 1 : y0;
+        y1 = y1 < 0 ? 0 : y1 >= Q.h ? Q.h - 1 : y1;
+      }
+      const D = Q.d;
+      const p00 = (y0 * Q.w + x0) * 4;
+      const p10 = (y0 * Q.w + x1) * 4;
+      const p01 = (y1 * Q.w + x0) * 4;
+      const p11 = (y1 * Q.w + x1) * 4;
+      const w00 = (1 - ax) * (1 - ay) * w;
+      const w10 = ax * (1 - ay) * w;
+      const w01 = (1 - ax) * ay * w;
+      const w11 = ax * ay * w;
+      out[0] += D[p00] * w00 + D[p10] * w10 + D[p01] * w01 + D[p11] * w11;
+      out[1] += D[p00 + 1] * w00 + D[p10 + 1] * w10 + D[p01 + 1] * w01 + D[p11 + 1] * w11;
+      out[2] += D[p00 + 2] * w00 + D[p10 + 2] * w10 + D[p01 + 2] * w01 + D[p11 + 2] * w11;
+      out[3] += D[p00 + 3] * w00 + D[p10 + 3] * w10 + D[p01 + 3] * w01 + D[p11 + 3] * w11;
+      if (l0 === l1) break;
+    }
   }
 
   _shade(idx, pass, m, wx, wy, wz, nx, ny, nz, u, v, sx, sy) {
@@ -864,7 +1074,23 @@ export class Raster {
     let gg = 0;
     let gb = 0;
     let ta0 = 1;
-    if (m.tex) {
+    let cr = 0;
+    let cg = 0;
+    let cb = 0;
+    let ca = 1;
+    if (m.tex && m.tex.m) {
+      // mip-mapped texture: the level follows the texel footprint of a pixel, so fine detail never shimmers
+      const T = m.tex;
+      const s4 = this._s4;
+      s4[0] = s4[1] = s4[2] = s4[3] = 0;
+      const fp = Math.max(this._tf[6] * T.w, this._tf[7] * T.h);
+      this._tex(T, u, v, fp > 1 ? Math.log2(fp) : 0, s4);
+      cr = S2L[s4[0] | 0];
+      cg = S2L[s4[1] | 0];
+      cb = S2L[s4[2] | 0];
+      ca = s4[3] / 255;
+      ta0 = ca;
+    } else if (m.tex) {
       const T = m.tex;
       const fx = u * T.w - 0.5;
       const fy = v * T.h - 0.5;
@@ -887,27 +1113,27 @@ export class Raster {
       const w01 = (1 - ax) * ay;
       const w11 = ax * ay;
       const D = T.d;
-      const ta = (D[p00 + 3] * w00 + D[p10 + 3] * w10 + D[p01 + 3] * w01 + D[p11 + 3] * w11) / 255;
-      const tr = S2L[D[p00]] * w00 + S2L[D[p10]] * w10 + S2L[D[p01]] * w01 + S2L[D[p11]] * w11;
-      const tg = S2L[D[p00 + 1]] * w00 + S2L[D[p10 + 1]] * w10 + S2L[D[p01 + 1]] * w01 + S2L[D[p11 + 1]] * w11;
-      const tb = S2L[D[p00 + 2]] * w00 + S2L[D[p10 + 2]] * w10 + S2L[D[p01 + 2]] * w01 + S2L[D[p11 + 2]] * w11;
-      ta0 = ta;
+      ca = (D[p00 + 3] * w00 + D[p10 + 3] * w10 + D[p01 + 3] * w01 + D[p11 + 3] * w11) / 255;
+      cr = S2L[D[p00]] * w00 + S2L[D[p10]] * w10 + S2L[D[p01]] * w01 + S2L[D[p11]] * w11;
+      cg = S2L[D[p00 + 1]] * w00 + S2L[D[p10 + 1]] * w10 + S2L[D[p01 + 1]] * w01 + S2L[D[p11 + 1]] * w11;
+      cb = S2L[D[p00 + 2]] * w00 + S2L[D[p10 + 2]] * w10 + S2L[D[p01 + 2]] * w01 + S2L[D[p11 + 2]] * w11;
+      ta0 = ca;
       if (m.tint) {
         // colour the texture: the base colour times the texture
-        r *= 1 - ta + tr * ta;
-        g *= 1 - ta + tg * ta;
-        b *= 1 - ta + tb * ta;
+        r *= 1 - ca + cr * ca;
+        g *= 1 - ca + cg * ca;
+        b *= 1 - ca + cb * ca;
       } else {
-        r = r * (1 - ta) + tr * ta;
-        g = g * (1 - ta) + tg * ta;
-        b = b * (1 - ta) + tb * ta;
+        r = r * (1 - ca) + cr * ca;
+        g = g * (1 - ca) + cg * ca;
+        b = b * (1 - ca) + cb * ca;
       }
       if (m.glow) {
         // the texture emits its own colour (screens, LEDs)
-        const gk = ta * m.glow;
-        gr = tr * gk;
-        gg = tg * gk;
-        gb = tb * gk;
+        const gk = ca * m.glow;
+        gr = cr * gk;
+        gg = cg * gk;
+        gb = cb * gk;
       }
     }
     if (m.unlit) {
@@ -983,6 +1209,25 @@ export class Raster {
       ny *= nl2;
       nz *= nl2;
     }
+    // normal map: tangent-space detail laid over the geometric normal
+    if (m.nrm) {
+      const N = m.nrm;
+      const s4 = this._s4;
+      s4[0] = s4[1] = s4[2] = s4[3] = 0;
+      const sc = m.nrmScale;
+      const fp = Math.max(this._tf[6] * N.w * sc, this._tf[7] * N.h * sc);
+      this._tex(N, u * sc, v * sc, fp > 1 ? Math.log2(fp) : 0, s4);
+      const j1 = (s4[0] / 127.5 - 1) * m.nrmK;
+      const j2 = (s4[1] / 127.5 - 1) * m.nrmK;
+      const tf = this._tf;
+      nx += tf[0] * j1 + tf[3] * j2;
+      ny += tf[1] * j1 + tf[4] * j2;
+      nz += tf[2] * j1 + tf[5] * j2;
+      const nl3 = 1 / Math.sqrt(nx * nx + ny * ny + nz * nz || 1);
+      nx *= nl3;
+      ny *= nl3;
+      nz *= nl3;
+    }
     const ndv = Math.max(0, nx * vx + ny * vy + nz * vz);
     // hemisphere ambient + contact darkening near the floor + screen-space ambient occlusion
     const hem = ny * 0.5 + 0.5;
@@ -999,9 +1244,19 @@ export class Raster {
     const f0r = 0.04 * (1 - mt) + mt * r;
     const f0g = 0.04 * (1 - mt) + mt * g;
     const f0b = 0.04 * (1 - mt) + mt * b;
-    const ag = Math.max(0.05, m.rough * m.rough);
+    let rough = m.rough;
+    if (m.rgh) {
+      const R = m.rgh;
+      const s4 = this._s4;
+      s4[0] = s4[1] = s4[2] = s4[3] = 0;
+      const sc = m.rghScale;
+      const fp = Math.max(this._tf[6] * R.w * sc, this._tf[7] * R.h * sc);
+      this._tex(R, u * sc, v * sc, fp > 1 ? Math.log2(fp) : 0, s4);
+      rough = Math.min(1, Math.max(0.04, rough + (s4[0] / 255 - 0.5) * 2 * m.rghK));
+    }
+    const ag = Math.max(0.05, rough * rough);
     const ag2 = ag * ag;
-    const kg = ((m.rough + 1) * (m.rough + 1)) / 8;
+    const kg = ((rough + 1) * (rough + 1)) / 8;
     const ndv1 = Math.max(0.02, ndv);
     for (let li = 0; li < 3; li++) {
       const L = li === 0 ? this.key : li === 1 ? this.fill : this.rim;
@@ -1073,7 +1328,7 @@ export class Raster {
     const ry = 2 * ndv * ny - vy;
     const rz = 2 * ndv * nz - vz;
     const E = this._e;
-    this._env(wx, wy, wz, rx, ry, rz, m.rough, E);
+    this._env(wx, wy, wz, rx, ry, rz, rough, E);
     const er = E[0];
     const eg = E[1];
     const eb = E[2];
@@ -1081,7 +1336,7 @@ export class Raster {
     // dielectrics reflect little head-on (Fresnel); metals reflect most of the studio
     const fenv = (0.04 + 0.96 * Math.pow(1 - ndv, 4)) * (1 - mt) + mt * (0.55 + 0.45 * fres);
     // specular occlusion: reflections fade in creases
-    const ek = m.env * fenv * (1 - 0.6 * m.rough) * (0.35 + 0.65 * ssao);
+    const ek = m.env * fenv * (1 - 0.6 * rough) * (0.35 + 0.65 * ssao);
     const dr = 1 - mt * 0.85;
     const tr = 1 - mt + mt * r;
     const tg = 1 - mt + mt * g;

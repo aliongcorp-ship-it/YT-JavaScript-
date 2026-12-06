@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "slug": "sinyal-hilang-di-lift",
+    "channel": "JavaScript-28",
+    "title": "Kenapa Sinyal HP Hilang di Dalam Lift? Ini Alasannya",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.55,
+    "chapterGap": 1.9,
+    "tail": 5.2,
+    "look": 4,
+    "file": "sinyal-hilang-di-lift-kotak-logam.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": [
+        "Sinyal hilang",
+        "di dalam lift?"
+      ],
+      "accent": "#e0a84a",
+      "sentences": [
+        {
+          "id": "c1s1",
+          "label": "PINTU MENUTUP",
+          "text": "Kamu masuk lift, lalu pintu menutup, dan sinyal HP langsung hilang."
+        },
+        {
+          "id": "c1s2",
+          "label": "BAR PENUH",
+          "text": "Di luar gedung, bar sinyalnya masih penuh."
+        },
+        {
+          "id": "c1s3",
+          "label": "BUKAN RUSAK",
+          "text": "Banyak yang mengira HP-nya rusak. Padahal tidak."
+        },
+        {
+          "id": "c1s4",
+          "label": "BUKAN BETON",
+          "text": "Ada juga yang menyalahkan beton yang terlalu tebal. Itu hanya sebagian benar."
+        },
+        {
+          "id": "c1s5",
+          "label": "KOTAK LOGAM",
+          "text": "Penyebab sebenarnya adalah ruang logam di sekeliling kamu."
+        },
+        {
+          "id": "c1s6",
+          "label": "PENJELASAN",
+          "text": "Ini penjelasannya."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": [
+        "Sinyal itu",
+        "gelombang radio"
+      ],
+      "accent": "#8fb3d9",
+      "sentences": [
+        {
+          "id": "c2s1",
+          "label": "GELOMBANG RADIO",
+          "text": "Sinyal HP adalah gelombang radio yang dikirim dari antena menara ke antena kecil di dalam HP."
+        },
+        {
+          "id": "c2s2",
+          "label": "TEMBUS DINDING",
+          "text": "Gelombang ini bisa menembus kaca, tembok, dan beton, meski kekuatannya berkurang."
+        },
+        {
+          "id": "c2s3",
+          "label": "ANTENA HP",
+          "text": "Di dalam HP, ada antena kecil yang menangkap gelombang itu dan mengubahnya menjadi data."
+        },
+        {
+          "id": "c2s4",
+          "label": "SINYAL KUAT",
+          "text": "Kalau gelombangnya sampai dengan kuat, bar sinyalnya penuh."
+        },
+        {
+          "id": "c2s5",
+          "label": "SINYAL LEMAH",
+          "text": "Kalau gelombangnya lemah atau terhalang, bar-nya turun."
+        },
+        {
+          "id": "c2s6",
+          "label": "DIPANTULKAN",
+          "text": "Nah, di dalam lift, gelombangnya bukan cuma terhalang. Ia dipantulkan."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": [
+        "Logam",
+        "memantulkan sinyal"
+      ],
+      "accent": "#d08c5a",
+      "sentences": [
+        {
+          "id": "c3s1",
+          "label": "SIFAT LOGAM",
+          "text": "Logam menghantarkan listrik, dan gelombang radio tidak bisa melewatinya begitu saja."
+        },
+        {
+          "id": "c3s2",
+          "label": "BAJA & ALUMINIUM",
+          "text": "Dinding lift yang terbuat dari baja atau aluminium memantulkan gelombang itu kembali ke luar."
+        },
+        {
+          "id": "c3s3",
+          "label": "HAMPIR NOL",
+          "text": "Akibatnya, di dalam kabin hampir tidak ada sinyal yang tersisa."
+        },
+        {
+          "id": "c3s4",
+          "label": "DUA ARAH",
+          "text": "Bukan cuma sinyal dari luar yang tidak bisa masuk. Sinyal dari HP kamu juga tidak bisa keluar."
+        },
+        {
+          "id": "c3s5",
+          "label": "SANGKAR FARADAY",
+          "text": "Ruang logam tertutup seperti ini disebut sangkar Faraday."
+        },
+        {
+          "id": "c3s6",
+          "label": "MICROWAVE",
+          "text": "Prinsipnya sama dengan microwave: gelombang mikro terkurung di dalam kotak logam."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": [
+        "Pintu lift",
+        "adalah saklarnya"
+      ],
+      "accent": "#d9654b",
+      "sentences": [
+        {
+          "id": "c4s1",
+          "label": "PINTU TERBUKA",
+          "text": "Saat pintu lift terbuka, gelombang radio bisa masuk lewat celah itu."
+        },
+        {
+          "id": "c4s2",
+          "label": "SINYAL KEMBALI",
+          "text": "Bar sinyal langsung naik lagi, dan HP kamu kembali terhubung."
+        },
+        {
+          "id": "c4s3",
+          "label": "PINTU MENUTUP",
+          "text": "Begitu pintu menutup, sinyalnya hilang lagi dalam hitungan detik."
+        },
+        {
+          "id": "c4s4",
+          "label": "SAKLAR",
+          "text": "Jadi, pintu lift bekerja seperti saklar untuk sinyal."
+        },
+        {
+          "id": "c4s5",
+          "label": "TOMBOL DARURAT",
+          "text": "Tapi tombol darurat di lift tetap bisa dipakai."
+        },
+        {
+          "id": "c4s6",
+          "label": "JALUR SENDIRI",
+          "text": "Sistem itu biasanya terhubung lewat kabel atau antena sendiri di luar kabin."
+        },
+        {
+          "id": "c4s7",
+          "label": "PENGUAT SINYAL",
+          "text": "Di beberapa gedung, liftnya juga dipasangi penguat sinyal supaya tetap bisa dipakai menelepon."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": [
+        "HP kamu",
+        "tidak rusak"
+      ],
+      "accent": "#8db89a",
+      "sentences": [
+        {
+          "id": "c5s1",
+          "label": "TIDAK RUSAK",
+          "text": "Kabar baiknya: HP kamu tidak rusak."
+        },
+        {
+          "id": "c5s2",
+          "label": "BATERAI",
+          "text": "Hanya saja, baterai bisa lebih cepat habis, karena HP terus mencari jaringan."
+        },
+        {
+          "id": "c5s3",
+          "label": "KELUAR LIFT",
+          "text": "Kalau perlu menelepon, keluarlah dari lift sebentar."
+        },
+        {
+          "id": "c5s4",
+          "label": "PANGGILAN WI-FI",
+          "text": "Kalau gedungnya punya Wi-Fi, kamu juga bisa memakai panggilan Wi-Fi."
+        },
+        {
+          "id": "c5s5",
+          "label": "TENANG",
+          "text": "Dan kalau sinyalnya hilang sebentar, tidak perlu panik."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": [
+        "Ingat",
+        "tiga hal ini"
+      ],
+      "accent": "#ede6d8",
+      "sentences": [
+        {
+          "id": "c6s1",
+          "label": "RINGKASAN",
+          "text": "Jadi, ingat tiga hal ini."
+        },
+        {
+          "id": "c6s2",
+          "label": "SATU",
+          "text": "Pertama, logam memantulkan gelombang radio."
+        },
+        {
+          "id": "c6s3",
+          "label": "DUA",
+          "text": "Kedua, pintu lift adalah saklarnya: terbuka, sinyal masuk; tertutup, sinyal hilang."
+        },
+        {
+          "id": "c6s4",
+          "label": "TIGA",
+          "text": "Ketiga, HP kamu tidak rusak. Sinyalnya akan kembali begitu kamu keluar."
+        },
+        {
+          "id": "c6s5",
+          "label": "PENUTUP",
+          "text": "Sinyal hilang di lift bukan tanda HP rusak. Itu cuma fisika."
+        }
+      ]
+    }
+  ]
+}
