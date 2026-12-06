@@ -25,6 +25,14 @@ function specGGX(ndh, ndl, ndv, ag2, kg) {
   const d = ndh * ndh * (ag2 - 1) + 1;
   return ((ag2 / (Math.PI * d * d)) * (0.25 / ((ndl * (1 - kg) + kg) * (ndv * (1 - kg) + kg) + 1e-6))) * ndl;
 }
+/**
+ * Anisotropic microfacet specular: GGX with a separate roughness along the tangent (aT) and the
+ * bitangent (aB). ht, hb, hn are the half-vector components along the tangent, bitangent and normal.
+ */
+function specAniso(ht, hb, hn, ndl, ndv, aT, aB, kg) {
+  const q = (ht * ht) / (aT * aT) + (hb * hb) / (aB * aB) + hn * hn;
+  return ((1 / (Math.PI * aT * aB * q * q)) * (0.25 / ((ndl * (1 - kg) + kg) * (ndv * (1 - kg) + kg) + 1e-6))) * ndl;
+}
 const NOISE_N = 32;
 const NOISE_M = NOISE_N * NOISE_N;
 function buildNoise() {
@@ -182,6 +190,9 @@ export const mat = (o = {}) => ({
   rgh: o.rgh || null, // roughness map (red channel): smudges, wear, polished and matte patches
   rghK: o.rghK ?? 0.4, // how far the map pushes the roughness either way (0.5 = neutral)
   rghScale: o.rghScale ?? 1, // uv repeat of the roughness map
+  // --- studio v4: brushed metal
+  aniso: o.aniso ?? 0, // 0..1: the highlight stretches across the grain (brushed stainless steel, aluminium)
+  brush: o.brush || 'v', // grain direction in uv space: 'v' = along the bitangent (vertical on a wall quad), 'u' = along the tangent
 });
 
 // Ironbow-style palette for the thermal view (linear RGB, 256 steps).
@@ -560,6 +571,8 @@ export class Raster {
     this.hd2 = new Float32Array(m);
     this.hb = new Float32Array(m);
     this.hf = new Float32Array(m);
+    this.fc = new Float32Array(m * 3); // depth of field: the blurred foreground that spreads over what is behind it
+    this.fa = new Float32Array(m);
     this.volc = new Float32Array(m * 3);
     this.volT = new Float32Array(m * 3);
     this.tx = new Float32Array(64);
@@ -760,7 +773,7 @@ export class Raster {
         const B1 = (pa[a] - pa[c]) * ia;
         const A2 = (pa[a + 1] - pa[b + 1]) * ia;
         const B2 = (pa[b] - pa[a]) * ia;
-        if (m.nrm || m.rgh || (m.tex && m.tex.m)) {
+        if (m.nrm || m.rgh || m.aniso > 0 || (m.tex && m.tex.m)) {
           // tangent frame from the positions and uvs, and the uv footprint of one raster pixel
           const tf = this._tf;
           const e1x = pa[b + 3] - pa[a + 3];
@@ -1258,6 +1271,38 @@ export class Raster {
     const ag2 = ag * ag;
     const kg = ((rough + 1) * (rough + 1)) / 8;
     const ndv1 = Math.max(0.02, ndv);
+    // brushed metal: tangent frame of the triangle made orthogonal to the shading normal
+    const an = m.aniso > 0 ? m.aniso : 0;
+    let t0 = 0;
+    let t1 = 0;
+    let t2 = 0;
+    let b0 = 0;
+    let b1 = 0;
+    let b2 = 0;
+    let aT = 0;
+    let aB = 0;
+    if (an > 0) {
+      const tf = this._tf;
+      const d = nx * tf[0] + ny * tf[1] + nz * tf[2];
+      t0 = tf[0] - nx * d;
+      t1 = tf[1] - ny * d;
+      t2 = tf[2] - nz * d;
+      const tl = 1 / (Math.sqrt(t0 * t0 + t1 * t1 + t2 * t2) || 1);
+      t0 *= tl;
+      t1 *= tl;
+      t2 *= tl;
+      b0 = ny * t2 - nz * t1;
+      b1 = nz * t0 - nx * t2;
+      b2 = nx * t1 - ny * t0;
+      // grain along v: the facets tilt across u, so the highlight spreads along the tangent
+      aT = Math.max(0.01, ag * (1 + 3 * an));
+      aB = Math.max(0.01, ag * (1 - 0.75 * an));
+      if (m.brush === 'u') {
+        const q = aT;
+        aT = aB;
+        aB = q;
+      }
+    }
     for (let li = 0; li < 3; li++) {
       const L = li === 0 ? this.key : li === 1 ? this.fill : this.rim;
       const ndl = nx * L.dir[0] + ny * L.dir[1] + nz * L.dir[2];
@@ -1275,7 +1320,7 @@ export class Raster {
       const q = 1 - Math.max(0, (vx * hx + vy * hy + vz * hz) * hl);
       const q2 = q * q;
       const f5 = q2 * q2 * q;
-      const sp = specGGX(ndh, ndl, ndv1, ag2, kg) * m.spec * (li === 0 ? 1.5 : 0.8);
+      const sp = (an > 0 ? specAniso(t0 * hx + t1 * hy + t2 * hz, b0 * hx + b1 * hy + b2 * hz, ndh, ndl, ndv1, aT, aB, kg) : specGGX(ndh, ndl, ndv1, ag2, kg)) * m.spec * (li === 0 ? 1.5 : 0.8);
       sr += L.col[0] * sp * (f0r + (1 - f0r) * f5);
       sg += L.col[1] * sp * (f0g + (1 - f0g) * f5);
       sb += L.col[2] * sp * (f0b + (1 - f0b) * f5);
@@ -1310,7 +1355,7 @@ export class Raster {
         const q = 1 - Math.max(0, (vx * hx + vy * hy + vz * hz) * hl);
         const q2 = q * q;
         const f5 = q2 * q2 * q;
-        const sp = specGGX(ndh, ndl, ndv1, ag2, kg) * m.spec * att;
+        const sp = (an > 0 ? specAniso(t0 * hx + t1 * hy + t2 * hz, b0 * hx + b1 * hy + b2 * hz, ndh, ndl, ndv1, aT, aB, kg) : specGGX(ndh, ndl, ndv1, ag2, kg)) * m.spec * att;
         sr += S.col[0] * sp * (f0r + (1 - f0r) * f5);
         sg += S.col[1] * sp * (f0g + (1 - f0g) * f5);
         sb += S.col[2] * sp * (f0b + (1 - f0b) * f5);
@@ -1328,10 +1373,33 @@ export class Raster {
     const ry = 2 * ndv * ny - vy;
     const rz = 2 * ndv * nz - vz;
     const E = this._e;
-    this._env(wx, wy, wz, rx, ry, rz, rough, E);
-    const er = E[0];
-    const eg = E[1];
-    const eb = E[2];
+    let er;
+    let eg;
+    let eb;
+    if (an > 0) {
+      // the reflection smears across the grain: three taps along the direction the facets tilt in
+      const s0 = m.brush === 'u' ? b0 : t0;
+      const s1 = m.brush === 'u' ? b1 : t1;
+      const s2 = m.brush === 'u' ? b2 : t2;
+      const w = 0.14 + 0.3 * an;
+      this._env(wx, wy, wz, rx - s0 * w, ry - s1 * w, rz - s2 * w, rough, E);
+      let q0 = E[0] * 0.25;
+      let q1 = E[1] * 0.25;
+      let q2 = E[2] * 0.25;
+      this._env(wx, wy, wz, rx, ry, rz, rough, E);
+      q0 += E[0] * 0.5;
+      q1 += E[1] * 0.5;
+      q2 += E[2] * 0.5;
+      this._env(wx, wy, wz, rx + s0 * w, ry + s1 * w, rz + s2 * w, rough, E);
+      er = q0 + E[0] * 0.25;
+      eg = q1 + E[1] * 0.25;
+      eb = q2 + E[2] * 0.25;
+    } else {
+      this._env(wx, wy, wz, rx, ry, rz, rough, E);
+      er = E[0];
+      eg = E[1];
+      eb = E[2];
+    }
     const fres = 0.04 + 0.96 * Math.pow(1 - ndv, 5);
     // dielectrics reflect little head-on (Fresnel); metals reflect most of the studio
     const fenv = (0.04 + 0.96 * Math.pow(1 - ndv, 4)) * (1 - mt) + mt * (0.55 + 0.45 * fres);
@@ -1849,7 +1917,7 @@ export class Raster {
    * centre; taps behind the centre cannot spread beyond the centre's own blur).
    */
   _dof(D) {
-    const { W, H, hw, hh, rgb, ra, rdep, coc } = this;
+    const { W, H, hw, hh, rgb, ra2, rdep, coc } = this;
     const iF = 1 / D.focus;
     const K = D.strength;
     const maxC = D.max ?? 18;
@@ -1877,7 +1945,7 @@ export class Raster {
             r += rgb[q * 3];
             g += rgb[q * 3 + 1];
             b += rgb[q * 3 + 2];
-            a += ra[q];
+            a += ra2[q];
             if (rdep[q] > 0) {
               iw += rdep[q];
               n++;
@@ -2008,6 +2076,12 @@ export class Raster {
           hb[j] = 0;
         }
         hf[j] = fw > 0 ? fw / (fw + 2) : 0;
+        if (fw > 0) {
+          this.fc[j3] = fr / fw;
+          this.fc[j3 + 1] = fg / fw;
+          this.fc[j3 + 2] = fb / fw;
+          this.fa[j] = fa / fw;
+        } else this.fa[j] = 0;
       }
     }
     for (let y = 0; y < H; y++) {
@@ -2050,25 +2124,35 @@ export class Raster {
         const br = hc[a3] * w00 + hc[b3] * w10 + hc[c3] * w01 + hc[d3] * w11;
         const bg = hc[a3 + 1] * w00 + hc[b3 + 1] * w10 + hc[c3 + 1] * w01 + hc[d3 + 1] * w11;
         const bb = hc[a3 + 2] * w00 + hc[b3 + 2] * w10 + hc[c3 + 2] * w01 + hc[d3 + 2] * w11;
+        const ba = ha[i00] * w00 + ha[i10] * w10 + ha[i01] * w01 + ha[i11] * w11;
         const o = (y * W + x) * 3;
+        const pi = y * W + x;
         let r = rgb[o];
         let g = rgb[o + 1];
         let b = rgb[o + 2];
+        let a = ra2[pi];
         if (kb >= 0.002) {
           r += (br - r) * kb;
           g += (bg - g) * kb;
           b += (bb - b) * kb;
+          a += (ba - a) * kb;
         }
         if (kf >= 0.002) {
-          const q = kf * Math.min(1, (ha[i00] * w00 + ha[i10] * w10 + ha[i01] * w01 + ha[i11] * w11) * 1.5);
-          r = r * (1 - q) + br * kf;
-          g = g * (1 - q) + bg * kf;
-          b = b * (1 - q) + bb * kf;
-          ra[y * W + x] += (q - ra[y * W + x]) * kf;
+          // the blurred foreground in front of this pixel (colour and coverage are premultiplied)
+          const fr = this.fc[a3] * w00 + this.fc[b3] * w10 + this.fc[c3] * w01 + this.fc[d3] * w11;
+          const fg = this.fc[a3 + 1] * w00 + this.fc[b3 + 1] * w10 + this.fc[c3 + 1] * w01 + this.fc[d3 + 1] * w11;
+          const fb = this.fc[a3 + 2] * w00 + this.fc[b3 + 2] * w10 + this.fc[c3 + 2] * w01 + this.fc[d3 + 2] * w11;
+          const fa = this.fa[i00] * w00 + this.fa[i10] * w10 + this.fa[i01] * w01 + this.fa[i11] * w11;
+          const q = Math.min(1, fa * 1.5) * kf;
+          r = r * (1 - q) + fr * kf;
+          g = g * (1 - q) + fg * kf;
+          b = b * (1 - q) + fb * kf;
+          a = a * (1 - q) + fa * kf;
         }
         rgb[o] = r;
         rgb[o + 1] = g;
         rgb[o + 2] = b;
+        ra2[pi] = a;
       }
     }
   }
