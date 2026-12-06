@@ -658,6 +658,82 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
       ctx.lineTo(x - h * 0.72, y - h * 0.58);
       ctx.closePath();
       ctx.stroke();
+    } else if (name === 'play') {
+      ctx.moveTo(x - h * 0.42, y - h * 0.62);
+      ctx.lineTo(x + h * 0.64, y);
+      ctx.lineTo(x - h * 0.42, y + h * 0.62);
+      ctx.closePath();
+      ctx.fill();
+    } else if (name === 'steam') {
+      for (const dx of [-0.46, 0, 0.46]) {
+        ctx.moveTo(x + dx * h, y + h * 0.82);
+        ctx.bezierCurveTo(x + dx * h - h * 0.32, y + h * 0.3, x + dx * h + h * 0.32, y - h * 0.1, x + dx * h, y - h * 0.82);
+      }
+      ctx.stroke();
+    } else if (name === 'phone') {
+      rr(ctx, x - h * 0.44, y - h * 0.86, s * 0.44, s * 0.86, s * 0.08);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x - h * 0.12, y + h * 0.62);
+      ctx.lineTo(x + h * 0.12, y + h * 0.62);
+      ctx.stroke();
+    } else if (name === 'speaker') {
+      ctx.moveTo(x - h * 0.78, y - h * 0.24);
+      ctx.lineTo(x - h * 0.44, y - h * 0.24);
+      ctx.lineTo(x - h * 0.06, y - h * 0.62);
+      ctx.lineTo(x - h * 0.06, y + h * 0.62);
+      ctx.lineTo(x - h * 0.44, y + h * 0.24);
+      ctx.lineTo(x - h * 0.78, y + h * 0.24);
+      ctx.closePath();
+      ctx.fill();
+      for (const r of [0.34, 0.66]) {
+        ctx.beginPath();
+        ctx.moveTo(x + h * 0.12 + r * h * 0.62, y - r * h * 0.62);
+        ctx.arc(x + h * 0.12, y, r * h * 0.88, -Math.PI / 4, Math.PI / 4);
+        ctx.stroke();
+      }
+    } else if (name === 'camera') {
+      rr(ctx, x - h * 0.82, y - h * 0.42, s * 0.82, s * 0.56, s * 0.08);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y + h * 0.04, h * 0.25, 0, TAU);
+      ctx.stroke();
+      ctx.fillRect(x + h * 0.3, y - h * 0.6, h * 0.28, h * 0.18);
+    } else if (name === 'plug') {
+      ctx.fillRect(x - h * 0.32, y - h * 0.86, h * 0.15, h * 0.42);
+      ctx.fillRect(x + h * 0.17, y - h * 0.86, h * 0.15, h * 0.42);
+      rr(ctx, x - h * 0.52, y - h * 0.46, s * 0.52, s * 0.4, s * 0.08);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x, y + h * 0.36);
+      ctx.lineTo(x, y + h * 0.86);
+      ctx.stroke();
+    } else if (name === 'dryer') {
+      rr(ctx, x - h * 0.8, y - h * 0.74, s * 0.68, s * 0.44, s * 0.12);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x - h * 0.34, y - h * 0.3);
+      ctx.lineTo(x - h * 0.46, y + h * 0.82);
+      ctx.stroke();
+      for (const dy of [-0.28, 0, 0.28]) {
+        ctx.beginPath();
+        ctx.moveTo(x + h * 0.34, y - h * 0.52 + dy * h);
+        ctx.lineTo(x + h * 0.84, y - h * 0.52 + dy * h);
+        ctx.stroke();
+      }
+    } else if (name === 'bowl') {
+      ctx.beginPath();
+      ctx.moveTo(x - h * 0.86, y - h * 0.12);
+      ctx.lineTo(x + h * 0.86, y - h * 0.12);
+      ctx.bezierCurveTo(x + h * 0.8, y + h * 0.6, x + h * 0.36, y + h * 0.78, x, y + h * 0.78);
+      ctx.bezierCurveTo(x - h * 0.36, y + h * 0.78, x - h * 0.8, y + h * 0.6, x - h * 0.86, y - h * 0.12);
+      ctx.closePath();
+      ctx.stroke();
+      for (const [dx, dy] of [[-0.36, -0.4], [0.02, -0.56], [0.38, -0.38]]) {
+        ctx.beginPath();
+        ctx.arc(x + dx * h, y + dy * h, h * 0.1, 0, TAU);
+        ctx.fill();
+      }
     }
     ctx.restore();
   }

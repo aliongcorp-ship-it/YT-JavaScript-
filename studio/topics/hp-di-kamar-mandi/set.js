@@ -580,23 +580,35 @@ export function buildSet(K) {
     const TW = 4.4;
     const TH = 5.6;
     const TD = 3.2;
-    const tg = mat({ color: lin('#d3e6ea'), rough: 0.04, env: 0.9, alpha: 0.06, coat: 1, coatRough: 0.02, fresnel: 0.8 });
-    const water = mat({ color: lin('#3f9fdc'), rough: 0.05, env: 0.5, alpha: 0.16, coat: 0.7, coatRough: 0.03, fresnel: 0.4 });
-    const surf = mat({ color: lin('#9fd6f7'), rough: 0.03, env: 0.9, alpha: 0.22, coat: 1, coatRough: 0.02, fresnel: 0.9 });
-    const w = mk(box(TW - 0.16, TH * 0.82, TD - 0.16), water);
-    w.position.y = 0.08 + (TH * 0.82) / 2;
-    const s = mk(box(TW - 0.16, 0.004, TD - 0.16), surf);
-    s.position.y = 0.08 + TH * 0.82;
+    // glass, water and the water surface are single sheets (one layer each): the tank fills the frame
+    // in its shots and every extra see-through layer is paid for in full
+    const tg = mat({ color: lin('#d3e6ea'), alpha: 0.07, emissive: [0.05, 0.06, 0.06], unlit: true, double: true });
+    const water = mat({ color: lin('#2f8fd6'), alpha: 0.3, emissive: [0.02, 0.05, 0.08], unlit: true, double: true });
+    const surf = mat({ color: lin('#9fd6f7'), rough: 0.03, env: 0.9, alpha: 0.32, coat: 1, coatRough: 0.02, fresnel: 0.9, double: true });
+    const sheet = (a, b, c, d, n, m) => {
+      const me = mk(q4(a, b, c, d, n), m);
+      me.userData.shadow = 0.25;
+      return me;
+    };
+    const X = TW / 2;
+    const Z = TD / 2;
+    const hx = X - 0.08;
+    const hz = Z - 0.08;
+    const y0 = 0.08;
+    const y1 = 0.08 + TH * 0.82;
+    const w = new THREE.Group();
+    w.add(
+      sheet([-hx, y0, hz], [hx, y0, hz], [hx, y1, hz], [-hx, y1, hz], [0, 0, 1], water),
+      sheet([-hx, y0, -hz], [-hx, y0, hz], [-hx, y1, hz], [-hx, y1, -hz], [-1, 0, 0], water),
+      sheet([hx, y0, hz], [hx, y0, -hz], [hx, y1, -hz], [hx, y1, hz], [1, 0, 0], water),
+    );
+    const s = sheet([-hx, y1, hz], [hx, y1, hz], [hx, y1, -hz], [-hx, y1, -hz], [0, 1, 0], surf);
     const walls = [
-      [box(TW, TH, 0.08), 0, TH / 2, -TD / 2],
-      [box(TW, TH, 0.08), 0, TH / 2, TD / 2],
-      [box(0.08, TH, TD), -TW / 2, TH / 2, 0],
-      [box(0.08, TH, TD), TW / 2, TH / 2, 0],
-    ].map(([g, x, y, z]) => {
-      const m = mk(g, tg);
-      m.position.set(x, y, z);
-      return m;
-    });
+      sheet([-X, 0, Z], [X, 0, Z], [X, TH, Z], [-X, TH, Z], [0, 0, 1], tg),
+      sheet([-X, 0, -Z], [X, 0, -Z], [X, TH, -Z], [-X, TH, -Z], [0, 0, -1], tg),
+      sheet([-X, 0, -Z], [-X, 0, Z], [-X, TH, Z], [-X, TH, -Z], [-1, 0, 0], tg),
+      sheet([X, 0, -Z], [X, 0, Z], [X, TH, Z], [X, TH, -Z], [1, 0, 0], tg),
+    ];
     const base = mk(box(TW + 0.1, 0.1, TD + 0.1), mat({ color: lin('#20262c'), rough: 0.4, env: 0.3 }));
     base.position.y = 0.05;
     const ruler = mk(box(0.5, TH - 0.5, 0.04), mat({ tex: tex(cv(64, 512, (g, w2, h2) => {
@@ -605,9 +617,25 @@ export function buildSet(K) {
       g.fillStyle = '#101216';
       for (let i = 0; i <= 50; i++) g.fillRect(0, (i * h2) / 51, i % 5 === 0 ? w2 * 0.7 : w2 * 0.4, 3);
     })), rough: 0.6, env: 0.2 }));
-    ruler.position.set(-TW / 2 + 0.5, TH / 2, -TD / 2 + 0.3);
-    tank.add(w, s, base, ruler, ...walls);
-    for (const m of [w, s, ...walls]) m.userData.shadow = 0.25;
+    ruler.position.set(-X + 0.5, TH / 2, -Z + 0.3);
+    // dark metal edges carry the shape of the glass box
+    const edgeM = mat({ color: lin('#2a3138'), rough: 0.3, metal: 0.8, env: 0.6 });
+    const post = (x, z) => {
+      const p = mk(box(0.07, TH, 0.07), edgeM);
+      p.position.set(x, TH / 2, z);
+      return p;
+    };
+    const rimX = (z) => {
+      const r = mk(box(TW, 0.07, 0.07), edgeM);
+      r.position.set(0, TH, z);
+      return r;
+    };
+    const rimZ = (x) => {
+      const r = mk(box(0.07, 0.07, TD), edgeM);
+      r.position.set(x, TH, 0);
+      return r;
+    };
+    tank.add(w, s, base, ruler, ...walls, post(-X, -Z), post(X, -Z), post(-X, Z), post(X, Z), rimX(-Z), rimX(Z), rimZ(-X), rimZ(X));
     tank.userData = { DIM: { w: TW, h: TH, d: TD }, level: 0.08 + TH * 0.82 };
   }
   props.tank = tank;
@@ -615,15 +643,29 @@ export function buildSet(K) {
   // waterproof pouch: clear sleeve with a zip strip
   const pouch = new THREE.Group();
   {
-    const pm = mat({ color: lin('#d9eef0'), rough: 0.08, env: 0.9, alpha: 0.1, coat: 1, coatRough: 0.03, fresnel: 0.85 });
-    const sleeve = rslab(1.62, 3.0, 0.34, 0.22, pm, 0.08);
+    const pm = mat({ color: lin('#d9eef0'), rough: 0.1, env: 0.45, alpha: 0.05, coat: 0.35, coatRough: 0.05, fresnel: 0.6, double: true });
+    // a clear sleeve: six flat faces, so the reflection stays even across the whole sheet
+    const X = 0.81;
+    const Y = 1.5;
+    const Z = 0.24;
+    const sleeve = new THREE.Group();
+    for (const [a, b, c, d, n] of [
+      [[-X, -Y, Z], [X, -Y, Z], [X, Y, Z], [-X, Y, Z], [0, 0, 1]],
+      [[X, -Y, -Z], [-X, -Y, -Z], [-X, Y, -Z], [X, Y, -Z], [0, 0, -1]],
+      [[-X, -Y, -Z], [-X, -Y, Z], [-X, Y, Z], [-X, Y, -Z], [-1, 0, 0]],
+      [[X, -Y, Z], [X, -Y, -Z], [X, Y, -Z], [X, Y, Z], [1, 0, 0]],
+      [[-X, Y, Z], [X, Y, Z], [X, Y, -Z], [-X, Y, -Z], [0, 1, 0]],
+      [[-X, -Y, -Z], [X, -Y, -Z], [X, -Y, Z], [-X, -Y, Z], [0, -1, 0]],
+    ])
+      sleeve.add(mk(q4(a, b, c, d, n), pm));
     const zip = mk(box(1.5, 0.12, 0.36), mat({ color: lin('#3fbfa0'), rough: 0.4, env: 0.3 }));
     zip.position.y = 1.38;
     const tab = mk(box(0.16, 0.3, 0.1), mat({ color: lin('#c99a4a'), rough: 0.3, metal: 1, env: 0.8 }));
     tab.position.set(0.62, 1.5, 0);
     pouch.add(sleeve, zip, tab);
-    for (const m of [sleeve, zip, tab]) m.userData.shadow = 0.3;
-    pouch.userData = { DIM: { w: 1.62, h: 3.0, d: 0.34 } };
+    for (const m of [...sleeve.children, zip, tab]) m.userData.shadow = 0.3;
+    for (const m of sleeve.children) m.userData.noShadow = true; // a clear sheet casts nothing and must not shadow itself
+    pouch.userData = { DIM: { w: 1.62, h: 3.0, d: 0.48 } };
   }
   props.pouch = pouch;
 
@@ -676,6 +718,15 @@ export function buildSet(K) {
     }
     M.add(drops, boardDrops);
   }
+  // one large drop on the screen (the size comparison in the vapour chapter)
+  const bigDrop = mk(dome(0.2, 0, 0.085, 28, 8), dropM);
+  bigDrop.position.set(-0.16, 0.52, DIM.d / 2 + 0.001);
+  bigDrop.userData.noShadow = true;
+  M.add(bigDrop);
+  const bigDropK = (k) => {
+    bigDrop.visible = k > 0.01;
+    bigDrop.scale.set(k, k, 0.35 + 0.65 * k);
+  };
 
   const reset = (o) => {
     o.position.set(0, 0, 0);
@@ -737,6 +788,7 @@ export function buildSet(K) {
     lie(ph, 0, 0, 0, 0);
     screenKey.set(ph, null);
     wet(o.wet ?? 0);
+    bigDropK(o.bigDrop ?? 0);
     wetBoard(o.wetBoard ?? 0);
     zone(o.zone || 'bath');
     fogMesh.material.alpha = o.fog ?? 1;
@@ -834,5 +886,5 @@ export function buildSet(K) {
   }
 
   begin();
-  return { root, env, props, M, CHG, CAB, DIM, AT, SCREEN_PX, begin, lie, stand, prone, screen, wet, wetBoard, zone, cableTo, gasketGlow, fx, LIFT_Y, SPOTS, CON, DOOR };
+  return { root, env, props, M, CHG, CAB, DIM, AT, SCREEN_PX, begin, lie, stand, prone, screen, wet, wetBoard, bigDrop: bigDropK, zone, cableTo, gasketGlow, fx, LIFT_Y, SPOTS, CON, DOOR };
 }
