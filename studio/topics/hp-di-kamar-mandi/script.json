@@ -7,9 +7,9 @@
   "rate": "+4%",
   "fps": 30,
   "lead": 0.45,
-  "gap": 0.36,
-  "chapterGap": 1.2,
-  "tail": 3.6,
+  "gap": 0.55,
+  "chapterGap": 1.9,
+  "tail": 5.2,
   "look": 3,
   "file": "hp-di-kamar-mandi-uapnya-bisa-merusak.mp4"
  },
@@ -25,7 +25,7 @@
     {
      "id": "c1s1",
      "label": "KEBIASAAN",
-     "text": "Sambil mandi, banyak dari kita membawa HP ke kamar mandi untuk menonton video."
+     "text": "Sambil mandi, banyak dari kita membawa HP ke kamar mandi untuk menonton video atau bermain media sosial."
     },
     {
      "id": "c1s2",
@@ -110,7 +110,7 @@
     {
      "id": "c3s3",
      "label": "MENGEMBUN",
-     "text": "Saat HP dingin, uap di dalamnya mengembun menjadi tetes air."
+     "text": "Saat HP dingin, uap di dalamnya mengembun menjadi tetes air yang menempel di papan mesin."
     },
     {
      "id": "c3s4",
