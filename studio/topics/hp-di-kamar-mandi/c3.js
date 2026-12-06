@@ -95,6 +95,22 @@ export function c3(K, ST) {
     g.fillStyle = bg;
     g.fillRect(0, 0, w, h);
   };
+  // the phone left standing in the shower: the lock screen is still on behind the wet glass
+  const uiLock = (g, w, h) => {
+    const bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#1b3d46');
+    bg.addColorStop(1, '#0b1c21');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffffff';
+    g.textAlign = 'center';
+    g.font = '800 96px InterTight';
+    g.fillText('09.41', w / 2, 250);
+    g.font = '600 24px Inter';
+    g.fillStyle = 'rgba(255,255,255,0.72)';
+    g.fillText('Kamis, 3 Desember', w / 2, 300);
+    g.textAlign = 'left';
+  };
 
   // ---------------------------------------------------------------- cameras
   const camA = rig(
@@ -177,9 +193,10 @@ export function c3(K, ST) {
       const f = ST.fx(t, { steam: 0.8, spray: 1, extra: vapour(t, 50, [0.9, 0.5, -0.4, 2.0, 1.0, 2.0], 0.6) });
       shot(t, Ee, F, () => draw3d(ST.root, camE(t), { ...f, sm: SM }));
     } else {
-      ST.begin({ phone: true });
+      // thinner steam on the glass so the phone reads through it
+      ST.begin({ phone: true, fog: 0.5 });
       ST.stand(M, 3.3, 0, 2.4, -0.45, 0.1);
-      ST.screen(M, 'dim', uiDim);
+      ST.screen(M, 'lock', uiLock);
       const f = ST.fx(t, { steam: 1, spray: 1 });
       shot(t, F, END, () => draw3d(ST.root, camF(t), { ...f, sm: SM }));
     }

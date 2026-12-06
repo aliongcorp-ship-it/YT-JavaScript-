@@ -1053,7 +1053,9 @@ export function buildPhone(o = {}) {
     D.add(g);
     P.glass = g;
     const screen = mk(pillowGeo(w - 0.06, h - 0.06, 0, 0, 0, r - 0.03, false, 20, 40), mat({ color: [0.004, 0.004, 0.006], tex: null, glow: 1, rough: 0.06, env: 0.03, coat: 0.08, coatRough: 0.03 }));
-    screen.position.z = d / 2 + 0.0006;
+    // 0.0022 in front of the glass: the depth pre-pass lets a surface within 0.005 % of the stored depth
+    // overwrite it, so a screen 0.0006 above the glass vanished in the wide shots (camera 18+ units away)
+    screen.position.z = d / 2 + 0.0022;
     screen.userData.noShadow = true;
     D.add(screen);
     P.screen = screen;

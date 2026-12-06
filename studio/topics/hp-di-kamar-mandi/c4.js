@@ -275,7 +275,7 @@ export function c4(K, ST) {
     } else {
       const out = span(t, Ee, END);
       const q = P(...at(M, 0, -DIM.h / 2 - 0.05, 0));
-      leader('PENGISIAN', q.x, q.y, 300, 1240, acc, rise(t, tBerhenti) * span(t, tBerhenti, tCabut + 0.2), { sub: 'BERHENTI MENDADAK', size: 34 });
+      leader('PENGISIAN', q.x, q.y, 300, 1240, acc, rise(t, tBerhenti) * span(t, tBerhenti, tCabut - 0.1), { sub: 'BERHENTI MENDADAK', size: 34 });
       plate('PERINGATAN: CAIRAN DI KONEKTOR', W / 2, 440, rise(t, tPeringatan) * span(t, tPeringatan, END), { align: 'center', size: 38, fill: acc });
       const k = rise(t, tCabut) * out;
       card(170, 1180, 740, 150, k, { fill: C.panel });
