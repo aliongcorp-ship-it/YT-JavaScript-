@@ -1,0 +1,248 @@
+{
+ "meta": {
+  "slug": "hp-di-kamar-mandi",
+  "channel": "JavaScript-28",
+  "title": "Kenapa HP Tidak Boleh Dibawa ke Kamar Mandi? Ini Alasannya",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "fps": 30,
+  "lead": 0.45,
+  "gap": 0.36,
+  "chapterGap": 1.2,
+  "tail": 3.6,
+  "look": 3,
+  "file": "hp-di-kamar-mandi-uapnya-bisa-merusak.mp4"
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Jangan bawa HP",
+    "ke kamar mandi"
+   ],
+   "accent": "#ff7a45",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "KEBIASAAN",
+     "text": "Sambil mandi, banyak dari kita membawa HP ke kamar mandi untuk menonton video."
+    },
+    {
+     "id": "c1s2",
+     "label": "BAHAYA UAP",
+     "text": "Masalahnya, HP bisa rusak tanpa pernah jatuh ke air, cukup karena uap."
+    },
+    {
+     "id": "c1s3",
+     "label": "TANGGUH?",
+     "text": "Banyak yang mengira HP sudah tahan air, jadi aman dibawa mandi."
+    },
+    {
+     "id": "c1s4",
+     "label": "KENYATAANNYA",
+     "text": "Padahal uap air adalah musuh yang paling sering luput diperhitungkan."
+    },
+    {
+     "id": "c1s5",
+     "label": "DI VIDEO INI",
+     "text": "Di video ini kamu akan tahu kenapa uap bisa masuk, dan cara menjaga HP kamu tetap aman."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Tahan air?",
+    "Belum tentu"
+   ],
+   "accent": "#35d0ff",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "KODE IP",
+     "text": "Coba cek kode IP di spesifikasi HP kamu, misalnya [IP enam tujuh|IP67] atau [IP enam delapan|IP68]."
+    },
+    {
+     "id": "c2s2",
+     "label": "ANGKA PERTAMA",
+     "text": "Angka pertama, [enam|6], berarti debu tidak bisa masuk sama sekali."
+    },
+    {
+     "id": "c2s3",
+     "label": "ANGKA KEDUA",
+     "text": "Angka kedua, [tujuh atau delapan|7 atau 8], berarti HP tahan direndam air."
+    },
+    {
+     "id": "c2s4",
+     "label": "UJI LAB",
+     "text": "[Tujuh|7] berarti [satu meter|1 meter] selama [tiga puluh menit|30 menit], [delapan|8] lebih dalam lagi, sesuai ketentuan pabrikan."
+    },
+    {
+     "id": "c2s5",
+     "label": "AIR BERSIH",
+     "text": "Tapi pengujiannya dilakukan di air bersih yang diam, bukan air panas, bukan air sabun, dan bukan uap."
+    },
+    {
+     "id": "c2s6",
+     "label": "HP BARU",
+     "text": "Pengujian itu juga hanya berlaku untuk HP baru, karena lem dan karet pelindungnya bisa menua dan mengering."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Kenapa uap",
+    "bisa masuk?"
+   ],
+   "accent": "#b388ff",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "MOLEKUL KECIL",
+     "text": "Uap air terdiri dari molekul yang sangat kecil, jauh lebih kecil daripada tetes air."
+    },
+    {
+     "id": "c3s2",
+     "label": "CELAH MIKRO",
+     "text": "Molekul ini bisa menyusup lewat celah mikroskopis di sekitar tombol, speaker, dan konektor."
+    },
+    {
+     "id": "c3s3",
+     "label": "MENGEMBUN",
+     "text": "Saat HP dingin, uap di dalamnya mengembun menjadi tetes air."
+    },
+    {
+     "id": "c3s4",
+     "label": "SABUN",
+     "text": "Sabun dan sampo membuat air lebih mudah merembes lewat celah sempit."
+    },
+    {
+     "id": "c3s5",
+     "label": "AIR PANAS",
+     "text": "Air panas dan uap juga membuat lem pelindung lebih cepat melunak dan menua."
+    },
+    {
+     "id": "c3s6",
+     "label": "SPRAY SHOWER",
+     "text": "Dan semprotan shower tidak termasuk dalam uji [IP enam tujuh|IP67] atau [IP enam delapan|IP68]."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Tanda-tandanya",
+    "di HP kamu"
+   ],
+   "accent": "#ffd166",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "CEK HP KAMU",
+     "text": "Kalau HP sering dibawa ke kamar mandi, waspadai tanda-tanda ini."
+    },
+    {
+     "id": "c4s2",
+     "label": "SPEAKER",
+     "text": "Suara speaker terdengar pecah atau teredam."
+    },
+    {
+     "id": "c4s3",
+     "label": "KAMERA",
+     "text": "Lensa kamera berembun dari dalam."
+    },
+    {
+     "id": "c4s4",
+     "label": "LAYAR",
+     "text": "Layar berkedip, muncul garis, atau warna yang tidak wajar."
+    },
+    {
+     "id": "c4s5",
+     "label": "PENGISIAN",
+     "text": "HP tiba-tiba berhenti mengisi daya, atau muncul peringatan ada cairan di konektor."
+    },
+    {
+     "id": "c4s6",
+     "label": "JANGAN CAS",
+     "text": "Kalau peringatan itu muncul, cabut charger dan biarkan HP kering sendiri."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Yang benar",
+    "lakukan ini"
+   ],
+   "accent": "#06d6a0",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "TANPA HP",
+     "text": "Cara paling aman sederhana saja: tinggalkan HP di luar kamar mandi."
+    },
+    {
+     "id": "c5s2",
+     "label": "KALAU HARUS",
+     "text": "Kalau memang harus dibawa, jauhkan dari shower dan jangan dipakai dengan tangan basah."
+    },
+    {
+     "id": "c5s3",
+     "label": "JANGAN CAS",
+     "text": "Jangan mengisi daya di ruangan yang lembap."
+    },
+    {
+     "id": "c5s4",
+     "label": "KANTONG KEDAP",
+     "text": "Gunakan kantong kedap air untuk perlindungan ekstra."
+    },
+    {
+     "id": "c5s5",
+     "label": "SUDAH BASAH",
+     "text": "Kalau HP terlanjur basah, keringkan dengan kain dan biarkan di tempat berangin."
+    },
+    {
+     "id": "c5s6",
+     "label": "JANGAN",
+     "text": "Jangan mengeringkannya dengan pengering rambut, dan jangan menaruhnya di dalam beras."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Ingat",
+    "tiga hal ini"
+   ],
+   "accent": "#ff5d73",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "TIGA HAL",
+     "text": "Jadi, ingat tiga hal ini."
+    },
+    {
+     "id": "c6s2",
+     "label": "TIDAK TAHAN UAP",
+     "text": "Tahan air bukan berarti tahan uap."
+    },
+    {
+     "id": "c6s3",
+     "label": "UAP BISA MASUK",
+     "text": "Uap bisa masuk lewat celah kecil dan mengembun di dalam HP."
+    },
+    {
+     "id": "c6s4",
+     "label": "JAGA HP",
+     "text": "Jaga HP kamu tetap kering, dan biarkan yang basah mengering sendiri."
+    },
+    {
+     "id": "c6s5",
+     "label": "SAMPAI JUMPA",
+     "text": "Mulai sekarang, kamu tahu bahaya yang tidak terlihat di kamar mandi."
+    }
+   ]
+  }
+ ]
+}
