@@ -27,6 +27,14 @@ Check the printed duration. If it is outside 2:30–2:59, change `gap`, `chapter
 
 ## 3. Scenes
 
+Mandatory 3D & cinematography standard (details and API in `AGENTS.md`, "3D & cinematography standard"):
+
+- **Unique set:** build a new 3D environment, backdrop and palette for the topic in `set.js` / `look.js`; never reuse another topic's stage (the phone model is the only shared asset).
+- **PBR + lighting:** metal/rough GGX materials, glass with Fresnel and clearcoat, emissive lamps, rim light, screen-space AO, soft contact shadows and a planar reflection on the support plane.
+- **Real 3D FX:** steam, dust, droplets and light shafts are depth-tested 3D sprites and ray-marched volumetric light, not 2D overlays.
+- **Camera rig:** every shot is a `rig.js` trajectory with cubic-bezier easing (slow orbit, dolly, macro); macro shots have shallow depth of field with bokeh.
+- **No UI clutter:** no page number, chapter counter or progress bar. 2D text is locked: it only fades (opacity), never pops, slides or shakes.
+
 Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `script.json`. Use the newest finished topic as the reference implementation (`studio/topics/baterai-hp-kembung/`, 30 fps, models in `props.js`, stage in `hero.js`, its own HUD and stage effects in `look.js`; `studio/topics/hp-kena-air/` is the dark-stage one and `studio/topics/cas-hp-semalaman/` is the 60 fps one), not the oldest one.
 
 - Each chapter module is `cN(K, ST)` → `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in the bottom scrim (y 1330–1500) belongs there.

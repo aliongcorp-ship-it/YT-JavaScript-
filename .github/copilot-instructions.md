@@ -39,8 +39,11 @@ After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/
 - Chapter modules return `{ draw(t), over(t) }`. Draw anything in the bottom scrim (y 1330–1500) in `over()`, and set object positions and the phone screen in every shot, because `ST.begin()` does not reset them (a group is hidden only by an explicit `false` flag).
 - `K` holds the kit helpers, `G` the `gfx.js` ones (`G.mixHex`, `G.glow`, `G.pop`, `G.count`, `G.burst`). Check a helper's source before using it. Run `node --check` on every scene file after a patch, and read the full stderr of a still run.
 - Sound kinds are limited to `pop, keypop, tick, ding, thud, error, chime, whoosh, click`; an unknown kind fails the render at assembly.
-- Keep the channel identity: dark navy stage, chapter title top-left, yellow current-word captions, accent pill labels, `JavaScript-28` watermark.
-- The look is a product film: neutral sweep, one soft key pool, no dust, light shafts, coloured glows or streaks, low bloom and grain, muted props. No neon, no glowing stamps or cards.
+- Keep the channel identity: chapter title top-left, yellow current-word captions in a dark box, accent pill labels, `JavaScript-28` watermark. No page numbers, chapter counter or progress bar; 2D text only fades, it never pops, slides or shakes.
+- Every topic has its own 3D environment, backdrop and palette (`set.js`, `look.js`); never reuse another topic's stage.
+- Render with the PBR stack: GGX metal/rough shading, glass Fresnel + clearcoat, emissive lamps, rim light, screen-space AO, soft contact shadows, planar reflection, 3D particle sprites, volumetric spot light and depth of field (see `AGENTS.md`, "3D & cinematography standard").
+- Every shot is a `rig.js` camera trajectory with cubic-bezier easing (slow orbit, dolly, macro with bokeh).
+- The look is a product film: low bloom and grain, muted props, no neon, no glowing stamps or cards.
 - Nothing may pass through another object: compute clearances for props that touch (a pillow over a phone, a plug at a lying phone, a cable over a mattress edge) and check the settled and mid-motion frames at full size, including both frame edges.
 - Do not leave a frame empty while the narrator talks, and never let two layouts overlap during a cross-fade. Every shot fades in and out over about 0.3 s; a 0.01 s fade is a hard cut and the scan flags it.
 - Verify any number shown on screen with `node -e` first.

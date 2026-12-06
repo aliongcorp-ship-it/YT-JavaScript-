@@ -9,8 +9,13 @@ videos entirely from code: script → persisted voice-over → code-drawn scenes
 - **Audio deliverables are final formats only** (MP3 for the voice-over, AAC inside the MP4). The pipeline never writes a WAV file.
 - **Voice-over:** male, Indonesian, `id-ID-ArdiNeural` (edge-tts), rate `+4%`. It must stay clearly audible: speech ≥ 12 dB above music (QA enforces it).
 - **Every video:** `2:30 < duration ≤ 2:59`, 1080×1920, full frame. 30 fps by default; 60 fps when the request asks for it (`meta.fps: 60` in `script.json`, `-f shards=32`). No white bars at the top, bottom or sides (QA samples frames).
-- **Visual identity:** dark navy stage, two-line chapter title top-left (white, then accent), karaoke captions in a dark box with the current word in yellow, accent pill labels, viewfinder brackets, `JavaScript-28` watermark.
-- **Look: product film, not neon.** A neutral sweep with one soft key pool; no floating dust, light shafts, coloured glows or anamorphic streaks; bloom, grain and chromatic aberration kept low; muted props. The chapter colour is an accent on type and data, never a wash over the set.
+- **Visual identity:** full-bleed 3D frame (no header or footer panels), two-line chapter title top-left (white, then accent), karaoke captions in a dark box with the current word in yellow, one accent pill label per sentence, `JavaScript-28` watermark. **No UI clutter:** no page numbers, no chapter counter, no progress bar, no viewfinder brackets.
+- **2D text is locked.** Type only fades in and out (opacity, about 0.3 s). No scale pops, slides, shakes or springs on text, and its position never moves; motion belongs to the 3D scene.
+- **One set per video.** Every topic builds its own 3D environment, backdrop and colour palette (`set.js`, `look.js`) that fit its subject. Never reuse another topic's stage; only the phone model (`models.js` / `props.js`) is shared.
+- **PBR and studio lighting.** Metal/rough GGX shading, glass with Fresnel and clearcoat, emissive light sources, a rim light, screen-space ambient occlusion, soft contact shadows on the support plane and a planar reflection.
+- **Real 3D FX.** Particles and volumetrics are depth-tested 3D sprites and ray-marched light inside the rasteriser, never 2D overlays drawn on top.
+- **Cinematic camera rig.** Every shot is a trajectory from `rig.js` with cubic-bezier easing (slow orbit, dolly, macro close-up) and carries a focus distance and an aperture; macro shots use shallow depth of field with bokeh.
+- **Look: product film, not neon.** Bloom, grain and chromatic aberration stay low and props stay muted; the chapter colour is an accent on type, never a wash over the set.
 - **One timing source.** Captions, animations and sound effects are driven by `vo.json`, which is generated together with the voice-over.
 - **Persist the voice-over.** Once it is final, `studio/topics/<slug>/vo/` (MP3 + JSON) is committed and reused on every later run; it is only rebuilt when the spoken text, voice or pacing changes.
 - **Delivery.** After a render: upload to Google Drive and hand over title, description, hashtags and tags as one package. After a re-render, check the new upload's `md5Checksum` against the local file, then move the superseded MP4 to the Drive trash (`trash_file`) so the folder does not hold two files with the same name.
@@ -57,10 +62,10 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
 1. `studio/topics/<slug>/script.json`: `meta` (`slug`, `title`, `voice`, `rate`, `fps`, `lead`, `gap`, `chapterGap`, `tail`, `file`) and `chapters` (`id`, `title: [line1, line2]`, `accent`, `sentences: [{id, label, text}]`).
    In `text`, `[spoken|display]` sets how a token is spoken versus shown (`[Nol koma satu|0.1]`). `^` starts a superscript in captions (`10^-17`).
 2. Run mode `vo`. Check the printed duration; adjust `gap`, `chapterGap`, `tail` or the script until it is inside 2:30–2:59. Commit the VO.
-3. Write `scenes.js`, `kit.js` and `c1.js … cN.js`. Copy the structure of the newest finished topic
-   (`studio/topics/baterai-hp-kembung/`, 30 fps, a light teardown bench with its own HUD and stage
-   effects in `look.js`; `studio/topics/hp-kena-air/` is the dark-stage one and
-   `studio/topics/cas-hp-semalaman/` is the 60 fps one): models live in
+3. Write `scenes.js`, `kit.js`, `set.js` and `c1.js … cN.js` for the 3D & cinematography standard above.
+   Copy the structure of the newest finished topic (`studio/topics/baterai-hp-kembung/`, 30 fps, a light
+   teardown bench with its own HUD and stage effects in `look.js`; `studio/topics/hp-kena-air/` is the
+   dark-stage one and `studio/topics/cas-hp-semalaman/` is the 60 fps one): models live in
    `props.js` (re-exported by `models.js`) and the stage in `hero.js` (`ST.begin({ phone, glass, … })` shows a
    group unless its flag is `false`, `ST.screen(name, ui)` sets the phone screen, `ST.at(part, x, y, z)` maps a
    point on a part to the screen). Every chapter module is
@@ -79,6 +84,37 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
 4. `preview` → `stills` → `full`. QA must be green before delivery. The preview is the first real-browser
    check (about 6 minutes, one frame every 2 s); the full render takes about 25 minutes with 8 shards at 30 fps,
    about 15 minutes with 32 shards at 30 fps (5,231 frames) and about 30 minutes at 60 fps.
+
+## 3D & cinematography standard
+
+The renderer is `studio/web/engine/pro3d.js` (software rasteriser, 2x2 supersampling). Every new topic
+switches the full stack on; older topics keep their look because the options default to off.
+
+```js
+r3d.render(root, {
+  floorY: 0, shadow: 0.6, blur: 5, reflectBlur: 2,   // soft projected shadow + planar reflection on the support plane
+  ao: 0.9, aoRadius: 0.7,                           // screen-space ambient occlusion (depth pre-pass)
+  dof: { focus: 9.5, strength: 120, max: 18 },      // thin-lens depth of field with bokeh; strength 0 = off
+  fog: { color: [r, g, b], density: 0.02, height: 3, falloff: 1 },   // height fog
+  spots: [{ pos, dir, cos0, cos1, col, range }],     // spot lights: direct light + volumetric cone
+  vol: { density: 1, anisotropy: 0.5, time: t, noise: 0.5 },         // ray-marched in-scattering, shadow-mapped
+  sprites: [{ p: [x, y, z], r, col: [r, g, b], a, add }],            // depth-tested 3D particles
+});
+```
+
+Camera: `import { createRig, bezier, MOVE } from '../../web/engine/rig.js'`. Keys are orbit parameters
+`{ t, look, yaw, pitch, dist, fov, focus, blur, ease }`; `focus` is a distance or a world point and `ease`
+is a cubic-bezier `[x1, y1, x2, y2]`. `createRig(keys, { flow: true })` passes through the keys on one eased
+spline (a slow orbit over a whole shot). `cam(t)` returns `{ pos, target, fov, dof }`.
+
+Checklist for a new topic:
+
+- [ ] new environment in `set.js` and palette in `look.js`; no stage code copied from another topic
+- [ ] every prop has a PBR material (`metal`, `rough`, `env`, `coat`, `bump`); glass is `alpha` + `fresnel` + `coat`; lamps are emissive meshes
+- [ ] key, fill and rim light, plus a spot with `vol` when the set has a lamp or a window
+- [ ] `ao`, `dof` and `sprites` switched on in `draw3d`; the support plane shows a contact shadow
+- [ ] every shot is a rig trajectory with cubic-bezier easing, with at least one macro (bokeh) and one slow orbit
+- [ ] HUD has no page number, chapter counter or progress bar; text fades only
 
 ## Lessons that cost time
 
