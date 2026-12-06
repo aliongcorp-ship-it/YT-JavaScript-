@@ -20,6 +20,43 @@ const norm = (v) => {
   return [v[0] / l, v[1] / l, v[2] / l];
 };
 const imul = Math.imul;
+/** Microfacet specular term (GGX distribution, Smith-Schlick visibility), without Fresnel. */
+function specGGX(ndh, ndl, ndv, ag2, kg) {
+  const d = ndh * ndh * (ag2 - 1) + 1;
+  return ((ag2 / (Math.PI * d * d)) * (0.25 / ((ndl * (1 - kg) + kg) * (ndv * (1 - kg) + kg) + 1e-6))) * ndl;
+}
+const NOISE_N = 32;
+const NOISE_M = NOISE_N * NOISE_N;
+function buildNoise() {
+  const a = new Float32Array(NOISE_N * NOISE_M);
+  for (let i = 0; i < a.length; i++) a[i] = hash3(i % NOISE_N, ((i / NOISE_N) | 0) % NOISE_N, (i / NOISE_M) | 0);
+  return a;
+}
+/** Tiling trilinear value noise in [0, 1]. */
+function noise3(a, x, y, z) {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const zi = Math.floor(z);
+  const fx = x - xi;
+  const fy = y - yi;
+  const fz = z - zi;
+  const x0 = xi & 31;
+  const x1 = (xi + 1) & 31;
+  const y0 = (yi & 31) * NOISE_N;
+  const y1 = ((yi + 1) & 31) * NOISE_N;
+  const z0 = (zi & 31) * NOISE_M;
+  const z1 = ((zi + 1) & 31) * NOISE_M;
+  const sx = fx * fx * (3 - 2 * fx);
+  const sy = fy * fy * (3 - 2 * fy);
+  const sz = fz * fz * (3 - 2 * fz);
+  const a00 = a[z0 + y0 + x0] + (a[z0 + y0 + x1] - a[z0 + y0 + x0]) * sx;
+  const a10 = a[z0 + y1 + x0] + (a[z0 + y1 + x1] - a[z0 + y1 + x0]) * sx;
+  const b00 = a[z1 + y0 + x0] + (a[z1 + y0 + x1] - a[z1 + y0 + x0]) * sx;
+  const b10 = a[z1 + y1 + x0] + (a[z1 + y1 + x1] - a[z1 + y1 + x0]) * sx;
+  const c0 = a00 + (a10 - a00) * sy;
+  const c1 = b00 + (b10 - b00) * sy;
+  return c0 + (c1 - c0) * sz;
+}
 /** Integer lattice hash -> [0, 1). */
 const hash3 = (x, y, z) => {
   let h = imul(x | 0, 374761393) + imul(y | 0, 668265263) + imul(z | 0, 1274126177);
@@ -405,6 +442,40 @@ export class Raster {
     this.cap = 0;
     this.va = new Float32Array(STR * 3 * 64);
     this.pa = new Float32Array(STR * 3 * 64);
+    // --- studio v3: ambient occlusion, depth of field, fog, volumetric light, 3D particles
+    this.pre = false; // depth pre-pass on (set by render)
+    this.aok = 0; // ambient occlusion strength
+    this.ao = new Float32Array(m);
+    this.aoT = new Float32Array(m);
+    this.dof = null;
+    this.fog = null;
+    this.spots = null;
+    this.vol = null;
+    this.sm = null;
+    this.smN = 0;
+    this.smB = null;
+    this.smV = new Float32Array(3 * 3 * 256);
+    this.rimK = 0.55;
+    this.noise = buildNoise();
+    const np = W * H;
+    this.rgb = new Float32Array(np * 3); // resolved linear colour, premultiplied by coverage
+    this.ra2 = new Float32Array(np);
+    this.rdep = new Float32Array(np);
+    this.coc = new Float32Array(np);
+    this.hc = new Float32Array(m * 3);
+    this.ha = new Float32Array(m);
+    this.hiw = new Float32Array(m);
+    this.hdc = new Float32Array(m);
+    this.hc2 = new Float32Array(m * 3);
+    this.ha2 = new Float32Array(m);
+    this.hd2 = new Float32Array(m);
+    this.hb = new Float32Array(m);
+    this.hf = new Float32Array(m);
+    this.volc = new Float32Array(m * 3);
+    this.volT = new Float32Array(m * 3);
+    this.tx = new Float32Array(64);
+    this.ty = new Float32Array(64);
+    this.td = new Float32Array(64);
   }
 
   lights({ key, fill, rim, sky, gnd } = {}) {
@@ -521,12 +592,12 @@ export class Raster {
     const va = this.va;
     const pa = this.pa;
     const near = -this.near;
-    const half = pass !== 0;
+    const half = pass === 1 || pass === 3;
     const sc = half ? 0.5 : this.ss;
     const cx = (this.W / 2) * sc;
     const cy = this.cy * sc;
     const f = this.f * sc;
-    const zb = pass === 0 ? this.zb : pass === 1 ? this.rz : null;
+    const zb = pass === 0 || pass === 4 ? this.zb : pass === 1 ? this.rz : null;
     const col = pass === 0 ? this.col : pass === 1 ? this.rc : null;
     const al = pass === 0 ? this.al : pass === 1 ? this.ra : this.sh;
     const bw = half ? this.hw : this.w;
@@ -609,7 +680,11 @@ export class Raster {
           for (let x = x0; x <= x1; x++, idx++, w0 += A0, w1 += A1, w2 += A2) {
             if (w0 < 0 || w1 < 0 || w2 < 0) continue;
             const iw = w0 * iw0 + w1 * iw1 + w2 * iw2;
-            if (depthTest && iw <= zb[idx]) continue;
+            if (depthTest && (this.pre && pass === 0 ? iw < zb[idx] * 0.99995 : iw <= zb[idx])) continue;
+            if (pass === 4) {
+              zb[idx] = iw;
+              continue;
+            }
             if (pass === 3) {
               // a see-through prop can cast a lighter shadow: mesh.userData.shadow = 0..1
               if (shv > al[idx]) al[idx] = shv;
@@ -739,7 +814,7 @@ export class Raster {
       const hx = Math.min(this.hw - 1, ((sx * this.hw) / this.w) | 0);
       const hy = Math.min(this.hh - 1, ((sy * this.hh) / this.h) | 0);
       const sh = this.sh[hy * this.hw + hx] * (F.shadow ?? 0.7);
-      const lit = 0.55 + 0.6 * kd * (1 - sh);
+      const lit = (0.55 + 0.6 * kd * (1 - sh)) * (this.aok > 0 ? 1 - this.aok * (1 - this._aoAt(sx, sy)) : 1);
       r *= lit;
       g *= lit;
       b *= lit;
@@ -765,6 +840,15 @@ export class Raster {
         g *= Af;
         b *= Af;
         a = Af;
+      }
+      if (this.fog) {
+        const fg = this._fogAt(wx, wy, wz);
+        if (fg > 0) {
+          const fc = this.fog.color;
+          r += (fc[0] - r) * fg;
+          g += (fc[1] - g) * fg;
+          b += (fc[2] - b) * fg;
+        }
       }
       col[o] = col[o] * (1 - a) + r;
       col[o + 1] = col[o + 1] * (1 - a) + g;
@@ -897,22 +981,30 @@ export class Raster {
       nz *= nl2;
     }
     const ndv = Math.max(0, nx * vx + ny * vy + nz * vz);
-    // hemisphere ambient + contact darkening near the floor
+    // hemisphere ambient + contact darkening near the floor + screen-space ambient occlusion
     const hem = ny * 0.5 + 0.5;
-    const ao = 0.5 + 0.5 * c01((wy - this.floorY) / 0.7);
+    const ssao = pass === 0 ? this._aoAt(sx, sy) : 1;
+    const ao = (0.5 + 0.5 * c01((wy - this.floorY) / 0.7)) * ssao;
     let lr = (this.gnd[0] + (this.sky[0] - this.gnd[0]) * hem) * ao;
     let lg = (this.gnd[1] + (this.sky[1] - this.gnd[1]) * hem) * ao;
     let lb = (this.gnd[2] + (this.sky[2] - this.gnd[2]) * hem) * ao;
     let sr = 0;
     let sg = 0;
     let sb = 0;
-    const sh = m.rough * m.rough * 180 + 6;
-    const sI = ((1 - m.rough) * 1.2 + 0.05) * m.spec;
+    // PBR: Cook-Torrance GGX specular with a per-channel Schlick Fresnel (F0 = 0.04, or the albedo for metals)
+    const mt = m.metal;
+    const f0r = 0.04 * (1 - mt) + mt * r;
+    const f0g = 0.04 * (1 - mt) + mt * g;
+    const f0b = 0.04 * (1 - mt) + mt * b;
+    const ag = Math.max(0.05, m.rough * m.rough);
+    const ag2 = ag * ag;
+    const kg = ((m.rough + 1) * (m.rough + 1)) / 8;
+    const ndv1 = Math.max(0.02, ndv);
     for (let li = 0; li < 3; li++) {
       const L = li === 0 ? this.key : li === 1 ? this.fill : this.rim;
       const ndl = nx * L.dir[0] + ny * L.dir[1] + nz * L.dir[2];
       if (ndl <= 0) continue;
-      const k = li === 0 ? ao : 1;
+      const k = li === 0 ? 0.7 + 0.3 * ao : 1;
       lr += L.col[0] * ndl * k;
       lg += L.col[1] * ndl * k;
       lb += L.col[2] * ndl * k;
@@ -922,11 +1014,56 @@ export class Raster {
       const hz = L.dir[2] + vz;
       const hl = 1 / Math.sqrt(hx * hx + hy * hy + hz * hz || 1);
       const ndh = Math.max(0, (nx * hx + ny * hy + nz * hz) * hl);
-      const fr = 0.04 + 0.96 * Math.pow(1 - ndh, 5);
-      const sp = Math.pow(ndh, sh) * sI * fr * (0.25 + 0.75 * ndl) * (li === 0 ? 1.6 : 1);
-      sr += L.col[0] * sp;
-      sg += L.col[1] * sp;
-      sb += L.col[2] * sp;
+      const q = 1 - Math.max(0, (vx * hx + vy * hy + vz * hz) * hl);
+      const q2 = q * q;
+      const f5 = q2 * q2 * q;
+      const sp = specGGX(ndh, ndl, ndv1, ag2, kg) * m.spec * (li === 0 ? 1.5 : 0.8);
+      sr += L.col[0] * sp * (f0r + (1 - f0r) * f5);
+      sg += L.col[1] * sp * (f0g + (1 - f0g) * f5);
+      sb += L.col[2] * sp * (f0b + (1 - f0b) * f5);
+    }
+    // spot lights (lamps, windows): cone falloff, inverse-square with a range, shadow-mapped
+    if (this.spots) {
+      const sps = this.spots;
+      for (let si = 0; si < sps.length; si++) {
+        const S = sps[si];
+        const lx = S.pos[0] - wx;
+        const ly = S.pos[1] - wy;
+        const lz = S.pos[2] - wz;
+        const d2 = lx * lx + ly * ly + lz * lz;
+        const dl = Math.sqrt(d2) || 1e-4;
+        const ca = -(lx * S.dir[0] + ly * S.dir[1] + lz * S.dir[2]) / dl;
+        if (ca <= S.cos1) continue;
+        const ndl = (nx * lx + ny * ly + nz * lz) / dl;
+        if (ndl <= 0) continue;
+        const att = (ca >= S.cos0 ? 1 : sstep(S.cos1, S.cos0, ca)) * ((S.range * S.range) / (S.range * S.range + d2)) * (this.sm ? this._smVis(wx, wy, wz) : 1);
+        if (att <= 0.002) continue;
+        lr += S.col[0] * ndl * att;
+        lg += S.col[1] * ndl * att;
+        lb += S.col[2] * ndl * att;
+        const ix = lx / dl;
+        const iy = ly / dl;
+        const iz = lz / dl;
+        const hx = ix + vx;
+        const hy = iy + vy;
+        const hz = iz + vz;
+        const hl = 1 / Math.sqrt(hx * hx + hy * hy + hz * hz || 1);
+        const ndh = Math.max(0, (nx * hx + ny * hy + nz * hz) * hl);
+        const q = 1 - Math.max(0, (vx * hx + vy * hy + vz * hz) * hl);
+        const q2 = q * q;
+        const f5 = q2 * q2 * q;
+        const sp = specGGX(ndh, ndl, ndv1, ag2, kg) * m.spec * att;
+        sr += S.col[0] * sp * (f0r + (1 - f0r) * f5);
+        sg += S.col[1] * sp * (f0g + (1 - f0g) * f5);
+        sb += S.col[2] * sp * (f0b + (1 - f0b) * f5);
+      }
+    }
+    // rim light: the back light grazing the silhouette
+    const rk = Math.pow(1 - ndv, 3) * sstep(-0.35, 0.45, nx * this.rim.dir[0] + ny * this.rim.dir[1] + nz * this.rim.dir[2]) * this.rimK * (0.4 + 0.6 * ssao);
+    if (rk > 0.001) {
+      sr += this.rim.col[0] * rk * (0.3 + 0.7 * r);
+      sg += this.rim.col[1] * rk * (0.3 + 0.7 * g);
+      sb += this.rim.col[2] * rk * (0.3 + 0.7 * b);
     }
     // studio environment reflection: softboxes traced from the surface point
     const rx = 2 * ndv * nx - vx;
@@ -938,17 +1075,17 @@ export class Raster {
     const eg = E[1];
     const eb = E[2];
     const fres = 0.04 + 0.96 * Math.pow(1 - ndv, 5);
-    const mt = m.metal;
     // dielectrics reflect little head-on (Fresnel); metals reflect most of the studio
     const fenv = (0.04 + 0.96 * Math.pow(1 - ndv, 4)) * (1 - mt) + mt * (0.55 + 0.45 * fres);
-    const ek = m.env * fenv * (1 - 0.6 * m.rough);
+    // specular occlusion: reflections fade in creases
+    const ek = m.env * fenv * (1 - 0.6 * m.rough) * (0.35 + 0.65 * ssao);
     const dr = 1 - mt * 0.85;
     const tr = 1 - mt + mt * r;
     const tg = 1 - mt + mt * g;
     const tb = 1 - mt + mt * b;
-    let R = r * lr * dr + sr * tr + er * ek * tr + m.emissive[0] + gr;
-    let Gc = g * lg * dr + sg * tg + eg * ek * tg + m.emissive[1] + gg;
-    let B = b * lb * dr + sb * tb + eb * ek * tb + m.emissive[2] + gb;
+    let R = r * lr * dr + sr + er * ek * tr + m.emissive[0] + gr;
+    let Gc = g * lg * dr + sg + eg * ek * tg + m.emissive[1] + gg;
+    let B = b * lb * dr + sb + eb * ek * tb + m.emissive[2] + gb;
     if (m.coat > 0) {
       // clearcoat: a smooth dielectric layer over the base (glass, lacquer)
       const Fc = m.coat * (0.04 + 0.96 * Math.pow(1 - ndv, 5));
@@ -1004,6 +1141,15 @@ export class Raster {
       Gc *= fade;
       B *= fade;
     }
+    if (this.fog) {
+      const fg = this._fogAt(wx, wy, wz);
+      if (fg > 0) {
+        const fc = this.fog.color;
+        R += (fc[0] - R) * fg;
+        Gc += (fc[1] - Gc) * fg;
+        B += (fc[2] - B) * fg;
+      }
+    }
     let A = m.alpha;
     if (A < 0.999 && m.fresnel > 0) {
       // glass and water: the body stays see-through while the rim and the reflections do not fade
@@ -1031,33 +1177,674 @@ export class Raster {
     }
   }
 
-  // Render: shadow pass -> mirror pass -> main pass (floor first, then opaque, then blended).
-  render(root, { floorY = 0, shadow = 0.6, blur = 7, reflectBlur = 3 } = {}) {
+  /** Height fog factor at a world point (exponential density, integrated along the view ray). */
+  _fogAt(wx, wy, wz) {
+    const F = this.fog;
+    const dx = wx - this.cam.x;
+    const dy = wy - this.cam.y;
+    const dz = wz - this.cam.z;
+    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    const k = F.falloff ?? 1;
+    const a = Math.exp(-k * (this.cam.y - (F.height ?? 0)));
+    const b = k * dy;
+    const avg = Math.abs(b) > 1e-3 ? (a * (1 - Math.exp(-b))) / b : a;
+    return 1 - Math.exp(-F.density * dist * avg);
+  }
+
+  /** Ambient occlusion at a supersampled pixel, bilinear from the half-resolution buffer. */
+  _aoAt(sx, sy) {
+    if (!(this.aok > 0)) return 1;
+    const fx = (sx + 0.5) * (this.hw / this.w) - 0.5;
+    const fy = (sy + 0.5) * (this.hh / this.h) - 0.5;
+    let x0 = fx | 0;
+    let y0 = fy | 0;
+    let ax = fx - x0;
+    let ay = fy - y0;
+    if (x0 < 0) {
+      x0 = 0;
+      ax = 0;
+    } else if (x0 > this.hw - 2) {
+      x0 = this.hw - 2;
+      ax = 1;
+    }
+    if (y0 < 0) {
+      y0 = 0;
+      ay = 0;
+    } else if (y0 > this.hh - 2) {
+      y0 = this.hh - 2;
+      ay = 1;
+    }
+    const i = y0 * this.hw + x0;
+    const A = this.ao;
+    return (A[i] * (1 - ax) + A[i + 1] * ax) * (1 - ay) + (A[i + this.hw] * (1 - ax) + A[i + this.hw + 1] * ax) * ay;
+  }
+
+  /** Screen-space ambient occlusion from the depth pre-pass (half resolution, depth-aware blur). */
+  _ssao(strength, R) {
+    const { w, h, hw, hh, ss, zb, ao, aoT } = this;
+    const fs = this.f;
+    const cxs = (this.W / 2) * ss;
+    const cys = this.cy * ss;
+    const kx = w / hw;
+    const ky = h / hh;
+    const NS = 10;
+    const R2 = R * R;
+    for (let y = 0; y < hh; y++) {
+      const py = Math.min(h - 1, ((y + 0.5) * ky) | 0);
+      const py1 = Math.min(h - 1, py + ss);
+      for (let x = 0; x < hw; x++) {
+        const px = Math.min(w - 1, ((x + 0.5) * kx) | 0);
+        const iw = zb[py * w + px];
+        if (iw <= 0) {
+          ao[y * hw + x] = 1;
+          continue;
+        }
+        const z = 1 / iw;
+        const X = ((px - cxs) / fs) * z;
+        const Y = -((py - cys) / fs) * z;
+        const px1 = Math.min(w - 1, px + ss);
+        let iw1 = zb[py * w + px1];
+        let iw2 = zb[py1 * w + px];
+        if (iw1 <= 0) iw1 = iw;
+        if (iw2 <= 0) iw2 = iw;
+        const z1 = 1 / iw1;
+        const z2 = 1 / iw2;
+        const ax = ((px1 - cxs) / fs) * z1 - X;
+        const ay = -((py - cys) / fs) * z1 - Y;
+        const az = z1 - z;
+        const bx = ((px - cxs) / fs) * z2 - X;
+        const by = -((py1 - cys) / fs) * z2 - Y;
+        const bz = z2 - z;
+        let nx = ay * bz - az * by;
+        let ny = az * bx - ax * bz;
+        let nz = ax * by - ay * bx;
+        const nl = Math.sqrt(nx * nx + ny * ny + nz * nz);
+        if (nl < 1e-9) {
+          ao[y * hw + x] = 1;
+          continue;
+        }
+        nx /= nl;
+        ny /= nl;
+        nz /= nl;
+        if (nz < 0) {
+          nx = -nx;
+          ny = -ny;
+          nz = -nz;
+        }
+        let rp = (R * fs * (hw / w)) / z; // radius in half-resolution pixels
+        rp = rp < 2 ? 2 : rp > 36 ? 36 : rp;
+        const rot = hash3(x, y, 5) * 6.2831853;
+        let occ = 0;
+        for (let i = 0; i < NS; i++) {
+          const ang = rot + i * 2.39996323;
+          const rad = rp * Math.sqrt((i + 0.5) / NS);
+          let sx = (px + Math.cos(ang) * rad * kx) | 0;
+          let sy = (py + Math.sin(ang) * rad * ky) | 0;
+          sx = sx < 0 ? 0 : sx >= w ? w - 1 : sx;
+          sy = sy < 0 ? 0 : sy >= h ? h - 1 : sy;
+          const iws = zb[sy * w + sx];
+          if (iws <= 0) continue;
+          const zs = 1 / iws;
+          const vx = ((sx - cxs) / fs) * zs - X;
+          const vy = -((sy - cys) / fs) * zs - Y;
+          const vz = zs - z;
+          const d2 = vx * vx + vy * vy + vz * vz;
+          if (d2 >= R2 || d2 < 1e-10) continue;
+          const c = (vx * nx + vy * ny + vz * nz) / Math.sqrt(d2);
+          if (c > 0.12) occ += (c - 0.12) * (1 - d2 / R2);
+        }
+        const v = 1 - Math.min(1, (occ / NS) * 2.6 * strength);
+        ao[y * hw + x] = v < 0.06 ? 0.06 : v;
+      }
+    }
+    for (let pass = 0; pass < 2; pass++) {
+      const src = pass ? aoT : ao;
+      const dst = pass ? ao : aoT;
+      const dx = pass ? 0 : 1;
+      const dy = pass ? 1 : 0;
+      for (let y = 0; y < hh; y++) {
+        const py = Math.min(h - 1, ((y + 0.5) * ky) | 0);
+        for (let x = 0; x < hw; x++) {
+          const px = Math.min(w - 1, ((x + 0.5) * kx) | 0);
+          const iw = zb[py * w + px];
+          let sum = 0;
+          let sw = 0;
+          for (let j = -2; j <= 2; j++) {
+            const xx = x + dx * j;
+            const yy = y + dy * j;
+            if (xx < 0 || xx >= hw || yy < 0 || yy >= hh) continue;
+            const pxx = Math.min(w - 1, ((xx + 0.5) * kx) | 0);
+            const pyy = Math.min(h - 1, ((yy + 0.5) * ky) | 0);
+            const iwj = zb[pyy * w + pxx];
+            const wgt = iw > 0 && iwj > 0 ? Math.max(0, 1 - Math.abs(iwj - iw) / (iw * 0.02)) : iw <= 0 && iwj <= 0 ? 1 : 0;
+            sum += src[yy * hw + xx] * wgt;
+            sw += wgt;
+          }
+          dst[y * hw + x] = sw > 0 ? sum / sw : src[y * hw + x];
+        }
+      }
+    }
+  }
+
+  /** Depth map of the scene seen along the key light (orthographic), for volumetric shafts. */
+  _buildSM(list, o = {}) {
+    const N = o.size || 384;
+    const L = this.key.dir;
+    let rx = L[2];
+    let rz = -L[0];
+    let rl = Math.hypot(rx, rz);
+    if (rl < 1e-3) {
+      rx = 1;
+      rz = 0;
+      rl = 1;
+    }
+    rx /= rl;
+    rz /= rl;
+    const ux = L[1] * rz;
+    const uy = L[2] * rx - L[0] * rz;
+    const uz = -L[1] * rx;
+    const O = o.center || [0, 2, 0];
+    const half = o.half || 14;
+    this.smN = N;
+    this.smB = { L, R: [rx, 0, rz], U: [ux, uy, uz], o: O, half };
+    const sm = this.sm && this.sm.length === N * N ? this.sm : (this.sm = new Float32Array(N * N));
+    sm.fill(-1e9);
+    for (const mesh of list) {
+      const m = mesh.material;
+      if (m.alpha < 1 || m.floor || m.unlit || mesh.userData.noShadow) continue;
+      const P = mesh.geometry.attributes.position.array;
+      const n = P.length / 3;
+      if (this.smV.length < n * 3) this.smV = new Float32Array(n * 6);
+      const b = this.smV;
+      const Mw = mesh.matrixWorld.elements;
+      for (let i = 0; i < n; i++) {
+        const x = P[i * 3];
+        const y = P[i * 3 + 1];
+        const z = P[i * 3 + 2];
+        const wx = Mw[0] * x + Mw[4] * y + Mw[8] * z + Mw[12] - O[0];
+        const wy = Mw[1] * x + Mw[5] * y + Mw[9] * z + Mw[13] - O[1];
+        const wz = Mw[2] * x + Mw[6] * y + Mw[10] * z + Mw[14] - O[2];
+        b[i * 3] = ((wx * rx + wz * rz) / half) * 0.5 * N + 0.5 * N;
+        b[i * 3 + 1] = ((wx * ux + wy * uy + wz * uz) / half) * 0.5 * N + 0.5 * N;
+        b[i * 3 + 2] = wx * L[0] + wy * L[1] + wz * L[2];
+      }
+      for (let t = 0; t < n; t += 3) {
+        const ax = b[t * 3];
+        const ay = b[t * 3 + 1];
+        const az = b[t * 3 + 2];
+        const bx = b[t * 3 + 3];
+        const by = b[t * 3 + 4];
+        const bz = b[t * 3 + 5];
+        const cx = b[t * 3 + 6];
+        const cy = b[t * 3 + 7];
+        const cz = b[t * 3 + 8];
+        const area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+        if (area === 0) continue;
+        const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx)));
+        const x1 = Math.min(N - 1, Math.ceil(Math.max(ax, bx, cx)));
+        const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy)));
+        const y1 = Math.min(N - 1, Math.ceil(Math.max(ay, by, cy)));
+        if (x1 < x0 || y1 < y0) continue;
+        const ia = 1 / area;
+        const A0 = (by - cy) * ia;
+        const B0 = (cx - bx) * ia;
+        const A1 = (cy - ay) * ia;
+        const B1 = (ax - cx) * ia;
+        const A2 = (ay - by) * ia;
+        const B2 = (bx - ax) * ia;
+        for (let y = y0; y <= y1; y++) {
+          const py = y + 0.5;
+          let w0 = (py - by) * B0 + (x0 + 0.5 - bx) * A0;
+          let w1 = (py - cy) * B1 + (x0 + 0.5 - cx) * A1;
+          let w2 = (py - ay) * B2 + (x0 + 0.5 - ax) * A2;
+          let idx = y * N + x0;
+          for (let x = x0; x <= x1; x++, idx++, w0 += A0, w1 += A1, w2 += A2) {
+            if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+            const d = w0 * az + w1 * bz + w2 * cz;
+            if (d > sm[idx]) sm[idx] = d;
+          }
+        }
+      }
+    }
+  }
+
+  /** 0..1 visibility of a world point in the key light's shadow map (2x2 PCF). */
+  _smVis(wx, wy, wz) {
+    const B = this.smB;
+    const N = this.smN;
+    const sm = this.sm;
+    const x = wx - B.o[0];
+    const y = wy - B.o[1];
+    const z = wz - B.o[2];
+    const u = ((x * B.R[0] + z * B.R[2]) / B.half) * 0.5 * N + 0.5 * N - 0.5;
+    const v = ((x * B.U[0] + y * B.U[1] + z * B.U[2]) / B.half) * 0.5 * N + 0.5 * N - 0.5;
+    if (u < 0 || v < 0 || u > N - 1.001 || v > N - 1.001) return 1;
+    const d = x * B.L[0] + y * B.L[1] + z * B.L[2] - 0.1;
+    const x0 = u | 0;
+    const y0 = v | 0;
+    const ax = u - x0;
+    const ay = v - y0;
+    const i = y0 * N + x0;
+    return ((d >= sm[i] ? 1 : 0) * (1 - ax) + (d >= sm[i + 1] ? 1 : 0) * ax) * (1 - ay) + ((d >= sm[i + N] ? 1 : 0) * (1 - ax) + (d >= sm[i + N + 1] ? 1 : 0) * ax) * ay;
+  }
+
+  /** Ray-marched in-scattering of the spot lights through a drifting density (half resolution). */
+  _volumetric() {
+    const { w, h, hw, hh, zb, volc, volT } = this;
+    const V = this.vol;
+    const spots = this.spots;
+    const e = this.V.elements;
+    const fs = this.f * (hw / w);
+    const cxh = (this.W / 2) * (hw / w);
+    const cyh = this.cy * (hh / h);
+    const cam = this.cam;
+    const N = V.steps || 18;
+    const g = V.anisotropy ?? 0.4;
+    const maxD = V.maxDist ?? 40;
+    const time = V.time || 0;
+    const nz = V.noise ?? 0.5;
+    const ns = V.noiseScale ?? 0.3;
+    const noise = this.noise;
+    volc.fill(0);
+    for (let y = 0; y < hh; y++) {
+      const py = Math.min(h - 1, ((y + 0.5) * (h / hh)) | 0);
+      for (let x = 0; x < hw; x++) {
+        const px = Math.min(w - 1, ((x + 0.5) * (w / hw)) | 0);
+        const iw = zb[py * w + px];
+        let dEnd = iw > 0 ? 1 / iw : maxD;
+        if (dEnd > maxD) dEnd = maxD;
+        const sx = (x + 0.5 - cxh) / fs;
+        const sy = -(y + 0.5 - cyh) / fs;
+        const rx = e[0] * sx + e[1] * sy - e[2];
+        const ry = e[4] * sx + e[5] * sy - e[6];
+        const rz = e[8] * sx + e[9] * sy - e[10];
+        const rl = Math.sqrt(rx * rx + ry * ry + rz * rz);
+        const stepL = dEnd / N;
+        const jit = hash3(x, y, 11);
+        let r = 0;
+        let gg = 0;
+        let b = 0;
+        for (let i = 0; i < N; i++) {
+          const t = (i + jit) * stepL;
+          const X = cam.x + rx * t;
+          const Y = cam.y + ry * t;
+          const Z = cam.z + rz * t;
+          const n = noise3(noise, X * ns + time * 0.07, Y * ns - time * 0.16, Z * ns + time * 0.03);
+          const dens = Math.max(0.05, 1 + nz * (n * 2 - 1) * 1.6);
+          for (let s = 0; s < spots.length; s++) {
+            const S = spots[s];
+            const lx = S.pos[0] - X;
+            const ly = S.pos[1] - Y;
+            const lz = S.pos[2] - Z;
+            const d2 = lx * lx + ly * ly + lz * lz;
+            const dl = Math.sqrt(d2) || 1e-4;
+            const ca = -(lx * S.dir[0] + ly * S.dir[1] + lz * S.dir[2]) / dl;
+            if (ca <= S.cos1) continue;
+            const att = (ca >= S.cos0 ? 1 : sstep(S.cos1, S.cos0, ca)) * ((S.range * S.range) / (S.range * S.range + d2));
+            if (att < 0.003) continue;
+            const vis = this.sm ? this._smVis(X, Y, Z) : 1;
+            if (vis <= 0) continue;
+            const ct = (lx * rx + ly * ry + lz * rz) / (dl * rl);
+            const ph = (1 - g * g) / Math.pow(1 + g * g - 2 * g * ct, 1.5);
+            const k = att * vis * ph * dens * stepL;
+            r += S.col[0] * k;
+            gg += S.col[1] * k;
+            b += S.col[2] * k;
+          }
+        }
+        const o = (y * hw + x) * 3;
+        const k = V.density * 0.12;
+        volc[o] = r * k;
+        volc[o + 1] = gg * k;
+        volc[o + 2] = b * k;
+      }
+    }
+    // 3x3 box blur, twice: removes the per-pixel jitter
+    for (let pass = 0; pass < 2; pass++) {
+      const src = pass ? volT : volc;
+      const dst = pass ? volc : volT;
+      for (let y = 0; y < hh; y++) {
+        const ya = y > 0 ? -hw : 0;
+        const yb = y < hh - 1 ? hw : 0;
+        for (let x = 0; x < hw; x++) {
+          const xa = x > 0 ? -1 : 0;
+          const xb = x < hw - 1 ? 1 : 0;
+          const i = (y * hw + x) * 3;
+          for (let c = 0; c < 3; c++) {
+            dst[i + c] =
+              (src[i + c] + src[i + xa * 3 + c] + src[i + xb * 3 + c] + src[i + ya * 3 + c] + src[i + yb * 3 + c] + src[i + xa * 3 + ya * 3 + c] + src[i + xb * 3 + ya * 3 + c] + src[i + xa * 3 + yb * 3 + c] + src[i + xb * 3 + yb * 3 + c]) * 0.1111111;
+          }
+        }
+      }
+    }
+  }
+
+  /** Depth-tested 3D sprites (steam, dust, droplets): soft discs, alpha or additive, fogged. */
+  _drawSprites(list) {
+    const { w, h, ss, zb, col, al } = this;
+    const f = this.f * ss;
+    const cx = (this.W / 2) * ss;
+    const cy = this.cy * ss;
+    const e = this.V.elements;
+    const fog = this.fog;
+    for (const s of list) {
+      const p = s.p;
+      const vx = e[0] * p[0] + e[4] * p[1] + e[8] * p[2] + e[12];
+      const vy = e[1] * p[0] + e[5] * p[1] + e[9] * p[2] + e[13];
+      const vz = e[2] * p[0] + e[6] * p[1] + e[10] * p[2] + e[14];
+      const depth = -vz;
+      if (depth < this.near) continue;
+      const iwS = 1 / depth;
+      const sx = cx + vx * iwS * f;
+      const sy = cy - vy * iwS * f;
+      const rp = Math.min(s.r * f * iwS, 1200);
+      if (rp < 0.6) continue;
+      const x0 = Math.max(0, Math.floor(sx - rp));
+      const x1 = Math.min(w - 1, Math.ceil(sx + rp));
+      const y0 = Math.max(0, Math.floor(sy - rp));
+      const y1 = Math.min(h - 1, Math.ceil(sy + rp));
+      if (x1 < x0 || y1 < y0) continue;
+      let A = s.a;
+      if (fog && !s.add) A *= 1 - this._fogAt(p[0], p[1], p[2]);
+      if (A <= 0.002) continue;
+      const irp = 1 / rp;
+      const soft = Math.max(0.02, s.r * 0.8);
+      const c = s.col;
+      const add = !!s.add;
+      for (let y = y0; y <= y1; y++) {
+        const dy = (y + 0.5 - sy) * irp;
+        const dy2 = dy * dy;
+        let idx = y * w + x0;
+        for (let x = x0; x <= x1; x++, idx++) {
+          const dx = (x + 0.5 - sx) * irp;
+          const d2 = dx * dx + dy2;
+          if (d2 >= 1) continue;
+          const k = 1 - d2;
+          let a = A * k * k;
+          const z = zb[idx];
+          if (z > 0) {
+            const sf = (1 / z - depth) / soft;
+            if (sf <= 0) continue;
+            if (sf < 1) a *= sf;
+          }
+          const o = idx * 3;
+          if (add) {
+            col[o] += c[0] * a;
+            col[o + 1] += c[1] * a;
+            col[o + 2] += c[2] * a;
+            if (al[idx] < 1) al[idx] = Math.min(1, al[idx] + a);
+          } else {
+            col[o] += (c[0] - col[o]) * a;
+            col[o + 1] += (c[1] - col[o + 1]) * a;
+            col[o + 2] += (c[2] - col[o + 2]) * a;
+            al[idx] += a * (1 - al[idx]);
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Thin-lens depth of field on the resolved image: circle of confusion from the depth buffer,
+   * scatter-as-gather bokeh at half resolution (a tap contributes when its own blur reaches the
+   * centre; taps behind the centre cannot spread beyond the centre's own blur).
+   */
+  _dof(D) {
+    const { W, H, hw, hh, rgb, ra, rdep, coc } = this;
+    const iF = 1 / D.focus;
+    const K = D.strength;
+    const maxC = D.max ?? 18;
+    const np = W * H;
+    for (let i = 0; i < np; i++) {
+      const iw = rdep[i];
+      const c = iw > 0 ? Math.abs(iw - iF) * K : maxC;
+      coc[i] = c > maxC ? maxC : c;
+    }
+    const { hc, ha, hiw, hdc, hc2, ha2, hd2, hb, hf, tx, ty, td } = this;
+    for (let y = 0; y < hh; y++) {
+      for (let x = 0; x < hw; x++) {
+        const i = y * 2 * W + x * 2;
+        const o = y * hw + x;
+        let r = 0;
+        let g = 0;
+        let b = 0;
+        let a = 0;
+        let iw = 0;
+        let n = 0;
+        let c = 0;
+        for (let j = 0; j < 2; j++)
+          for (let k = 0; k < 2; k++) {
+            const q = i + j * W + k;
+            r += rgb[q * 3];
+            g += rgb[q * 3 + 1];
+            b += rgb[q * 3 + 2];
+            a += ra[q];
+            if (rdep[q] > 0) {
+              iw += rdep[q];
+              n++;
+            }
+            if (coc[q] > c) c = coc[q];
+          }
+        hc[o * 3] = r * 0.25;
+        hc[o * 3 + 1] = g * 0.25;
+        hc[o * 3 + 2] = b * 0.25;
+        ha[o] = a * 0.25;
+        hiw[o] = n ? iw / n : 0;
+        hdc[o] = c;
+      }
+    }
+    // 3x3 pre-filter: one tap per pixel then stands for a small area, so bright points become discs
+    for (let y = 0; y < hh; y++) {
+      const ya = y > 0 ? -hw : 0;
+      const yb = y < hh - 1 ? hw : 0;
+      for (let x = 0; x < hw; x++) {
+        const xa = x > 0 ? -1 : 0;
+        const xb = x < hw - 1 ? 1 : 0;
+        const i = y * hw + x;
+        const j0 = i + xa + ya;
+        const j1 = i + xb + ya;
+        const j2 = i + xa + yb;
+        const j3 = i + xb + yb;
+        for (let c = 0; c < 3; c++) hc2[i * 3 + c] = (hc[i * 3 + c] + hc[j0 * 3 + c] + hc[j1 * 3 + c] + hc[j2 * 3 + c] + hc[j3 * 3 + c]) * 0.2;
+        ha2[i] = (ha[i] + ha[j0] + ha[j1] + ha[j2] + ha[j3]) * 0.2;
+        hd2[i] = Math.max(hdc[i], hdc[j0], hdc[j1], hdc[j2], hdc[j3]);
+      }
+    }
+    // tiles that are entirely in focus (with their neighbours) skip the gather
+    const tw = Math.ceil(hw / 8);
+    const th = Math.ceil(hh / 8);
+    if (!this.tiles || this.tiles.length !== tw * th * 2) this.tiles = new Float32Array(tw * th * 2);
+    const T = this.tiles;
+    T.fill(0);
+    for (let y = 0; y < hh; y++) {
+      const ty0 = (y >> 3) * tw;
+      for (let x = 0; x < hw; x++) {
+        const v = hd2[y * hw + x];
+        if (v > T[ty0 + (x >> 3)]) T[ty0 + (x >> 3)] = v;
+      }
+    }
+    for (let ty0 = 0; ty0 < th; ty0++)
+      for (let tx0 = 0; tx0 < tw; tx0++) {
+        let mx = 0;
+        for (let j = -1; j <= 1; j++)
+          for (let i = -1; i <= 1; i++) {
+            const xx = tx0 + i;
+            const yy = ty0 + j;
+            if (xx < 0 || xx >= tw || yy < 0 || yy >= th) continue;
+            const v = T[yy * tw + xx];
+            if (v > mx) mx = v;
+          }
+        T[tw * th + ty0 * tw + tx0] = mx;
+      }
+    const R = maxC * 0.5; // gather radius in half-resolution pixels
+    const NT = 56;
+    for (let t = 0; t < NT; t++) {
+      const rad = R * Math.sqrt((t + 0.5) / NT);
+      tx[t] = Math.round(Math.cos(t * 2.39996323) * rad);
+      ty[t] = Math.round(Math.sin(t * 2.39996323) * rad);
+      td[t] = Math.sqrt(tx[t] * tx[t] + ty[t] * ty[t]);
+    }
+    for (let py = 0; py < hh; py++) {
+      for (let px = 0; px < hw; px++) {
+        const j = py * hw + px;
+        if (T[tw * th + (py >> 3) * tw + (px >> 3)] < 0.5) {
+          hb[j] = 0;
+          hf[j] = 0;
+          continue;
+        }
+        const cw = hd2[j] * 0.5;
+        const ci = hiw[j];
+        let sr = 0;
+        let sg = 0;
+        let sb = 0;
+        let sa = 0;
+        let sw = 0;
+        let fr = 0;
+        let fg = 0;
+        let fb = 0;
+        let fa = 0;
+        let fw = 0;
+        for (let t = 0; t < NT; t++) {
+          const x = px + tx[t];
+          const y = py + ty[t];
+          if (x < 0 || x >= hw || y < 0 || y >= hh) continue;
+          const q = y * hw + x;
+          const dist = td[t];
+          let tc = hd2[q] * 0.5;
+          if (tc <= dist - 1) continue;
+          const o3 = q * 3;
+          if (hiw[q] > ci * 1.03) {
+            // nearer than the centre: its blur spreads over the centre
+            let wgt = tc - dist + 1;
+            if (wgt > 1) wgt = 1;
+            fr += hc2[o3] * wgt;
+            fg += hc2[o3 + 1] * wgt;
+            fb += hc2[o3 + 2] * wgt;
+            fa += ha2[q] * wgt;
+            fw += wgt;
+          } else {
+            // level or behind: it cannot spread beyond the centre's own blur
+            if (tc > cw) tc = cw;
+            const wgt = tc - dist + 1;
+            if (wgt <= 0) continue;
+            sr += hc2[o3] * wgt;
+            sg += hc2[o3 + 1] * wgt;
+            sb += hc2[o3 + 2] * wgt;
+            sa += ha2[q] * wgt;
+            sw += wgt;
+          }
+        }
+        const j3 = j * 3;
+        if (sw > 0) {
+          hc[j3] = sr / sw;
+          hc[j3 + 1] = sg / sw;
+          hc[j3 + 2] = sb / sw;
+          ha[j] = sa / sw;
+          hb[j] = sstep(0.6, 2.4, cw * 2);
+        } else {
+          hc[j3] = hc2[j3];
+          hc[j3 + 1] = hc2[j3 + 1];
+          hc[j3 + 2] = hc2[j3 + 2];
+          ha[j] = ha2[j];
+          hb[j] = 0;
+        }
+        hf[j] = fw > 0 ? fw / (fw + 2) : 0;
+      }
+    }
+    for (let y = 0; y < H; y++) {
+      const fy = (y + 0.5) * 0.5 - 0.5;
+      let y0 = Math.floor(fy);
+      let ay = fy - y0;
+      if (y0 < 0) {
+        y0 = 0;
+        ay = 0;
+      } else if (y0 > hh - 2) {
+        y0 = hh - 2;
+        ay = 1;
+      }
+      for (let x = 0; x < W; x++) {
+        const fx = (x + 0.5) * 0.5 - 0.5;
+        let x0 = Math.floor(fx);
+        let ax = fx - x0;
+        if (x0 < 0) {
+          x0 = 0;
+          ax = 0;
+        } else if (x0 > hw - 2) {
+          x0 = hw - 2;
+          ax = 1;
+        }
+        const i00 = y0 * hw + x0;
+        const i10 = i00 + 1;
+        const i01 = i00 + hw;
+        const i11 = i01 + 1;
+        const w00 = (1 - ax) * (1 - ay);
+        const w10 = ax * (1 - ay);
+        const w01 = (1 - ax) * ay;
+        const w11 = ax * ay;
+        const kb = hb[i00] * w00 + hb[i10] * w10 + hb[i01] * w01 + hb[i11] * w11;
+        const kf = hf[i00] * w00 + hf[i10] * w10 + hf[i01] * w01 + hf[i11] * w11;
+        if (kb < 0.002 && kf < 0.002) continue;
+        const a3 = i00 * 3;
+        const b3 = i10 * 3;
+        const c3 = i01 * 3;
+        const d3 = i11 * 3;
+        const br = hc[a3] * w00 + hc[b3] * w10 + hc[c3] * w01 + hc[d3] * w11;
+        const bg = hc[a3 + 1] * w00 + hc[b3 + 1] * w10 + hc[c3 + 1] * w01 + hc[d3 + 1] * w11;
+        const bb = hc[a3 + 2] * w00 + hc[b3 + 2] * w10 + hc[c3 + 2] * w01 + hc[d3 + 2] * w11;
+        const o = (y * W + x) * 3;
+        let r = rgb[o];
+        let g = rgb[o + 1];
+        let b = rgb[o + 2];
+        if (kb >= 0.002) {
+          r += (br - r) * kb;
+          g += (bg - g) * kb;
+          b += (bb - b) * kb;
+        }
+        if (kf >= 0.002) {
+          const q = kf * Math.min(1, (ha[i00] * w00 + ha[i10] * w10 + ha[i01] * w01 + ha[i11] * w11) * 1.5);
+          r = r * (1 - q) + br * kf;
+          g = g * (1 - q) + bg * kf;
+          b = b * (1 - q) + bb * kf;
+          ra[y * W + x] += (q - ra[y * W + x]) * kf;
+        }
+        rgb[o] = r;
+        rgb[o + 1] = g;
+        rgb[o + 2] = b;
+      }
+    }
+  }
+
+  // Render: shadow pass -> mirror pass -> depth pre-pass (AO) -> main pass -> particles -> volumetrics.
+  render(root, o = {}) {
+    const { floorY = 0, shadow = 0.6, blur = 7, reflectBlur = 3, ao = 0, aoRadius = 0.7, dof = null, fog = null, spots = null, vol = null, sprites = null, sm = null } = o;
     this.floorY = floorY;
+    this.dof = dof;
+    this.fog = fog;
+    this.spots = spots && spots.length ? spots : null;
+    this.vol = this.spots && vol && vol.density > 0 ? vol : null;
     root.updateMatrixWorld(true);
     const list = [];
     const floor = [];
-    root.traverse((o) => {
-      if (!o.isMesh || !o.visible) return;
-      let p = o.parent;
+    root.traverse((o2) => {
+      if (!o2.isMesh || !o2.visible) return;
+      let p = o2.parent;
       while (p) {
         if (!p.visible) return;
         p = p.parent;
       }
-      (o.material.floor ? floor : list).push(o);
+      (o2.material.floor ? floor : list).push(o2);
     });
     // opaque first, and nearest first inside each group: hidden pixels are then rejected by the
     // depth test before they are shaded (layered models cost far less)
-    const Ve = this.V.elements;
-    const depthOf = (o) => {
-      const g = o.geometry;
+    const depthOf = (o2) => {
+      const g = o2.geometry;
       if (!g.boundingBox) g.computeBoundingBox();
       const c = g.boundingBox.getCenter(_v);
-      c.applyMatrix4(o.matrixWorld).applyMatrix4(this.V);
+      c.applyMatrix4(o2.matrixWorld).applyMatrix4(this.V);
       return c.z;
     };
     const dcache = new Map();
-    for (const o of list) dcache.set(o, depthOf(o));
+    for (const o2 of list) dcache.set(o2, depthOf(o2));
     list.sort((a, b) => {
       const oa = a.material.alpha >= 1 ? 0 : 1;
       const ob = b.material.alpha >= 1 ? 0 : 1;
@@ -1068,17 +1855,16 @@ export class Raster {
       // blended surfaces need the opposite order (far to near)
       return oa === 0 ? db - da : da - db;
     });
-    void Ve;
     // shadows (half res)
     this.sh.fill(0);
-    if (shadow > 0) for (const o of list) if (!o.userData.noShadow && (o.material.alpha >= 1 || o.userData.shadow)) this._mesh(o, 3, floorY);
+    if (shadow > 0) for (const o2 of list) if (!o2.userData.noShadow && (o2.material.alpha >= 1 || o2.userData.shadow)) this._mesh(o2, 3, floorY);
     this._blur(this.sh, blur);
     this._blur(this.sh, Math.max(1, blur >> 1));
     // mirror (half res)
     this.rc.fill(0);
     this.ra.fill(0);
     this.rz.fill(0);
-    for (const o of list) if (!o.userData.noReflect && o.material.alpha >= 1) this._mesh(o, 1, floorY);
+    for (const o2 of list) if (!o2.userData.noReflect && o2.material.alpha >= 1) this._mesh(o2, 1, floorY);
     if (reflectBlur > 0) {
       this._blur(this.ra, reflectBlur);
       for (let c = 0; c < 3; c++) {
@@ -1089,23 +1875,34 @@ export class Raster {
       }
     }
     this.clear();
-    for (const o of floor) this._mesh(o, 0, floorY);
-    for (const o of list) this._mesh(o, 0, floorY);
+    // depth pre-pass + ambient occlusion
+    this.pre = ao > 0;
+    if (this.pre) {
+      for (const o2 of floor) this._mesh(o2, 4, floorY);
+      for (const o2 of list) this._mesh(o2, 4, floorY);
+      this._ssao(ao, aoRadius);
+      this.aok = ao;
+    } else this.aok = 0;
+    if (this.spots) this._buildSM(list, sm || {});
+    else this.sm = null;
+    for (const o2 of floor) this._mesh(o2, 0, floorY);
+    for (const o2 of list) this._mesh(o2, 0, floorY);
+    if (sprites && sprites.length) this._drawSprites(sprites);
+    if (this.vol) this._volumetric();
   }
 
-  // Tone-map, downsample and draw the layer onto a 2D context.
+  // Resolve (downsample), depth of field, volumetric light, tone-map and draw the layer.
   blit(ctx, { alpha = 1 } = {}) {
-    const { W, H, ss, w, col, al } = this;
-    const out = this.img.data;
-    const ex = this.exposure;
+    const { W, H, ss, w, h, col, al, zb, rgb, ra2, rdep } = this;
     const inv = 1 / (ss * ss);
     let p = 0;
     for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
+      for (let x = 0; x < W; x++, p++) {
         let r = 0;
         let g = 0;
         let b = 0;
         let a = 0;
+        let iw = 0;
         for (let j = 0; j < ss; j++) {
           const row = (y * ss + j) * w + x * ss;
           for (let i = 0; i < ss; i++) {
@@ -1115,26 +1912,75 @@ export class Raster {
             g += col[k * 3 + 1] * kk;
             b += col[k * 3 + 2] * kk;
             a += kk;
+            if (zb[k] > iw) iw = zb[k];
           }
         }
-        a *= inv;
-        if (a > 0.0005) {
-          const ia = inv / a;
-          r *= ia * ex;
-          g *= ia * ex;
-          b *= ia * ex;
-          r = (r * (2.51 * r + 0.03)) / (r * (2.43 * r + 0.59) + 0.14);
-          g = (g * (2.51 * g + 0.03)) / (g * (2.43 * g + 0.59) + 0.14);
-          b = (b * (2.51 * b + 0.03)) / (b * (2.43 * b + 0.59) + 0.14);
-          out[p] = L2S[(c01(r) * 4096) | 0];
-          out[p + 1] = L2S[(c01(g) * 4096) | 0];
-          out[p + 2] = L2S[(c01(b) * 4096) | 0];
-          out[p + 3] = (c01(a) * 255 * alpha) | 0;
-        } else {
-          out[p + 3] = 0;
-        }
-        p += 4;
+        const o = p * 3;
+        rgb[o] = r * inv;
+        rgb[o + 1] = g * inv;
+        rgb[o + 2] = b * inv;
+        ra2[p] = a * inv;
+        rdep[p] = iw;
       }
+    }
+    if (this.dof && this.dof.strength > 0) this._dof(this.dof);
+    if (this.vol) {
+      const { hw, hh, volc } = this;
+      for (let y = 0; y < H; y++) {
+        const fy = (y + 0.5) * 0.5 - 0.5;
+        let y0 = Math.floor(fy);
+        let ay = fy - y0;
+        if (y0 < 0) {
+          y0 = 0;
+          ay = 0;
+        } else if (y0 > hh - 2) {
+          y0 = hh - 2;
+          ay = 1;
+        }
+        for (let x = 0; x < W; x++) {
+          const fx = (x + 0.5) * 0.5 - 0.5;
+          let x0 = Math.floor(fx);
+          let ax = fx - x0;
+          if (x0 < 0) {
+            x0 = 0;
+            ax = 0;
+          } else if (x0 > hw - 2) {
+            x0 = hw - 2;
+            ax = 1;
+          }
+          const i00 = (y0 * hw + x0) * 3;
+          const i10 = i00 + 3;
+          const i01 = i00 + hw * 3;
+          const i11 = i01 + 3;
+          const w00 = (1 - ax) * (1 - ay);
+          const w10 = ax * (1 - ay);
+          const w01 = (1 - ax) * ay;
+          const w11 = ax * ay;
+          const o = (y * W + x) * 3;
+          rgb[o] += volc[i00] * w00 + volc[i10] * w10 + volc[i01] * w01 + volc[i11] * w11;
+          rgb[o + 1] += volc[i00 + 1] * w00 + volc[i10 + 1] * w10 + volc[i01 + 1] * w01 + volc[i11 + 1] * w11;
+          rgb[o + 2] += volc[i00 + 2] * w00 + volc[i10 + 2] * w10 + volc[i01 + 2] * w01 + volc[i11 + 2] * w11;
+        }
+      }
+    }
+    const out = this.img.data;
+    const ex = this.exposure;
+    p = 0;
+    for (let i = 0; i < W * H; i++, p += 4) {
+      const a = ra2[i];
+      if (a > 0.0005) {
+        const ia = ex / a;
+        let r = rgb[i * 3] * ia;
+        let g = rgb[i * 3 + 1] * ia;
+        let b = rgb[i * 3 + 2] * ia;
+        r = (r * (2.51 * r + 0.03)) / (r * (2.43 * r + 0.59) + 0.14);
+        g = (g * (2.51 * g + 0.03)) / (g * (2.43 * g + 0.59) + 0.14);
+        b = (b * (2.51 * b + 0.03)) / (b * (2.43 * b + 0.59) + 0.14);
+        out[p] = L2S[(c01(r) * 4096) | 0];
+        out[p + 1] = L2S[(c01(g) * 4096) | 0];
+        out[p + 2] = L2S[(c01(b) * 4096) | 0];
+        out[p + 3] = (c01(a) * 255 * alpha) | 0;
+      } else out[p + 3] = 0;
     }
     this.lctx.putImageData(this.img, 0, 0);
     ctx.drawImage(this.layer, 0, 0);
