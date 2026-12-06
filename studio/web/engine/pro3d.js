@@ -95,6 +95,7 @@ export const mat = (o = {}) => ({
   thermal: o.thermal ?? null, // per-material strength of the thermal view (0..1); null = follow the scene
   spec: o.spec ?? 1, // scale of the light highlights
   fresnel: o.fresnel ?? 0, // glass and water: edges and reflections stay visible on a see-through body
+  texAlpha: !!o.texAlpha, // the texture's own alpha scales the opacity (fog on glass, decals)
 });
 
 // Ironbow-style palette for the thermal view (linear RGB, 256 steps).
@@ -862,6 +863,7 @@ export class Raster {
     let gr = 0;
     let gg = 0;
     let gb = 0;
+    let ta0 = 1;
     if (m.tex) {
       const T = m.tex;
       const fx = u * T.w - 0.5;
@@ -889,6 +891,7 @@ export class Raster {
       const tr = S2L[D[p00]] * w00 + S2L[D[p10]] * w10 + S2L[D[p01]] * w01 + S2L[D[p11]] * w11;
       const tg = S2L[D[p00 + 1]] * w00 + S2L[D[p10 + 1]] * w10 + S2L[D[p01 + 1]] * w01 + S2L[D[p11 + 1]] * w11;
       const tb = S2L[D[p00 + 2]] * w00 + S2L[D[p10 + 2]] * w10 + S2L[D[p01 + 2]] * w01 + S2L[D[p11 + 2]] * w11;
+      ta0 = ta;
       if (m.tint) {
         // colour the texture: the base colour times the texture
         r *= 1 - ta + tr * ta;
@@ -908,7 +911,7 @@ export class Raster {
       }
     }
     if (m.unlit) {
-      const A = m.alpha;
+      const A = m.alpha * ta0;
       if (A >= 0.999) {
         col[o] = r + m.emissive[0] + gr;
         col[o + 1] = g + m.emissive[1] + gg;
@@ -1150,7 +1153,7 @@ export class Raster {
         B += (fc[2] - B) * fg;
       }
     }
-    let A = m.alpha;
+    let A = m.alpha * ta0;
     if (A < 0.999 && m.fresnel > 0) {
       // glass and water: the body stays see-through while the rim and the reflections do not fade
       const f = Math.pow(1 - ndv, 3);
@@ -1351,7 +1354,7 @@ export class Raster {
     sm.fill(-1e9);
     for (const mesh of list) {
       const m = mesh.material;
-      if (m.alpha < 1 || m.floor || m.unlit || mesh.userData.noShadow) continue;
+      if (m.alpha < 1 || m.texAlpha || m.floor || m.unlit || mesh.userData.noShadow) continue;
       const P = mesh.geometry.attributes.position.array;
       const n = P.length / 3;
       if (this.smV.length < n * 3) this.smV = new Float32Array(n * 6);
@@ -1432,13 +1435,14 @@ export class Raster {
   _volumetric() {
     const { w, h, hw, hh, zb, volc, volT } = this;
     const V = this.vol;
-    const spots = this.spots;
+    const spots = V.only != null ? [this.spots[V.only]] : this.spots;
     const e = this.V.elements;
     const fs = this.f * (hw / w);
     const cxh = (this.W / 2) * (hw / w);
     const cyh = this.cy * (hh / h);
     const cam = this.cam;
     const N = V.steps || 18;
+    // V.only: index of the single spot to march (the others still light the surfaces)
     const g = V.anisotropy ?? 0.4;
     const maxD = V.maxDist ?? 40;
     const time = V.time || 0;
@@ -1845,9 +1849,11 @@ export class Raster {
     };
     const dcache = new Map();
     for (const o2 of list) dcache.set(o2, depthOf(o2));
+    // a texture-alpha layer (fog on glass, decals) counts as see-through even though its own alpha is 1
+    const see = (o2) => o2.material.alpha < 1 || o2.material.texAlpha;
     list.sort((a, b) => {
-      const oa = a.material.alpha >= 1 ? 0 : 1;
-      const ob = b.material.alpha >= 1 ? 0 : 1;
+      const oa = see(a) ? 1 : 0;
+      const ob = see(b) ? 1 : 0;
       if (oa !== ob) return oa - ob;
       const da = dcache.get(a);
       const db = dcache.get(b);
@@ -1857,14 +1863,14 @@ export class Raster {
     });
     // shadows (half res)
     this.sh.fill(0);
-    if (shadow > 0) for (const o2 of list) if (!o2.userData.noShadow && (o2.material.alpha >= 1 || o2.userData.shadow)) this._mesh(o2, 3, floorY);
+    if (shadow > 0) for (const o2 of list) if (!o2.userData.noShadow && (!see(o2) || o2.userData.shadow)) this._mesh(o2, 3, floorY);
     this._blur(this.sh, blur);
     this._blur(this.sh, Math.max(1, blur >> 1));
     // mirror (half res)
     this.rc.fill(0);
     this.ra.fill(0);
     this.rz.fill(0);
-    for (const o2 of list) if (!o2.userData.noReflect && o2.material.alpha >= 1) this._mesh(o2, 1, floorY);
+    for (const o2 of list) if (!o2.userData.noReflect && !see(o2)) this._mesh(o2, 1, floorY);
     if (reflectBlur > 0) {
       this._blur(this.ra, reflectBlur);
       for (let c = 0; c < 3; c++) {
@@ -1879,7 +1885,9 @@ export class Raster {
     this.pre = ao > 0;
     if (this.pre) {
       for (const o2 of floor) this._mesh(o2, 4, floorY);
-      for (const o2 of list) this._mesh(o2, 4, floorY);
+      // see-through layers stay out of the pre-pass (mesh.userData.pre = true opts in), so stacked
+      // glass, fog and droplets still blend instead of punching holes into each other
+      for (const o2 of list) if (!see(o2) || o2.userData.pre) this._mesh(o2, 4, floorY);
       this._ssao(ao, aoRadius);
       this.aok = ao;
     } else this.aok = 0;
