@@ -49,5 +49,6 @@ After the render, scan the mp4 for one-frame jumps: `FFMPEG=<ffmpeg> node tools/
 - Verify any number shown on screen with `node -e` first.
 - Take projected points (`P()`) after `draw3d`, which sets the camera, and keep signage above y 1370: the caption band starts at about 1390.
 - Labels that sit on or under a 3D model belong in `over()`; text drawn in `draw()` is covered by the model. Keep white props dark enough not to blow out under bloom, and keep moving props out of the label line (y ≈ 372) and the title.
+- Start from the newest finished topic (`studio/topics/hp-3-4-juta/`, then `studio/topics/sinyal-hilang-di-lift/`): their sets have several zones, and every shot must offset the camera to its zone (`ST.cam(c)`), because `r3d.render()` has no zone offset.
 - Commit `release-notes.md` before the full render: the release step reads it from the run's head commit.
 - Keep instructions and docs short; prefer editing existing files over adding new ones.

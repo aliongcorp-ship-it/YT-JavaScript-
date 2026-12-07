@@ -40,9 +40,9 @@ export function q4(a, b, c, d, n, uv = [0, 0, 1, 1]) {
     [uv[0], uv[3]],
     [uv[2], uv[3]],
     [uv[2], uv[1]],
-    [uv[0], uv[1]],
-    [uv[2], uv[1]],
     [uv[0], uv[3]],
+    [uv[2], uv[1]],
+    [uv[0], uv[1]],
   ];
   const pos = [];
   const nor = [];

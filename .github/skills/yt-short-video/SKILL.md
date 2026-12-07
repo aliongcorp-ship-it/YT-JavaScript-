@@ -35,7 +35,7 @@ Mandatory 3D & cinematography standard (details and API in `AGENTS.md`, "3D & ci
 - **Camera rig:** every shot is a `rig.js` trajectory with cubic-bezier easing (slow orbit, dolly, macro); macro shots have shallow depth of field with bokeh.
 - **No UI clutter:** no page number, chapter counter or progress bar. 2D text is locked: it only fades (opacity), never pops, slides or shakes.
 
-Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `script.json`. Use the newest finished topic as the reference implementation (`studio/topics/baterai-hp-kembung/`, 30 fps, models in `props.js`, stage in `hero.js`, its own HUD and stage effects in `look.js`; `studio/topics/hp-kena-air/` is the dark-stage one and `studio/topics/cas-hp-semalaman/` is the 60 fps one), not the oldest one.
+Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `script.json`. Use the newest finished topic as the reference implementation (`studio/topics/hp-3-4-juta/`, 30 fps, a showroom bench with zones, models in `models.js`, stage helpers in `stage.js`, its own HUD and stage effects in `look.js`; `studio/topics/sinyal-hilang-di-lift/` is the dark-stage one; `studio/topics/baterai-hp-kembung/` and `studio/topics/hp-kena-air/` are older and organised differently; `studio/topics/cas-hp-semalaman/` is the 60 fps one), not the oldest one.
 
 - Each chapter module is `cN(K, ST)` → `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in the bottom scrim (y 1330–1500) belongs there.
 - Timing: `s0(id)` for a sentence and `K.wt(id, word, nth)` for the moment a word is spoken. `wt` throws if the word is not in that sentence, so check `vo.json` first.
@@ -46,6 +46,7 @@ Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `
 - Geometry: nothing may intersect. Compute clearances for touching props (pillow over phone, plug at a lying phone, cable over a mattress edge), keep props inside both frame edges, and check the settled and mid-motion frames at full size.
 - Iterate locally: `cd studio && node tools/still.mjs <slug> --t 1,5,9 --sheet 3 --scale 0.4 --out /tmp/stills`. Check overlaps on single full-size frames (`--t 104.6`), not on the sheet.
 - Common fixes: text drawn before `K.draw3d` is covered by the model (draw it after, or use `over()` for the bottom scrim); a point projected with `P()` before `draw3d` uses the previous frame's camera (take it after `draw3d`); the caption band starts at y ≈ 1390, so keep signage above 1370; white props blow out under bloom (lower albedo, env, coat); callouts clip at the frame edge or cross a model (anchor on the part's edge, `right: false`); moving props must clear the label line at y ≈ 372; a count-up must be right-aligned on its final width; a shot must not be empty between its headline and its first item, and two layouts must not overlap in a cross-fade.
+- Zones and flat parts: a zoned set needs the camera offset to the zone in every shot (`ST.cam(c)` in `set.js` of `hp-3-4-juta`); a chip, RAM module or tile that lies in its own XZ plane must be leaned on the stand (`rotation.x = Math.PI / 2 - th`), not seated like a phone, or its dark underside faces the camera. Check projected bounding boxes of the props before rendering a sheet: objects that cross a frame edge are invisible on a half-size sheet.
 - One-frame pops: never switch state with `t >= X ? a : b` at a shot boundary (ease one continuous function instead), and never end a shot with a 0.01 s fade (it is a hard cut that the scan flags: use `shot(t, a, b, fn, 0.3, 0.3)`); hide `L.graph` and `L.vc` with `L.back` when the cell is pulled out of the phone; start a section kicker at `s0(id) + 0.05` so it changes with the caption label.
 
 ## 4. Render and verify
@@ -57,7 +58,7 @@ gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards
 gh run watch <run-id> --exit-status
 ```
 
-`qa.py` must be green. Look at every preview sheet before starting the full render (`studio/out/final/sheet_NN.jpg` on the snapshot tag): it is the first real-browser check and takes about 6 minutes, while the full render takes about 25. The `vo` job can recommit `vo.json` during a run, so `git pull --rebase origin <branch>` before pushing. If a later step fails, read the check-run annotations for the assemble job:
+`qa.py` must be green. Look at every preview sheet before starting the full render (`studio/out/final/sheet_NN.jpg` on the snapshot tag): it is the first real-browser check and takes about 6 minutes, while the full render takes 25–80 minutes (video #12 took about 80; the 25-minute figure is from an older, lighter topic). The `vo` job can recommit `vo.json` during a run, so `git pull --rebase origin <branch>` before pushing. If a later step fails, read the check-run annotations for the assemble job:
 `gh api /repos/<owner>/<repo>/check-runs/<job-id>/annotations`.
 Fetch the mp4 from the release: `gh release download studio-<slug> --dir studio/out/final`, or from the snapshot tag when artifact downloads fail (`git fetch origin tag studio-out-<run-id>` then `git show <tag>:studio/out/final/<file>`).
 

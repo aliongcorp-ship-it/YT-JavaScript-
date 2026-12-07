@@ -63,12 +63,14 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
    In `text`, `[spoken|display]` sets how a token is spoken versus shown (`[Nol koma satu|0.1]`). `^` starts a superscript in captions (`10^-17`).
 2. Run mode `vo`. Check the printed duration; adjust `gap`, `chapterGap`, `tail` or the script until it is inside 2:30–2:59. Commit the VO.
 3. Write `scenes.js`, `kit.js`, `set.js` and `c1.js … cN.js` for the 3D & cinematography standard above.
-   Copy the structure of the newest finished topic (`studio/topics/baterai-hp-kembung/`, 30 fps, a light
-   teardown bench with its own HUD and stage effects in `look.js`; `studio/topics/hp-kena-air/` is the
-   dark-stage one and `studio/topics/cas-hp-semalaman/` is the 60 fps one): models live in
-   `props.js` (re-exported by `models.js`) and the stage in `hero.js` (`ST.begin({ phone, glass, … })` shows a
-   group unless its flag is `false`, `ST.screen(name, ui)` sets the phone screen, `ST.at(part, x, y, z)` maps a
-   point on a part to the screen). Every chapter module is
+   Copy the structure of the newest finished topic: `studio/topics/hp-3-4-juta/` (30 fps, a showroom bench
+   with seven zones; models in `models.js`, stage helpers in `stage.js`, its own HUD and stage effects in
+   `look.js`) or `studio/topics/sinyal-hilang-di-lift/` (30 fps, a dark stage with zones, `look.js` as well).
+   The older ones are organised differently: `studio/topics/baterai-hp-kembung/` and
+   `studio/topics/hp-kena-air/` keep models in `props.js` (re-exported by `models.js`) and the stage in
+   `hero.js` (`ST.begin({ phone, glass, … })` shows a group unless its flag is `false`, `ST.screen(name, ui)`
+   sets the phone screen, `ST.at(part, x, y, z)` maps a point on a part to the screen);
+   `studio/topics/cas-hp-semalaman/` is the 60 fps one. Every chapter module is
    `cN(K, ST)` returning `{ draw(t), over(t) }`, `over()` is drawn after the HUD (use it for anything in the
    bottom scrim, y 1330–1500), and `kit.js` is `createKit({ ctx, W, H, vo, G, ev, hud, assets })`.
    Timing: `s0(id)` for a sentence, `K.wt(id, word, nth)` for the moment a word is spoken, `ev(type, t)` for
@@ -82,8 +84,9 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
    `pro3d.js` `mat()` takes `fresnel` (0..1: the rim and the reflections stay visible on a see-through body, for
    glass and water) and a mesh can set `userData.shadow` (0..1) so a transparent prop casts a lighter shadow.
 4. `preview` → `stills` → `full`. QA must be green before delivery. The preview is the first real-browser
-   check (about 6 minutes, one frame every 2 s); the full render takes about 25 minutes with 8 shards at 30 fps,
-   about 15 minutes with 32 shards at 30 fps (5,231 frames) and about 30 minutes at 60 fps.
+   check (about 6 minutes, one frame every 2 s); the full render takes 25–80 minutes with 8 shards at 30 fps
+   (video #12, 4,654 frames: about 80 minutes; the 25-minute figure is from an older, lighter topic),
+   about 15 minutes with 32 shards at 30 fps (5,231 frames, same older topic) and about 30 minutes at 60 fps.
 
 ## 3D & cinematography standard
 
@@ -177,3 +180,9 @@ Checklist for a new topic:
 - The bench mat texture repeats every 8 world units, so a second mat shows at the back of the stage on low camera angles. Put a card behind text that lands on it.
 - A topic can replace the shared HUD and stage effects: `scenes.js` re-exports `createHud` / `createFx` from `look.js` (`studio/topics/baterai-hp-kembung/`). Topics that do not export them keep the v5 look.
 - Kit signatures differ between topics. Read a helper before calling it: `badge(icon, x, y, r, k, color)` takes the icon name first, `thermo(x, y, h, frac, color, k)` takes absolute coordinates, `stamp()` is centred on `(x, y)` with a height of `size × 1.7`.
+- A set with several zones along x needs the camera moved to the zone in every shot: `r3d.render()` has no zone offset. Bake the zone x into the rig `look` (video #12) or wrap the rig camera in a `ST.cam(c)` helper that adds the zone x to `pos` and `target` (video #13, `set.js`). A shot that renders a zone without the offset shows an empty stage, and a projected point must go through the same helper (`ST.pt(x, y, z)`).
+- Parts that lie in their own XZ plane (a chip, a RAM module, an app tile) show their dark underside when they are seated like a phone. Lean them on the stand instead: `rotation.x = Math.PI / 2 - th`, top face to the camera (`lean()` in `set.js` of video #13).
+- `q4(a, b, c, d, n, uv)` in a topic's `geo.js` takes `uv = [u0, vTop, u1, vBottom]`. The six uv pairs are a→(u0, vBottom), b→(u1, vBottom), c→(u1, vTop), a→(u0, vBottom), c→(u1, vTop), d→(u0, vTop). A wrong last pair garbles the texture of every textured quad (the tent cards of video #13); it is not `flipU` in `pro3d.js`.
+- `scale.setScalar()` returns the vector, not the object: `a.scale.setScalar(b.scale.setScalar(k))` sets `a.scale` to NaN and `a` disappears. Use two statements.
+- Check screen bounding boxes before rendering stills: project the zone's children with `Raster.project` and print their x/y ranges. It takes seconds and shows which props cross a frame edge or a label line; a contact sheet at half size hides both.
+- `K.wt(id, word)` matches the caption form (`show`) of a unit in `vo.json`, not the spoken form (`say`). `vo.json` sentences have `id`, `show`, `s`, `e` and `units`; there is no `text` key. The title of `script.json` is `meta.title`.

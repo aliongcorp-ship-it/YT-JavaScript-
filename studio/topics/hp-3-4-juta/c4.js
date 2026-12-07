@@ -89,7 +89,15 @@ export function c4(K, ST) {
     chipA.visible = chipH.visible = true;
     if (t < D) {
       ST.zone('batt');
-      chipA.visible = chipH.visible = t >= B;
+      // one pair at a time: the other battery and its chip slide out of the frame
+      const awayA = E.inOutCubic(prog(t, Cc - 0.1, Cc + 0.4));
+      const awayB = E.inOutCubic(prog(t, B - 0.1, B + 0.6)) * (1 - E.inOutCubic(prog(t, Cc, Cc + 0.55)));
+      batA.position.x = chipA.position.x = -1.5 - 9 * awayA;
+      batB.position.x = chipH.position.x = 1.5 + 9 * awayB;
+      const kin = rise(t, B - 0.3, 0.3);
+      chipA.visible = chipH.visible = kin > 0;
+      chipA.scale.setScalar(Math.max(0.001, kin));
+      chipH.scale.setScalar(Math.max(0.001, kin));
       // the efficient cell keeps its charge, the hungry one loses it
       const drain = E.inOutCubic(prog(t, tBoros - 0.3, D - 0.2));
       batA.userData.setLevel(0.95 - 0.12 * prog(t, B, D), GREEN);
@@ -111,6 +119,10 @@ export function c4(K, ST) {
       draw3d(ST.root, ST.cam(camD(t)), ST.fx(t));
     } else if (t < F) {
       ST.zone('batt');
+      batA.position.x = chipA.position.x = -1.5;
+      batB.position.x = chipH.position.x = 1.5;
+      chipA.scale.setScalar(1);
+      chipH.scale.setScalar(1);
       batA.userData.setLevel(0.83, GREEN);
       batB.userData.setLevel(0.16, RED);
       chipA.userData.glow(0.7 + 0.3 * Math.sin(t * 4), [0.2, 1.0, 0.5]);
@@ -157,7 +169,7 @@ export function c4(K, ST) {
       const ka = rise(t, tAwet - 0.15, 0.4) * o;
       plate('AWET?', 790, 1275, ka, { size: 46, fill: C.panel, color: C.paper });
     } else if (t < Cc) {
-      const o = span(t, B + 0.2, Cc);
+      const o = span(t, B + 0.2, Cc + 0.1);
       plate('CHIPSET HEMAT', W / 2, 392, rise(t, tHemat - 0.15) * o, { align: 'center', size: 46, fill: C.green });
       bar('LEBIH TAHAN LAMA', 250, 1348, 580, 0.95, C.green, rise(t, tTahan - 0.25, 0.6) * o);
     } else if (t < D) {
