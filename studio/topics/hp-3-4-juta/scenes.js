@@ -17,30 +17,34 @@ export function createScenes({ ctx, W, H, vo, G, ev, hud, assets }) {
   const ST = buildSet(K);
   const mods = { c1: c1(K, ST), c2: c2(K, ST), c3: c3(K, ST), c4: c4(K, ST), c5: c5(K, ST), c6: c6(K, ST) };
   const list = vo.chapters.map((c) => mods[c.id]);
+  /** Index of the chapter that is on screen at t. */
   const active = (t) => {
-    let a = list[0];
-    for (let i = 0; i < vo.chapters.length; i++) if (t >= vo.chapters[i].start) a = list[i];
+    let a = 0;
+    for (let i = 0; i < vo.chapters.length; i++) if (t >= vo.chapters[i].start) a = i;
     return a;
   };
-  /** Fade at the chapter edges; the leaves of the wipe cover the cut. */
-  const edge = (ch, t) => Math.min(K.prog(t, ch.start, ch.start + 0.22), 1 - K.prog(t, ch.end - 0.16, ch.end));
+  /** Fade at the chapter edges (index i of vo.chapters); the leaves of the wipe cover the cut. */
+  const edge = (i, t) => {
+    const c = vo.chapters[i];
+    return Math.min(K.prog(t, c.start, c.start + 0.22), 1 - K.prog(t, c.end - 0.16, c.end));
+  };
 
   function draw(t) {
-    const ch = active(t);
-    const a = edge(ch, t);
-    if (a <= 0.001) return;
+    const i = active(t);
+    const a = edge(i, t);
+    if (!(a > 0.001)) return;
     ctx.save();
     ctx.globalAlpha = a;
-    ch.draw(t);
+    list[i].draw(t);
     ctx.restore();
   }
   function overlay(t) {
-    const ch = active(t);
-    const a = edge(ch, t);
-    if (a <= 0.001) return;
+    const i = active(t);
+    const a = edge(i, t);
+    if (!(a > 0.001)) return;
     ctx.save();
     ctx.globalAlpha = a;
-    ch.over(t);
+    list[i].over(t);
     ctx.restore();
   }
   /** Slow breathing of the whole stage. */

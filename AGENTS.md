@@ -85,7 +85,8 @@ is split into 45 MB parts with a manifest), so it is the way to get the output w
    glass and water) and a mesh can set `userData.shadow` (0..1) so a transparent prop casts a lighter shadow.
 4. `preview` → `stills` → `full`. QA must be green before delivery. The preview is the first real-browser
    check (about 6 minutes, one frame every 2 s); the full render takes 25–80 minutes with 8 shards at 30 fps
-   (video #12, 4,654 frames: about 80 minutes; the 25-minute figure is from an older, lighter topic),
+   (video #13, 4,888 frames: about 50 minutes; video #12, 4,654 frames: about 80 minutes; the 25-minute figure
+   is from an older, lighter topic),
    about 15 minutes with 32 shards at 30 fps (5,231 frames, same older topic) and about 30 minutes at 60 fps.
 
 ## 3D & cinematography standard
@@ -180,6 +181,8 @@ Checklist for a new topic:
 - The bench mat texture repeats every 8 world units, so a second mat shows at the back of the stage on low camera angles. Put a card behind text that lands on it.
 - A topic can replace the shared HUD and stage effects: `scenes.js` re-exports `createHud` / `createFx` from `look.js` (`studio/topics/baterai-hp-kembung/`). Topics that do not export them keep the v5 look.
 - Kit signatures differ between topics. Read a helper before calling it: `badge(icon, x, y, r, k, color)` takes the icon name first, `thermo(x, y, h, frac, color, k)` takes absolute coordinates, `stamp()` is centred on `(x, y)` with a height of `size × 1.7`.
+- In `scenes.js`, `active(t)` returns the chapter index and `edge(i, t)` reads `vo.chapters[i]`. Passing the chapter module (`{ draw, over }`) to `edge` makes `ch.start` undefined, `prog` returns NaN, `ctx.globalAlpha = NaN` is ignored, and the fade at the chapter edges silently never happens: the 3D pops in at full opacity at every chapter start (the scan of video #13 flagged 9 one-frame jumps). Write the guard as `if (!(a > 0.001)) return;` so a NaN shows up as a missing frame instead of a pop.
+- A wipe band with a fixed soft edge is still a stripe when its half-height reaches zero, so it appears and vanishes in one frame. Scale the soft edge with the half-height (`Math.min(70, hh * 0.9)`) and ease both ends (`inOutCubic`, not `outExpo`).
 - A set with several zones along x needs the camera moved to the zone in every shot: `r3d.render()` has no zone offset. Bake the zone x into the rig `look` (video #12) or wrap the rig camera in a `ST.cam(c)` helper that adds the zone x to `pos` and `target` (video #13, `set.js`). A shot that renders a zone without the offset shows an empty stage, and a projected point must go through the same helper (`ST.pt(x, y, z)`).
 - Parts that lie in their own XZ plane (a chip, a RAM module, an app tile) show their dark underside when they are seated like a phone. Lean them on the stand instead: `rotation.x = Math.PI / 2 - th`, top face to the camera (`lean()` in `set.js` of video #13).
 - `q4(a, b, c, d, n, uv)` in a topic's `geo.js` takes `uv = [u0, vTop, u1, vBottom]`. The six uv pairs are a→(u0, vBottom), b→(u1, vBottom), c→(u1, vTop), a→(u0, vBottom), c→(u1, vTop), d→(u0, vTop). A wrong last pair garbles the texture of every textured quad (the tent cards of video #13); it is not `flipU` in `pro3d.js`.

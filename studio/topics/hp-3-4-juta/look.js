@@ -57,11 +57,12 @@ export function createFx({ ctx, W, H, vo }) {
       if (t < a || t > b) continue;
       const acc = vo.chapters[i].accent;
       const k = prog(t, a, b);
-      const open = k < 0.34 ? E.outExpo(k / 0.34) : 1 - E.inCubic((k - 0.34) / 0.66);
+      // eased at both ends and thin at the centre line, so the leaves never appear or vanish in one frame
+      const open = k < 0.34 ? E.inOutCubic(k / 0.34) : 1 - E.inOutCubic((k - 0.34) / 0.66);
       const hh = 300 * open;
-      if (hh < 1) continue;
+      if (hh < 0.5) continue;
       const cy = (HEADER_H + FOOTER_Y) / 2;
-      const soft = 70;
+      const soft = Math.min(70, hh * 0.9);
       ctx.save();
       const g = ctx.createLinearGradient(0, cy - hh - soft, 0, cy + hh + soft);
       g.addColorStop(0, 'rgba(10,12,15,0)');
