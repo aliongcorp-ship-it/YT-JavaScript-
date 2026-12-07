@@ -99,7 +99,7 @@ export function c1(K, ST) {
         if (hi && on > 0) glow(i, 0.5 * on * (1 + 0.5 * Math.sin((t - hi.t) * 5)), hex(it.accent));
         if (i === SLOW && t >= B3 + 0.3 && t < B4 + 0.5) glow(i, 0.7 * (0.6 + 0.4 * Math.sin(t * 7)), [1, 0.25, 0.15]);
       });
-      draw3d(ST.root, ST.cam(camL(t)), ST.fx(t));
+      draw3d(ST.root, ST.cam(camL(t)), { ...ST.fx(t), alpha: 1 - prog(t, B5 - 0.3, B5) });
     } else {
       ST.begin();
       ST.zone('pod');

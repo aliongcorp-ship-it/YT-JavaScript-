@@ -112,7 +112,7 @@ export function c6(K, ST) {
       podChip.children[0].userData.glow(act[0] * (0.8 + 0.2 * Math.sin(t * 4)), [0.3, 0.9, 1.2]);
       const f = E.inOutCubic(prog(t, tKapasitas - 0.2, tKapasitas + 0.9));
       podBat.userData.setLevel(lerp(0.35, 0.92, f), mix([1.0, 0.66, 0.16], [0.2, 1.0, 0.5], f));
-      draw3d(ST.root, ST.cam(camP(t)), ST.fx(t));
+      draw3d(ST.root, ST.cam(camP(t)), { ...ST.fx(t), alpha: 1 - prog(t, G - 0.3, G) });
     } else {
       ST.zone('lineup');
       LINE.forEach((it, i) => {

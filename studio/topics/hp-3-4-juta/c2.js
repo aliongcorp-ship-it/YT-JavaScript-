@@ -119,7 +119,7 @@ export function c2(K, ST) {
       T.userData.L.back.rotation.y = 2.2 * E.inOutCubic(prog(t, A + 0.1, A + 1.15));
       const g = rise(t, tOtak - 0.2, 0.6) * (0.8 + 0.2 * Math.sin((t - tOtak) * 5));
       lid.emissive = [0.1 * g, 0.55 * g, 1.5 * g];
-      draw3d(ST.root, ST.cam(camA(t)), ST.fx(t, { sprites: flow(t) }));
+      draw3d(ST.root, ST.cam(camA(t)), { ...ST.fx(t, { sprites: flow(t) }), alpha: 1 - prog(t, B - 0.3, B) });
     } else {
       ST.zone('bench');
       // for the side-by-side shot the two chips slide together
@@ -129,7 +129,7 @@ export function c2(K, ST) {
       const kB = span(t, B + 0.2, Cc, 0.5, 0.3) + span(t, D + 0.5, END, 0.6, 0.3) + 0.9 * span(t, Ee + 0.6, F, 0.5, 0.3);
       chipB.userData.glow(kB * (0.8 + 0.2 * Math.sin(t * 4)), [0.2, 0.75, 1.4]);
       chipS.userData.glow(0.7 * span(t, Cc + 0.5, D, 0.4, 0.3), [1.4, 0.3, 0.15]);
-      draw3d(ST.root, ST.cam(camB(t)), ST.fx(t));
+      draw3d(ST.root, ST.cam(camB(t)), { ...ST.fx(t), alpha: prog(t, B, B + 0.3) });
     }
   }
 

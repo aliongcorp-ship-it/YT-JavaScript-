@@ -105,7 +105,7 @@ export function c4(K, ST) {
       const gA = span(t, B + 0.3, Cc, 0.5, 0.3);
       chipA.userData.glow(gA * (0.8 + 0.2 * Math.sin(t * 4)), [0.2, 1.0, 0.5]);
       chipH.userData.glow(span(t, Cc + 0.3, D, 0.5, 0.3) * (0.8 + 0.2 * Math.sin(t * 4)), [1.4, 0.3, 0.12]);
-      draw3d(ST.root, ST.cam(cam1(t)), ST.fx(t));
+      draw3d(ST.root, ST.cam(cam1(t)), { ...ST.fx(t), alpha: 1 - prog(t, D - 0.3, D) });
     } else if (t < Ee) {
       ST.zone('dock');
       // charging: the bar fills, the ring breathes
@@ -116,7 +116,7 @@ export function c4(K, ST) {
       bolt.visible = kb > 0.01;
       bolt.position.set(0, 3.0 + (1 - kb) * 0.5, 0);
       bolt.scale.setScalar(0.85);
-      draw3d(ST.root, ST.cam(camD(t)), ST.fx(t));
+      draw3d(ST.root, ST.cam(camD(t)), { ...ST.fx(t), alpha: Math.min(prog(t, D, D + 0.3), 1 - prog(t, Ee - 0.3, Ee)) });
     } else if (t < F) {
       ST.zone('batt');
       batA.position.x = chipA.position.x = -1.5;
@@ -127,7 +127,7 @@ export function c4(K, ST) {
       batB.userData.setLevel(0.16, RED);
       chipA.userData.glow(0.7 + 0.3 * Math.sin(t * 4), [0.2, 1.0, 0.5]);
       chipH.userData.glow(0.7 + 0.3 * Math.sin(t * 4), [1.4, 0.3, 0.12]);
-      draw3d(ST.root, ST.cam(cam2(t)), ST.fx(t));
+      draw3d(ST.root, ST.cam(cam2(t)), { ...ST.fx(t), alpha: Math.min(prog(t, Ee, Ee + 0.3), 1 - prog(t, F - 0.3, F)) });
     } else {
       ST.zone('pod');
       const ph = ST.pl[0].userData.h;
@@ -135,7 +135,7 @@ export function c4(K, ST) {
         p.visible = true;
         p.position.y = ph;
       });
-      draw3d(ST.root, ST.cam(camP(t)), ST.fx(t));
+      draw3d(ST.root, ST.cam(camP(t)), { ...ST.fx(t), alpha: prog(t, F, F + 0.3) });
     }
   }
 
