@@ -76,10 +76,12 @@ export function c1(K, ST) {
     plate('CEK DARI YANG MUDAH', W / 2, 392, rise(t, tMudah - 0.25) * span(t, tMudah - 0.25, B5), { align: 'center', size: 44 });
     if (t >= B5 - 0.2) {
       // six causes
-      const k = rise(t, tEnam - 0.15, 0.5) * span(t, tEnam - 0.15, B6 + 0.1, 0.35, 0.3);
+      // a soft window: the scrim covers the whole set, so it fades over a quarter of a second
+      const sm = (x) => x * x * (3 - 2 * x);
+      const k = sm(clamp(prog(t, tEnam - 0.2, tEnam + 0.05))) * (1 - sm(clamp(prog(t, B6 - 0.2, B6 + 0.1))));
       if (k > 0) {
         ctx.save();
-        ctx.globalAlpha *= clamp(k * 2.2);
+        ctx.globalAlpha *= k;
         // a dark scrim so the figure reads over the set
         for (const [r, a] of [[620, 0.78], [400, 0.86]]) {
           const g = ctx.createRadialGradient(W / 2, 840, 0, W / 2, 840, r);

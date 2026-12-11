@@ -102,7 +102,8 @@ export function c5(K, ST) {
   const qCase = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0.25, 0, 'YXZ'));
   const caseQ = qPinv.clone().multiply(qCase);
   const caseP = new THREE.Vector3(CASE[0] - PP.x, CASE[1] - PP.y, CASE[2] - PP.z).applyQuaternion(qPinv);
-  const caseK1 = [0, 0.25, 1.0];
+  // slides out to the left behind the phone first, so it never covers the screen
+  const caseK1 = [-1.0, 0.1, -0.12];
   const qI = new THREE.Quaternion();
   const qA = new THREE.Quaternion();
   const qB = new THREE.Quaternion();
@@ -150,8 +151,8 @@ export function c5(K, ST) {
       tk.scale.setScalar(sc);
     });
     // the case: off the phone and onto the bench
-    const k1 = E.outCubic(prog(t, tCase0, tCase0 + 0.45));
-    const k2 = E.inOutCubic(prog(t, tCase0 + 0.4, tCase0 + 1.2));
+    const k1 = E.inOutCubic(prog(t, tCase0, tCase0 + 0.55));
+    const k2 = E.inOutCubic(prog(t, tCase0 + 0.5, tCase0 + 1.2));
     Z.case.position.set(lerp(lerp(0, caseK1[0], k1), caseP.x, k2), lerp(lerp(0, caseK1[1], k1), caseP.y, k2), lerp(lerp(0, caseK1[2], k1), caseP.z, k2));
     qA.copy(qI).slerp(caseQ, k2);
     Z.case.quaternion.copy(qA);
