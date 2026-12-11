@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "slug": "hp-tidak-bisa-dicas",
+    "channel": "JavaScript-28",
+    "title": "HP Tidak Bisa Dicas? Ini 6 Penyebab dan Cara Mengatasinya",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.5,
+    "chapterGap": 1.8,
+    "tail": 5.0,
+    "look": 6,
+    "file": "hp-tidak-bisa-dicas.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["HP dicas,", "tapi tidak mengisi?"],
+      "accent": "#e9b44c",
+      "sentences": [
+        { "id": "c1s1", "label": "TIDAK MENGISI", "text": "HP kamu sudah dicas, tapi angka baterainya tidak naik-naik?" },
+        { "id": "c1s2", "label": "BELUM TENTU", "text": "Tenang, belum tentu baterainya yang rusak." },
+        { "id": "c1s3", "label": "MASALAH DI LUAR HP", "text": "Sering kali, masalahnya ada di luar HP: kabel, adaptor, atau port yang kotor." },
+        { "id": "c1s4", "label": "CEK DARI YANG MUDAH", "text": "Jadi, sebelum panik, cek dari yang paling mudah dulu." },
+        { "id": "c1s5", "label": "6 PENYEBAB", "text": "Ada enam penyebab utama. Yuk, kita cek satu per satu." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Kabel", "dan adaptor"],
+      "accent": "#5fb4d9",
+      "sentences": [
+        { "id": "c2s1", "label": "1 KABEL", "text": "Penyebab pertama: kabel pengisi daya." },
+        { "id": "c2s2", "label": "RUSAK DI DEKAT KONEKTOR", "text": "Kabel sering rusak di bagian dekat konektor, tanpa terlihat dari luar." },
+        { "id": "c2s3", "label": "COBA KABEL LAIN", "text": "Cara paling cepat: coba pakai kabel lain yang masih bagus." },
+        { "id": "c2s4", "label": "2 ADAPTOR", "text": "Kalau kabelnya aman, cek adaptornya." },
+        { "id": "c2s5", "label": "DAYA KECIL", "text": "Adaptor berdaya kecil, misalnya [lima watt|5 W], mengisi sangat lambat." },
+        { "id": "c2s6", "label": "LEBIH BOROS", "text": "Kalau HP dipakai sambil dicas, dayanya bisa lebih boros daripada yang masuk." },
+        { "id": "c2s7", "label": "SESUAI KEBUTUHAN", "text": "Pakai adaptor yang sesuai dengan kebutuhan HP kamu." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Port", "yang kotor"],
+      "accent": "#8fd3a8",
+      "sentences": [
+        { "id": "c3s1", "label": "3 PORT KOTOR", "text": "Penyebab kedua: port charger yang kotor." },
+        { "id": "c3s2", "label": "DEBU DAN SERAT", "text": "Debu dan serat kain dari saku bisa menumpuk di dasar port." },
+        { "id": "c3s3", "label": "TIDAK MENANCAP", "text": "Akibatnya, konektor kabel tidak menancap sempurna, dan arus listrik pun terputus." },
+        { "id": "c3s4", "label": "BERSIHKAN", "text": "Matikan HP, lalu bersihkan port dengan tusuk gigi kayu atau plastik." },
+        { "id": "c3s5", "label": "JANGAN LOGAM", "text": "Jangan gunakan benda logam, karena bisa merusak pin di dalamnya." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Sumber", "listriknya"],
+      "accent": "#e98b5a",
+      "sentences": [
+        { "id": "c4s1", "label": "4 SUMBER LISTRIK", "text": "Penyebab ketiga: sumber listriknya." },
+        { "id": "c4s2", "label": "STOPKONTAK", "text": "Stopkontak yang longgar atau colokan yang mati bisa membuat HP tidak terisi." },
+        { "id": "c4s3", "label": "POWER BANK", "text": "Power bank yang kehabisan daya juga sering menjadi penyebab." },
+        { "id": "c4s4", "label": "USB LAPTOP", "text": "Port USB laptop hanya memberi sekitar [dua sampai empat watt|2–4 W], jauh di bawah charger biasa." },
+        { "id": "c4s5", "label": "PINDAH STOPKONTAK", "text": "Jadi, coba pindah ke stopkontak lain sebelum mencurigai HP-nya." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Software", "yang macet"],
+      "accent": "#a99be8",
+      "sentences": [
+        { "id": "c5s1", "label": "5 SOFTWARE MACET", "text": "Penyebab keempat: software yang macet." },
+        { "id": "c5s2", "label": "APLIKASI LATAR", "text": "Aplikasi yang berjalan di latar belakang bisa memakai daya lebih besar daripada yang masuk." },
+        { "id": "c5s3", "label": "SISTEM MACET", "text": "Kadang, sistemnya yang macet, sehingga HP tidak mengenali charger." },
+        { "id": "c5s4", "label": "RESTART", "text": "Cara paling sederhana: restart HP, lalu coba dicas lagi." },
+        { "id": "c5s5", "label": "PANAS", "text": "Kalau HP terasa panas, lepas casing dan biarkan dingin dulu." },
+        { "id": "c5s6", "label": "SUHU TINGGI", "text": "Suhu yang terlalu tinggi membuat HP berhenti mengisi daya untuk sementara." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Baterai", "sudah rusak"],
+      "accent": "#e6dfd0",
+      "sentences": [
+        { "id": "c6s1", "label": "6 BATERAI", "text": "Penyebab terakhir: baterainya sendiri." },
+        { "id": "c6s2", "label": "BATERAI TUA", "text": "Baterai yang sudah tua memang tidak bisa menyimpan daya seperti dulu." },
+        { "id": "c6s3", "label": "KEMBUNG", "text": "Kalau baterai kembung, jangan dicas dan jangan ditusuk." },
+        { "id": "c6s4", "label": "SERVIS RESMI", "text": "Bawa HP ke tempat servis resmi untuk mengganti baterai." },
+        { "id": "c6s5", "label": "URUTANNYA", "text": "Jadi, urutannya: kabel, adaptor, port, stopkontak, restart, lalu servis." },
+        { "id": "c6s6", "label": "PENUTUP", "text": "Biasanya, masalahnya selesai sebelum sampai ke langkah terakhir." }
+      ]
+    }
+  ]
+}
