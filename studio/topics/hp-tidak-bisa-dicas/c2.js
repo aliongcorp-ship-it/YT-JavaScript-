@@ -50,14 +50,14 @@ export function c2(K, ST) {
     [B2 + 1.1, { look: [FR[0] - 0.3, 0.3, FR[2]], yaw: -26, pitch: 30, dist: 5.4, fov: 30, blur: 0, ease: MOVE.glide }],
     [B3, { look: [FR[0] - 0.3, 0.3, FR[2]], yaw: -18, pitch: 29, dist: 5.0, fov: 30, blur: 0, ease: MOVE.drift }],
     // the second cable on the phone
-    [B3 + 1.1, { look: [1.2, 0.35, -0.9], yaw: 6, pitch: 46, dist: 9.4, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B4, { look: [1.2, 0.35, -0.9], yaw: 10, pitch: 45, dist: 9.0, fov: 30, blur: 0, ease: MOVE.drift }],
+    [B3 + 1.1, { look: [0.95, 0.35, -0.9], yaw: 6, pitch: 46, dist: 9.4, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B4, { look: [0.95, 0.35, -0.9], yaw: 10, pitch: 45, dist: 9.0, fov: 30, blur: 0, ease: MOVE.drift }],
     // the two adapters
     [B4 + 1.0, { look: [-0.7, 0.6, -1.2], yaw: -12, pitch: 26, dist: 8.8, fov: 30, blur: 0, ease: MOVE.glide }],
     [B6, { look: [-0.7, 0.6, -1.2], yaw: -6, pitch: 25, dist: 8.4, fov: 30, blur: 0, ease: MOVE.drift }],
     // the phone in use while it charges
-    [B6 + 1.0, { look: [1.25, 0.35, -1.3], yaw: 12, pitch: 44, dist: 8.8, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B7, { look: [1.25, 0.35, -1.3], yaw: 16, pitch: 43, dist: 8.4, fov: 30, blur: 0, ease: MOVE.drift }],
+    [B6 + 1.0, { look: [1.0, 0.35, -1.3], yaw: 12, pitch: 44, dist: 8.8, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B7, { look: [1.0, 0.35, -1.3], yaw: 16, pitch: 43, dist: 8.4, fov: 30, blur: 0, ease: MOVE.drift }],
     // the adapter that fits
     [B7 + 1.0, { look: [-0.2, 0.65, -2.2], yaw: 14, pitch: 24, dist: 6.8, fov: 30, blur: 0, ease: MOVE.glide }],
     [END, { look: [-0.2, 0.65, -2.2], yaw: 8, pitch: 23, dist: 6.4, fov: 30, blur: 0, ease: MOVE.drift }],
@@ -78,9 +78,9 @@ export function c2(K, ST) {
   /** Two bars: what the adapter gives, what the phone uses. */
   const wattBars = (t, k) => {
     if (k <= 0) return;
-    const x0 = 130;
+    const x0 = 50;
     const y0 = 1130;
-    const w = 820;
+    const w = 600;
     ctx.save();
     ctx.globalAlpha *= clamp(k * 2.4);
     card(x0, y0, w, 236, 1, { fill: C.panel, accent: C.orange });
@@ -123,8 +123,8 @@ export function c2(K, ST) {
       // 5 W: very slow
       const a = pw(at(Z.ad5, 0.05, 0.32, 0.22));
       leader('DAYA KECIL', a.x, a.y, a.x + 150, a.y - 260, acc, rise(t, tLima - 0.2, 0.45) * o, { sub: '5 W' });
-      const c = px(Z.cabB.userData.point(0.5));
-      stamp('LAMBAT', c.x + 40, c.y + 40, 80, C.red, rise(t, tLambat - 0.1, 0.35) * o);
+      const c = px([-0.45, 0.32, -0.3]);
+      stamp('LAMBAT', c.x + 60, c.y + 100, 64, C.red, rise(t, tLambat - 0.1, 0.35) * o);
     }
     if (t >= B6 && t < B7 + 0.5) wattBars(t, span(t, B6 + 0.7, B7 + 0.2));
     if (t >= B7) {

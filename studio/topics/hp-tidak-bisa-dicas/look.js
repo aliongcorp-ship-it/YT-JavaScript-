@@ -90,6 +90,12 @@ export function createFx({ ctx, W, H, vo }) {
 export function createHud({ ctx, W, H, vo }) {
   // caption chunks and sentence labels come from the shared HUD, so they always match the voice-over
   const { chunks, labels } = createBaseHud({ ctx, W, H, vo });
+  // a label belongs to its own chapter: the last one leaves with the chapter wipe
+  for (const ch of vo.chapters) {
+    const last = ch.sentences[ch.sentences.length - 1];
+    const l = labels.find((x) => x.start === last.start + 0.05);
+    if (l) l.end = Math.min(l.end, ch.end - 0.2);
+  }
   const chapters = vo.chapters;
 
   const accentAt = (t) => {

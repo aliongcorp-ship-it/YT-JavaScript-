@@ -71,20 +71,20 @@ export function c5(K, ST) {
     [B2 + 1.0, { look: [0, 2.0, -0.3], yaw: 7, pitch: 4, dist: 10.6, fov: 30, blur: 0, ease: MOVE.glide }],
     [B3, { look: [0, 2.0, -0.3], yaw: 11, pitch: 4, dist: 10.2, fov: 30, blur: 0, ease: MOVE.drift }],
     // the stuck screen
-    [B3 + 1.0, { look: [0, 1.95, -0.1], yaw: -9, pitch: 4, dist: 8.8, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B4, { look: [0, 1.95, -0.1], yaw: -5, pitch: 4, dist: 8.5, fov: 30, blur: 0, ease: MOVE.drift }],
+    [B3 + 1.0, { look: [0, 1.8, -0.1], yaw: -9, pitch: 4, dist: 8.8, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B4, { look: [0, 1.8, -0.1], yaw: -5, pitch: 4, dist: 8.5, fov: 30, blur: 0, ease: MOVE.drift }],
     // restart
-    [B4 + 1.0, { look: [0, 1.95, -0.1], yaw: 5, pitch: 4, dist: 8.4, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B5, { look: [0, 1.95, -0.1], yaw: 9, pitch: 4, dist: 8.2, fov: 30, blur: 0, ease: MOVE.drift }],
+    [B4 + 1.0, { look: [0, 1.8, -0.1], yaw: 5, pitch: 4, dist: 8.4, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B5, { look: [0, 1.8, -0.1], yaw: 9, pitch: 4, dist: 8.2, fov: 30, blur: 0, ease: MOVE.drift }],
     // charging again
-    [B5 + 0.9, { look: [0, 1.95, -0.1], yaw: -4, pitch: 4, dist: 8.6, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B6, { look: [0, 1.95, -0.1], yaw: -8, pitch: 4, dist: 8.8, fov: 30, blur: 0, ease: MOVE.drift }],
+    [B5 + 0.9, { look: [0, 1.8, -0.1], yaw: -4, pitch: 4, dist: 8.6, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B6, { look: [0, 1.8, -0.1], yaw: -8, pitch: 4, dist: 8.8, fov: 30, blur: 0, ease: MOVE.drift }],
     // hot: the case comes off
     [B6 + 1.0, { look: [-0.9, 1.35, 0.2], yaw: -8, pitch: 11, dist: 12.2, fov: 30, blur: 0, ease: MOVE.glide }],
     [B7, { look: [-0.9, 1.35, 0.2], yaw: -4, pitch: 11, dist: 11.8, fov: 30, blur: 0, ease: MOVE.drift }],
     // the pause
-    [B7 + 1.0, { look: [-0.1, 1.8, -0.1], yaw: 6, pitch: 5, dist: 9.6, fov: 30, blur: 0, ease: MOVE.glide }],
-    [END, { look: [-0.1, 1.8, -0.1], yaw: 2, pitch: 5, dist: 9.2, fov: 30, blur: 0, ease: MOVE.drift }],
+    [B7 + 1.0, { look: [-0.1, 1.62, -0.1], yaw: 6, pitch: 5, dist: 9.6, fov: 30, blur: 0, ease: MOVE.glide }],
+    [END, { look: [-0.1, 1.62, -0.1], yaw: 2, pitch: 5, dist: 9.2, fov: 30, blur: 0, ease: MOVE.drift }],
   ]);
 
   // ---------------------------------------------------------------- the phone's frame (it leans on the cradle)
@@ -170,7 +170,7 @@ export function c5(K, ST) {
       const o = span(t, B3 + 0.8, B4 + 0.2);
       plate('SISTEM MACET', W / 2, 392, rise(t, tSistem - 0.2) * o, { align: 'center', size: 44, fill: C.red, color: '#fff' });
       const a = px(ph(0.5, 0.95, 0.1));
-      stamp('MACET', a.x + 190, a.y - 20, 76, C.red, rise(t, tMacet - 0.1, 0.35) * o);
+      stamp('MACET', Math.min(a.x + 190, W - 215), a.y - 20, 76, C.red, rise(t, tMacet - 0.1, 0.35) * o);
     }
     if (t >= B4 && t < B5 + 0.4) {
       const o = span(t, B4 + 0.8, B5 + 0.2);

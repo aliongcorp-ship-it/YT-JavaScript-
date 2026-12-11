@@ -390,10 +390,10 @@ export function buildSet(K) {
   const PH = buildPhone();
   seatPhone(PH, cradleH);
   const stripH = buildStrip();
-  stripH.position.set(1.75, 0, -1.5);
+  stripH.position.set(1.3, 0, -1.5);
   const adH = buildAdapter({ watt: '30 W', dark: true });
   adH.rotation.z = Math.PI / 2;
-  adH.position.set(1.75 + stripH.userData.socket(1) + adH.userData.h / 2, stripH.userData.H + adH.userData.w / 2, -1.5);
+  adH.position.set(1.3 + stripH.userData.socket(1) + adH.userData.h / 2, stripH.userData.H + adH.userData.w / 2, -1.5);
   const cabH = buildCable();
   const P0 = portOf(cradleH);
   // the plug (0.34 long, tip to 0.29) ends 0.05 inside the port: the cable stops 0.34 before it
@@ -401,7 +401,7 @@ export function buildSet(K) {
     [0, p[1] - 0.62 * P0.d[1], p[2] - 0.62 * P0.d[2]],
     [0, p[1] - 0.34 * P0.d[1], p[2] - 0.34 * P0.d[2]],
   ];
-  cabH.userData.setPath([[2.09, 1.5, -1.5], [2.06, 1.86, -1.45], [1.55, 1.72, -0.9], [1.25, 0.5, -0.1], [1.05, 0.05, 0.8], [0.6, 0.045, 1.25], [0.2, 0.07, 0.88], ...plugPts(P0.p)]);
+  cabH.userData.setPath([[1.64, 1.5, -1.5], [1.61, 1.86, -1.45], [1.4, 1.72, -0.9], [1.2, 0.5, -0.1], [1.05, 0.05, 0.8], [0.6, 0.045, 1.25], [0.2, 0.07, 0.88], ...plugPts(P0.p)]);
   Z.hook.add(cradleH, PH, stripH, adH, cabH);
 
   // ---- cable bench: a damaged cable in front, a good one on the phone, two adapters

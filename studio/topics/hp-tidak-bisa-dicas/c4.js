@@ -48,14 +48,14 @@ export function c4(K, ST) {
 
   // ---------------------------------------------------------------- cameras
   const cam = rig([
-    [B1, { look: [0.25, 0.4, 0.1], yaw: -9, pitch: 30, dist: 19.2, fov: 30, blur: 0 }],
-    [B2, { look: [0.25, 0.4, 0.1], yaw: -5, pitch: 29, dist: 18.6, fov: 30, blur: 0, ease: MOVE.drift }],
+    [B1, { look: [0.6, 0.4, 0.1], yaw: -9, pitch: 30, dist: 19.8, fov: 30, blur: 0 }],
+    [B2, { look: [0.6, 0.4, 0.1], yaw: -5, pitch: 29, dist: 19.2, fov: 30, blur: 0, ease: MOVE.drift }],
     // the strip and its adapter
     [B2 + 1.0, { look: [-0.85, 0.8, 0.3], yaw: -14, pitch: 19, dist: 7.4, fov: 30, blur: 0, ease: MOVE.glide }],
     [B3, { look: [-0.85, 0.8, 0.3], yaw: -9, pitch: 18, dist: 7.0, fov: 30, blur: 0, ease: MOVE.drift }],
     // the power bank
-    [B3 + 1.0, { look: [-2.15, 0.2, -1.35], yaw: 14, pitch: 38, dist: 7.0, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B4, { look: [-2.15, 0.2, -1.35], yaw: 18, pitch: 37, dist: 6.6, fov: 30, blur: 0, ease: MOVE.drift }],
+    [B3 + 1.0, { look: [-2.2, 0.2, -1.4], yaw: -22, pitch: 38, dist: 7.0, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B4, { look: [-2.2, 0.2, -1.4], yaw: -18, pitch: 37, dist: 6.6, fov: 30, blur: 0, ease: MOVE.drift }],
     // the laptop feeding the phone
     [B4 + 1.0, { look: [1.3, 0.4, 0.0], yaw: 8, pitch: 32, dist: 15.2, fov: 30, blur: 0, ease: MOVE.glide }],
     [B5, { look: [1.3, 0.4, 0.0], yaw: 12, pitch: 31, dist: 14.6, fov: 30, blur: 0, ease: MOVE.drift }],
@@ -154,7 +154,7 @@ export function c4(K, ST) {
       const o = span(t, B2 + 0.8, B3 + 0.2);
       const a = px([-0.564, 0.5, 0.5]);
       leader('LONGGAR', a.x, a.y, a.x + 250, a.y - 200, acc, rise(t, tLonggar - 0.2, 0.45) * o, { sub: 'TIDAK MENGUNCANG', size: 34 });
-      stamp('MATI', a.x + 250, a.y + 70, 80, C.red, rise(t, tMati - 0.1, 0.35) * o);
+      stamp('MATI', a.x + 110, a.y + 95, 80, C.red, rise(t, tMati - 0.1, 0.35) * o);
       tag('HP TIDAK TERISI', W / 2, 1296, rise(t, tTerisi - 0.25, 0.4) * o, { align: 'center', size: 28, color: C.red });
     }
     if (t >= B3 && t < B4 + 0.4) {
