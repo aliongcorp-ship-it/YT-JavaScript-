@@ -1,8 +1,8 @@
 {
- "hash": "b35cd22d5d79234125290da44ba6eef9ed2816859fbc1e0741fa8013fa93791d",
+ "hash": "088c3226049597bd34deb9f7fb737f9afcc31aabff9474057233304ee889c8e0",
  "engine": "edge-tts",
  "voice": "id-ID-ArdiNeural",
  "rate": "+4%",
  "fps": 30,
- "built": "2026-12-11T10:11:38Z"
+ "built": "2026-12-11T10:23:11Z"
 }
