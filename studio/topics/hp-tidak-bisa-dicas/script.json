@@ -46,7 +46,7 @@
       "title": ["Port", "yang kotor"],
       "accent": "#8fd3a8",
       "sentences": [
-        { "id": "c3s1", "label": "3 PORT KOTOR", "text": "Penyebab kedua: port charger yang kotor." },
+        { "id": "c3s1", "label": "3 PORT KOTOR", "text": "Penyebab ketiga: port charger yang kotor." },
         { "id": "c3s2", "label": "DEBU DAN SERAT", "text": "Debu dan serat kain dari saku bisa menumpuk di dasar port." },
         { "id": "c3s3", "label": "TIDAK MENANCAP", "text": "Akibatnya, konektor kabel tidak menancap sempurna, dan arus listrik pun terputus." },
         { "id": "c3s4", "label": "BERSIHKAN", "text": "Matikan HP, lalu bersihkan port dengan tusuk gigi kayu atau plastik." },
@@ -59,7 +59,7 @@
       "title": ["Sumber", "listriknya"],
       "accent": "#e98b5a",
       "sentences": [
-        { "id": "c4s1", "label": "4 SUMBER LISTRIK", "text": "Penyebab ketiga: sumber listriknya." },
+        { "id": "c4s1", "label": "4 SUMBER LISTRIK", "text": "Penyebab keempat: sumber listriknya." },
         { "id": "c4s2", "label": "STOPKONTAK", "text": "Stopkontak yang longgar atau colokan yang mati bisa membuat HP tidak terisi." },
         { "id": "c4s3", "label": "POWER BANK", "text": "Power bank yang kehabisan daya juga sering menjadi penyebab." },
         { "id": "c4s4", "label": "USB LAPTOP", "text": "Port USB laptop hanya memberi sekitar [dua sampai empat watt|2–4 W], jauh di bawah charger biasa." },
@@ -71,7 +71,7 @@
       "title": ["Software", "yang macet"],
       "accent": "#a99be8",
       "sentences": [
-        { "id": "c5s1", "label": "5 SOFTWARE MACET", "text": "Penyebab keempat: software yang macet." },
+        { "id": "c5s1", "label": "5 SOFTWARE MACET", "text": "Penyebab kelima: software yang macet." },
         { "id": "c5s2", "label": "APLIKASI LATAR", "text": "Aplikasi yang berjalan di latar belakang bisa memakai daya lebih besar daripada yang masuk." },
         { "id": "c5s3", "label": "SISTEM MACET", "text": "Kadang, sistemnya yang macet, sehingga HP tidak mengenali charger." },
         { "id": "c5s4", "label": "RESTART", "text": "Cara paling sederhana: restart HP, lalu coba dicas lagi." },
