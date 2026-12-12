@@ -439,7 +439,7 @@ function hot(g, w, h, o) {
   T(g, Math.round(v) + '°C', w / 2, 610, 64, '#ff8a5c', 800, 'center');
   T(g, 'Kinerja diturunkan', w / 2, 668, 22, 'rgba(255,255,255,0.75)', 600, 'center');
 }
-/** Pop-up ads over the home screen. o.n 0..3. */
+/** Pop-up ads over the home screen. o.n 0..3; o.a = [alpha of each pop-up] makes them pop in instead of appearing at once. */
 function ads(g, w, h, o) {
   home(g, w, h);
   g.fillStyle = 'rgba(0,0,0,0.45)';
@@ -447,10 +447,17 @@ function ads(g, w, h, o) {
   const cols = ['#ffcf5c', '#ff8a6e', '#8fd3ff'];
   const txt = ['PROMO!', 'KLIK SEKARANG', 'MENANG!'];
   for (let i = 0; i < (o.n || 0); i++) {
+    const a = o.a ? o.a[i] ?? 1 : 1;
+    if (a <= 0) continue;
     const x = 28 + i * 22;
     const y = 190 + i * 150;
     const ww = w - 56 - i * 22;
     const hh = 210;
+    g.save();
+    g.globalAlpha *= a;
+    g.translate(x + ww / 2, y + hh / 2);
+    g.scale(0.9 + 0.1 * a, 0.9 + 0.1 * a);
+    g.translate(-(x + ww / 2), -(y + hh / 2));
     g.fillStyle = '#fff';
     rr(g, x, y, ww, hh, 18);
     g.fill();
@@ -464,6 +471,7 @@ function ads(g, w, h, o) {
     g.arc(x + ww - 30, y + hh - 28, 13, 0, TAU);
     g.fill();
     T(g, '×', x + ww - 30, y + hh - 27, 20, '#fff', 800, 'center');
+    g.restore();
   }
 }
 /** The display settings: animation scale o.v (1, 0.5, 0), o.bg limits the background apps, o.ph animates. */

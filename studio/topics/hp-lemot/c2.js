@@ -50,7 +50,8 @@ export function c2(K, ST) {
   K.ev('pop', tTua - 0.05, { gain: 0.5 });
   K.ev('whoosh', B5 + 0.05, { gain: 0.5 });
   K.ev('error', tBerbahaya - 0.2, { gain: 0.45 });
-  for (let i = 0; i < 3; i++) K.ev('pop', tIklan - 0.1 + i * 0.62, { gain: 0.5 });
+  const POPS = [tIklan - 0.1, tIklan + 0.55, tMuncul + 0.45];
+  for (const x of POPS) K.ev('pop', x, { gain: 0.5 });
 
   // ---------------------------------------------------------------- cameras
   const cam = rig([
@@ -102,7 +103,7 @@ export function c2(K, ST) {
     const SW = { mode: 'switch', ph: t * 0.9 };
     const APPS = { mode: 'apps', n: 0 };
     const HOT = { mode: 'hot', v: Math.round(36 + 8 * E.inOutCubic(prog(t, B4 + 0.3, tPanas + 1.2))), batt: 0.15 };
-    const ADS = { mode: 'ads', n: t < tIklan - 0.1 ? 0 : t < tIklan + 0.55 ? 1 : t < tMuncul + 0.45 ? 2 : 3 };
+    const ADS = { mode: 'ads', n: t < POPS[0] ? 0 : 3, a: POPS.map((x) => E.outCubic(prog(t, x, x + 0.3))) };
     if (t < B2) ST.ui(ph, STORE);
     else if (t < B2 + 0.5) ST.ui(ph, { ...SW, x: step01(B2, 0.5) }, STORE);
     else if (t < B3) ST.ui(ph, SW);
