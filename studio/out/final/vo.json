@@ -1,0 +1,2373 @@
+{
+ "topic": "baterai-cepat-habis",
+ "title": "Baterai HP Cepat Habis: 7 Cara Menghematnya",
+ "channel": "JavaScript-28",
+ "fps": 30,
+ "voice": "id-ID-ArdiNeural",
+ "rate": "+4%",
+ "engine": "edge-tts",
+ "mp3_offset": 0,
+ "units_exact": true,
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Baterai cepat habis?",
+    "belum tentu rusak"
+   ],
+   "accent": "#ffd166",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "CEPAT HABIS",
+     "start": 0.45,
+     "end": 5.743,
+     "units": [
+      {
+       "say": "Baterai",
+       "show": "Baterai",
+       "s": 0.45,
+       "e": 0.807
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 0.807,
+       "e": 1.0835
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 1.0835,
+       "e": 1.2758
+      },
+      {
+       "say": "cepat",
+       "show": "cepat",
+       "s": 1.2758,
+       "e": 1.5282
+      },
+      {
+       "say": "habis?",
+       "show": "habis?",
+       "s": 1.5282,
+       "e": 2.057
+      },
+      {
+       "say": "Kabar",
+       "show": "Kabar",
+       "s": 2.8599,
+       "e": 3.1243
+      },
+      {
+       "say": "baiknya,",
+       "show": "baiknya,",
+       "s": 3.1243,
+       "e": 3.7253
+      },
+      {
+       "say": "itu",
+       "show": "itu",
+       "s": 3.9897,
+       "e": 4.194
+      },
+      {
+       "say": "belum",
+       "show": "belum",
+       "s": 4.194,
+       "e": 4.3743
+      },
+      {
+       "say": "tentu",
+       "show": "tentu",
+       "s": 4.3743,
+       "e": 4.6387
+      },
+      {
+       "say": "karena",
+       "show": "karena",
+       "s": 4.6388,
+       "e": 4.8792
+      },
+      {
+       "say": "baterainya",
+       "show": "baterainya",
+       "s": 4.8792,
+       "e": 5.3118
+      },
+      {
+       "say": "rusak.",
+       "show": "rusak.",
+       "s": 5.3118,
+       "e": 5.743
+      }
+     ]
+    },
+    {
+     "id": "c1s2",
+     "label": "KEBIASAAN",
+     "start": 6.293,
+     "end": 10.3661,
+     "units": [
+      {
+       "say": "Sering",
+       "show": "Sering",
+       "s": 6.293,
+       "e": 6.4904
+      },
+      {
+       "say": "kali,",
+       "show": "kali,",
+       "s": 6.4904,
+       "e": 6.9472
+      },
+      {
+       "say": "penyebabnya",
+       "show": "penyebabnya",
+       "s": 7.2236,
+       "e": 7.7044
+      },
+      {
+       "say": "justru",
+       "show": "justru",
+       "s": 7.7044,
+       "e": 8.0169
+      },
+      {
+       "say": "kebiasaan",
+       "show": "kebiasaan",
+       "s": 8.0169,
+       "e": 8.4736
+      },
+      {
+       "say": "kecil",
+       "show": "kecil",
+       "s": 8.4736,
+       "e": 8.7741
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 8.7741,
+       "e": 8.9063
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 8.9063,
+       "e": 9.1106
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 9.1106,
+       "e": 9.2909
+      },
+      {
+       "say": "ubah",
+       "show": "ubah",
+       "s": 9.2909,
+       "e": 9.5313
+      },
+      {
+       "say": "hari",
+       "show": "hari",
+       "s": 9.5313,
+       "e": 9.6755
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 9.6755,
+       "e": 9.8438
+      },
+      {
+       "say": "juga.",
+       "show": "juga.",
+       "s": 9.8438,
+       "e": 10.3366
+      }
+     ]
+    },
+    {
+     "id": "c1s3",
+     "label": "7 CARA",
+     "start": 10.9161,
+     "end": 15.2856,
+     "units": [
+      {
+       "say": "Ada",
+       "show": "Ada",
+       "s": 10.9161,
+       "e": 11.0652
+      },
+      {
+       "say": "tujuh",
+       "show": "tujuh",
+       "s": 11.0652,
+       "e": 11.3296
+      },
+      {
+       "say": "cara",
+       "show": "cara",
+       "s": 11.3296,
+       "e": 11.4858
+      },
+      {
+       "say": "mudah",
+       "show": "mudah",
+       "s": 11.4858,
+       "e": 11.7623
+      },
+      {
+       "say": "untuk",
+       "show": "untuk",
+       "s": 11.7623,
+       "e": 11.9546
+      },
+      {
+       "say": "menghematnya,",
+       "show": "menghematnya,",
+       "s": 11.9546,
+       "e": 12.6757
+      },
+      {
+       "say": "tanpa",
+       "show": "tanpa",
+       "s": 12.9762,
+       "e": 13.2527
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 13.2527,
+       "e": 13.6252
+      },
+      {
+       "say": "tambahan",
+       "show": "tambahan",
+       "s": 13.6252,
+       "e": 14.106
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 14.106,
+       "e": 14.2743
+      },
+      {
+       "say": "tanpa",
+       "show": "tanpa",
+       "s": 14.2743,
+       "e": 14.5387
+      },
+      {
+       "say": "ke",
+       "show": "ke",
+       "s": 14.5388,
+       "e": 14.6108
+      },
+      {
+       "say": "servis.",
+       "show": "servis.",
+       "s": 14.6108,
+       "e": 15.2358
+      }
+     ]
+    },
+    {
+     "id": "c1s4",
+     "label": "SIMAK",
+     "start": 15.8356,
+     "end": 19.2428,
+     "units": [
+      {
+       "say": "Simak",
+       "show": "Simak",
+       "s": 15.8356,
+       "e": 16.0801
+      },
+      {
+       "say": "sampai",
+       "show": "sampai",
+       "s": 16.0801,
+       "e": 16.3326
+      },
+      {
+       "say": "akhir,",
+       "show": "akhir,",
+       "s": 16.3326,
+       "e": 16.8254
+      },
+      {
+       "say": "karena",
+       "show": "karena",
+       "s": 17.0898,
+       "e": 17.3542
+      },
+      {
+       "say": "cara",
+       "show": "cara",
+       "s": 17.3542,
+       "e": 17.5345
+      },
+      {
+       "say": "terakhir",
+       "show": "terakhir",
+       "s": 17.5345,
+       "e": 17.9071
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 17.9071,
+       "e": 18.0633
+      },
+      {
+       "say": "paling",
+       "show": "paling",
+       "s": 18.0633,
+       "e": 18.2796
+      },
+      {
+       "say": "sering",
+       "show": "sering",
+       "s": 18.2796,
+       "e": 18.52
+      },
+      {
+       "say": "terlupakan.",
+       "show": "terlupakan.",
+       "s": 18.5201,
+       "e": 19.2172
+      }
+     ]
+    }
+   ],
+   "start": 0.0,
+   "end": 20.242812500000003
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Penyebabnya:",
+    "layar sampai sinyal"
+   ],
+   "accent": "#7cc4ff",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "LAYAR",
+     "start": 21.2428,
+     "end": 27.026,
+     "units": [
+      {
+       "say": "Penyebab",
+       "show": "Penyebab",
+       "s": 21.2428,
+       "e": 21.5235
+      },
+      {
+       "say": "pertama",
+       "show": "pertama",
+       "s": 21.5235,
+       "e": 21.9321
+      },
+      {
+       "say": "adalah",
+       "show": "adalah",
+       "s": 21.9321,
+       "e": 22.2806
+      },
+      {
+       "say": "layar.",
+       "show": "layar.",
+       "s": 22.2807,
+       "e": 22.8095
+      },
+      {
+       "say": "Makin",
+       "show": "Makin",
+       "s": 23.6129,
+       "e": 23.9133
+      },
+      {
+       "say": "terang",
+       "show": "terang",
+       "s": 23.9133,
+       "e": 24.1777
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 24.1778,
+       "e": 24.298
+      },
+      {
+       "say": "makin",
+       "show": "makin",
+       "s": 24.298,
+       "e": 24.5143
+      },
+      {
+       "say": "cepat",
+       "show": "cepat",
+       "s": 24.5143,
+       "e": 24.7306
+      },
+      {
+       "say": "geraknya,",
+       "show": "geraknya,",
+       "s": 24.7307,
+       "e": 25.3076
+      },
+      {
+       "say": "makin",
+       "show": "makin",
+       "s": 25.572,
+       "e": 25.8605
+      },
+      {
+       "say": "banyak",
+       "show": "banyak",
+       "s": 25.8605,
+       "e": 26.1249
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 26.1249,
+       "e": 26.3893
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 26.3893,
+       "e": 26.5335
+      },
+      {
+       "say": "disedot.",
+       "show": "disedot.",
+       "s": 26.5335,
+       "e": 27.026
+      }
+     ]
+    },
+    {
+     "id": "c2s2",
+     "label": "APLIKASI LATAR",
+     "start": 27.576,
+     "end": 34.5605,
+     "units": [
+      {
+       "say": "Berikutnya,",
+       "show": "Berikutnya,",
+       "s": 27.576,
+       "e": 28.2497
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 28.5382,
+       "e": 29.055
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 29.055,
+       "e": 29.1512
+      },
+      {
+       "say": "berjalan",
+       "show": "berjalan",
+       "s": 29.1512,
+       "e": 29.5718
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 29.5718,
+       "e": 29.644
+      },
+      {
+       "say": "latar",
+       "show": "latar",
+       "s": 29.644,
+       "e": 29.8843
+      },
+      {
+       "say": "belakang.",
+       "show": "belakang.",
+       "s": 29.8843,
+       "e": 30.4492
+      },
+      {
+       "say": "Walau",
+       "show": "Walau",
+       "s": 31.2526,
+       "e": 31.529
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 31.529,
+       "e": 31.7574
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 31.7574,
+       "e": 31.9257
+      },
+      {
+       "say": "buka,",
+       "show": "buka,",
+       "s": 31.9257,
+       "e": 32.4185
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 32.7069,
+       "e": 33.1516
+      },
+      {
+       "say": "itu",
+       "show": "itu",
+       "s": 33.1516,
+       "e": 33.356
+      },
+      {
+       "say": "terus",
+       "show": "terus",
+       "s": 33.356,
+       "e": 33.6204
+      },
+      {
+       "say": "menyedot",
+       "show": "menyedot",
+       "s": 33.6204,
+       "e": 33.9329
+      },
+      {
+       "say": "baterai.",
+       "show": "baterai.",
+       "s": 33.9329,
+       "e": 34.5338
+      }
+     ]
+    },
+    {
+     "id": "c2s3",
+     "label": "APLIKASI BERAT",
+     "start": 35.1105,
+     "end": 38.6221,
+     "units": [
+      {
+       "say": "Aplikasi",
+       "show": "Aplikasi",
+       "s": 35.1105,
+       "e": 35.4958
+      },
+      {
+       "say": "berat",
+       "show": "berat",
+       "s": 35.4958,
+       "e": 35.7242
+      },
+      {
+       "say": "seperti",
+       "show": "seperti",
+       "s": 35.7242,
+       "e": 36.0487
+      },
+      {
+       "say": "game",
+       "show": "game",
+       "s": 36.0487,
+       "e": 36.2771
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 36.2771,
+       "e": 36.4213
+      },
+      {
+       "say": "video",
+       "show": "video",
+       "s": 36.4213,
+       "e": 36.83
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 36.83,
+       "e": 37.0583
+      },
+      {
+       "say": "menguras",
+       "show": "menguras",
+       "s": 37.0583,
+       "e": 37.4189
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 37.4189,
+       "e": 37.6833
+      },
+      {
+       "say": "jauh",
+       "show": "jauh",
+       "s": 37.6833,
+       "e": 37.9958
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 37.9958,
+       "e": 38.2002
+      },
+      {
+       "say": "cepat.",
+       "show": "cepat.",
+       "s": 38.2002,
+       "e": 38.6221
+      }
+     ]
+    },
+    {
+     "id": "c2s4",
+     "label": "SINYAL",
+     "start": 39.1721,
+     "end": 45.9084,
+     "units": [
+      {
+       "say": "Sinyal",
+       "show": "Sinyal",
+       "s": 39.1721,
+       "e": 39.4108
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 39.4108,
+       "e": 39.519
+      },
+      {
+       "say": "lemah",
+       "show": "lemah",
+       "s": 39.519,
+       "e": 39.8074
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 39.8074,
+       "e": 40.0237
+      },
+      {
+       "say": "memaksa",
+       "show": "memaksa",
+       "s": 40.0237,
+       "e": 40.3723
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 40.3723,
+       "e": 40.6728
+      },
+      {
+       "say": "mencari",
+       "show": "mencari",
+       "s": 40.6728,
+       "e": 40.9733
+      },
+      {
+       "say": "jaringan",
+       "show": "jaringan",
+       "s": 40.9733,
+       "e": 41.406
+      },
+      {
+       "say": "tanpa",
+       "show": "tanpa",
+       "s": 41.406,
+       "e": 41.6704
+      },
+      {
+       "say": "henti.",
+       "show": "henti.",
+       "s": 41.6704,
+       "e": 42.1872
+      },
+      {
+       "say": "Di",
+       "show": "Di",
+       "s": 43.0017,
+       "e": 43.1459
+      },
+      {
+       "say": "lift",
+       "show": "lift",
+       "s": 43.1459,
+       "e": 43.3983
+      },
+      {
+       "say": "atau",
+       "show": "atau",
+       "s": 43.3983,
+       "e": 43.6267
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 43.6267,
+       "e": 43.7108
+      },
+      {
+       "say": "basement,",
+       "show": "basement,",
+       "s": 43.7108,
+       "e": 44.2757
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 44.5281,
+       "e": 44.9127
+      },
+      {
+       "say": "terkuras",
+       "show": "terkuras",
+       "s": 44.9127,
+       "e": 45.3214
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 45.3214,
+       "e": 45.5017
+      },
+      {
+       "say": "cepat.",
+       "show": "cepat.",
+       "s": 45.5017,
+       "e": 45.8983
+      }
+     ]
+    },
+    {
+     "id": "c2s5",
+     "label": "BATERAI TUA",
+     "start": 46.4584,
+     "end": 54.4198,
+     "units": [
+      {
+       "say": "Terakhir,",
+       "show": "Terakhir,",
+       "s": 46.4584,
+       "e": 46.9898
+      },
+      {
+       "say": "umur",
+       "show": "umur",
+       "s": 47.2182,
+       "e": 47.4946
+      },
+      {
+       "say": "baterai.",
+       "show": "baterai.",
+       "s": 47.4946,
+       "e": 48.0956
+      },
+      {
+       "say": "Setelah",
+       "show": "Setelah",
+       "s": 48.91,
+       "e": 49.2345
+      },
+      {
+       "say": "dua sampai tiga",
+       "show": "2–3",
+       "s": 49.2345,
+       "e": 49.8715
+      },
+      {
+       "say": "tahun,",
+       "show": "tahun,",
+       "s": 49.8715,
+       "e": 50.3643
+      },
+      {
+       "say": "kapasitasnya",
+       "show": "kapasitasnya",
+       "s": 50.6528,
+       "e": 51.2297
+      },
+      {
+       "say": "menurun,",
+       "show": "menurun,",
+       "s": 51.2297,
+       "e": 51.7466
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 52.011,
+       "e": 52.2393
+      },
+      {
+       "say": "ganti",
+       "show": "ganti",
+       "s": 52.2393,
+       "e": 52.4797
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 52.4797,
+       "e": 52.8523
+      },
+      {
+       "say": "jadi",
+       "show": "jadi",
+       "s": 52.8523,
+       "e": 53.0567
+      },
+      {
+       "say": "solusi",
+       "show": "solusi",
+       "s": 53.0567,
+       "e": 53.4413
+      },
+      {
+       "say": "paling",
+       "show": "paling",
+       "s": 53.4413,
+       "e": 53.6576
+      },
+      {
+       "say": "masuk",
+       "show": "masuk",
+       "s": 53.6576,
+       "e": 53.898
+      },
+      {
+       "say": "akal.",
+       "show": "akal.",
+       "s": 53.898,
+       "e": 54.3787
+      }
+     ]
+    }
+   ],
+   "start": 20.242812500000003,
+   "end": 55.41983333333332
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Mulai dari yang mudah:",
+    "layar dan aplikasi"
+   ],
+   "accent": "#8fe3b0",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "LANGKAH 1",
+     "start": 56.4198,
+     "end": 63.5477,
+     "units": [
+      {
+       "say": "Langkah",
+       "show": "Langkah",
+       "s": 56.4198,
+       "e": 56.6754
+      },
+      {
+       "say": "pertama,",
+       "show": "pertama,",
+       "s": 56.6754,
+       "e": 57.3124
+      },
+      {
+       "say": "redupkan",
+       "show": "redupkan",
+       "s": 57.5648,
+       "e": 58.0455
+      },
+      {
+       "say": "layar.",
+       "show": "layar.",
+       "s": 58.0456,
+       "e": 58.5744
+      },
+      {
+       "say": "Turunkan",
+       "show": "Turunkan",
+       "s": 59.3888,
+       "e": 59.7494
+      },
+      {
+       "say": "kecerahan,",
+       "show": "kecerahan,",
+       "s": 59.7494,
+       "e": 60.3985
+      },
+      {
+       "say": "nyalakan",
+       "show": "nyalakan",
+       "s": 60.6869,
+       "e": 61.0956
+      },
+      {
+       "say": "kecerahan",
+       "show": "kecerahan",
+       "s": 61.0956,
+       "e": 61.4682
+      },
+      {
+       "say": "otomatis,",
+       "show": "otomatis,",
+       "s": 61.4682,
+       "e": 62.1532
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 62.4177,
+       "e": 62.6581
+      },
+      {
+       "say": "pakai",
+       "show": "pakai",
+       "s": 62.6581,
+       "e": 62.9345
+      },
+      {
+       "say": "mode",
+       "show": "mode",
+       "s": 62.9345,
+       "e": 63.1629
+      },
+      {
+       "say": "gelap.",
+       "show": "gelap.",
+       "s": 63.1629,
+       "e": 63.5477
+      }
+     ]
+    },
+    {
+     "id": "c3s2",
+     "label": "PALING TERASA",
+     "start": 64.0977,
+     "end": 67.6356,
+     "units": [
+      {
+       "say": "Layar",
+       "show": "Layar",
+       "s": 64.0977,
+       "e": 64.3578
+      },
+      {
+       "say": "adalah",
+       "show": "adalah",
+       "s": 64.3578,
+       "e": 64.6462
+      },
+      {
+       "say": "pengguna",
+       "show": "pengguna",
+       "s": 64.6462,
+       "e": 64.9587
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 64.9587,
+       "e": 65.139
+      },
+      {
+       "say": "terbesar,",
+       "show": "terbesar,",
+       "s": 65.139,
+       "e": 65.728
+      },
+      {
+       "say": "jadi",
+       "show": "jadi",
+       "s": 66.0285,
+       "e": 66.3169
+      },
+      {
+       "say": "langkah",
+       "show": "langkah",
+       "s": 66.317,
+       "e": 66.5814
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 66.5814,
+       "e": 66.8217
+      },
+      {
+       "say": "paling",
+       "show": "paling",
+       "s": 66.8217,
+       "e": 67.0501
+      },
+      {
+       "say": "terasa.",
+       "show": "terasa.",
+       "s": 67.0501,
+       "e": 67.603
+      }
+     ]
+    },
+    {
+     "id": "c3s3",
+     "label": "LANGKAH 2",
+     "start": 68.1856,
+     "end": 75.4593,
+     "units": [
+      {
+       "say": "Langkah",
+       "show": "Langkah",
+       "s": 68.1856,
+       "e": 68.4408
+      },
+      {
+       "say": "kedua,",
+       "show": "kedua,",
+       "s": 68.4408,
+       "e": 68.9696
+      },
+      {
+       "say": "hentikan",
+       "show": "hentikan",
+       "s": 69.2341,
+       "e": 69.6307
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 69.6307,
+       "e": 70.0874
+      },
+      {
+       "say": "latar",
+       "show": "latar",
+       "s": 70.0874,
+       "e": 70.3398
+      },
+      {
+       "say": "belakang.",
+       "show": "belakang.",
+       "s": 70.3398,
+       "e": 70.9167
+      },
+      {
+       "say": "Tutup",
+       "show": "Tutup",
+       "s": 71.7312,
+       "e": 71.9716
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 71.9716,
+       "e": 72.4403
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 72.4403,
+       "e": 72.5485
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 72.5485,
+       "e": 72.7408
+      },
+      {
+       "say": "dipakai,",
+       "show": "dipakai,",
+       "s": 72.7408,
+       "e": 73.3538
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 73.6302,
+       "e": 73.8465
+      },
+      {
+       "say": "batasi",
+       "show": "batasi",
+       "s": 73.8466,
+       "e": 74.2191
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 74.2191,
+       "e": 74.3273
+      },
+      {
+       "say": "berjalan",
+       "show": "berjalan",
+       "s": 74.3273,
+       "e": 74.7119
+      },
+      {
+       "say": "otomatis.",
+       "show": "otomatis.",
+       "s": 74.7119,
+       "e": 75.4211
+      }
+     ]
+    },
+    {
+     "id": "c3s4",
+     "label": "LANGKAH 3",
+     "start": 76.0093,
+     "end": 82.8333,
+     "units": [
+      {
+       "say": "Langkah",
+       "show": "Langkah",
+       "s": 76.0093,
+       "e": 76.263
+      },
+      {
+       "say": "ketiga,",
+       "show": "ketiga,",
+       "s": 76.263,
+       "e": 76.84
+      },
+      {
+       "say": "nyalakan",
+       "show": "nyalakan",
+       "s": 77.1164,
+       "e": 77.513
+      },
+      {
+       "say": "mode",
+       "show": "mode",
+       "s": 77.513,
+       "e": 77.7294
+      },
+      {
+       "say": "hemat",
+       "show": "hemat",
+       "s": 77.7294,
+       "e": 77.9938
+      },
+      {
+       "say": "daya.",
+       "show": "daya.",
+       "s": 77.9938,
+       "e": 78.4626
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 79.266,
+       "e": 79.5785
+      },
+      {
+       "say": "akan",
+       "show": "akan",
+       "s": 79.5785,
+       "e": 79.7827
+      },
+      {
+       "say": "menurunkan",
+       "show": "menurunkan",
+       "s": 79.7827,
+       "e": 80.2034
+      },
+      {
+       "say": "performa",
+       "show": "performa",
+       "s": 80.2035,
+       "e": 80.7082
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 80.7082,
+       "e": 80.8765
+      },
+      {
+       "say": "membatasi",
+       "show": "membatasi",
+       "s": 80.8765,
+       "e": 81.2852
+      },
+      {
+       "say": "aktivitas",
+       "show": "aktivitas",
+       "s": 81.2852,
+       "e": 81.9102
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 81.9102,
+       "e": 81.9943
+      },
+      {
+       "say": "latar",
+       "show": "latar",
+       "s": 81.9943,
+       "e": 82.2467
+      },
+      {
+       "say": "belakang.",
+       "show": "belakang.",
+       "s": 82.2467,
+       "e": 82.8116
+      }
+     ]
+    }
+   ],
+   "start": 55.41983333333332,
+   "end": 83.83327083333332
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Kurangi beban:",
+    "fitur dan sinkronisasi"
+   ],
+   "accent": "#ff8fa3",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "LANGKAH 4",
+     "start": 84.8333,
+     "end": 92.6281,
+     "units": [
+      {
+       "say": "Langkah",
+       "show": "Langkah",
+       "s": 84.8333,
+       "e": 85.0793
+      },
+      {
+       "say": "keempat,",
+       "show": "keempat,",
+       "s": 85.0793,
+       "e": 85.6442
+      },
+      {
+       "say": "matikan",
+       "show": "matikan",
+       "s": 85.8966,
+       "e": 86.2691
+      },
+      {
+       "say": "fitur",
+       "show": "fitur",
+       "s": 86.2692,
+       "e": 86.5696
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 86.5696,
+       "e": 86.7139
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 86.7139,
+       "e": 86.9422
+      },
+      {
+       "say": "dipakai.",
+       "show": "dipakai.",
+       "s": 86.9422,
+       "e": 87.5552
+      },
+      {
+       "say": "GPS,",
+       "show": "GPS,",
+       "s": 88.3696,
+       "e": 89.1269
+      },
+      {
+       "say": "Bluetooth,",
+       "show": "Bluetooth,",
+       "s": 89.3432,
+       "e": 89.9081
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 90.1605,
+       "e": 90.3528
+      },
+      {
+       "say": "lima G",
+       "show": "5G",
+       "s": 90.3528,
+       "e": 90.7735
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 90.7735,
+       "e": 90.9778
+      },
+      {
+       "say": "dimatikan",
+       "show": "dimatikan",
+       "s": 90.9778,
+       "e": 91.4706
+      },
+      {
+       "say": "saat",
+       "show": "saat",
+       "s": 91.4706,
+       "e": 91.6869
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 91.6869,
+       "e": 91.9033
+      },
+      {
+       "say": "diperlukan.",
+       "show": "diperlukan.",
+       "s": 91.9033,
+       "e": 92.5884
+      }
+     ]
+    },
+    {
+     "id": "c4s2",
+     "label": "LANGKAH 5",
+     "start": 93.1781,
+     "end": 99.3444,
+     "units": [
+      {
+       "say": "Langkah",
+       "show": "Langkah",
+       "s": 93.1781,
+       "e": 93.4238
+      },
+      {
+       "say": "kelima,",
+       "show": "kelima,",
+       "s": 93.4238,
+       "e": 93.9767
+      },
+      {
+       "say": "batasi",
+       "show": "batasi",
+       "s": 94.2411,
+       "e": 94.6858
+      },
+      {
+       "say": "sinkronisasi.",
+       "show": "sinkronisasi.",
+       "s": 94.6858,
+       "e": 95.5993
+      },
+      {
+       "say": "Email",
+       "show": "Email",
+       "s": 96.4027,
+       "e": 96.7512
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 96.7512,
+       "e": 96.8955
+      },
+      {
+       "say": "media",
+       "show": "media",
+       "s": 96.8955,
+       "e": 97.1479
+      },
+      {
+       "say": "sosial",
+       "show": "sosial",
+       "s": 97.1479,
+       "e": 97.6046
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 97.6046,
+       "e": 97.833
+      },
+      {
+       "say": "perlu",
+       "show": "perlu",
+       "s": 97.833,
+       "e": 98.0493
+      },
+      {
+       "say": "disinkronkan",
+       "show": "disinkronkan",
+       "s": 98.0493,
+       "e": 98.6022
+      },
+      {
+       "say": "setiap",
+       "show": "setiap",
+       "s": 98.6022,
+       "e": 98.9267
+      },
+      {
+       "say": "saat.",
+       "show": "saat.",
+       "s": 98.9267,
+       "e": 99.3444
+      }
+     ]
+    },
+    {
+     "id": "c4s3",
+     "label": "SAAT DIBUKA",
+     "start": 99.8944,
+     "end": 102.1403,
+     "units": [
+      {
+       "say": "Cukup",
+       "show": "Cukup",
+       "s": 99.8944,
+       "e": 100.0658
+      },
+      {
+       "say": "sinkronkan",
+       "show": "sinkronkan",
+       "s": 100.0658,
+       "e": 100.6307
+      },
+      {
+       "say": "saat",
+       "show": "saat",
+       "s": 100.6307,
+       "e": 100.8351
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 100.8351,
+       "e": 101.0514
+      },
+      {
+       "say": "membuka",
+       "show": "membuka",
+       "s": 101.0514,
+       "e": 101.3519
+      },
+      {
+       "say": "aplikasinya.",
+       "show": "aplikasinya.",
+       "s": 101.3519,
+       "e": 102.1211
+      }
+     ]
+    },
+    {
+     "id": "c4s4",
+     "label": "SUHU",
+     "start": 102.6903,
+     "end": 109.5371,
+     "units": [
+      {
+       "say": "Hindari",
+       "show": "Hindari",
+       "s": 102.6903,
+       "e": 102.9855
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 102.9855,
+       "e": 103.2139
+      },
+      {
+       "say": "suhu",
+       "show": "suhu",
+       "s": 103.2139,
+       "e": 103.4423
+      },
+      {
+       "say": "panas.",
+       "show": "panas.",
+       "s": 103.4423,
+       "e": 103.9711
+      },
+      {
+       "say": "Baterai",
+       "show": "Baterai",
+       "s": 104.7851,
+       "e": 105.1817
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 105.1817,
+       "e": 105.2899
+      },
+      {
+       "say": "kepanasan",
+       "show": "kepanasan",
+       "s": 105.2899,
+       "e": 105.7105
+      },
+      {
+       "say": "terkuras",
+       "show": "terkuras",
+       "s": 105.7105,
+       "e": 106.0591
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 106.0591,
+       "e": 106.2273
+      },
+      {
+       "say": "cepat,",
+       "show": "cepat,",
+       "s": 106.2274,
+       "e": 106.6841
+      },
+      {
+       "say": "jadi",
+       "show": "jadi",
+       "s": 106.9726,
+       "e": 107.261
+      },
+      {
+       "say": "jangan",
+       "show": "jangan",
+       "s": 107.261,
+       "e": 107.5014
+      },
+      {
+       "say": "menaruh",
+       "show": "menaruh",
+       "s": 107.5014,
+       "e": 107.7538
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 107.7538,
+       "e": 108.0302
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 108.0302,
+       "e": 108.1144
+      },
+      {
+       "say": "bawah",
+       "show": "bawah",
+       "s": 108.1144,
+       "e": 108.3427
+      },
+      {
+       "say": "bantal",
+       "show": "bantal",
+       "s": 108.3427,
+       "e": 108.6913
+      },
+      {
+       "say": "sambil",
+       "show": "sambil",
+       "s": 108.6913,
+       "e": 108.9798
+      },
+      {
+       "say": "dicas.",
+       "show": "dicas.",
+       "s": 108.9798,
+       "e": 109.5086
+      }
+     ]
+    }
+   ],
+   "start": 83.83327083333332,
+   "end": 110.53714583333331
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Sentuhan akhir:",
+    "sistem dan baterai"
+   ],
+   "accent": "#c9b3ff",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "LANGKAH 6",
+     "start": 111.5371,
+     "end": 117.9045,
+     "units": [
+      {
+       "say": "Langkah",
+       "show": "Langkah",
+       "s": 111.5371,
+       "e": 111.7912
+      },
+      {
+       "say": "keenam,",
+       "show": "keenam,",
+       "s": 111.7912,
+       "e": 112.3201
+      },
+      {
+       "say": "perbarui",
+       "show": "perbarui",
+       "s": 112.5965,
+       "e": 112.9691
+      },
+      {
+       "say": "sistem",
+       "show": "sistem",
+       "s": 112.9692,
+       "e": 113.3537
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 113.3537,
+       "e": 113.51
+      },
+      {
+       "say": "aplikasi.",
+       "show": "aplikasi.",
+       "s": 113.51,
+       "e": 114.2191
+      },
+      {
+       "say": "Pembaruan",
+       "show": "Pembaruan",
+       "s": 115.0225,
+       "e": 115.4792
+      },
+      {
+       "say": "sering",
+       "show": "sering",
+       "s": 115.4792,
+       "e": 115.6956
+      },
+      {
+       "say": "membawa",
+       "show": "membawa",
+       "s": 115.6956,
+       "e": 115.972
+      },
+      {
+       "say": "perbaikan",
+       "show": "perbaikan",
+       "s": 115.972,
+       "e": 116.4768
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 116.4768,
+       "e": 116.6211
+      },
+      {
+       "say": "membuat",
+       "show": "membuat",
+       "s": 116.6211,
+       "e": 116.8855
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 116.8855,
+       "e": 117.2821
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 117.2821,
+       "e": 117.4985
+      },
+      {
+       "say": "awet.",
+       "show": "awet.",
+       "s": 117.4985,
+       "e": 117.9045
+      }
+     ]
+    },
+    {
+     "id": "c5s2",
+     "label": "LANGKAH 7",
+     "start": 118.4545,
+     "end": 125.487,
+     "units": [
+      {
+       "say": "Langkah",
+       "show": "Langkah",
+       "s": 118.4545,
+       "e": 118.7098
+      },
+      {
+       "say": "ketujuh,",
+       "show": "ketujuh,",
+       "s": 118.7098,
+       "e": 119.2987
+      },
+      {
+       "say": "cek",
+       "show": "cek",
+       "s": 119.5632,
+       "e": 119.7435
+      },
+      {
+       "say": "kesehatan",
+       "show": "kesehatan",
+       "s": 119.7435,
+       "e": 120.1762
+      },
+      {
+       "say": "baterai.",
+       "show": "baterai.",
+       "s": 120.1762,
+       "e": 120.7531
+      },
+      {
+       "say": "Kalau",
+       "show": "Kalau",
+       "s": 121.567,
+       "e": 121.7833
+      },
+      {
+       "say": "kapasitasnya",
+       "show": "kapasitasnya",
+       "s": 121.7834,
+       "e": 122.3843
+      },
+      {
+       "say": "sudah",
+       "show": "sudah",
+       "s": 122.3843,
+       "e": 122.6127
+      },
+      {
+       "say": "turun",
+       "show": "turun",
+       "s": 122.6127,
+       "e": 122.817
+      },
+      {
+       "say": "banyak,",
+       "show": "banyak,",
+       "s": 122.817,
+       "e": 123.2977
+      },
+      {
+       "say": "ganti",
+       "show": "ganti",
+       "s": 123.5622,
+       "e": 123.8627
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 123.8627,
+       "e": 124.2593
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 124.2593,
+       "e": 124.3555
+      },
+      {
+       "say": "tempat",
+       "show": "tempat",
+       "s": 124.3555,
+       "e": 124.6319
+      },
+      {
+       "say": "servis",
+       "show": "servis",
+       "s": 124.6319,
+       "e": 124.9805
+      },
+      {
+       "say": "resmi.",
+       "show": "resmi.",
+       "s": 124.9805,
+       "e": 125.4612
+      }
+     ]
+    },
+    {
+     "id": "c5s3",
+     "label": "KEBIASAAN",
+     "start": 126.037,
+     "end": 132.9741,
+     "units": [
+      {
+       "say": "Kebiasaan",
+       "show": "Kebiasaan",
+       "s": 126.037,
+       "e": 126.4576
+      },
+      {
+       "say": "kecil",
+       "show": "kecil",
+       "s": 126.4576,
+       "e": 126.7821
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 126.7821,
+       "e": 127.0345
+      },
+      {
+       "say": "berpengaruh.",
+       "show": "berpengaruh.",
+       "s": 127.0345,
+       "e": 127.7076
+      },
+      {
+       "say": "Cabut",
+       "show": "Cabut",
+       "s": 128.522,
+       "e": 128.7624
+      },
+      {
+       "say": "charger",
+       "show": "charger",
+       "s": 128.7624,
+       "e": 129.1109
+      },
+      {
+       "say": "saat",
+       "show": "saat",
+       "s": 129.1109,
+       "e": 129.3273
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 129.3273,
+       "e": 129.6638
+      },
+      {
+       "say": "sudah",
+       "show": "sudah",
+       "s": 129.6638,
+       "e": 129.8922
+      },
+      {
+       "say": "penuh,",
+       "show": "penuh,",
+       "s": 129.8922,
+       "e": 130.3249
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 130.5893,
+       "e": 130.7816
+      },
+      {
+       "say": "jangan",
+       "show": "jangan",
+       "s": 130.7816,
+       "e": 131.0099
+      },
+      {
+       "say": "biarkan",
+       "show": "biarkan",
+       "s": 131.0099,
+       "e": 131.3344
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 131.3345,
+       "e": 131.5148
+      },
+      {
+       "say": "mati",
+       "show": "mati",
+       "s": 131.5148,
+       "e": 131.8273
+      },
+      {
+       "say": "karena",
+       "show": "karena",
+       "s": 131.8273,
+       "e": 132.0676
+      },
+      {
+       "say": "kehabisan",
+       "show": "kehabisan",
+       "s": 132.0676,
+       "e": 132.5004
+      },
+      {
+       "say": "daya.",
+       "show": "daya.",
+       "s": 132.5004,
+       "e": 132.9451
+      }
+     ]
+    }
+   ],
+   "start": 110.53714583333331,
+   "end": 133.97412499999996
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Ringkasan:",
+    "dan kapan ke servis"
+   ],
+   "accent": "#f1e7d0",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "URUTAN",
+     "start": 134.9741,
+     "end": 146.574,
+     "units": [
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 134.9741,
+       "e": 135.5014
+      },
+      {
+       "say": "urutannya:",
+       "show": "urutannya:",
+       "s": 135.7538,
+       "e": 136.4749
+      },
+      {
+       "say": "redupkan",
+       "show": "redupkan",
+       "s": 136.7394,
+       "e": 137.148
+      },
+      {
+       "say": "layar,",
+       "show": "layar,",
+       "s": 137.148,
+       "e": 137.6528
+      },
+      {
+       "say": "hentikan",
+       "show": "hentikan",
+       "s": 137.8812,
+       "e": 138.2297
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 138.2297,
+       "e": 138.6384
+      },
+      {
+       "say": "latar,",
+       "show": "latar,",
+       "s": 138.6384,
+       "e": 139.1071
+      },
+      {
+       "say": "nyalakan",
+       "show": "nyalakan",
+       "s": 139.3475,
+       "e": 139.6961
+      },
+      {
+       "say": "mode",
+       "show": "mode",
+       "s": 139.6961,
+       "e": 139.8644
+      },
+      {
+       "say": "hemat,",
+       "show": "hemat,",
+       "s": 139.8644,
+       "e": 140.2971
+      },
+      {
+       "say": "matikan",
+       "show": "matikan",
+       "s": 140.5374,
+       "e": 140.898
+      },
+      {
+       "say": "fitur",
+       "show": "fitur",
+       "s": 140.898,
+       "e": 141.1865
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 141.1865,
+       "e": 141.3307
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 141.3307,
+       "e": 141.523
+      },
+      {
+       "say": "dipakai,",
+       "show": "dipakai,",
+       "s": 141.523,
+       "e": 142.124
+      },
+      {
+       "say": "batasi",
+       "show": "batasi",
+       "s": 142.3644,
+       "e": 142.761
+      },
+      {
+       "say": "sinkronisasi,",
+       "show": "sinkronisasi,",
+       "s": 142.761,
+       "e": 143.6865
+      },
+      {
+       "say": "perbarui",
+       "show": "perbarui",
+       "s": 143.9509,
+       "e": 144.3235
+      },
+      {
+       "say": "sistem,",
+       "show": "sistem,",
+       "s": 144.3235,
+       "e": 144.8764
+      },
+      {
+       "say": "lalu",
+       "show": "lalu",
+       "s": 145.0927,
+       "e": 145.3571
+      },
+      {
+       "say": "cek",
+       "show": "cek",
+       "s": 145.3571,
+       "e": 145.5494
+      },
+      {
+       "say": "kesehatan",
+       "show": "kesehatan",
+       "s": 145.5494,
+       "e": 145.9821
+      },
+      {
+       "say": "baterai.",
+       "show": "baterai.",
+       "s": 145.9821,
+       "e": 146.535
+      }
+     ]
+    },
+    {
+     "id": "c6s2",
+     "label": "HASIL",
+     "start": 147.124,
+     "end": 151.9095,
+     "units": [
+      {
+       "say": "Dengan",
+       "show": "Dengan",
+       "s": 147.124,
+       "e": 147.3272
+      },
+      {
+       "say": "kebiasaan",
+       "show": "kebiasaan",
+       "s": 147.3272,
+       "e": 147.76
+      },
+      {
+       "say": "itu,",
+       "show": "itu,",
+       "s": 147.76,
+       "e": 148.2167
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 148.5172,
+       "e": 148.9258
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 148.9258,
+       "e": 149.1301
+      },
+      {
+       "say": "bertahan",
+       "show": "bertahan",
+       "s": 149.1301,
+       "e": 149.5027
+      },
+      {
+       "say": "sampai",
+       "show": "sampai",
+       "s": 149.5027,
+       "e": 149.7792
+      },
+      {
+       "say": "malam,",
+       "show": "malam,",
+       "s": 149.7792,
+       "e": 150.272
+      },
+      {
+       "say": "tanpa",
+       "show": "tanpa",
+       "s": 150.5364,
+       "e": 150.8248
+      },
+      {
+       "say": "aplikasi",
+       "show": "aplikasi",
+       "s": 150.8248,
+       "e": 151.2575
+      },
+      {
+       "say": "tambahan.",
+       "show": "tambahan.",
+       "s": 151.2575,
+       "e": 151.8825
+      }
+     ]
+    },
+    {
+     "id": "c6s3",
+     "label": "KE SERVIS",
+     "start": 152.4595,
+     "end": 157.0739,
+     "units": [
+      {
+       "say": "Kalau",
+       "show": "Kalau",
+       "s": 152.4595,
+       "e": 152.5909
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 152.5909,
+       "e": 152.9395
+      },
+      {
+       "say": "tetap",
+       "show": "tetap",
+       "s": 152.9395,
+       "e": 153.1799
+      },
+      {
+       "say": "cepat",
+       "show": "cepat",
+       "s": 153.1799,
+       "e": 153.4082
+      },
+      {
+       "say": "habis,",
+       "show": "habis,",
+       "s": 153.4082,
+       "e": 153.901
+      },
+      {
+       "say": "atau",
+       "show": "atau",
+       "s": 154.1053,
+       "e": 154.3697
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 154.3698,
+       "e": 154.5741
+      },
+      {
+       "say": "mati",
+       "show": "mati",
+       "s": 154.5741,
+       "e": 154.7544
+      },
+      {
+       "say": "sendiri,",
+       "show": "sendiri,",
+       "s": 154.7544,
+       "e": 155.3072
+      },
+      {
+       "say": "barulah",
+       "show": "barulah",
+       "s": 155.5477,
+       "e": 155.8962
+      },
+      {
+       "say": "bawa",
+       "show": "bawa",
+       "s": 155.8962,
+       "e": 156.1366
+      },
+      {
+       "say": "ke",
+       "show": "ke",
+       "s": 156.1366,
+       "e": 156.2087
+      },
+      {
+       "say": "servis",
+       "show": "servis",
+       "s": 156.2087,
+       "e": 156.5693
+      },
+      {
+       "say": "resmi.",
+       "show": "resmi.",
+       "s": 156.5693,
+       "e": 157.05
+      }
+     ]
+    },
+    {
+     "id": "c6s4",
+     "label": "SAMPAI JUMPA",
+     "start": 157.6239,
+     "end": 163.7854,
+     "units": [
+      {
+       "say": "Kalau",
+       "show": "Kalau",
+       "s": 157.6239,
+       "e": 157.7592
+      },
+      {
+       "say": "video",
+       "show": "video",
+       "s": 157.7592,
+       "e": 158.0477
+      },
+      {
+       "say": "ini",
+       "show": "ini",
+       "s": 158.0477,
+       "e": 158.216
+      },
+      {
+       "say": "membantu,",
+       "show": "membantu,",
+       "s": 158.216,
+       "e": 158.853
+      },
+      {
+       "say": "bagikan",
+       "show": "bagikan",
+       "s": 159.1415,
+       "e": 159.5621
+      },
+      {
+       "say": "ke",
+       "show": "ke",
+       "s": 159.5621,
+       "e": 159.6222
+      },
+      {
+       "say": "teman",
+       "show": "teman",
+       "s": 159.6222,
+       "e": 159.8867
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 159.8867,
+       "e": 160.0189
+      },
+      {
+       "say": "sering",
+       "show": "sering",
+       "s": 160.0189,
+       "e": 160.2472
+      },
+      {
+       "say": "kehabisan",
+       "show": "kehabisan",
+       "s": 160.2472,
+       "e": 160.6679
+      },
+      {
+       "say": "baterai.",
+       "show": "baterai.",
+       "s": 160.6679,
+       "e": 161.2328
+      },
+      {
+       "say": "Sampai",
+       "show": "Sampai",
+       "s": 162.0367,
+       "e": 162.4213
+      },
+      {
+       "say": "jumpa",
+       "show": "jumpa",
+       "s": 162.4213,
+       "e": 162.7338
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 162.7338,
+       "e": 162.8179
+      },
+      {
+       "say": "video",
+       "show": "video",
+       "s": 162.8179,
+       "e": 163.1064
+      },
+      {
+       "say": "berikutnya.",
+       "show": "berikutnya.",
+       "s": 163.1064,
+       "e": 163.7674
+      }
+     ]
+    }
+   ],
+   "start": 133.97412499999996,
+   "end": 169.3
+  }
+ ],
+ "total": 169.3,
+ "frames": 5079
+}
