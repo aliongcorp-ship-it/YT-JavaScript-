@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "slug": "kamera-hp-buram",
+    "channel": "JavaScript-28",
+    "title": "Kamera HP Buram? 6 Penyebab dan Cara Mengatasinya",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.55,
+    "chapterGap": 2.0,
+    "tail": 5.5,
+    "look": 9,
+    "file": "kamera-hp-buram.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Kamera HP buram?", "belum tentu rusak"],
+      "accent": "#ffb454",
+      "sentences": [
+        { "id": "c1s1", "label": "FOTO BURAM", "text": "Foto HP kamu sering buram? Kabar baiknya, kameranya belum tentu rusak." },
+        { "id": "c1s2", "label": "KEBIASAAN KECIL", "text": "Sering kali, penyebabnya sepele dan bisa kamu atasi sendiri dalam hitungan menit." },
+        { "id": "c1s3", "label": "ENAM CARA", "text": "Ada enam cara mudah untuk membuat foto lebih tajam, tanpa aplikasi tambahan dan tanpa ke servis." },
+        { "id": "c1s4", "label": "SIMAK", "text": "Simak sampai akhir, karena cara terakhir yang paling sering terlupakan." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Penyebabnya:", "lensa sampai zoom"],
+      "accent": "#6fd3ff",
+      "sentences": [
+        { "id": "c2s1", "label": "LENSA KOTOR", "text": "Penyebab pertama adalah lensa yang kotor. Sidik jari dan debu di kaca lensa menyebarkan cahaya, sehingga foto terlihat kabur." },
+        { "id": "c2s2", "label": "FOKUS", "text": "Berikutnya, fokus. Kamera HP bisa fokus otomatis, tapi jarak yang terlalu dekat atau objek yang terlalu gelap bisa membuatnya meleset." },
+        { "id": "c2s3", "label": "CAHAYA KURANG", "text": "Cahaya yang kurang juga memaksa kamera menaikkan kepekaan cahaya, dan hasilnya penuh bintik." },
+        { "id": "c2s4", "label": "ZOOM DIGITAL", "text": "Zoom digital hanya memperbesar gambar dengan memotong, jadi detailnya hilang." },
+        { "id": "c2s5", "label": "GORESCAN", "text": "Terakhir, goresan pada lensa atau kaca pelindung yang kualitasnya kurang bisa membuat foto buram terus-menerus." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Mulai dari yang mudah:", "lensa dan fokus"],
+      "accent": "#b5e36a",
+      "sentences": [
+        { "id": "c3s1", "label": "LANGKAH 1", "text": "Langkah pertama, bersihkan lensa. Usap dengan kain mikrofiber, jangan pakai baju atau tisu yang bisa menggores." },
+        { "id": "c3s2", "label": "LANGKAH 2", "text": "Langkah kedua, atur fokusnya. Ketuk layar pada objek yang ingin difoto, lalu tahan sebentar sampai kunci fokus muncul." },
+        { "id": "c3s3", "label": "LANGKAH 3", "text": "Langkah ketiga, cari cahaya. Nyalakan lampu, dekatkan ke jendela, atau pakai mode malam. Di tempat terang, kamera bisa memotret lebih cepat, sehingga foto lebih tajam." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Langkah berikutnya:", "zoom dan guncangan"],
+      "accent": "#ff7f6e",
+      "sentences": [
+        { "id": "c4s1", "label": "LANGKAH 4", "text": "Langkah keempat, hindari zoom digital. Pakai zoom optik kalau ada, atau lebih baik mendekat ke objek." },
+        { "id": "c4s2", "label": "LANGKAH 5", "text": "Langkah kelima, pegang HP dengan stabil. Pakai dua tangan, sandarkan di dinding, atau gunakan tripod. Kalau HP kamu punya stabilisasi optik, biarkan fitur itu menyala." },
+        { "id": "c4s3", "label": "LANGKAH 6", "text": "Langkah keenam, lepaskan kaca pelindung kamera yang buram. Kalau foto langsung tajam setelah dilepas, berarti pelindungnya yang bermasalah." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Sentuhan akhir:", "pengaturan dan kebiasaan"],
+      "accent": "#b79cff",
+      "sentences": [
+        { "id": "c5s1", "label": "RESOLUSI", "text": "Atur resolusi ke yang tertinggi, dan matikan mode beauty atau filter yang berlebihan." },
+        { "id": "c5s2", "label": "PEMBARUAN", "text": "Perbarui sistem dan aplikasi kamera, karena pembaruan sering membawa perbaikan." },
+        { "id": "c5s3", "label": "KEBIASAAN", "text": "Biasakan membersihkan lensa sebelum memotret, dan jangan menaruh HP di saku bersama kunci. Kebiasaan kecil ini menjaga kaca lensa tetap bersih dan kamera tetap tajam." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Ringkasan:", "dan kapan ke servis"],
+      "accent": "#f3e3c3",
+      "sentences": [
+        { "id": "c6s1", "label": "URUTAN", "text": "Jadi, urutannya: bersihkan lensa, atur fokus, cari cahaya, hindari zoom digital, pegang HP dengan stabil, lalu lepaskan pelindung yang buram." },
+        { "id": "c6s2", "label": "KE SERVIS", "text": "Kalau foto masih buram, atau ada bercak debu di dalam lensa, lensa retak, atau fokusnya macet, bawalah ke tempat servis resmi." },
+        { "id": "c6s3", "label": "BAGIKAN", "text": "Kalau video ini membantu, bagikan ke teman yang suka foto buram. Sampai jumpa di video berikutnya." }
+      ]
+    }
+  ]
+}
