@@ -245,7 +245,7 @@ export function c4(K, ST) {
       const a = px(at(U.phoneA, 0, DIM.h / 2 - 0.1, DIM.d / 2));
       leader('LCD', a.x, a.y, a.x, a.y - 80, L, rise(t, tKelas - 0.3, 0.45) * o, { size: 26 });
       const b = px(at(U.phoneB, 0, DIM.h / 2 - 0.1, DIM.d / 2));
-      leader('AMOLED', b.x, b.y, b.x, b.y - 80, A, rise(t, tKelas + 0.2, 0.45) * o, { sub: 'LEBIH TERANG', size: 26 });
+      leader('AMOLED', b.x, b.y, b.x, b.y - 56, A, rise(t, tKelas + 0.2, 0.45) * o, { sub: 'LEBIH TERANG', size: 26 });
     }
     if (t >= B5 && t < B6 + 0.3) {
       const o = span(t, tKedip - 0.3, B6 + 0.1);

@@ -205,9 +205,9 @@ export function c2(K, ST) {
     }
     if (t >= B6) {
       const o = span(t, B6 + 0.8, END);
-      plate('LEBIH MURAH', W / 2, 392, rise(t, tMurah - 0.25) * o, { align: 'center', size: 44, fill: C.green });
+      plate('LEBIH MURAH', W / 2, 308, rise(t, tMurah - 0.25) * o, { align: 'center', size: 44, fill: C.green });
       const a = px([0.62 + ST.Z.lcd.position.x, 0.42, 1.3]);
-      tag('HARGA LEBIH RENDAH', a.x + 190, a.y - 110, rise(t, tMurah + 0.1, 0.4) * o, { align: 'center', size: 22 });
+      tag('HARGA LEBIH RENDAH', a.x + 331, a.y - 110, rise(t, tMurah + 0.1, 0.4) * o, { align: 'center', size: 20 });
     }
   }
 
