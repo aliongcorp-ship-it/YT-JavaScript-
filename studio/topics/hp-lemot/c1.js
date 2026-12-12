@@ -62,9 +62,9 @@ export function c1(K, ST) {
   ]);
 
   const px = (p) => P(p[0], p[1], p[2]);
-  const step01 = (t0, d = 0.3) => E.inOutCubic(prog(t, t0, t0 + d));
 
   function draw(t) {
+    const step01 = (t0, d = 0.3) => E.inOutCubic(prog(t, t0, t0 + d));
     ST.begin();
     ST.zone('hook');
     const p = ST.props();
