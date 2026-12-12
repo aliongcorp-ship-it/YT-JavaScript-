@@ -48,13 +48,17 @@ export function createFx({ ctx, W, H, vo }) {
   function drawWipe(t) {
     for (let i = 1; i < starts.length; i++) {
       const s = starts[i];
-      const a = s - 0.34;
-      const b = s + 0.6;
+      const CLOSE = 0.4;
+      const OPEN = 0.62;
+      const a = s - CLOSE - 0.02;
+      const b = a + CLOSE + OPEN;
       if (t < a || t > b) continue;
       const acc = vo.chapters[i].accent;
-      const k = prog(t, a, b);
-      // eased at both ends and thin at the centre line, so the shutters never appear or vanish in one frame
-      const open = k < 0.34 ? E.inOutCubic(k / 0.34) : 1 - E.inOutCubic((k - 0.34) / 0.66);
+      // eased at both ends and thin at the centre line, so the shutters never appear or vanish in one frame.
+      // The closing is a gentle smoothstep ramp: a cubic one changes a third of the frame in a single
+      // frame at its midpoint, which the scan reads as a one-frame jump.
+      const kc = prog(t, a, a + CLOSE);
+      const open = kc < 1 ? kc * kc * (3 - 2 * kc) : 1 - E.inOutCubic(prog(t, a + CLOSE, b));
       const hh = 1000 * open;
       if (hh < 0.5) continue;
       const cy = H / 2;

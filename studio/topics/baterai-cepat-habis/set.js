@@ -88,13 +88,29 @@ const T = (g, s, x, y, size, color, weight = 700, align = 'left') => {
   g.textBaseline = 'middle';
   g.fillText(String(s), x, y);
 };
+/** Blend two CSS colours (#rrggbb or rgba()) by k, so a theme switch fades instead of flipping. */
+const parseC = (s) => {
+  if (s[0] === '#') {
+    const n = parseInt(s.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 1];
+  }
+  const m = s.match(/[\d.]+/g).map(Number);
+  return [m[0], m[1], m[2], m[3] ?? 1];
+};
+const mixC = (a, b, k) => {
+  const p = parseC(a);
+  const q = parseC(b);
+  const c = p.map((v, i) => v + (q[i] - v) * k);
+  return `rgba(${c[0].toFixed(1)},${c[1].toFixed(1)},${c[2].toFixed(1)},${c[3].toFixed(3)})`;
+};
 function sb(g, w, dark, o = {}) {
-  const c = dark ? 'rgba(255,255,255,0.92)' : 'rgba(12,14,18,0.92)';
+  const d = clamp01(+dark || 0);
+  const c = mixC('rgba(12,14,18,0.92)', 'rgba(255,255,255,0.92)', d);
   const sig = o.sig ?? 4;
   T(g, o.clock || '10.24', 28, 38, 22, c);
   for (let i = 0; i < 4; i++) {
     const bh = 8 + i * 4;
-    g.fillStyle = i < sig ? c : dark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.2)';
+    g.fillStyle = i < sig ? c : mixC('rgba(0,0,0,0.2)', 'rgba(255,255,255,0.25)', d);
     g.fillRect(w - 172 + i * 8, 46 - bh, 5, bh);
   }
   const batt = clamp01(o.batt ?? 0.7);
@@ -443,11 +459,12 @@ function health(g, w, h, o) {
 }
 /** Display settings. o.v brightness, o.auto and o.dark toggles (0..1). */
 function display(g, w, h, o) {
-  const dk = (o.dark ?? 0) > 0.5;
-  const bg = dk ? '#0c0f14' : '#ececef';
-  const card = dk ? '#1a1e25' : '#fbfbfd';
-  const fg = dk ? '#fff' : '#111';
-  const sub = dk ? '#9aa0aa' : '#666';
+  // the dark theme is a blend (0..1), never a boolean: a flip in one frame reads as a flash
+  const dk = clamp01(+(o.dark ?? 0));
+  const bg = mixC('#ececef', '#0c0f14', dk);
+  const card = mixC('#fbfbfd', '#1a1e25', dk);
+  const fg = mixC('#111111', '#ffffff', dk);
+  const sub = mixC('#666666', '#9aa0aa', dk);
   g.fillStyle = bg;
   g.fillRect(0, 0, w, h);
   sb(g, w, dk, o);
@@ -458,7 +475,7 @@ function display(g, w, h, o) {
   T(g, 'Kecerahan', 44, 184, 21, fg, 700);
   const v = clamp01(o.v ?? 1);
   T(g, Math.round(v * 100) + '%', w - 44, 184, 20, sub, 700, 'right');
-  g.fillStyle = dk ? '#2c313a' : '#dcdce2';
+  g.fillStyle = mixC('#dcdce2', '#2c313a', dk);
   rr(g, 44, 214, w - 88, 16, 8);
   g.fill();
   g.fillStyle = '#2f6fe0';
@@ -474,7 +491,7 @@ function display(g, w, h, o) {
     g.fill();
     T(g, name, 44, y + 34, 21, fg, 700);
     T(g, on > 0.5 ? 'Aktif' : 'Nonaktif', 44, y + 64, 16, on > 0.5 ? '#2a9d5c' : sub, 600);
-    g.fillStyle = on > 0.5 ? '#2a9d5c' : dk ? '#3a3f48' : '#c4c6ce';
+    g.fillStyle = on > 0.5 ? '#2a9d5c' : mixC('#c4c6ce', '#3a3f48', dk);
     rr(g, w - 110, y + 27, 70, 38, 19);
     g.fill();
     g.fillStyle = '#fff';

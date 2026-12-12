@@ -63,6 +63,8 @@ export function c3(K, ST) {
 
   function draw(t) {
     const io = (t0, d = 0.3) => E.inOutCubic(prog(t, t0, t0 + d));
+    // smoothstep: a gentle ramp for the dark theme, so no single frame carries the whole change
+    const ss = (t0, d) => { const x = prog(t, t0, t0 + d); return x * x * (3 - 2 * x); };
     ST.begin();
     ST.zone('easy');
     const p = ST.props();
@@ -107,7 +109,7 @@ export function c3(K, ST) {
     });
 
     // ---- screen
-    const DISPLAY = { mode: 'display', v: lerp(1, 0.32, io(tRedupkan - 0.1, 1.6)), auto: io(tOtomatis - 0.2, 0.3), dark: io(tGelap - 0.3, 0.35), batt: lvl };
+    const DISPLAY = { mode: 'display', v: lerp(1, 0.32, io(tRedupkan - 0.1, 1.6)), auto: io(tOtomatis - 0.2, 0.3), dark: ss(tGelap - 0.3, 0.45), batt: lvl };
     const USAGE = { mode: 'usage', k: E.outCubic(prog(t, B2 + 0.3, B2 + 1.5)), top: true, batt: lvl };
     const BG = { mode: 'bgapps', on, batt: lvl };
     const SAVER = { mode: 'saver', on: sw, batt: lvl };
