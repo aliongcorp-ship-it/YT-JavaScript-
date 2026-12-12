@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "slug": "baterai-cepat-habis",
+    "channel": "JavaScript-28",
+    "title": "Baterai HP Cepat Habis: 7 Cara Menghematnya",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.55,
+    "chapterGap": 2.0,
+    "tail": 5.5,
+    "look": 8,
+    "file": "baterai-cepat-habis.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": [
+        "Baterai cepat habis?",
+        "belum tentu rusak"
+      ],
+      "accent": "#ffd166",
+      "sentences": [
+        {
+          "id": "c1s1",
+          "label": "CEPAT HABIS",
+          "text": "Baterai HP kamu cepat habis? Kabar baiknya, itu belum tentu karena baterainya rusak."
+        },
+        {
+          "id": "c1s2",
+          "label": "KEBIASAAN",
+          "text": "Sering kali, penyebabnya justru kebiasaan kecil yang bisa kamu ubah hari ini juga."
+        },
+        {
+          "id": "c1s3",
+          "label": "7 CARA",
+          "text": "Ada tujuh cara mudah untuk menghematnya, tanpa aplikasi tambahan dan tanpa ke servis."
+        },
+        {
+          "id": "c1s4",
+          "label": "SIMAK",
+          "text": "Simak sampai akhir, karena cara terakhir yang paling sering terlupakan."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": [
+        "Penyebabnya:",
+        "layar sampai sinyal"
+      ],
+      "accent": "#7cc4ff",
+      "sentences": [
+        {
+          "id": "c2s1",
+          "label": "LAYAR",
+          "text": "Penyebab pertama adalah layar. Makin terang dan makin cepat geraknya, makin banyak daya yang disedot."
+        },
+        {
+          "id": "c2s2",
+          "label": "APLIKASI LATAR",
+          "text": "Berikutnya, aplikasi yang berjalan di latar belakang. Walau tidak kamu buka, aplikasi itu terus menyedot baterai."
+        },
+        {
+          "id": "c2s3",
+          "label": "APLIKASI BERAT",
+          "text": "Aplikasi berat seperti game dan video juga menguras daya jauh lebih cepat."
+        },
+        {
+          "id": "c2s4",
+          "label": "SINYAL",
+          "text": "Sinyal yang lemah juga memaksa HP mencari jaringan tanpa henti. Di lift atau di basement, baterai terkuras lebih cepat."
+        },
+        {
+          "id": "c2s5",
+          "label": "BATERAI TUA",
+          "text": "Terakhir, umur baterai. Setelah [dua sampai tiga|2–3] tahun, kapasitasnya menurun, dan ganti baterai jadi solusi paling masuk akal."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": [
+        "Mulai dari yang mudah:",
+        "layar dan aplikasi"
+      ],
+      "accent": "#8fe3b0",
+      "sentences": [
+        {
+          "id": "c3s1",
+          "label": "LANGKAH 1",
+          "text": "Langkah pertama, redupkan layar. Turunkan kecerahan, nyalakan kecerahan otomatis, dan pakai mode gelap."
+        },
+        {
+          "id": "c3s2",
+          "label": "PALING TERASA",
+          "text": "Layar adalah pengguna daya terbesar, jadi langkah ini paling terasa."
+        },
+        {
+          "id": "c3s3",
+          "label": "LANGKAH 2",
+          "text": "Langkah kedua, hentikan aplikasi latar belakang. Tutup aplikasi yang tidak dipakai, dan batasi yang berjalan otomatis."
+        },
+        {
+          "id": "c3s4",
+          "label": "LANGKAH 3",
+          "text": "Langkah ketiga, nyalakan mode hemat daya. HP akan menurunkan performa dan membatasi aktivitas di latar belakang."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": [
+        "Kurangi beban:",
+        "fitur dan sinkronisasi"
+      ],
+      "accent": "#ff8fa3",
+      "sentences": [
+        {
+          "id": "c4s1",
+          "label": "LANGKAH 4",
+          "text": "Langkah keempat, matikan fitur yang tidak dipakai. GPS, Bluetooth, dan [lima G|5G] bisa dimatikan saat tidak diperlukan."
+        },
+        {
+          "id": "c4s2",
+          "label": "LANGKAH 5",
+          "text": "Langkah kelima, batasi sinkronisasi. Email dan media sosial tidak perlu disinkronkan setiap saat."
+        },
+        {
+          "id": "c4s3",
+          "label": "SAAT DIBUKA",
+          "text": "Cukup sinkronkan saat kamu membuka aplikasinya."
+        },
+        {
+          "id": "c4s4",
+          "label": "SUHU",
+          "text": "Hindari juga suhu panas. Baterai yang kepanasan terkuras lebih cepat, jadi jangan menaruh HP di bawah bantal sambil dicas."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": [
+        "Sentuhan akhir:",
+        "sistem dan baterai"
+      ],
+      "accent": "#c9b3ff",
+      "sentences": [
+        {
+          "id": "c5s1",
+          "label": "LANGKAH 6",
+          "text": "Langkah keenam, perbarui sistem dan aplikasi. Pembaruan sering membawa perbaikan yang membuat baterai lebih awet."
+        },
+        {
+          "id": "c5s2",
+          "label": "LANGKAH 7",
+          "text": "Langkah ketujuh, cek kesehatan baterai. Kalau kapasitasnya sudah turun banyak, ganti baterai di tempat servis resmi."
+        },
+        {
+          "id": "c5s3",
+          "label": "KEBIASAAN",
+          "text": "Kebiasaan kecil juga berpengaruh. Cabut charger saat baterai sudah penuh, dan jangan biarkan HP mati karena kehabisan daya."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": [
+        "Ringkasan:",
+        "dan kapan ke servis"
+      ],
+      "accent": "#f1e7d0",
+      "sentences": [
+        {
+          "id": "c6s1",
+          "label": "URUTAN",
+          "text": "Jadi, urutannya: redupkan layar, hentikan aplikasi latar, nyalakan mode hemat, matikan fitur yang tidak dipakai, batasi sinkronisasi, perbarui sistem, lalu cek kesehatan baterai."
+        },
+        {
+          "id": "c6s2",
+          "label": "HASIL",
+          "text": "Dengan kebiasaan itu, baterai bisa bertahan sampai malam, tanpa aplikasi tambahan."
+        },
+        {
+          "id": "c6s3",
+          "label": "KE SERVIS",
+          "text": "Kalau baterai tetap cepat habis, atau HP mati sendiri, barulah bawa ke servis resmi."
+        },
+        {
+          "id": "c6s4",
+          "label": "SAMPAI JUMPA",
+          "text": "Kalau video ini membantu, bagikan ke teman yang sering kehabisan baterai. Sampai jumpa di video berikutnya."
+        }
+      ]
+    }
+  ]
+}
