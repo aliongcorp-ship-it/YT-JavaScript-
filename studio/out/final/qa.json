@@ -1,0 +1,30 @@
+{
+ "mode": "stills",
+ "checks": [
+  {
+   "name": "script duration",
+   "ok": true,
+   "detail": "178.33s (window 150-179s)"
+  },
+  {
+   "name": "caption timings",
+   "ok": true,
+   "detail": "380 caption units, 0 out of order"
+  },
+  {
+   "name": "stills",
+   "ok": true,
+   "detail": "6 frames"
+  },
+  {
+   "name": "no white bars",
+   "ok": true,
+   "detail": "edge luma max 36.2, white fraction max 0.077"
+  },
+  {
+   "name": "not black",
+   "ok": true,
+   "detail": "darkest sampled frame mean luma 20.8"
+  }
+ ]
+}
