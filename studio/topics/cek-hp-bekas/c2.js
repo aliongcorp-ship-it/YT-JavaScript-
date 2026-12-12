@@ -55,9 +55,9 @@ export function c2(K, ST) {
     [ch.start, { look: [0, 2.0, 0.1], yaw: -8, pitch: 8, dist: 14.2, fov: 30, blur: 0 }],
     [tPutih - 0.6, { look: [0, 2.0, 0.1], yaw: -3, pitch: 8, dist: 13.8, fov: 30, blur: 0, ease: MOVE.drift }],
     [tBayang - 0.2, { look: [0, 2.0, 0.1], yaw: 4, pitch: 8, dist: 13.4, fov: 30, blur: 0, ease: MOVE.drift }],
-    // burn-in: closer on the lower half of the screen
-    [tBurn + 0.3, { look: [0.05, 1.32, 0.1], yaw: -4, pitch: 6, dist: 9.6, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B4, { look: [0.05, 1.32, 0.1], yaw: -1, pitch: 6, dist: 9.4, fov: 30, blur: 0, ease: MOVE.drift }],
+    // burn-in: a push-in that keeps the whole phone below the plate
+    [tBurn + 0.3, { look: [0.05, 2.05, 0.1], yaw: -4, pitch: 7, dist: 10.0, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B4, { look: [0.05, 2.05, 0.1], yaw: -1, pitch: 7, dist: 9.8, fov: 30, blur: 0, ease: MOVE.drift }],
     // the phone lies down on the mat for the touch test
     [B4 + 1.2, { look: [0, 0.16, 1.75], yaw: 0, pitch: 58, dist: 11.6, fov: 30, blur: 0, ease: MOVE.glide }],
     [B5, { look: [0, 0.16, 1.75], yaw: 3, pitch: 57, dist: 11.4, fov: 30, blur: 0, ease: MOVE.drift }],
