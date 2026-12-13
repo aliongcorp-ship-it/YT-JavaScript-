@@ -1,21 +1,19 @@
 {
   "name": "js28-studio",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
   "description": "JavaScript-28 Studio: code-rendered vertical explainers with a persisted voice-over",
   "scripts": {
-    "still": "node tools/still.mjs"
+    "still": "node tools/still.mjs",
+    "render": "node pipeline/render.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "5.3.0",
     "@fontsource/inter-tight": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
     "@fontsource/spectral": "5.3.0",
-    "puppeteer": "26.0.0",
+    "@napi-rs/canvas": "0.1.68",
     "three": "^0.170.0"
-  },
-  "devDependencies": {
-    "@napi-rs/canvas": "0.1.68"
   }
 }

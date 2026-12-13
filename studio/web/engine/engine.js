@@ -1,4 +1,4 @@
-// Frame composer shared by the browser renderer and the Node still tool.
+// Frame composer shared by the Node renderer (pipeline/render.mjs) and the still tool (tools/still.mjs).
 import * as G from './gfx.js';
 import { createHud } from './hud.js';
 import { createFx } from './fx.js';
@@ -37,5 +37,5 @@ export function createEngine({ ctx, W, H, vo, scenesModule, assets }) {
   }
 
   events.sort((a, b) => a.t - b.t);
-  return { draw, events, info: { fps: vo.fps, frames: vo.frames, total: vo.total, events } };
+  return { draw, events, scenes, info: { fps: vo.fps, frames: vo.frames, total: vo.total, events } };
 }

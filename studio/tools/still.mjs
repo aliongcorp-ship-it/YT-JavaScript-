@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
+import { createCanvas } from '@napi-rs/canvas';
+import { bootstrap, sourceHash } from '../pipeline/bootstrap.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -20,20 +21,8 @@ const scale = parseFloat(arg('scale', '1'));
 const W = 1080;
 const H = 1920;
 
-globalThis.document = { createElement: () => createCanvas(8, 8) };
-const fd = path.join(ROOT, 'node_modules/@fontsource');
-for (const [alias, dir, weights, style = 'normal'] of [
-  ['Inter', 'inter/files', [400, 500, 600, 700, 800, 900]],
-  ['InterTight', 'inter-tight/files', [500, 600, 700, 800, 900]],
-  ['JBMono', 'jetbrains-mono/files', [400, 500, 700, 800]],
-  ['Spectral', 'spectral/files', [400, 500, 600, 700]],
-  ['Spectral', 'spectral/files', [500, 600], 'italic'],
-]) {
-  for (const w of weights) {
-    const f = path.join(fd, dir, `${dir.split('/')[0]}-latin-${w}-${style}.woff2`);
-    if (!GlobalFonts.registerFromPath(f, alias)) throw new Error('font ' + f);
-  }
-}
+// same fonts, plate cache and source hash as the full renderer, so a still shows what the video shows
+bootstrap({ platesDir: path.join(ROOT, 'out', 'plates', topic), sig: await sourceHash(topic) });
 
 const { createEngine } = await import(pathToFileURL(path.join(ROOT, 'web/engine/engine.js')).href);
 const vo = JSON.parse(fs.readFileSync(path.join(ROOT, 'topics', topic, 'vo/vo.json'), 'utf8'));

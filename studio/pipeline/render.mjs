@@ -1,21 +1,29 @@
-// Render harness: serves the repo, drives the studio page in headless Chrome and
-// writes preview frames, stills or H.264 segments.
-//   node studio/pipeline/render.mjs --topic <slug> --mode preview|stills|full [--shard i --shards n] [--frames 1,2,3]
-import puppeteer from 'puppeteer';
-import http from 'node:http';
+// Render harness (Node canvas backend, no browser): drives the studio engine and writes preview
+// frames, stills or H.264 segments.
+//   node studio/pipeline/render.mjs --topic <slug> --mode preview|stills|full|smoke|plates
+//        [--shard i --shards n] [--frames 1,2,3] [--from f --to f] [--out file.mp4] [--step 10] [--force]
+//
+//   preview  one frame every 2 s            -> out/prev_XXXXX.jpg
+//   stills   the times in --frames          -> out/still_TTT.TT.jpg
+//   full     frames [from, to) of a shard   -> out/seg_<shard>.mp4 (+ .json stamp; an up-to-date segment is skipped)
+//   smoke    draws every --step-th frame without writing anything (catches exceptions before the long render)
+//   plates   builds every 3D plate of the topic once (scenes.warm), so parallel shards only load them
+//
+// Rendering runs on the machine that invokes this script. It is never run on GitHub-hosted runners.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
+import { createCanvas } from '@napi-rs/canvas';
+import { STUDIO, bootstrap, sourceHash } from './bootstrap.mjs';
 
-const STUDIO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ROOT = path.resolve(STUDIO, '..');
 const argv = process.argv.slice(2);
 const arg = (k, d) => {
   const i = argv.indexOf(`--${k}`);
   return i >= 0 ? argv[i + 1] : d;
 };
+const flag = (k) => argv.includes(`--${k}`);
 const topic = arg('topic');
 const mode = arg('mode', 'preview');
 const shard = parseInt(arg('shard', '0'), 10);
@@ -28,120 +36,104 @@ if (!topic) {
 }
 fs.mkdirSync(OUT, { recursive: true });
 
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.woff2': 'font/woff2',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-};
+const W = 1080;
+const H = 1920;
+const sig = await sourceHash(topic);
+bootstrap({ platesDir: path.join(OUT, 'plates', topic), sig });
 
-const server = http.createServer((req, res) => {
-  const urlPath = decodeURIComponent(req.url.split('?')[0]);
-  const filePath = path.join(ROOT, path.normalize(urlPath));
-  if (!filePath.startsWith(ROOT)) {
-    res.writeHead(403);
-    return res.end();
-  }
-  fs.readFile(filePath, (err, data) => {
-    if (err) {
-      res.writeHead(404);
-      return res.end('not found');
-    }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-    res.end(data);
-  });
-});
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const port = server.address().port;
+const { createEngine } = await import(pathToFileURL(path.join(STUDIO, 'web/engine/engine.js')).href);
+const vo = JSON.parse(fs.readFileSync(path.join(STUDIO, 'topics', topic, 'vo/vo.json'), 'utf8'));
+const scenesModule = await import(pathToFileURL(path.join(STUDIO, 'topics', topic, 'scenes.js')).href);
+const canvas = createCanvas(W, H);
+const ctx = canvas.getContext('2d');
+const assets = scenesModule.loadAssets ? await scenesModule.loadAssets(`${path.join(STUDIO, 'topics', topic, 'assets')}/`) : null;
+const engine = createEngine({ ctx, W, H, vo, scenesModule, assets });
+const { fps, frames, total } = engine.info;
+const log = (...a) => console.log(`[${mode}${shards > 1 ? ` ${shard}/${shards}` : ''}]`, ...a);
+log(`topic=${topic} fps=${fps} frames=${frames} total=${total.toFixed(2)}s events=${engine.events.length} sig=${sig.slice(0, 10)}`);
 
-const browser = await puppeteer.launch({
-  headless: true,
-  args: ['--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', '--force-color-profile=srgb', '--font-render-hinting=none', '--disable-lcd-text'],
-  defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: 1 },
-  protocolTimeout: 900000,
-});
+if (shard === 0) {
+  fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(engine.events));
+  fs.writeFileSync(path.join(OUT, 'boot.json'), JSON.stringify({ node: process.version, backend: '@napi-rs/canvas', sig, plates: path.relative(STUDIO, globalThis.__STUDIO.platesDir) }, null, 1));
+}
+
 let failed = false;
 try {
-  const page = await browser.newPage();
-  page.on('console', (m) => console.log('[page]', m.text()));
-  page.on('pageerror', (e) => {
-    console.error('[pageerror]', e.message);
-    failed = true;
-  });
-  await page.goto(`http://127.0.0.1:${port}/studio/web/index.html?topic=${encodeURIComponent(topic)}`, { waitUntil: 'networkidle0' });
-  await page.waitForFunction('window.READY === true || !!window.BOOT_ERROR', { timeout: 180000 });
-  const bootError = await page.evaluate(() => window.BOOT_ERROR || null);
-  if (bootError) throw new Error('boot failed: ' + bootError);
-  const info = await page.evaluate(() => window.getInfo());
-  const { fps, frames } = info;
-  console.log(`[shard ${shard}] mode=${mode} fps=${fps} frames=${frames} total=${info.total.toFixed(2)}s events=${info.events.length}`);
-
-  if (shard === 0) {
-    const diag = await page.evaluate(() => ({
-      ua: navigator.userAgent,
-      diag: window.__diag || null,
-      errors: window.__errors || [],
-      fonts: [...document.fonts].map((f) => `${f.family}|${f.weight}|${f.status}`),
-    }));
-    fs.writeFileSync(path.join(OUT, 'boot.json'), JSON.stringify(diag));
-    fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(info.events));
-  }
-
-  const grab = async (i) => Buffer.from(await page.evaluate((n) => window.renderFrame(n), i), 'base64');
-
-  if (mode === 'preview' || mode === 'stills') {
+  if (mode === 'plates') {
+    const n = engine.scenes.warm ? engine.scenes.warm() : 0;
+    log(`plates ready: ${n}`);
+  } else if (mode === 'preview' || mode === 'stills') {
     let times;
     if (mode === 'stills') {
       times = String(arg('frames', ''))
         .split(',')
         .map((s) => parseFloat(s))
-        .filter((t) => Number.isFinite(t) && t >= 0 && t < info.total);
+        .filter((t) => Number.isFinite(t) && t >= 0 && t < total);
       if (!times.length) throw new Error('stills mode needs --frames');
     } else {
       times = [];
-      for (let t = 1; t < info.total; t += 2) times.push(t);
+      for (let t = 1; t < total; t += 2) times.push(t);
     }
     const mine = times.map((t, i) => [i, Math.round(t * fps)]).filter(([i]) => i % shards === shard);
     for (const [i, f] of mine) {
+      engine.draw(f / fps, f);
       const name = mode === 'stills' ? `still_${times[i].toFixed(2).padStart(7, '0')}.jpg` : `prev_${String(i).padStart(5, '0')}.jpg`;
-      fs.writeFileSync(path.join(OUT, name), await grab(f));
+      fs.writeFileSync(path.join(OUT, name), canvas.toBuffer('image/jpeg', 90));
     }
-    console.log(`[shard ${shard}] ${mode} frames: ${mine.length}`);
-  } else {
-    const from = Math.floor((frames * shard) / shards);
-    const to = Math.floor((frames * (shard + 1)) / shards);
-    const outFile = path.join(OUT, `seg_${shard}.mp4`);
-    const ff = spawn(
-      FFMPEG,
-      [
-        '-y', '-loglevel', 'error',
-        '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-        '-vf', 'scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p',
-        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-g', String(fps), '-bf', '0',
-        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-        outFile,
-      ],
-      { stdio: ['pipe', 'inherit', 'inherit'] },
-    );
+    log(`${mode} frames: ${mine.length}`);
+  } else if (mode === 'smoke') {
+    const step = parseInt(arg('step', '10'), 10);
     const t0 = Date.now();
-    for (let i = from; i < to; i++) {
-      const buf = await grab(i);
-      if (!ff.stdin.write(buf)) await once(ff.stdin, 'drain');
-      if ((i - from) % 150 === 0) console.log(`[shard ${shard}] frame ${i} (${i - from}/${to - from}) ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    let n = 0;
+    for (let i = shard; i < frames; i += step * shards) {
+      engine.draw(i / fps, i);
+      n++;
+      if (n % 100 === 0) log(`frame ${i} (${n} drawn) ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }
-    ff.stdin.end();
-    const [code] = await once(ff, 'close');
-    if (code !== 0) throw new Error(`ffmpeg exited with ${code}`);
-    console.log(`[shard ${shard}] done ${to - from} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    log(`smoke ok: ${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+  } else if (mode === 'full') {
+    const from = arg('from') !== undefined ? parseInt(arg('from'), 10) : Math.floor((frames * shard) / shards);
+    const to = arg('to') !== undefined ? parseInt(arg('to'), 10) : Math.floor((frames * (shard + 1)) / shards);
+    const outFile = arg('out') ? path.resolve(arg('out')) : path.join(OUT, `seg_${shard}.mp4`);
+    const side = outFile.replace(/\.mp4$/, '.json');
+    const stamp = JSON.stringify({ from, to, fps, W, H, sig });
+    if (!flag('force') && fs.existsSync(outFile) && fs.existsSync(side) && fs.readFileSync(side, 'utf8') === stamp) {
+      log(`segment up to date (${from}-${to})`);
+    } else {
+      const ff = spawn(
+        FFMPEG,
+        [
+          '-y', '-loglevel', 'error',
+          '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-framerate', String(fps), '-i', '-',
+          '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-g', String(fps), '-bf', '0',
+          '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+          outFile,
+        ],
+        { stdio: ['pipe', 'inherit', 'inherit'] },
+      );
+      ff.on('error', (e) => {
+        console.error('ffmpeg:', e.message);
+        process.exit(1);
+      });
+      const t0 = Date.now();
+      for (let i = from; i < to; i++) {
+        engine.draw(i / fps, i);
+        const d = ctx.getImageData(0, 0, W, H).data;
+        if (!ff.stdin.write(Buffer.from(d.buffer, d.byteOffset, d.byteLength))) await once(ff.stdin, 'drain');
+        if ((i - from) % 150 === 0) log(`frame ${i} (${i - from}/${to - from}) ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+      }
+      ff.stdin.end();
+      const [code] = await once(ff, 'close');
+      if (code !== 0) throw new Error(`ffmpeg exited with ${code}`);
+      fs.writeFileSync(side, stamp);
+      log(`done ${to - from} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s -> ${path.relative(STUDIO, outFile)}`);
+    }
+  } else {
+    throw new Error(`unknown mode ${mode}`);
   }
 } catch (e) {
-  console.error(e);
+  console.error(e && e.stack ? e.stack : e);
   failed = true;
-} finally {
-  await browser.close();
-  server.close();
 }
 process.exit(failed ? 1 : 0);

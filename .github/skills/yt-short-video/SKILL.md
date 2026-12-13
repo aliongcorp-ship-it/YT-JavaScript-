@@ -1,78 +1,95 @@
 ---
 name: yt-short-video
-description: Produce a JavaScript-28 YouTube Short end to end in this repository - topic script, persisted Indonesian voice-over, code-drawn scenes, render, quality gate, release and the YouTube upload package. Use when asked to make a new video, change an existing topic, or fix a failed render.
+description: Produce a JavaScript-28 YouTube Short end to end in this repository - research and classify the topic, write the script, build the voice-over, write the scenes, render and verify on the render machine, and deliver the MP4 plus Paket-Video.txt to Google Drive. Use when asked to make a new video, change an existing topic, or fix a failed render.
 license: MIT
 ---
 
 # JavaScript-28 Short: end-to-end
 
-Follow the standing rules in `AGENTS.md` (no generated images, no WAV, male Indonesian voice, 2:30–2:59, full frame, one timing source, persisted voice-over).
+The standing rules are in `AGENTS.md` (visual quality, format, GitHub protocol, delivery, research).
+The ones that are easiest to break: nothing overlaps or penetrates anything else · no full-screen
+transitions · text only fades · no neon · no WAV · no media, tags or Releases on GitHub · one Drive
+folder per video with exactly `<slug>.mp4` and `Paket-Video.txt`.
 
-## 1. Topic and script
+## 1. Research, classify, choose
 
-Pick a topic with broad, evergreen demand and a title people search for; the recent videos answer everyday HP and battery questions in Indonesian. Write `studio/topics/<slug>/script.json`:
+Search openly for trends and search intent across the whole digital and computing spectrum (daily
+problems with laptop, PC, phone, internet, AI and smart devices; current tech news; historical events;
+anatomy of cyberattacks and hackers; large digital-asset thefts; Bitcoin and crypto mysteries; turning
+points of innovation and failures of world technology infrastructure).
 
-- 6 chapters, 25–35 sentences, about 300–350 spoken words. Open with the surprise in the first sentence.
-- `meta.fps` is 30 by default; set 60 when the request asks for 60 fps.
-- `text` uses `[spoken|display]` so numbers are spoken naturally (`[Nol koma satu|0.1]`) and `^` for superscripts in captions.
-- One `label` per sentence (short uppercase pill). `title` is two lines; `accent` is a hex colour.
+Score every candidate on the four indicators (Public Outlier & Viral-Pattern · High-Pain-Point &
+Universal Tech Friction · Evergreen Search-Intent · Breakout News & Emerging Tech Discourse), keep the
+list in `studio/research/`, and for each selected topic write: Klasifikasi & Substansi Topik (public
+trend & narrative rationale), three titles (High-CTR, Curiosity-Gap, Search-Intent/SEO), a
+scroll-stopping on-screen headline and a 3-second voice-over hook. Verify every number against at
+least one source before it goes on screen.
 
-## 2. Voice-over first
+## 2. Script
 
-```bash
-gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=vo
-```
+`studio/topics/<slug>/script.json`: six chapters, 25–35 sentences, about 300–350 spoken words, the
+surprise in the first sentence. `meta.fps` is 30 by default (60 on request). `[spoken|display]` for
+numbers (`[delapan koma lima|8,5]`), `^` for a superscript. One short uppercase `label` per sentence;
+`title` is two lines; `accent` is a hex colour.
 
-Check the printed duration. If it is outside 2:30–2:59, change `gap`, `chapterGap`, `tail` or the script and run again. The VO is committed by the workflow and must not be re-synthesized afterwards.
+## 3. Voice-over (the only GitHub step)
 
-## 3. Scenes
-
-Mandatory 3D & cinematography standard (details and API in `AGENTS.md`, "3D & cinematography standard"):
-
-- **Unique set:** build a new 3D environment, backdrop and palette for the topic in `set.js` / `look.js`; never reuse another topic's stage (the phone model is the only shared asset).
-- **PBR + lighting:** metal/rough GGX materials, glass with Fresnel and clearcoat, emissive lamps, rim light, screen-space AO, soft contact shadows and a planar reflection on the support plane.
-- **Real 3D FX:** steam, dust, droplets and light shafts are depth-tested 3D sprites and ray-marched volumetric light, not 2D overlays.
-- **Camera rig:** every shot is a `rig.js` trajectory with cubic-bezier easing (slow orbit, dolly, macro); macro shots have shallow depth of field with bokeh.
-- **No UI clutter:** no page number, chapter counter or progress bar. 2D text is locked: it only fades (opacity), never pops, slides or shakes.
-
-Create `kit.js` (shared components), `scenes.js` and `c1.js … cN.js` next to `script.json`. Use the newest finished topic as the reference implementation (`studio/topics/hp-3-4-juta/`, 30 fps, a showroom bench with zones, models in `models.js`, stage helpers in `stage.js`, its own HUD and stage effects in `look.js`; `studio/topics/sinyal-hilang-di-lift/` is the dark-stage one; `studio/topics/baterai-hp-kembung/` and `studio/topics/hp-kena-air/` are older and organised differently; `studio/topics/cas-hp-semalaman/` is the 60 fps one), not the oldest one.
-
-- Each chapter module is `cN(K, ST)` → `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in the bottom scrim (y 1330–1500) belongs there.
-- Timing: `s0(id)` for a sentence and `K.wt(id, word, nth)` for the moment a word is spoken. `wt` throws if the word is not in that sentence, so check `vo.json` first.
-- Sound: `ev('pop' | 'keypop' | 'tick' | 'ding' | 'thud' | 'error' | 'chime' | 'whoosh' | 'click', t)`. An unknown kind fails the render at assembly; list them with `grep -ho "K.ev('[a-z]*'" c*.js | sort | uniq -c` before the full render.
-- Engine v5 is shared: `G.spring/shake/count/trace/card/gauge/beam/dust`, `G.burst` (`n, life, r, s, seed`), `fx` lens stack (kept low), HUD progress bar. Set object positions and the phone screen in every shot; `ST.begin()` hides groups but does not reset them, and a group is hidden only by an explicit `false` flag.
-- Helpers from `gfx.js` live on `G`, not on `K` (`G.mixHex`, `G.glow`, `G.pop`, `G.hash`, `G.count`). Run `node --check` on each scene file after a patch, and read the full stderr of a still run (`tail` hides the real error).
-- Look: neutral sweep, one soft key pool, muted props, no dust, light shafts, coloured glows or glowing cards. `draw3d` defaults to bloom 0.22 above 0.82 and floor reflection 0.3.
-- Geometry: nothing may intersect. Compute clearances for touching props (pillow over phone, plug at a lying phone, cable over a mattress edge), keep props inside both frame edges, and check the settled and mid-motion frames at full size.
-- Iterate locally: `cd studio && node tools/still.mjs <slug> --t 1,5,9 --sheet 3 --scale 0.4 --out /tmp/stills`. Check overlaps on single full-size frames (`--t 104.6`), not on the sheet.
-- Common fixes: text drawn before `K.draw3d` is covered by the model (draw it after, or use `over()` for the bottom scrim); a point projected with `P()` before `draw3d` uses the previous frame's camera (take it after `draw3d`); the caption band starts at y ≈ 1390, so keep signage above 1370; white props blow out under bloom (lower albedo, env, coat); callouts clip at the frame edge or cross a model (anchor on the part's edge, `right: false`); moving props must clear the label line at y ≈ 372; a count-up must be right-aligned on its final width; a shot must not be empty between its headline and its first item, and two layouts must not overlap in a cross-fade.
-- Chapter edges: `active(t)` in `scenes.js` returns the chapter index and `edge(i, t)` reads `vo.chapters[i]` (a module has no `start`, so `prog` returns NaN and `ctx.globalAlpha = NaN` is ignored: no fade, the 3D pops in at every chapter start). Guard with `if (!(a > 0.001)) return;`. A wipe band must shrink to zero thickness (soft edge proportional to its half-height) and be eased at both ends.
-- Zones and flat parts: a zoned set needs the camera offset to the zone in every shot (`ST.cam(c)` in `set.js` of `hp-3-4-juta`); a chip, RAM module or tile that lies in its own XZ plane must be leaned on the stand (`rotation.x = Math.PI / 2 - th`), not seated like a phone, or its dark underside faces the camera. Check projected bounding boxes of the props before rendering a sheet: objects that cross a frame edge are invisible on a half-size sheet.
-- One-frame pops: never switch state with `t >= X ? a : b` at a shot boundary (ease one continuous function instead), and never end a shot with a 0.01 s fade (it is a hard cut that the scan flags: use `shot(t, a, b, fn, 0.3, 0.3)`); hide `L.graph` and `L.vc` with `L.back` when the cell is pulled out of the phone; start a section kicker at `s0(id) + 0.05` so it changes with the caption label.
-
-## 4. Render and verify
+The render machine cannot reach the text-to-speech endpoint, so the light `studio` workflow builds the
+voice-over and hands it to the render machine. Nothing is committed.
 
 ```bash
-gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=preview -f shards=4   # contact sheets
-gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=stills -f frames=1,9.3,13.2
-gh workflow run studio.yml --ref <branch> -f topic=<slug> -f mode=full -f shards=8   # 32 for 60 fps (about half the wall time of 16)
-gh run watch <run-id> --exit-status
+# on the render machine: start the one-shot receiver, then dispatch the workflow
+node studio/tools/vo_relay.mjs --topic <slug> --token <one-time token>
+tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> \
+  -f relay_url=https://<port>-<sandbox>.e2b.app/vo/<slug> -f relay_token=<token>
+tools/net.sh gh run watch <run-id> --exit-status --interval 20
 ```
 
-`qa.py` must be green. Look at every preview sheet before starting the full render (`studio/out/final/sheet_NN.jpg` on the snapshot tag): it is the first real-browser check and takes about 6 minutes, while the full render takes 25–80 minutes (video #12 took about 80; the 25-minute figure is from an older, lighter topic). The `vo` job can recommit `vo.json` during a run, so `git pull --rebase origin <branch>` before pushing. If a later step fails, read the check-run annotations for the assemble job:
-`gh api /repos/<owner>/<repo>/check-runs/<job-id>/annotations`.
-Fetch the mp4 from the release: `gh release download studio-<slug> --dir studio/out/final`, or from the snapshot tag when artifact downloads fail (`git fetch origin tag studio-out-<run-id>` then `git show <tag>:studio/out/final/<file>`).
+Check the duration printed by the job: outside 2:30–2:59 means changing `gap`, `chapterGap`, `tail` or
+the script and running it again. The voice-over is MP3 only and is deleted by `--clean` after delivery.
 
-Then scan the finished file for one-frame jumps, which no still or sheet can show:
+## 4. Scenes
+
+Rendering model (details in `AGENTS.md`, "Rendering model"): 3D is rendered once per composition as a
+**plate** (1.2× frame size, 2x2 supersampling, soft shadows, AO, depth of field), cached in
+`studio/out/plates/<slug>/`; the 2D scene draws the plate, moves a slow 2D camera over it and animates
+overlays. Object motion is a short series of plates. The Node canvas backend draws every frame; no
+browser.
+
+- `models.js` (hero objects), `set.js` (environment, lights), `stage.js` (plate builder), `kit.js`
+  (2D helpers), `look.js` (HUD, lens stack, dissolve), `scenes.js`, `c1.js … cN.js`.
+- Each chapter module is `cN(K, ST)` → `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so
+  anything in the bottom scrim (y 1330–1500) belongs there. `scenes.js` exposes `warm()` (build every
+  plate) and `camera(t)`.
+- Timing: `s0(id)` for a sentence and `K.wt(id, word, nth)` for the moment a word is spoken; `wt`
+  throws when the word is not in the sentence.
+- Sound: `ev('pop' | 'keypop' | 'tick' | 'ding' | 'thud' | 'error' | 'chime' | 'whoosh' | 'click', t)`.
+- Look: muted props, one soft key light with a rim light, low bloom and grain, no neon, no glowing
+  text. Chapter change = film dissolve of the picture (no wipe, no shutter, no flash). Text only fades.
+- Geometry: nothing intersects or overlaps; text sits in clear space or on its own card; every prop and
+  label stays inside the frame; the title area (y < 300) and the caption area (y > 1380) stay calm.
+- Iterate: `node tools/still.mjs <slug> --t 1,5,9 --out /tmp/stills`, then single full-size frames
+  (`--t 104.6`) to judge overlaps. A contact sheet is too small for that.
+- After every patch: `node --check` on the file and read the full stderr of the still run.
+
+## 5. Build and verify (render machine)
 
 ```bash
-FFMPEG=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())') node tools/scan.mjs <file.mp4> --shards 32
+node pipeline/render.mjs --topic <slug> --mode smoke --step 10     # every 10th frame must draw
+python pipeline/build.py --topic <slug> --shards 2                  # plates, shards, assemble, QA, scan, package
 ```
 
-Exit 1 means a jump (a camera or state switch that should have been eased). The review list holds designed pops (words, stamps, callouts) and caption-unit swaps, which change the caption band (y > 1500) only: compare the caption and stage bands of the two frames before calling an entry a defect. `node tools/still.mjs <slug> --diff 70.0,71.0` checks a range in-process before the long render; it renders every frame, so keep the range to about a second.
+`qa.py` must be green (duration 150–179 s, h264 1080×1920, AAC 48 kHz stereo, −14 LUFS ± 0.6, true
+peak ≤ −1 dBTP, no silence ≥ 0.5 s, speech-to-music ≥ 12 dB, no white bars, not black, under 100 MB)
+and `scan.mjs` must exit 0. Look at the preview stills of every chapter at full size before the long
+render.
 
-## 5. Deliver
+## 6. Deliver
 
-- Write `studio/topics/<slug>/youtube.md` (title ≤ 100 characters with the keyword first, description with chapter timestamps, hashtags, tags ≤ 500 characters) and `release-notes.md`, and commit the notes before the full render: the release step reads them from the run's head commit and fails without them.
-- Upload the MP4 to Google Drive and hand over the upload package together with the Drive link. After a re-render, confirm the upload with `get_file` (`md5Checksum` against the local file), then move the superseded MP4 to the Drive trash with `trash_file`.
-- Record anything that cost time in `AGENTS.md` under "Lessons that cost time".
+- `studio/topics/<slug>/youtube.md` holds the four sections `## Judul`, `## Deskripsi`, `## Hashtag`,
+  `## Tag` (title ≤ 100 characters, tags ≤ 500 characters). `package.py` turns them into
+  `Paket-Video.txt` and refuses production text.
+- Create one Google Drive folder for the video and upload exactly `studio/out/deliver/<slug>/<slug>.mp4`
+  and `Paket-Video.txt` (MP4 first). Verify both with `get_file` (size and `md5Checksum` against the
+  local file), then delete every temporary file: `python pipeline/build.py --topic <slug> --clean`.
+- Commit the topic sources and record anything that cost time in `AGENTS.md`.
