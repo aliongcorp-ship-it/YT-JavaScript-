@@ -99,7 +99,8 @@ export function c6(K, ST) {
     const gone = 1 - E.inOutCubic(prog(t, B3, B3 + 0.6));
     p.lens.dust.userData.set(E.outCubic(prog(t, tDebu - 0.15, tDebu + 0.3)) * gone);
     p.lens.crack.userData.set(E.outCubic(prog(t, tRetak - 0.1, tRetak + 0.3)) * gone);
-    const lk = E.outCubic(prog(t, tAda - 0.1, tAda + 0.5)) * (1 - E.inCubic(prog(t, tRetak - 0.5, tRetak - 0.1)));
+    // the loupe leaves with a sine ease: a big object in a macro shot must not dart
+    const lk = E.outCubic(prog(t, tAda - 0.1, tAda + 0.5)) * (0.5 + 0.5 * Math.cos(Math.PI * prog(t, tRetak - 0.9, tRetak - 0.1)));
     if (lk > 0.001) {
       p.loupe.visible = true;
       p.loupe.position.set(ISLAND[0] + 0.1 + (1 - lk) * 1.4, ISLAND[1] - 0.1, ISLAND[2] + 0.3);

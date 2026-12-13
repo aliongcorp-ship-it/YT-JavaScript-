@@ -224,7 +224,7 @@ export function c4(K, ST) {
     // ---- the screen
     const zk = E.inOutCubic(prog(t, tHindari, tDigital + 0.4));
     const Z1 = { mode: 'view', fk: 2, sx: 180, sy: 300, zi: 1 };
-    const ZDIG = { mode: 'view', zoom: 1 + 4 * zk, pix: E.inOutCubic(prog(t, tZoom - 0.1, tDigital + 0.6)), fx: 0.5, fy: 0.38, crop: zk < 0.999 ? zk : 0, cropA: 1 - E.inOutCubic(prog(t, tDigital + 0.5, tDigital + 0.9)), sx: 180, sy: 300, zi: zk < 0.3 ? 1 : zk < 0.7 ? 2 : 3 };
+    const ZDIG = { mode: 'view', zoom: 1 + 4 * zk, pix: E.inOutCubic(prog(t, tZoom - 0.1, tDigital + 0.6)), fx: 0.5, fy: 0.38, crop: zk, cropA: 1 - E.inOutCubic(prog(t, tDigital - 0.1, tDigital + 0.35)), sx: 180, sy: 300, zi: zk < 0.3 ? 1 : zk < 0.7 ? 2 : 3 };
     const ZOPT = { mode: 'view', zoom: 1 + E.inOutCubic(prog(t, tOptik - 0.2, tOptik + 0.5)), fx: 0.5, fy: 0.38, fk: 2, sx: 180, sy: 300, zi: 2 };
     const ZWIDE = { mode: 'view', zoom: 2 - E.inOutCubic(prog(t, tLebih - 0.35, tLebih + 0.1)), fx: 0.5, fy: 0.38, fk: 2, sx: 180, sy: 300, zi: 1 };
     const ZNEAR = { mode: 'view', zoom: 1 + 0.6 * near, fx: 0.5, fy: 0.38, fk: 2, sx: 180, sy: 300, zi: 1 };

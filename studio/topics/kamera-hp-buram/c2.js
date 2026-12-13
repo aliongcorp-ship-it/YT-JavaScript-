@@ -118,7 +118,7 @@ export function c2(K, ST) {
     const isoK = E.inOutCubic(prog(t, tISO - 0.2, tBintik));
     const ISO = { mode: 'view', dark: 0.72, noise: 0.25 + 0.75 * isoK, seed: Math.floor(t * 30), iso: Math.round(lerp(400, 6400, isoK) / 100) * 100, fk: 1, sx: 180, sy: 300, ph: t };
     const zk = E.inOutCubic(prog(t, tZoom + 0.2, tPotong + 0.3));
-    const ZOOM = { mode: 'view', zoom: 1 + 4 * zk, pix: E.inOutCubic(prog(t, tPotong - 0.4, tDetail)), fx: 0.5, fy: 0.38, crop: zk < 0.999 ? zk : 0, cropA: 1 - E.inOutCubic(prog(t, tPotong + 0.2, tPotong + 0.6)), sx: 180, sy: 300, zi: zk < 0.3 ? 1 : zk < 0.7 ? 2 : 3 };
+    const ZOOM = { mode: 'view', zoom: 1 + 4 * zk, pix: E.inOutCubic(prog(t, tPotong - 0.4, tDetail)), fx: 0.5, fy: 0.38, crop: zk, cropA: 1 - E.inOutCubic(prog(t, tPotong - 0.2, tPotong + 0.25)), sx: 180, sy: 300, zi: zk < 0.3 ? 1 : zk < 0.7 ? 2 : 3 };
     ST.screens(ph, t, [[B2 + 1.0, HUNT], [tJarak, NEAR], [tGelap, DARKV], [tMeleset, MISS], [B3 + 0.2, ISO], [B4 + 0.2, ZOOM]], null, 0.3);
     // ---- the focus of the camera itself: it hunts between the phone and the vase, then lands on the wall
     if (t > B2 + 0.9 && t < B3 + 0.9) {

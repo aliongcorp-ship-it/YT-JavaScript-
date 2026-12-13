@@ -292,6 +292,9 @@ function drawPhoto(g, x, y, w, h, o = {}) {
   const sx = Math.max(0, Math.min(S.width - sw, cx0 - sw / 2));
   const sy = Math.max(0, Math.min(S.height - sh, cy0 - sh / 2));
   g.save();
+  // the caller's alpha (a screen crossfade) has to apply to the soft and blocky layers as well,
+  // otherwise the new screen pops in on the first frame of the fade
+  const a0 = g.globalAlpha;
   g.beginPath();
   g.rect(x, y, w, h);
   g.clip();
@@ -300,21 +303,21 @@ function drawPhoto(g, x, y, w, h, o = {}) {
   g.drawImage(S, sx, sy, sw, sh, x, y, w, h);
   const b = o.blur || 0;
   if (b > 0.003) {
-    g.globalAlpha = Math.min(1, b * 2);
+    g.globalAlpha = a0 * Math.min(1, b * 2);
     g.drawImage(scaled(4), sx / 4, sy / 4, sw / 4, sh / 4, x, y, w, h);
     if (b > 0.5) {
-      g.globalAlpha = b * 2 - 1;
+      g.globalAlpha = a0 * (b * 2 - 1);
       g.drawImage(scaled(12), sx / 12, sy / 12, sw / 12, sh / 12, x, y, w, h);
     }
-    g.globalAlpha = 1;
+    g.globalAlpha = a0;
   }
   const p = o.pix || 0;
   if (p > 0.003) {
-    g.globalAlpha = Math.min(1, p);
+    g.globalAlpha = a0 * Math.min(1, p);
     g.imageSmoothingEnabled = false;
     g.drawImage(scaled(8), sx / 8, sy / 8, sw / 8, sh / 8, x, y, w, h);
     g.imageSmoothingEnabled = true;
-    g.globalAlpha = 1;
+    g.globalAlpha = a0;
   }
   const d = o.dark || 0;
   if (d > 0.003) {
