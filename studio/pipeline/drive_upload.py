@@ -67,21 +67,29 @@ def describe(e) -> str:
     return f"HTTP {status} {reason}: {message}".strip()
 
 
+OAUTH_VARS = ("GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET", "GOOGLE_OAUTH_REFRESH_TOKEN")
+
+
+def oauth_note() -> str:
+    """Which of the OAuth secrets the runner can see (names only, never a value)."""
+    return ", ".join(f"{k} {'set' if os.environ.get(k, '').strip() else 'not set'}" for k in OAUTH_VARS)
+
+
 def service():
     """The Drive client, who it acts as, and the credential kind ("oauth" or "service_account")."""
-    refresh = os.environ.get("GOOGLE_OAUTH_REFRESH_TOKEN", "").strip()
-    if refresh:
+    seen = {k: bool(os.environ.get(k, "").strip()) for k in OAUTH_VARS}
+    if seen["GOOGLE_OAUTH_REFRESH_TOKEN"]:
         client_id = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "").strip()
         client_secret = os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET", "").strip()
         if not client_id or not client_secret:
-            die("GOOGLE_OAUTH_REFRESH_TOKEN is set but GOOGLE_OAUTH_CLIENT_ID or GOOGLE_OAUTH_CLIENT_SECRET is missing")
+            die(f"GOOGLE_OAUTH_REFRESH_TOKEN is set but GOOGLE_OAUTH_CLIENT_ID or GOOGLE_OAUTH_CLIENT_SECRET is missing ({oauth_note()})")
         from google.oauth2.credentials import Credentials
         from googleapiclient.discovery import build
 
         try:
             creds = Credentials(
                 token=None,
-                refresh_token=refresh,
+                refresh_token=os.environ["GOOGLE_OAUTH_REFRESH_TOKEN"].strip(),
                 token_uri="https://oauth2.googleapis.com/token",
                 client_id=client_id,
                 client_secret=client_secret,
@@ -90,6 +98,8 @@ def service():
             die(f"the OAuth credentials were rejected ({type(e).__name__})")
         # no scopes on purpose: the refresh then keeps whatever was granted at authorization time
         return build("drive", "v3", credentials=creds, cache_discovery=False), "the connected Google account", "oauth"
+    if any(seen.values()):
+        die(f"only some of the Google OAuth secrets are visible to the runner ({oauth_note()}): set all three, or none to use the service account")
 
     raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
     if not raw:
@@ -154,7 +164,8 @@ def check(svc, who: str, kind: str, parent: str, meta: dict) -> None:
             fields="id",
         ).execute()
     except HttpError as e:
-        die(f"{'the account' if kind == 'oauth' else 'the service account'} {who} cannot write to the target folder ({describe(e)}): {remedy}")
+        why = "" if kind == "oauth" else f". The runner does not see GOOGLE_OAUTH_REFRESH_TOKEN ({oauth_note()}), so it used the service account"
+        die(f"{'the account' if kind == 'oauth' else 'the service account'} {who} cannot write to the target folder ({describe(e)}): {remedy}{why}")
     try:
         svc.files().delete(fileId=probe["id"], supportsAllDrives=True).execute()
     except HttpError as e:
@@ -162,7 +173,7 @@ def check(svc, who: str, kind: str, parent: str, meta: dict) -> None:
             f"the write probe '{name}' was created but could not be deleted ({describe(e)}): "
             f"remove it in Drive and {remedy}"
         )
-    print(f"drive: preflight ok as {who}", flush=True)
+    print(f"drive: preflight ok as {who}" + ("" if kind == "oauth" else " (service account)"), flush=True)
 
 
 def find(svc, folder: str, name: str, drive_id, mime=None) -> list:
