@@ -632,8 +632,9 @@ export function stepCap(K, ST, t, n, t0, t1 = Infinity, o = {}) {
   const tk = ST.props().caps[n - 1];
   const k = K.pop(t, t0, 0.42) * (1 - K.E.inCubic(K.prog(t, t1, t1 + 0.3)));
   if (k <= 0) return;
+  const at = o.pos || STEP_POS;
   tk.visible = true;
-  tk.position.set(STEP_POS[0], (1 - Math.min(1, k)) * 0.5, STEP_POS[2]);
+  tk.position.set(at[0], (1 - Math.min(1, k)) * 0.5, at[2]);
   tk.rotation.set(-0.22, 0.24, 0);
   tk.scale.setScalar(Math.max(0.001, k));
   tk.userData.lit(K.E.outCubic(K.prog(t, t0, t0 + 0.3)), o.hex || '#ffd166');
@@ -818,6 +819,8 @@ export function buildSet(K) {
       p.stand.visible = true;
       p.softbox.userData.set(0);
       p.print.userData.set(printBlur);
+      p.print.position.set(...POS.print);
+      p.print.rotation.set(0, 0.32, 0);
       for (const k of DYN) {
         p[k].visible = false;
         if (POS[k]) p[k].position.set(...POS[k]);

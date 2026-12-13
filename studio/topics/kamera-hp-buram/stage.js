@@ -1007,21 +1007,35 @@ export function buildLoupe() {
 /** A fingertip: the tip is at the origin, the finger extends along -z (after the half turn inside). */
 export function buildFinger() {
   const root = new THREE.Group();
-  const skin = mat({ color: lin('#d8a488'), rough: 0.62, env: 0.1, bump: { k: 500, a: 0.02 } });
-  const m = mk(
-    lathe(
-      [
-        [0, 0],
-        [0.045, 0.012],
-        [0.075, 0.05],
-        [0.088, 0.12],
-        [0.09, 0.9],
-      ],
-      16,
-    ),
-    skin,
-  );
+  const skin = mat({ color: lin('#e8b99b'), rough: 0.56, env: 0.14, bump: { k: 500, a: 0.02 } });
+  const prof = [
+    [0, 0],
+    [0.045, 0.012],
+    [0.075, 0.05],
+    [0.088, 0.12],
+    [0.09, 0.8],
+  ];
+  const m = mk(lathe(prof, 18), skin);
   m.rotation.y = Math.PI;
   root.add(m);
+  // the nail: a curved patch that hugs the top of the tip
+  const rad = (z) => {
+    for (let i = 1; i < prof.length; i++)
+      if (z <= prof[i][1]) return lerp(prof[i - 1][0], prof[i][0], (z - prof[i - 1][1]) / (prof[i][1] - prof[i - 1][1]));
+    return prof[prof.length - 1][0];
+  };
+  const ni = 8;
+  const nj = 6;
+  const P = [];
+  for (let j = 0; j <= nj; j++)
+    for (let i = 0; i <= ni; i++) {
+      const a = lerp(-0.9, 0.9, i / ni);
+      const z = lerp(0.02 + 0.035 * (a / 0.9) ** 2, 0.155, j / nj);
+      const r = rad(z) + 0.004;
+      P.push({ p: [Math.sin(a) * r, Math.cos(a) * r, z], n: [Math.sin(a), Math.cos(a), 0], uv: [i / ni, j / nj] });
+    }
+  const nail = mk(gridGeo(P, ni, nj), mat({ color: lin('#f8e3d9'), rough: 0.24, env: 0.35, coat: 0.7, coatRough: 0.08, double: true }));
+  nail.rotation.y = Math.PI;
+  root.add(nail);
   return root;
 }

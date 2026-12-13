@@ -7,7 +7,7 @@ import { DIM, AT } from './models.js';
 import { SEAT } from './stage.js';
 
 export function c3(K, ST) {
-  const { W, C, CH, s0, wt, prog, E, lerp, rise, span, rig, draw3d, plate, badge, ban, kicker, MOVE } = K;
+  const { W, C, CH, s0, wt, prog, E, lerp, kf, rise, span, rig, draw3d, plate, badge, ban, kicker, MOVE } = K;
   const ch = CH.c3;
   const acc = ch.accent;
   const B1 = s0('c3s1') - 0.35;
@@ -29,17 +29,26 @@ export function c3(K, ST) {
   const tTerang = wt('c3s3', 'terang');
   const tTajam = wt('c3s3', 'tajam');
   // the cloth: in from the right, across to the left, back to the right, then down to the desk
-  const U0 = tUsap - 0.55;
-  const U1 = tMikrofiber - 0.15;
-  const U2 = tMikrofiber + 0.95;
-  const U3 = tJangan - 0.25;
+  const U0 = tBersihkan - 0.2;
+  const U1 = tUsap + 0.1;
+  const U2 = tMikrofiber + 0.75;
+  const U3 = tJangan - 0.05;
+  // when the cloth is over the island on the first and on the second pass
+  const P1a = U0 + 0.38 * (U1 - U0);
+  const P1b = U0 + 0.62 * (U1 - U0);
+  const P2a = U1 + 0.1 + 0.38 * (U2 - U1 - 0.1);
+  const P2b = U1 + 0.1 + 0.62 * (U2 - U1 - 0.1);
+  const TIS = [1.2, 0, 0.85];
+  const CLOTH = [-0.45, 0.03, 0.95];
+  const VASE = [0.98, 0, 0.3];
+  const CAP = [-1.0, 0, -0.3];
 
   K.ev('whoosh', ch.start + 0.1, { gain: 0.5 });
   K.ev('pop', tBersihkan - 0.1, { gain: 0.45 });
   K.ev('whoosh', U0, { gain: 0.4 });
-  K.ev('keypop', (U0 + U1) / 2, { gain: 0.4 });
-  K.ev('keypop', (U1 + U2) / 2, { gain: 0.4 });
-  K.ev('ding', tMikrofiber + 1.0, { gain: 0.4 });
+  K.ev('keypop', (P1a + P1b) / 2, { gain: 0.4 });
+  K.ev('keypop', (P2a + P2b) / 2, { gain: 0.4 });
+  K.ev('ding', U2 + 0.1, { gain: 0.4 });
   K.ev('whoosh', tJangan - 0.2, { gain: 0.45 });
   K.ev('error', tJangan + 0.5, { gain: 0.4 });
   K.ev('whoosh', B2 + 0.1, { gain: 0.5 });
@@ -53,14 +62,14 @@ export function c3(K, ST) {
 
   // ---------------------------------------------------------------- cameras
   const cam = rig([
-    [ch.start, { look: [ISLAND[0], ISLAND[1], ISLAND[2]], yaw: -12, pitch: 4, dist: 3.0, fov: 30, blur: 2.0, focus: ISLAND }],
+    [ch.start, { look: ISLAND, yaw: -12, pitch: 4, dist: 3.0, fov: 30, blur: 2.0, focus: ISLAND }],
     [tJangan - 0.6, { look: ISLAND, yaw: -3, pitch: 4, dist: 2.6, fov: 30, blur: 2.0, focus: ISLAND, ease: MOVE.drift }],
     // pull back: the cloth and the tissues on the desk
-    [tJangan + 0.9, { look: [0.25, 1.15, 0.5], yaw: 6, pitch: 12, dist: 9.6, fov: 30, blur: 0.6, focus: [0.3, 0.4, 1.0], ease: MOVE.glide }],
-    [B2, { look: [0.25, 1.15, 0.5], yaw: 9, pitch: 12, dist: 9.3, fov: 30, blur: 0.6, focus: [0.3, 0.4, 1.0], ease: MOVE.drift }],
+    [tJangan + 0.9, { look: [0.15, 1.05, 0.6], yaw: 5, pitch: 13, dist: 10.8, fov: 30, blur: 0.6, focus: [0.3, 0.4, 0.9], ease: MOVE.glide }],
+    [B2, { look: [0.15, 1.05, 0.6], yaw: 6, pitch: 13, dist: 10.5, fov: 30, blur: 0.6, focus: [0.3, 0.4, 0.9], ease: MOVE.drift }],
     // the phone turns round: tap to focus
-    [B2 + 1.5, { look: [0.12, 1.62, 0.2], yaw: 12, pitch: 6, dist: 9.2, fov: 30, blur: 0.8, focus: [0, 1.6, 0.1], ease: MOVE.glide }],
-    [B3, { look: [0.12, 1.62, 0.2], yaw: 8, pitch: 6, dist: 8.6, fov: 30, blur: 0.8, focus: [0, 1.6, 0.1], ease: MOVE.drift }],
+    [B2 + 1.5, { look: [0, 1.4, 0.3], yaw: 4, pitch: 14, dist: 9.8, fov: 30, blur: 0.8, focus: [0, 1.6, 0.1], ease: MOVE.glide }],
+    [B3, { look: [0, 1.4, 0.3], yaw: 2, pitch: 14, dist: 9.4, fov: 30, blur: 0.8, focus: [0, 1.6, 0.1], ease: MOVE.drift }],
     // the light
     [B3 + 1.6, { look: [0.35, 1.7, 0.2], yaw: -12, pitch: 8, dist: 13.6, fov: 30, blur: 0, ease: MOVE.glide }],
     [END, { look: [0.35, 1.7, 0.2], yaw: 4, pitch: 8, dist: 13.0, fov: 30, blur: 0, ease: MOVE.drift }],
@@ -75,22 +84,25 @@ export function c3(K, ST) {
     const yaw = Math.atan2(c.pos[0] - c.target[0], c.pos[2] - c.target[2]);
     const back = 1 - E.inOutCubic(prog(t, B2, B2 + 1.1));
     p.mount.rotation.y = back * (Math.PI + yaw * 0.7);
+    // the print of the hook steps aside for this chapter
+    p.print.position.x = POS.print[0] - 3.2 * E.inOutCubic(prog(t, ch.start + 0.2, ch.start + 1.2));
     // ---- step 1: the cloth wipes the lens
     const isl = ST.local(K.at(ph, AT.cam[0], AT.cam[1], -DIM.d / 2 - 0.04));
-    p.lens.smudge.userData.set(1 - E.inOutCubic(prog(t, U0 + 0.45, U1 + 0.35)));
-    if (t > U0 - 0.05 && t < B2 + 0.4) {
+    p.lens.smudge.userData.set(1 - kf(t, [[P1a, 0], [P1b, 0.65], [P2a, 0.65], [P2b, 1]]));
+    if (t > U0 - 0.05 && t < B2 + 0.85) {
       const dx = lerp(lerp(0.95, -0.95, E.inOutCubic(prog(t, U0, U1))), 0.95, E.inOutCubic(prog(t, U1 + 0.1, U2)));
-      const down = E.inOutCubic(prog(t, U3, U3 + 0.8));
+      const down = E.inOutCubic(prog(t, U3, U3 + 0.75));
+      const out = E.inCubic(prog(t, B2 + 0.1, B2 + 0.8));
       p.cloth.visible = true;
       p.cloth.rotation.order = 'YXZ';
       p.cloth.rotation.set(lerp(-SEAT.th, -Math.PI / 2, down), lerp(p.mount.rotation.y, 0.35, down), 0.1 * Math.sin(t * 5) * (1 - down));
-      p.cloth.position.set(lerp(isl[0] + dx, -0.8, down), lerp(isl[1] + 0.03 * Math.sin(t * 5), 0.03, down), lerp(isl[2] + 0.07, 1.0, down));
+      p.cloth.position.set(lerp(lerp(isl[0] + dx, CLOTH[0], down), -3.6, out), lerp(isl[1] + 0.03 * Math.sin(t * 5) * (1 - down), CLOTH[1], down), lerp(isl[2] + 0.07, CLOTH[2], down));
     }
     // the tissues are turned down
-    const tis = E.outCubic(prog(t, tJangan + 0.15, tJangan + 0.85)) * (1 - E.inCubic(prog(t, B2 + 0.1, B2 + 0.7)));
+    const tis = E.outCubic(prog(t, tJangan + 0.15, tJangan + 0.85)) * (1 - E.inCubic(prog(t, B2 + 0.1, B2 + 0.8)));
     if (tis > 0.001) {
       p.tissue.visible = true;
-      p.tissue.position.set(POS.tissue[0] + (1 - tis) * 2.4, 0, POS.tissue[2]);
+      p.tissue.position.set(TIS[0] + (1 - tis) * 3.2, 0, TIS[2]);
       p.tissue.rotation.y = -0.3;
     }
     // ---- step 2: a fingertip taps the flowers on the screen and holds
@@ -108,7 +120,10 @@ export function c3(K, ST) {
     const on = E.inOutCubic(prog(t, tNyalakan - 0.1, tNyalakan + 0.9));
     ST.dim = 0.9 * (1 - on);
     p.softbox.userData.set(on);
-    p.vase.visible = true;
+    // the vase comes in when the phone turns round
+    const vin = E.outCubic(prog(t, B2 + 0.5, B2 + 1.4));
+    p.vase.visible = vin > 0.001;
+    p.vase.position.set(VASE[0] + (1 - vin) * 3.4, 0, VASE[2]);
     // ---- the screen
     const HUNT = { mode: 'view', blur: 0.5 + 0.3 * Math.sin(t * 2.2), fk: 1, sx: 180 + 30 * Math.sin(t * 1.7), sy: 300 + 20 * Math.cos(t * 2.1), ph: t };
     const TAP = { mode: 'view', blur: 0.35, fk: 1, sx: 180, sy: 300, ph: t, tap: prog(t, tKetuk, tKetuk + 0.5) };
@@ -120,9 +135,9 @@ export function c3(K, ST) {
     const SHARP = { mode: 'view', blur: 0, fk: 2, sx: 180, sy: 300 };
     ST.screens(ph, t, [[tKetuk - 0.05, TAP], [tKunci - 0.1, LOCK], [B3 + 0.2, DARK], [tNyalakan + 0.1, LIT], [tMalam - 0.1, NIGHT], [tTerang - 0.1, FAST], [tTajam - 0.3, SHARP]], HUNT, 0.3);
     // ---- the cap of the step
-    stepCap(K, ST, t, 1, B1 + 0.2, B2, { hex: acc });
-    stepCap(K, ST, t, 2, B2 + 0.3, B3, { hex: acc });
-    stepCap(K, ST, t, 3, B3 + 0.3, END, { hex: acc });
+    stepCap(K, ST, t, 1, B1 + 0.2, B2 + 0.1, { hex: acc, pos: CAP });
+    stepCap(K, ST, t, 2, B2 + 0.3, B3 + 0.1, { hex: acc, pos: CAP });
+    stepCap(K, ST, t, 3, B3 + 0.3, END, { hex: acc, pos: CAP });
     draw3d(ST.root, ST.cam(c), ST.fx(t));
   }
 
@@ -134,7 +149,7 @@ export function c3(K, ST) {
     P('BERSIHKAN LENSA', B1 + 0.5, tUsap - 0.2);
     P('KAIN MIKROFIBER', tUsap - 0.1, tJangan - 0.2);
     P('JANGAN BAJU ATAU TISU', tJangan - 0.1, B2 + 0.1, { fill: C.red });
-    const q = ST.pt(POS.tissue[0], 0.3, POS.tissue[2]);
+    const q = ST.pt(TIS[0], 0.3, TIS[2]);
     ban(q.x, q.y, 74, rise(t, tJangan + 0.55, 0.45) * span(t, tJangan + 0.1, B2 + 0.1));
     // step 2
     kicker(2, rise(t, B2 + 0.3) * span(t, B2 + 0.3, B3 + 0.1));
