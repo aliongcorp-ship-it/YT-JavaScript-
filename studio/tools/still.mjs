@@ -58,6 +58,9 @@ if (range) {
   let prev = null;
   for (let f = f0; f <= f1; f++) {
     engine.draw(f / vo.fps, f);
+    // One turn of the event loop per frame: the canvas hands out its read-back buffers through
+    // finalizers that only run there, so a fully synchronous loop grows by a full frame per frame.
+    await new Promise((r) => setImmediate(r));
     mg.drawImage(canvas, 0, 0, 270, 480);
     sg.drawImage(mid, 0, 0, 90, 160);
     const px = sg.getImageData(0, 0, 90, 160).data;

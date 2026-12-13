@@ -8,8 +8,8 @@
     "fps": 30,
     "lead": 0.45,
     "gap": 0.5,
-    "chapterGap": 1.9,
-    "tail": 5.5,
+    "chapterGap": 1.6,
+    "tail": 4.5,
     "file": "blue-screen-8-juta-komputer.mp4"
   },
   "chapters": [
@@ -41,7 +41,7 @@
       "accent": "#ef7d6a",
       "sentences": [
         { "id": "c3s1", "label": "ANGKA 21", "text": "Di balik layar, ada satu kesalahan hitung. Aturan baru itu butuh [dua puluh satu|21] kolom data." },
-        { "id": "c3s2", "label": "ANGKA 20", "text": "Tapi sensor Falcon hanya menyiapkan [dua puluh|20]. Kolom ke-[dua puluh satu|21] tidak pernah ada." },
+        { "id": "c3s2", "label": "ANGKA 20", "text": "Tapi sensor Falcon hanya menyiapkan [dua puluh|20]. Kolom [ke dua puluh satu|ke-21] tidak pernah ada." },
         { "id": "c3s3", "label": "BACA DI LUAR BATAS", "text": "Saat sensor membaca kolom itu, ia masuk ke memori yang bukan miliknya, dan Windows langsung berhenti." },
         { "id": "c3s4", "label": "BOOT LOOP", "text": "Komputer restart sendiri, memuat sensor yang sama, dan macet lagi. Layar biru terus berulang." }
       ]
@@ -64,7 +64,7 @@
       "sentences": [
         { "id": "c5s1", "label": "SATU PER SATU", "text": "Tidak ada tombol ajaib. Setiap komputer harus diperbaiki satu per satu, selama berhari-hari." },
         { "id": "c5s2", "label": "SAFE MODE", "text": "Caranya, nyalakan komputer dalam Safe Mode, lalu masuk ke folder driver [Crowd Strike|CrowdStrike]." },
-        { "id": "c5s3", "label": "HAPUS FILE", "text": "Hapus file C [nol nol nol nol nol dua sembilan satu|-00000291], lalu restart. Komputer pun kembali normal." },
+        { "id": "c5s3", "label": "HAPUS FILE", "text": "Hapus file [C nol nol nol nol nol dua sembilan satu|C-00000291], lalu restart. Komputer pun kembali normal." },
         { "id": "c5s4", "label": "BITLOCKER", "text": "Masalahnya, komputer [Bit Locker|BitLocker] butuh kunci [empat puluh delapan|48] digit, yang sering tersimpan di server yang ikut macet." },
         { "id": "c5s5", "label": "PULIH", "text": "Sekitar [sembilan puluh sembilan|99] persen komputer baru pulih sepuluh hari kemudian." }
       ]
