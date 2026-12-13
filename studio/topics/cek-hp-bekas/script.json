@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "slug": "cek-hp-bekas",
+    "channel": "JavaScript-28",
+    "title": "HP Bekas: 7 Hal yang Harus Dicek Sebelum Membeli",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.55,
+    "chapterGap": 2.0,
+    "tail": 5.5,
+    "look": 7,
+    "file": "cek-hp-bekas.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["HP bekas:", "cek sebelum beli"],
+      "accent": "#f2b84b",
+      "sentences": [
+        { "id": "c1s1", "label": "TERLIHAT MULUS", "text": "HP bekas bisa terlihat mulus di etalase, tapi kerusakan yang paling mahal justru tidak terlihat." },
+        { "id": "c1s2", "label": "7 PENGECEKAN", "text": "Sebelum membayar, ada tujuh hal yang wajib kamu cek sendiri." },
+        { "id": "c1s3", "label": "BEBERAPA MENIT", "text": "Ceknya hanya butuh beberapa menit, dan bisa menyelamatkan kamu dari penyesalan." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Layar:", "putih, hitam, sentuh"],
+      "accent": "#7cc6fe",
+      "sentences": [
+        { "id": "c2s1", "label": "LAYAR PUTIH", "text": "Pertama, layar. Tampilkan layar putih polos, lalu hitam polos." },
+        { "id": "c2s2", "label": "CARI JEJAK", "text": "Cari titik mati, garis, bercak kekuningan, atau bayangan menu lama yang menempel permanen." },
+        { "id": "c2s3", "label": "BURN-IN", "text": "Bayangan itu disebut burn-in, dan biasanya muncul di layar AMOLED yang sudah berumur." },
+        { "id": "c2s4", "label": "SENTUHAN", "text": "Lalu geser jari ke seluruh permukaan layar, termasuk keempat sudutnya." },
+        { "id": "c2s5", "label": "RESPONSIF", "text": "Sentuhannya harus responsif di semua bagian, dan layar tidak boleh bergerak sendiri." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Baterai", "dan port"],
+      "accent": "#7fd1a8",
+      "sentences": [
+        { "id": "c3s1", "label": "KONDISI BATERAI", "text": "Kedua, baterai. Di iPhone, buka pengaturan baterai dan lihat kondisi baterainya." },
+        { "id": "c3s2", "label": "KAPASITAS", "text": "Kalau kapasitasnya di bawah [delapan puluh persen|80 %], daya tahannya sudah terasa pendek." },
+        { "id": "c3s3", "label": "UJI LANGSUNG", "text": "Di Android, angkanya jarang ditampilkan, jadi uji langsung: cas sebentar, dan lihat apakah dayanya naik normal." },
+        { "id": "c3s4", "label": "PORT CHARGER", "text": "Ketiga, port charger. Colokkan kabel, lalu goyangkan sedikit ujungnya." },
+        { "id": "c3s5", "label": "PORT AUS", "text": "Kalau pengisian daya terputus-putus, berarti portnya sudah aus." },
+        { "id": "c3s6", "label": "CEPAT PANAS?", "text": "Perhatikan juga apakah HP cepat panas saat dicas." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Suara", "dan kamera"],
+      "accent": "#ff8a5c",
+      "sentences": [
+        { "id": "c4s1", "label": "SPEAKER", "text": "Keempat, suara. Putar musik dengan volume penuh, lalu rekam suara kamu sendiri dan putar kembali." },
+        { "id": "c4s2", "label": "KENA AIR?", "text": "Speaker yang pecah atau mikrofon yang berderau bisa menandakan HP pernah kena air." },
+        { "id": "c4s3", "label": "KAMERA", "text": "Kelima, kamera. Ambil foto objek dekat, lalu objek jauh." },
+        { "id": "c4s4", "label": "FOKUS", "text": "Fokusnya harus cepat, dan hasil fotonya tidak boleh buram atau berbintik." },
+        { "id": "c4s5", "label": "TOMBOL", "text": "Tekan juga tombol power dan volume beberapa kali. Semuanya harus terasa mantap." },
+        { "id": "c4s6", "label": "SIDIK JARI", "text": "Coba juga sensor sidik jari dan pengenalan wajah. Keduanya harus langsung bekerja." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["IMEI", "dan akun"],
+      "accent": "#b79cf2",
+      "sentences": [
+        { "id": "c5s1", "label": "NOMOR IMEI", "text": "Keenam, nomor IMEI. Ketik kode [bintang, pagar, nol, enam, pagar|*#06#] di aplikasi telepon." },
+        { "id": "c5s2", "label": "HARUS SAMA", "text": "Nomor itu harus sama dengan yang tertera di dus atau di baki kartu SIM." },
+        { "id": "c5s3", "label": "KARTU SIM", "text": "Lalu pasang kartu SIM kamu sendiri. Kalau sinyalnya muncul dan bisa menelepon, berarti IMEI-nya tidak diblokir." },
+        { "id": "c5s4", "label": "RESET PABRIK", "text": "Ketujuh, akun. Minta penjual melakukan reset ke setelan pabrik di depan mata kamu." },
+        { "id": "c5s5", "label": "AKUN LAMA", "text": "Setelah reset, HP harus bisa disiapkan tanpa meminta akun pemilik lama. Kalau diminta, batalkan." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Ringkasan", "dan tips"],
+      "accent": "#e6dfd0",
+      "sentences": [
+        { "id": "c6s1", "label": "URUTAN", "text": "Jadi, urutannya: layar, baterai, port, suara, kamera, IMEI, lalu reset." },
+        { "id": "c6s2", "label": "PENJUAL MENOLAK", "text": "Kalau penjual menolak satu saja dari pengecekan itu, lebih baik cari unit lain." },
+        { "id": "c6s3", "label": "JANGAN TERBURU-BURU", "text": "Cek sendiri, jangan terburu-buru, dan HP bekas pun bisa jadi pilihan yang aman." },
+        { "id": "c6s4", "label": "SAMPAI JUMPA", "text": "Selamat berburu HP bekas, dan sampai jumpa di video berikutnya." }
+      ]
+    }
+  ]
+}

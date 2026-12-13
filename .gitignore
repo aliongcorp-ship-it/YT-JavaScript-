@@ -1,0 +1,35 @@
+# Render output and caches (temporary, never committed)
+studio/out/
+video/out/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.cache/
+
+# Media and large binaries: video, audio, images, archives
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.zip
+*.tar
+*.gz
+*.rgba
+
+# Voice-over of new topics: temporary, rebuilt by the `studio` workflow (older topics keep
+# the files that are already tracked)
+studio/topics/*/vo/
+
+.DS_Store

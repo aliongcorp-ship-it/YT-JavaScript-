@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "slug": "memori-hp-penuh",
+    "channel": "JavaScript-28",
+    "title": "Memori HP Penuh? 6 Penyebab dan Cara Mengatasinya",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.55,
+    "chapterGap": 2.0,
+    "tail": 5.5,
+    "look": 10,
+    "file": "memori-hp-penuh.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Memori HP penuh?", "belum tentu rusak"],
+      "accent": "#ffc857",
+      "sentences": [
+        { "id": "c1s1", "label": "MEMORI PENUH", "text": "Memori HP kamu penuh padahal aplikasinya cuma sedikit? Tenang, HP kamu belum tentu rusak." },
+        { "id": "c1s2", "label": "FILE MENUMPUK", "text": "Sering kali, penyebabnya adalah file yang menumpuk diam-diam, dan bisa kamu bersihkan sendiri dalam hitungan menit." },
+        { "id": "c1s3", "label": "ENAM CARA", "text": "Ada enam cara mudah untuk mengosongkan ruang, tanpa menghapus foto dan video yang penting." },
+        { "id": "c1s4", "label": "SIMAK", "text": "Simak sampai akhir, karena penyebab terakhir yang paling sering terlupakan." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Penyebabnya:", "foto sampai sistem"],
+      "accent": "#5ad1c8",
+      "sentences": [
+        { "id": "c2s1", "label": "FOTO DAN VIDEO", "text": "Penyebab pertama adalah foto dan video beresolusi tinggi. Satu menit video bisa memakan ratusan megabita." },
+        { "id": "c2s2", "label": "MEDIA CHAT", "text": "Berikutnya, media dari aplikasi chat. Foto, video, dan stiker yang pernah dibuka otomatis tersimpan di galeri." },
+        { "id": "c2s3", "label": "CACHE", "text": "Cache aplikasi juga menumpuk. Data sementara ini memang mempercepat aplikasi, tapi lama-lama memakan ruang." },
+        { "id": "c2s4", "label": "FILE GANDA", "text": "File ganda dan file unduhan yang terlupakan juga ikut memakan ruang." },
+        { "id": "c2s5", "label": "SISTEM", "text": "Terakhir, sistem dan data aplikasi. Kategori ini sering terlihat besar, dan sebagiannya memang tidak bisa dihapus." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Mulai dari yang mudah:", "cache dan galeri"],
+      "accent": "#9be564",
+      "sentences": [
+        { "id": "c3s1", "label": "LANGKAH 1", "text": "Langkah pertama, bersihkan cache. Buka pengaturan penyimpanan, pilih aplikasi yang paling besar, lalu ketuk hapus cache. Data login kamu tidak akan hilang." },
+        { "id": "c3s2", "label": "LANGKAH 2", "text": "Langkah kedua, rapikan galeri. Hapus foto yang buram, video yang duplikat, dan tangkapan layar yang sudah tidak penting." },
+        { "id": "c3s3", "label": "LANGKAH 3", "text": "Langkah ketiga, atur media chat. Matikan simpan otomatis ke galeri, dan hapus media lama dari dalam aplikasi." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Langkah berikutnya:", "unduhan sampai awan"],
+      "accent": "#ff8a5c",
+      "sentences": [
+        { "id": "c4s1", "label": "LANGKAH 4", "text": "Langkah keempat, bersihkan file unduhan. Folder unduhan sering menyimpan berkas lama yang sudah tidak dipakai." },
+        { "id": "c4s2", "label": "LANGKAH 5", "text": "Langkah kelima, hapus aplikasi yang jarang dipakai. Satu game bisa memakan beberapa gigabita, jauh lebih besar dari foto." },
+        { "id": "c4s3", "label": "LANGKAH 6", "text": "Langkah keenam, pindahkan foto dan video ke penyimpanan awan. Memori HP jadi lega, dan semua file tetap bisa dibuka kapan saja." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Sentuhan akhir:", "kualitas dan kebiasaan"],
+      "accent": "#c3a6ff",
+      "sentences": [
+        { "id": "c5s1", "label": "KUALITAS VIDEO", "text": "Atur kamera ke resolusi yang lebih rendah untuk video sehari-hari. Ukuran file bisa turun jauh." },
+        { "id": "c5s2", "label": "PANTAU", "text": "Pantau penyimpanan secara rutin. Buka pengaturan penyimpanan, dan lihat aplikasi mana yang paling banyak memakan ruang." },
+        { "id": "c5s3", "label": "KEBIASAAN", "text": "Biasakan memeriksa folder unduhan sebulan sekali, dan jangan menumpuk foto lama di HP. Kebiasaan kecil ini membuat memori tetap lega." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Ringkasan:", "dan kapan ke servis"],
+      "accent": "#f5e6c8",
+      "sentences": [
+        { "id": "c6s1", "label": "URUTAN", "text": "Jadi, urutannya: bersihkan cache, rapikan galeri, atur media chat, bersihkan file unduhan, hapus aplikasi yang jarang dipakai, lalu pindahkan foto ke penyimpanan awan." },
+        { "id": "c6s2", "label": "KE SERVIS", "text": "Kalau memori tetap penuh setelah semuanya, kemungkinan besar ruangnya dipakai sistem. Bawalah ke tempat servis resmi untuk pemeriksaan." },
+        { "id": "c6s3", "label": "BAGIKAN", "text": "Kalau video ini membantu, bagikan ke teman yang sering mengeluh memorinya penuh. Sampai jumpa di video berikutnya." }
+      ]
+    }
+  ]
+}

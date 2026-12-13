@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "slug": "hp-3-4-juta",
+    "channel": "JavaScript-28",
+    "title": "HP Terbaik Harga 3–4 Juta Desember 2026: Fokus Performa Chipset, RAM, dan Baterai",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.5,
+    "chapterGap": 1.8,
+    "tail": 5.0,
+    "look": 5,
+    "file": "hp-terbaik-3-4-juta-desember-2026.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Budget 3–4 juta", "pilih yang mana?"],
+      "accent": "#f0b24a",
+      "sentences": [
+        { "id": "c1s1", "label": "BUDGET 3–4 JUTA", "text": "Budget [tiga sampai empat juta|3–4 juta], pilihannya banyak banget." },
+        { "id": "c1s2", "label": "BANYAK PILIHAN", "text": "Ada yang RAM-nya besar, ada yang baterainya jumbo, ada yang chipsetnya kencang." },
+        { "id": "c1s3", "label": "SALAH PILIH", "text": "Kalau salah pilih, HP-nya bisa terasa lambat lebih cepat." },
+        { "id": "c1s4", "label": "MANA DULU?", "text": "Jadi, mana yang harus didahulukan?" },
+        { "id": "c1s5", "label": "URUTANNYA", "text": "Jawabannya: chipset dulu, lalu RAM, lalu baterai." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Chipset:", "otaknya HP"],
+      "accent": "#6fb6e8",
+      "sentences": [
+        { "id": "c2s1", "label": "OTAK HP", "text": "Chipset adalah otak HP. Semua perintah melewati chip ini." },
+        { "id": "c2s2", "label": "PERFORMA", "text": "Chipset kencang membuat aplikasi cepat dibuka dan game lancar." },
+        { "id": "c2s3", "label": "BUKAN SOAL RAM", "text": "Sebaliknya, chipset kelas bawah bisa terasa berat, walau RAM-nya besar." },
+        { "id": "c2s4", "label": "LIHAT NAMANYA", "text": "Jadi, lihat nama chipsetnya, bukan cuma angka RAM." },
+        { "id": "c2s5", "label": "PILIH YANG 5G", "text": "Untuk kelas [tiga sampai empat juta|3–4 juta], pilih chipset menengah yang sudah [lima G|5G]." },
+        { "id": "c2s6", "label": "AWET", "text": "Dengan begitu, HP-nya tetap relevan untuk beberapa tahun ke depan." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["RAM:", "meja kerjanya"],
+      "accent": "#7fd1a8",
+      "sentences": [
+        { "id": "c3s1", "label": "MEJA KERJA", "text": "RAM adalah meja kerja HP. Semua aplikasi yang sedang dibuka diletakkan di sini." },
+        { "id": "c3s2", "label": "MEJA KECIL", "text": "Kalau mejanya kecil, aplikasi yang ditinggal sebentar harus ditutup, lalu dimuat ulang." },
+        { "id": "c3s3", "label": "TERASA BERAT", "text": "Akibatnya, perpindahan antar aplikasi terasa berat." },
+        { "id": "c3s4", "label": "8 GB CUKUP", "text": "Untuk pemakaian harian, RAM [delapan gigabyte|8 GB] sudah cukup." },
+        { "id": "c3s5", "label": "12 GB LEBIH LEGA", "text": "Kalau suka multitasking atau main game, [dua belas gigabyte|12 GB] lebih lega." },
+        { "id": "c3s6", "label": "PENYIMPANAN CEPAT", "text": "Penyimpanan yang cepat juga penting, karena aplikasi dimuat dari sana." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Baterai:", "besar belum tentu awet"],
+      "accent": "#f08a5d",
+      "sentences": [
+        { "id": "c4s1", "label": "BATERAI", "text": "Sekarang, baterai. Kapasitas besar tidak selalu berarti awet." },
+        { "id": "c4s2", "label": "EFISIENSI", "text": "Chipset hemat daya membuat baterai [lima ribu miliampere|5.000 mAh] lebih tahan lama." },
+        { "id": "c4s3", "label": "CHIPSET BOROS", "text": "Sebaliknya, chipset boros menguras baterai lebih cepat." },
+        { "id": "c4s4", "label": "ISI DAYA CEPAT", "text": "Kecepatan isi daya juga penting. Sekitar [empat puluh lima watt|45 W] ke atas sudah terasa cepat." },
+        { "id": "c4s5", "label": "JANGAN CUMA ANGKA", "text": "Jadi, jangan hanya melihat angka kapasitas. Lihat juga efisiensi chipsetnya." },
+        { "id": "c4s6", "label": "TIGA HAL", "text": "Intinya, cek tiga hal: chipset, RAM, dan baterai." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Contoh HP", "3–4 juta"],
+      "accent": "#d9c36a",
+      "sentences": [
+        { "id": "c5s1", "label": "CONTOH", "text": "Sekarang, beberapa contoh di kelas [tiga sampai empat juta|3–4 juta]." },
+        { "id": "c5s2", "label": "REDMI NOTE 14 5G", "text": "[Redmi Note empat belas lima G|Redmi Note 14 5G], mulai [tiga koma dua juta|Rp3,2 juta]." },
+        { "id": "c5s3", "label": "REDMI NOTE 15 5G", "text": "[Redmi Note lima belas lima G|Redmi Note 15 5G], mulai [tiga setengah juta|Rp3,5 juta], dengan Snapdragon [enam Gen tiga|6 Gen 3]." },
+        { "id": "c5s4", "label": "VIVO V50 LITE", "text": "[vivo V lima puluh Lite|vivo V50 Lite], sekitar [tiga koma enam juta|Rp3,6 juta], baterai [enam ribu lima ratus|6.500] miliampere." },
+        { "id": "c5s5", "label": "POCO X7 5G", "text": "[POCO X tujuh lima G|POCO X7 5G], sekitar [tiga koma delapan juta|Rp3,8 juta], dengan Dimensity [tujuh ribu tiga ratus|7300] Ultra." },
+        { "id": "c5s6", "label": "REALME P3 5G", "text": "[realmi P tiga lima G|realme P3 5G], sekitar [empat juta|Rp4 juta], dengan Snapdragon [enam Gen empat|6 Gen 4]." },
+        { "id": "c5s7", "label": "HARGA BISA BERUBAH", "text": "Harga dan stok bisa berubah, jadi cek toko resmi sebelum membeli." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Ingat", "tiga hal ini"],
+      "accent": "#ece7dd",
+      "sentences": [
+        { "id": "c6s1", "label": "RINGKASAN", "text": "Jadi, ingat tiga hal ini." },
+        { "id": "c6s2", "label": "SATU", "text": "Pertama, chipset. Itu yang menentukan performa." },
+        { "id": "c6s3", "label": "DUA", "text": "Kedua, RAM. [Delapan gigabyte|8 GB] sudah cukup untuk harian." },
+        { "id": "c6s4", "label": "TIGA", "text": "Ketiga, baterai. Lihat kapasitas dan efisiensi chipsetnya." },
+        { "id": "c6s5", "label": "PENUTUP", "text": "Dengan budget [tiga sampai empat juta|3–4 juta], kamu bisa dapat HP yang lancar." }
+      ]
+    }
+  ]
+}

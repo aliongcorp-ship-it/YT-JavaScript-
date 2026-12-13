@@ -1,0 +1,44 @@
+import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
+import path from 'node:path';
+import fs from 'node:fs';
+const ROOT = '/home/user/YT-JavaScript-/studio';
+globalThis.document = { createElement: () => createCanvas(8, 8) };
+for (const [alias, dir, weights] of [['Inter', 'inter/files', [400, 500, 600, 700, 800, 900]], ['JBMono', 'jetbrains-mono/files', [400, 500, 700, 800]]])
+  for (const w of weights) GlobalFonts.registerFromPath(path.join(ROOT, 'node_modules/@fontsource', dir, `${dir.split('/')[0]}-latin-${w}-normal.woff2`), alias);
+const { Raster, slab, THREE } = await import(path.join(ROOT, 'web/engine/r3d.js'));
+const W = 1080, H = 1920;
+const cv = createCanvas(W, H); const ctx = cv.getContext('2d');
+ctx.fillStyle = '#0a1024'; ctx.fillRect(0, 0, W, H);
+const r = new Raster(W, H, 2);
+const root = new THREE.Group();
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0, ...o });
+const brick = new THREE.Mesh(slab(1.1, 1.1, 2.0, 0.22, 0.1), M('#e9ebf2', { roughness: 0.45 }));
+brick.position.set(-1.5, 0.55, 0); root.add(brick);
+const phone = new THREE.Mesh(slab(0.76, 1.6, 0.09, 0.13, 0.03), M('#3b4152', { roughness: 0.35, metalness: 0.6 }));
+phone.rotation.x = -Math.PI / 2; phone.position.set(1.3, 0.045, 0.2); root.add(phone);
+const scr = new THREE.Mesh(slab(0.7, 1.54, 0.02, 0.11, 0.008), M('#0b0f1c', { roughness: 0.12 }));
+scr.rotation.x = -Math.PI / 2; scr.position.set(1.3, 0.095, 0.2); root.add(scr);
+const ball = new THREE.Mesh(new THREE.SphereGeometry(0.45, 32, 20), M('#f2a33a', { roughness: 0.3 }));
+ball.position.set(0, 0.45, 1.6); root.add(ball);
+const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 1.2, 40), M('#6fb1d6', { roughness: 0.2, metalness: 0.9 }));
+cyl.position.set(0.2, 0.6, -1.6); root.add(cyl);
+const cam = new THREE.PerspectiveCamera();
+let t0 = Date.now();
+for (const [i, a] of [0, 0.5, 1.0].entries()) {
+  r.setCamera(cam, [Math.sin(a) * 15, 6.5, Math.cos(a) * 15], [0, 0.3, 0], 28);
+  r.render(root, cam, { shadow: { y: 0, alpha: 0.5, blur: 6 } });
+  ctx.fillStyle = '#141b36'; r.groundPath(ctx, 0, 0, 0, 3.4); ctx.fill();
+  r.blit(ctx);
+  const p = r.project(new THREE.Vector3(-1.5, 1.1, 0));
+  ctx.fillStyle = '#fff'; ctx.font = '700 30px Inter'; ctx.fillText('charger', p.x, p.y - 20);
+  fs.writeFileSync(`/tmp/r3d_${i}.png`, cv.toBuffer('image/png'));
+}
+console.log('ms/frame', (Date.now() - t0) / 3);
+import { createCanvas as cc2 } from '@napi-rs/canvas';
+const b = cc2(r.w, r.h); const bc = b.getContext('2d'); bc.putImageData(r.img, 0, 0);
+fs.writeFileSync('/tmp/r3d_buf.png', b.toBuffer('image/png'));
+console.log('cur', r.cur, 'prev', r.prev);
+fs.writeFileSync('/tmp/r3d_out.png', r.ocanvas.toBuffer('image/png'));
+fs.writeFileSync('/tmp/r3d_sh.png', r.scanvas.toBuffer('image/png'));
+let nz = 0; for (let i = 0; i < r.obuf.length; i++) if (r.obuf[i]) nz++;
+console.log('obuf nonzero', nz, 'oprev', r.oprev);

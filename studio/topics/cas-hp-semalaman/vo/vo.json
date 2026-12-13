@@ -1,0 +1,2473 @@
+{
+ "topic": "cas-hp-semalaman",
+ "title": "Kenapa HP Tidak Boleh Dicharge Semalaman?",
+ "channel": "JavaScript-28",
+ "fps": 60,
+ "voice": "id-ID-ArdiNeural",
+ "rate": "+4%",
+ "engine": "edge-tts",
+ "mp3_offset": 0,
+ "units_exact": false,
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Cas HP",
+    "semalaman?"
+   ],
+   "accent": "#ff7a45",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "SEBELUM TIDUR",
+     "start": 0.45,
+     "end": 4.4616,
+     "units": [
+      {
+       "say": "Kamu",
+       "show": "Kamu",
+       "s": 0.45,
+       "e": 0.6036
+      },
+      {
+       "say": "pasti",
+       "show": "pasti",
+       "s": 0.6036,
+       "e": 0.9041
+      },
+      {
+       "say": "pernah",
+       "show": "pernah",
+       "s": 0.9041,
+       "e": 1.1565
+      },
+      {
+       "say": "mengisi",
+       "show": "mengisi",
+       "s": 1.1565,
+       "e": 1.445
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 1.445,
+       "e": 1.6493
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 1.6493,
+       "e": 1.8897
+      },
+      {
+       "say": "sampai",
+       "show": "sampai",
+       "s": 1.8897,
+       "e": 2.1421
+      },
+      {
+       "say": "penuh,",
+       "show": "penuh,",
+       "s": 2.1421,
+       "e": 2.5988
+      },
+      {
+       "say": "lalu",
+       "show": "lalu",
+       "s": 2.8752,
+       "e": 3.1036
+      },
+      {
+       "say": "ditinggal",
+       "show": "ditinggal",
+       "s": 3.1036,
+       "e": 3.4762
+      },
+      {
+       "say": "tidur",
+       "show": "tidur",
+       "s": 3.4762,
+       "e": 3.7647
+      },
+      {
+       "say": "semalaman.",
+       "show": "semalaman.",
+       "s": 3.7647,
+       "e": 4.4257
+      }
+     ]
+    },
+    {
+     "id": "c1s2",
+     "label": "TERNYATA",
+     "start": 4.8616,
+     "end": 10.2573,
+     "units": [
+      {
+       "say": "Kebiasaan",
+       "show": "Kebiasaan",
+       "s": 4.8616,
+       "e": 5.2467
+      },
+      {
+       "say": "itu",
+       "show": "itu",
+       "s": 5.2467,
+       "e": 5.487
+      },
+      {
+       "say": "memang",
+       "show": "memang",
+       "s": 5.4871,
+       "e": 5.7275
+      },
+      {
+       "say": "praktis.",
+       "show": "praktis.",
+       "s": 5.7275,
+       "e": 6.3284
+      },
+      {
+       "say": "Tapi",
+       "show": "Tapi",
+       "s": 7.1318,
+       "e": 7.3601
+      },
+      {
+       "say": "ternyata,",
+       "show": "ternyata,",
+       "s": 7.3601,
+       "e": 8.0332
+      },
+      {
+       "say": "ia",
+       "show": "ia",
+       "s": 8.2976,
+       "e": 8.4659
+      },
+      {
+       "say": "memperpendek",
+       "show": "memperpendek",
+       "s": 8.4659,
+       "e": 8.9106
+      },
+      {
+       "say": "umur",
+       "show": "umur",
+       "s": 8.9106,
+       "e": 9.163
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 9.163,
+       "e": 9.5356
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 9.5356,
+       "e": 9.776
+      },
+      {
+       "say": "kamu.",
+       "show": "kamu.",
+       "s": 9.776,
+       "e": 10.2207
+      }
+     ]
+    },
+    {
+     "id": "c1s3",
+     "label": "BUKAN BATERAINYA",
+     "start": 10.6573,
+     "end": 14.3483,
+     "units": [
+      {
+       "say": "Masalahnya",
+       "show": "Masalahnya",
+       "s": 10.6573,
+       "e": 11.0972
+      },
+      {
+       "say": "bukan",
+       "show": "bukan",
+       "s": 11.0972,
+       "e": 11.3737
+      },
+      {
+       "say": "pada",
+       "show": "pada",
+       "s": 11.3737,
+       "e": 11.5299
+      },
+      {
+       "say": "baterainya,",
+       "show": "baterainya,",
+       "s": 11.5299,
+       "e": 12.2871
+      },
+      {
+       "say": "tapi",
+       "show": "tapi",
+       "s": 12.5756,
+       "e": 12.8521
+      },
+      {
+       "say": "pada",
+       "show": "pada",
+       "s": 12.8521,
+       "e": 13.0324
+      },
+      {
+       "say": "cara",
+       "show": "cara",
+       "s": 13.0324,
+       "e": 13.2006
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 13.2006,
+       "e": 13.429
+      },
+      {
+       "say": "mengisi",
+       "show": "mengisi",
+       "s": 13.429,
+       "e": 13.7294
+      },
+      {
+       "say": "dayanya.",
+       "show": "dayanya.",
+       "s": 13.7294,
+       "e": 14.3184
+      }
+     ]
+    },
+    {
+     "id": "c1s4",
+     "label": "KABAR BAIK",
+     "start": 14.7483,
+     "end": 17.5535,
+     "units": [
+      {
+       "say": "Dan",
+       "show": "Dan",
+       "s": 14.7482,
+       "e": 14.9072
+      },
+      {
+       "say": "kabar",
+       "show": "kabar",
+       "s": 14.9072,
+       "e": 15.1476
+      },
+      {
+       "say": "baiknya,",
+       "show": "baiknya,",
+       "s": 15.1476,
+       "e": 15.7606
+      },
+      {
+       "say": "cara",
+       "show": "cara",
+       "s": 16.037,
+       "e": 16.2413
+      },
+      {
+       "say": "memperbaikinya",
+       "show": "memperbaikinya",
+       "s": 16.2413,
+       "e": 16.8423
+      },
+      {
+       "say": "sangat",
+       "show": "sangat",
+       "s": 16.8423,
+       "e": 17.0947
+      },
+      {
+       "say": "mudah.",
+       "show": "mudah.",
+       "s": 17.0947,
+       "e": 17.5535
+      }
+     ]
+    }
+   ],
+   "start": 0.0,
+   "end": 18.203520833333332
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Saat penuh",
+    "Baterai ikut stres"
+   ],
+   "accent": "#ffc53d",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "LITHIUM ION",
+     "start": 18.8535,
+     "end": 25.6989,
+     "units": [
+      {
+       "say": "Baterai",
+       "show": "Baterai",
+       "s": 18.8535,
+       "e": 19.218
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 19.218,
+       "e": 19.4343
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 19.4344,
+       "e": 19.7589
+      },
+      {
+       "say": "adalah",
+       "show": "adalah",
+       "s": 19.7589,
+       "e": 20.0353
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 20.0353,
+       "e": 20.4079
+      },
+      {
+       "say": "lithium",
+       "show": "lithium",
+       "s": 20.4079,
+       "e": 20.7565
+      },
+      {
+       "say": "ion.",
+       "show": "ion.",
+       "s": 20.7565,
+       "e": 21.2253
+      },
+      {
+       "say": "Di",
+       "show": "Di",
+       "s": 22.0286,
+       "e": 22.1968
+      },
+      {
+       "say": "dalamnya,",
+       "show": "dalamnya,",
+       "s": 22.1969,
+       "e": 22.8339
+      },
+      {
+       "say": "ion",
+       "show": "ion",
+       "s": 23.1223,
+       "e": 23.3146
+      },
+      {
+       "say": "lithium",
+       "show": "lithium",
+       "s": 23.3147,
+       "e": 23.6031
+      },
+      {
+       "say": "bergerak",
+       "show": "bergerak",
+       "s": 23.6031,
+       "e": 23.9036
+      },
+      {
+       "say": "bolak-balik",
+       "show": "bolak-balik",
+       "s": 23.9036,
+       "e": 24.4324
+      },
+      {
+       "say": "antara",
+       "show": "antara",
+       "s": 24.4325,
+       "e": 24.745
+      },
+      {
+       "say": "dua",
+       "show": "dua",
+       "s": 24.745,
+       "e": 24.9613
+      },
+      {
+       "say": "elektroda.",
+       "show": "elektroda.",
+       "s": 24.9613,
+       "e": 25.6704
+      }
+     ]
+    },
+    {
+     "id": "c2s2",
+     "label": "4,2 VOLT",
+     "start": 26.0989,
+     "end": 29.6417,
+     "units": [
+      {
+       "say": "Saat",
+       "show": "Saat",
+       "s": 26.0989,
+       "e": 26.3156
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 26.3156,
+       "e": 26.6642
+      },
+      {
+       "say": "terisi",
+       "show": "terisi",
+       "s": 26.6642,
+       "e": 26.9166
+      },
+      {
+       "say": "penuh,",
+       "show": "penuh,",
+       "s": 26.9166,
+       "e": 27.3613
+      },
+      {
+       "say": "tegangan",
+       "show": "tegangan",
+       "s": 27.6017,
+       "e": 27.9262
+      },
+      {
+       "say": "selnya",
+       "show": "selnya",
+       "s": 27.9262,
+       "e": 28.2627
+      },
+      {
+       "say": "naik",
+       "show": "naik",
+       "s": 28.2627,
+       "e": 28.5031
+      },
+      {
+       "say": "ke",
+       "show": "ke",
+       "s": 28.5031,
+       "e": 28.5752
+      },
+      {
+       "say": "empat koma dua volt",
+       "show": "4,2 V",
+       "s": 28.5752,
+       "e": 29.2363
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 29.2363,
+       "e": 29.6417
+      }
+     ]
+    },
+    {
+     "id": "c2s3",
+     "label": "TEGANGAN TINGGI",
+     "start": 30.0417,
+     "end": 34.9309,
+     "units": [
+      {
+       "say": "Tegangan",
+       "show": "Tegangan",
+       "s": 30.0417,
+       "e": 30.3305
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 30.3305,
+       "e": 30.3906
+      },
+      {
+       "say": "atas",
+       "show": "atas",
+       "s": 30.3906,
+       "e": 30.631
+      },
+      {
+       "say": "empat koma satu volt",
+       "show": "4,10 V",
+       "s": 30.631,
+       "e": 31.4723
+      },
+      {
+       "say": "per",
+       "show": "per",
+       "s": 31.4723,
+       "e": 31.5805
+      },
+      {
+       "say": "sel",
+       "show": "sel",
+       "s": 31.5805,
+       "e": 31.8209
+      },
+      {
+       "say": "sudah",
+       "show": "sudah",
+       "s": 31.8209,
+       "e": 32.0492
+      },
+      {
+       "say": "tergolong",
+       "show": "tergolong",
+       "s": 32.0492,
+       "e": 32.3978
+      },
+      {
+       "say": "tinggi,",
+       "show": "tinggi,",
+       "s": 32.3978,
+       "e": 32.8906
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 33.179,
+       "e": 33.3954
+      },
+      {
+       "say": "membuat",
+       "show": "membuat",
+       "s": 33.3954,
+       "e": 33.6478
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 33.6478,
+       "e": 34.0444
+      },
+      {
+       "say": "menua",
+       "show": "menua",
+       "s": 34.0444,
+       "e": 34.3088
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 34.3088,
+       "e": 34.5132
+      },
+      {
+       "say": "cepat.",
+       "show": "cepat.",
+       "s": 34.5132,
+       "e": 34.9309
+      }
+     ]
+    },
+    {
+     "id": "c2s4",
+     "label": "SUHU",
+     "start": 35.3309,
+     "end": 40.358,
+     "units": [
+      {
+       "say": "Suhu",
+       "show": "Suhu",
+       "s": 35.3309,
+       "e": 35.6207
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 35.6207,
+       "e": 35.8851
+      },
+      {
+       "say": "berpengaruh.",
+       "show": "berpengaruh.",
+       "s": 35.8851,
+       "e": 36.5702
+      },
+      {
+       "say": "Di",
+       "show": "Di",
+       "s": 37.3726,
+       "e": 37.5289
+      },
+      {
+       "say": "atas",
+       "show": "atas",
+       "s": 37.5289,
+       "e": 37.7692
+      },
+      {
+       "say": "tiga puluh derajat",
+       "show": "30 °C",
+       "s": 37.7692,
+       "e": 38.7308
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 38.9712,
+       "e": 38.9712
+      },
+      {
+       "say": "suhu",
+       "show": "suhu",
+       "s": 38.9712,
+       "e": 39.2596
+      },
+      {
+       "say": "sudah",
+       "show": "sudah",
+       "s": 39.2596,
+       "e": 39.488
+      },
+      {
+       "say": "tergolong",
+       "show": "tergolong",
+       "s": 39.488,
+       "e": 39.8365
+      },
+      {
+       "say": "tinggi.",
+       "show": "tinggi.",
+       "s": 39.8365,
+       "e": 40.3293
+      }
+     ]
+    },
+    {
+     "id": "c2s5",
+     "label": "KONDISI TERBURUK",
+     "start": 40.758,
+     "end": 44.3388,
+     "units": [
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 40.758,
+       "e": 41.2845
+      },
+      {
+       "say": "kondisi",
+       "show": "kondisi",
+       "s": 41.597,
+       "e": 41.9335
+      },
+      {
+       "say": "terburuk",
+       "show": "terburuk",
+       "s": 41.9335,
+       "e": 42.3181
+      },
+      {
+       "say": "adalah",
+       "show": "adalah",
+       "s": 42.3181,
+       "e": 42.5826
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 42.5826,
+       "e": 42.8951
+      },
+      {
+       "say": "penuh",
+       "show": "penuh",
+       "s": 42.8951,
+       "e": 43.1715
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 43.1715,
+       "e": 43.3157
+      },
+      {
+       "say": "sekaligus",
+       "show": "sekaligus",
+       "s": 43.3157,
+       "e": 43.7604
+      },
+      {
+       "say": "panas.",
+       "show": "panas.",
+       "s": 43.7605,
+       "e": 44.3014
+      }
+     ]
+    }
+   ],
+   "start": 18.203520833333332,
+   "end": 44.988770833333334
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Satu tahun",
+    "Kapasitasnya turun"
+   ],
+   "accent": "#4da3ff",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "BATTERY UNIVERSITY",
+     "start": 45.6388,
+     "end": 49.4986,
+     "units": [
+      {
+       "say": "Seberapa",
+       "show": "Seberapa",
+       "s": 45.6388,
+       "e": 46.0019
+      },
+      {
+       "say": "besar",
+       "show": "besar",
+       "s": 46.0019,
+       "e": 46.2664
+      },
+      {
+       "say": "bedanya?",
+       "show": "bedanya?",
+       "s": 46.2664,
+       "e": 46.9034
+      },
+      {
+       "say": "Battery",
+       "show": "Battery",
+       "s": 47.7068,
+       "e": 48.1154
+      },
+      {
+       "say": "University",
+       "show": "University",
+       "s": 48.1154,
+       "e": 48.7044
+      },
+      {
+       "say": "menghitungnya.",
+       "show": "menghitungnya.",
+       "s": 48.7044,
+       "e": 49.4736
+      }
+     ]
+    },
+    {
+     "id": "c3s2",
+     "label": "PENUH: 80 %",
+     "start": 49.8986,
+     "end": 55.6434,
+     "units": [
+      {
+       "say": "Pada",
+       "show": "Pada",
+       "s": 49.8986,
+       "e": 50.031
+      },
+      {
+       "say": "suhu",
+       "show": "suhu",
+       "s": 50.031,
+       "e": 50.2714
+      },
+      {
+       "say": "dua puluh lima derajat",
+       "show": "25 °C",
+       "s": 50.2714,
+       "e": 51.305
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 51.5815,
+       "e": 51.5815
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 51.5815,
+       "e": 52.0022
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 52.0022,
+       "e": 52.1103
+      },
+      {
+       "say": "dibiarkan",
+       "show": "dibiarkan",
+       "s": 52.1104,
+       "e": 52.531
+      },
+      {
+       "say": "penuh",
+       "show": "penuh",
+       "s": 52.531,
+       "e": 52.7113
+      },
+      {
+       "say": "selama",
+       "show": "selama",
+       "s": 52.7113,
+       "e": 52.9397
+      },
+      {
+       "say": "setahun",
+       "show": "setahun",
+       "s": 52.9397,
+       "e": 53.3964
+      },
+      {
+       "say": "hanya",
+       "show": "hanya",
+       "s": 53.3964,
+       "e": 53.6488
+      },
+      {
+       "say": "menyisakan",
+       "show": "menyisakan",
+       "s": 53.6488,
+       "e": 54.1176
+      },
+      {
+       "say": "delapan puluh persen",
+       "show": "80 %",
+       "s": 54.1176,
+       "e": 54.8507
+      },
+      {
+       "say": "kapasitas.",
+       "show": "kapasitas.",
+       "s": 54.8508,
+       "e": 55.608
+      }
+     ]
+    },
+    {
+     "id": "c3s3",
+     "label": "40 %: 96 %",
+     "start": 56.0434,
+     "end": 60.0495,
+     "units": [
+      {
+       "say": "Tapi",
+       "show": "Tapi",
+       "s": 56.0434,
+       "e": 56.2016
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 56.2016,
+       "e": 56.5742
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 56.5742,
+       "e": 56.7064
+      },
+      {
+       "say": "disimpan",
+       "show": "disimpan",
+       "s": 56.7064,
+       "e": 57.127
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 57.127,
+       "e": 57.1871
+      },
+      {
+       "say": "empat puluh persen",
+       "show": "40 %",
+       "s": 57.1871,
+       "e": 57.8001
+      },
+      {
+       "say": "saja",
+       "show": "saja",
+       "s": 57.8001,
+       "e": 58.3049
+      },
+      {
+       "say": "masih",
+       "show": "masih",
+       "s": 58.3049,
+       "e": 58.5814
+      },
+      {
+       "say": "punya",
+       "show": "punya",
+       "s": 58.5814,
+       "e": 58.8218
+      },
+      {
+       "say": "sembilan puluh enam persen",
+       "show": "96 %",
+       "s": 58.8218,
+       "e": 59.4948
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 59.4948,
+       "e": 60.0237
+      }
+     ]
+    },
+    {
+     "id": "c3s4",
+     "label": "SUHU 40 °C",
+     "start": 60.4495,
+     "end": 66.1908,
+     "units": [
+      {
+       "say": "Kalau",
+       "show": "Kalau",
+       "s": 60.4495,
+       "e": 60.5932
+      },
+      {
+       "say": "suhunya",
+       "show": "suhunya",
+       "s": 60.5932,
+       "e": 60.9417
+      },
+      {
+       "say": "empat puluh derajat",
+       "show": "40 °C",
+       "s": 60.9417,
+       "e": 61.8672
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 62.1196,
+       "e": 62.1196
+      },
+      {
+       "say": "bedanya",
+       "show": "bedanya",
+       "s": 62.1196,
+       "e": 62.5162
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 62.5163,
+       "e": 62.6965
+      },
+      {
+       "say": "lebar",
+       "show": "lebar",
+       "s": 62.6965,
+       "e": 62.9129
+      },
+      {
+       "say": "lagi:",
+       "show": "lagi:",
+       "s": 62.9129,
+       "e": 63.3937
+      },
+      {
+       "say": "enam puluh lima persen",
+       "show": "65 %",
+       "s": 63.6581,
+       "e": 64.5595
+      },
+      {
+       "say": "dibanding",
+       "show": "dibanding",
+       "s": 64.5595,
+       "e": 64.9802
+      },
+      {
+       "say": "delapan puluh lima persen",
+       "show": "85 %",
+       "s": 64.9802,
+       "e": 65.6172
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 65.6172,
+       "e": 66.1701
+      }
+     ]
+    }
+   ],
+   "start": 44.988770833333334,
+   "end": 66.84079166666668
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Tegangan",
+    "Menentukan umur baterai"
+   ],
+   "accent": "#34d399",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "SIKLUS",
+     "start": 67.4908,
+     "end": 70.3367,
+     "units": [
+      {
+       "say": "Tegangan",
+       "show": "Tegangan",
+       "s": 67.4908,
+       "e": 67.8035
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 67.8035,
+       "e": 67.9958
+      },
+      {
+       "say": "menentukan",
+       "show": "menentukan",
+       "s": 67.9958,
+       "e": 68.4526
+      },
+      {
+       "say": "berapa",
+       "show": "berapa",
+       "s": 68.4526,
+       "e": 68.6809
+      },
+      {
+       "say": "kali",
+       "show": "kali",
+       "s": 68.6809,
+       "e": 68.8492
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 68.8492,
+       "e": 69.2819
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 69.2819,
+       "e": 69.5583
+      },
+      {
+       "say": "diisi",
+       "show": "diisi",
+       "s": 69.5583,
+       "e": 69.8468
+      },
+      {
+       "say": "ulang.",
+       "show": "ulang.",
+       "s": 69.8468,
+       "e": 70.3035
+      }
+     ]
+    },
+    {
+     "id": "c4s2",
+     "label": "4,20 V",
+     "start": 70.7367,
+     "end": 75.2933,
+     "units": [
+      {
+       "say": "Pada",
+       "show": "Pada",
+       "s": 70.7367,
+       "e": 70.8695
+      },
+      {
+       "say": "empat koma dua volt",
+       "show": "4,20 V",
+       "s": 70.8695,
+       "e": 71.6147
+      },
+      {
+       "say": "per",
+       "show": "per",
+       "s": 71.6147,
+       "e": 71.7108
+      },
+      {
+       "say": "sel,",
+       "show": "sel,",
+       "s": 71.7108,
+       "e": 72.1195
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 72.42,
+       "e": 72.7805
+      },
+      {
+       "say": "bertahan",
+       "show": "bertahan",
+       "s": 72.7805,
+       "e": 73.1772
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 73.1772,
+       "e": 73.5017
+      },
+      {
+       "say": "tiga ratus sampai lima ratus",
+       "show": "300–500",
+       "s": 73.5017,
+       "e": 74.6916
+      },
+      {
+       "say": "siklus.",
+       "show": "siklus.",
+       "s": 74.6916,
+       "e": 75.2445
+      }
+     ]
+    },
+    {
+     "id": "c4s3",
+     "label": "4,10 V",
+     "start": 75.6933,
+     "end": 80.2689,
+     "units": [
+      {
+       "say": "Turunkan",
+       "show": "Turunkan",
+       "s": 75.6933,
+       "e": 76.007
+      },
+      {
+       "say": "sedikit",
+       "show": "sedikit",
+       "s": 76.007,
+       "e": 76.3796
+      },
+      {
+       "say": "ke",
+       "show": "ke",
+       "s": 76.3796,
+       "e": 76.4517
+      },
+      {
+       "say": "empat koma satu volt",
+       "show": "4,10 V",
+       "s": 76.4517,
+       "e": 77.4493
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 77.7258,
+       "e": 77.7258
+      },
+      {
+       "say": "umurnya",
+       "show": "umurnya",
+       "s": 77.7258,
+       "e": 78.0984
+      },
+      {
+       "say": "naik",
+       "show": "naik",
+       "s": 78.0984,
+       "e": 78.3267
+      },
+      {
+       "say": "menjadi",
+       "show": "menjadi",
+       "s": 78.3267,
+       "e": 78.6272
+      },
+      {
+       "say": "enam ratus sampai seribu",
+       "show": "600–1.000",
+       "s": 78.6272,
+       "e": 79.6368
+      },
+      {
+       "say": "siklus.",
+       "show": "siklus.",
+       "s": 79.6368,
+       "e": 80.2378
+      }
+     ]
+    },
+    {
+     "id": "c4s4",
+     "label": "4,0 V",
+     "start": 80.6689,
+     "end": 84.7129,
+     "units": [
+      {
+       "say": "Di",
+       "show": "Di",
+       "s": 80.6689,
+       "e": 80.7705
+      },
+      {
+       "say": "empat volt",
+       "show": "4,0 V",
+       "s": 80.7705,
+       "e": 81.3955
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 81.6599,
+       "e": 81.6599
+      },
+      {
+       "say": "baterainya",
+       "show": "baterainya",
+       "s": 81.6599,
+       "e": 82.1647
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 82.1647,
+       "e": 82.3691
+      },
+      {
+       "say": "bertahan",
+       "show": "bertahan",
+       "s": 82.3691,
+       "e": 82.7296
+      },
+      {
+       "say": "seribu dua ratus sampai dua ribu",
+       "show": "1.200–2.000",
+       "s": 82.7296,
+       "e": 84.0878
+      },
+      {
+       "say": "siklus.",
+       "show": "siklus.",
+       "s": 84.0878,
+       "e": 84.6768
+      }
+     ]
+    },
+    {
+     "id": "c4s5",
+     "label": "POLANYA",
+     "start": 85.1129,
+     "end": 93.1219,
+     "units": [
+      {
+       "say": "Angkanya",
+       "show": "Angkanya",
+       "s": 85.1129,
+       "e": 85.455
+      },
+      {
+       "say": "dari",
+       "show": "dari",
+       "s": 85.4551,
+       "e": 85.6353
+      },
+      {
+       "say": "Battery",
+       "show": "Battery",
+       "s": 85.6353,
+       "e": 85.9118
+      },
+      {
+       "say": "University,",
+       "show": "University,",
+       "s": 85.9118,
+       "e": 86.681
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 86.9695,
+       "e": 87.1978
+      },
+      {
+       "say": "tergantung",
+       "show": "tergantung",
+       "s": 87.1978,
+       "e": 87.6786
+      },
+      {
+       "say": "pada",
+       "show": "pada",
+       "s": 87.6786,
+       "e": 87.8709
+      },
+      {
+       "say": "jenis",
+       "show": "jenis",
+       "s": 87.8709,
+       "e": 88.1353
+      },
+      {
+       "say": "baterai.",
+       "show": "baterai.",
+       "s": 88.1353,
+       "e": 88.7243
+      },
+      {
+       "say": "Tapi",
+       "show": "Tapi",
+       "s": 89.5396,
+       "e": 89.7921
+      },
+      {
+       "say": "polanya",
+       "show": "polanya",
+       "s": 89.7921,
+       "e": 90.1046
+      },
+      {
+       "say": "jelas:",
+       "show": "jelas:",
+       "s": 90.1046,
+       "e": 90.6214
+      },
+      {
+       "say": "tegangan",
+       "show": "tegangan",
+       "s": 90.8498,
+       "e": 91.1983
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 91.1983,
+       "e": 91.3906
+      },
+      {
+       "say": "rendah,",
+       "show": "rendah,",
+       "s": 91.3906,
+       "e": 91.8714
+      },
+      {
+       "say": "baterai",
+       "show": "baterai",
+       "s": 92.0637,
+       "e": 92.4844
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 92.4844,
+       "e": 92.7007
+      },
+      {
+       "say": "awet.",
+       "show": "awet.",
+       "s": 92.7007,
+       "e": 93.1219
+      }
+     ]
+    }
+   ],
+   "start": 66.84079166666668,
+   "end": 93.77189583333336
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Jangan cas",
+    "di bawah bantal"
+   ],
+   "accent": "#a78bfa",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "PANAS",
+     "start": 94.4219,
+     "end": 97.4903,
+     "units": [
+      {
+       "say": "Ada",
+       "show": "Ada",
+       "s": 94.4219,
+       "e": 94.5591
+      },
+      {
+       "say": "satu",
+       "show": "satu",
+       "s": 94.5591,
+       "e": 94.7755
+      },
+      {
+       "say": "bahaya",
+       "show": "bahaya",
+       "s": 94.7755,
+       "e": 95.076
+      },
+      {
+       "say": "lain",
+       "show": "lain",
+       "s": 95.076,
+       "e": 95.3163
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 95.3163,
+       "e": 95.4245
+      },
+      {
+       "say": "lebih",
+       "show": "lebih",
+       "s": 95.4245,
+       "e": 95.5927
+      },
+      {
+       "say": "serius:",
+       "show": "serius:",
+       "s": 95.5927,
+       "e": 96.1336
+      },
+      {
+       "say": "panas",
+       "show": "panas",
+       "s": 96.374,
+       "e": 96.7346
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 96.7346,
+       "e": 96.8548
+      },
+      {
+       "say": "terperangkap.",
+       "show": "terperangkap.",
+       "s": 96.8548,
+       "e": 97.4903
+      }
+     ]
+    },
+    {
+     "id": "c5s2",
+     "label": "PERINGATAN",
+     "start": 97.8903,
+     "end": 104.5478,
+     "units": [
+      {
+       "say": "Petugas",
+       "show": "Petugas",
+       "s": 97.8903,
+       "e": 98.1752
+      },
+      {
+       "say": "pemadam",
+       "show": "pemadam",
+       "s": 98.1752,
+       "e": 98.5117
+      },
+      {
+       "say": "kebakaran",
+       "show": "kebakaran",
+       "s": 98.5117,
+       "e": 98.9204
+      },
+      {
+       "say": "berulang",
+       "show": "berulang",
+       "s": 98.9204,
+       "e": 99.1848
+      },
+      {
+       "say": "kali",
+       "show": "kali",
+       "s": 99.1848,
+       "e": 99.3771
+      },
+      {
+       "say": "memperingatkan:",
+       "show": "memperingatkan:",
+       "s": 99.3771,
+       "e": 100.1223
+      },
+      {
+       "say": "jangan",
+       "show": "jangan",
+       "s": 100.4108,
+       "e": 100.7714
+      },
+      {
+       "say": "pernah",
+       "show": "pernah",
+       "s": 100.7714,
+       "e": 101.0238
+      },
+      {
+       "say": "mengisi",
+       "show": "mengisi",
+       "s": 101.0238,
+       "e": 101.3363
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 101.3363,
+       "e": 101.5406
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 101.5406,
+       "e": 101.829
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 101.8291,
+       "e": 101.9132
+      },
+      {
+       "say": "bawah",
+       "show": "bawah",
+       "s": 101.9132,
+       "e": 102.1416
+      },
+      {
+       "say": "bantal,",
+       "show": "bantal,",
+       "s": 102.1416,
+       "e": 102.7425
+      },
+      {
+       "say": "selimut,",
+       "show": "selimut,",
+       "s": 102.9468,
+       "e": 103.5478
+      },
+      {
+       "say": "atau",
+       "show": "atau",
+       "s": 103.7161,
+       "e": 103.9925
+      },
+      {
+       "say": "kasur.",
+       "show": "kasur.",
+       "s": 103.9925,
+       "e": 104.5094
+      }
+     ]
+    },
+    {
+     "id": "c5s3",
+     "label": "PERMUKAAN KERAS",
+     "start": 104.9478,
+     "end": 108.9714,
+     "units": [
+      {
+       "say": "Gunakan",
+       "show": "Gunakan",
+       "s": 104.9478,
+       "e": 105.3156
+      },
+      {
+       "say": "permukaan",
+       "show": "permukaan",
+       "s": 105.3156,
+       "e": 105.7362
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 105.7362,
+       "e": 105.8684
+      },
+      {
+       "say": "keras",
+       "show": "keras",
+       "s": 105.8684,
+       "e": 106.1209
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 106.1209,
+       "e": 106.2771
+      },
+      {
+       "say": "datar,",
+       "show": "datar,",
+       "s": 106.2771,
+       "e": 106.7579
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 107.0704,
+       "e": 107.2867
+      },
+      {
+       "say": "cabut",
+       "show": "cabut",
+       "s": 107.2867,
+       "e": 107.5752
+      },
+      {
+       "say": "pengisi",
+       "show": "pengisi",
+       "s": 107.5752,
+       "e": 107.8636
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 107.8636,
+       "e": 108.1521
+      },
+      {
+       "say": "sebelum",
+       "show": "sebelum",
+       "s": 108.1521,
+       "e": 108.4766
+      },
+      {
+       "say": "tidur.",
+       "show": "tidur.",
+       "s": 108.4766,
+       "e": 108.9574
+      }
+     ]
+    },
+    {
+     "id": "c5s4",
+     "label": "PENGISI DAYA ASLI",
+     "start": 109.3714,
+     "end": 115.8293,
+     "units": [
+      {
+       "say": "Gunakan",
+       "show": "Gunakan",
+       "s": 109.3714,
+       "e": 109.7899
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 109.7899,
+       "e": 110.0303
+      },
+      {
+       "say": "pengisi",
+       "show": "pengisi",
+       "s": 110.0303,
+       "e": 110.3428
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 110.3428,
+       "e": 110.5592
+      },
+      {
+       "say": "asli",
+       "show": "asli",
+       "s": 110.5592,
+       "e": 110.8717
+      },
+      {
+       "say": "dari",
+       "show": "dari",
+       "s": 110.8717,
+       "e": 111.0279
+      },
+      {
+       "say": "pabrikan.",
+       "show": "pabrikan.",
+       "s": 111.0279,
+       "e": 111.677
+      },
+      {
+       "say": "Baterai",
+       "show": "Baterai",
+       "s": 112.4803,
+       "e": 112.937
+      },
+      {
+       "say": "lithium",
+       "show": "lithium",
+       "s": 112.937,
+       "e": 113.2255
+      },
+      {
+       "say": "ion",
+       "show": "ion",
+       "s": 113.2255,
+       "e": 113.526
+      },
+      {
+       "say": "memang",
+       "show": "memang",
+       "s": 113.526,
+       "e": 113.7784
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 113.7784,
+       "e": 113.9587
+      },
+      {
+       "say": "terbakar",
+       "show": "terbakar",
+       "s": 113.9587,
+       "e": 114.4274
+      },
+      {
+       "say": "jika",
+       "show": "jika",
+       "s": 114.4274,
+       "e": 114.6558
+      },
+      {
+       "say": "terjadi",
+       "show": "terjadi",
+       "s": 114.6558,
+       "e": 115.0645
+      },
+      {
+       "say": "hubung",
+       "show": "hubung",
+       "s": 115.0645,
+       "e": 115.3409
+      },
+      {
+       "say": "singkat.",
+       "show": "singkat.",
+       "s": 115.3409,
+       "e": 115.8293
+      }
+     ]
+    },
+    {
+     "id": "c5s5",
+     "label": "ANGKA",
+     "start": 116.2293,
+     "end": 122.6499,
+     "units": [
+      {
+       "say": "Baterai",
+       "show": "Baterai",
+       "s": 116.2293,
+       "e": 116.5592
+      },
+      {
+       "say": "lithium",
+       "show": "lithium",
+       "s": 116.5592,
+       "e": 116.8477
+      },
+      {
+       "say": "ion",
+       "show": "ion",
+       "s": 116.8477,
+       "e": 117.1842
+      },
+      {
+       "say": "bahkan",
+       "show": "bahkan",
+       "s": 117.1842,
+       "e": 117.4727
+      },
+      {
+       "say": "dikaitkan",
+       "show": "dikaitkan",
+       "s": 117.4727,
+       "e": 117.9414
+      },
+      {
+       "say": "dengan",
+       "show": "dengan",
+       "s": 117.9414,
+       "e": 118.1337
+      },
+      {
+       "say": "sekitar",
+       "show": "sekitar",
+       "s": 118.1338,
+       "e": 118.5064
+      },
+      {
+       "say": "seratus sembilan puluh delapan ribu",
+       "show": "198.000",
+       "s": 118.5064,
+       "e": 119.7443
+      },
+      {
+       "say": "kebakaran",
+       "show": "kebakaran",
+       "s": 119.7443,
+       "e": 120.153
+      },
+      {
+       "say": "bangunan",
+       "show": "bangunan",
+       "s": 120.153,
+       "e": 120.5736
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 120.5736,
+       "e": 120.6698
+      },
+      {
+       "say": "Amerika",
+       "show": "Amerika",
+       "s": 120.6698,
+       "e": 120.9823
+      },
+      {
+       "say": "Serikat",
+       "show": "Serikat",
+       "s": 120.9823,
+       "e": 121.3669
+      },
+      {
+       "say": "sejak",
+       "show": "sejak",
+       "s": 121.3669,
+       "e": 121.7155
+      },
+      {
+       "say": "dua ribu sebelas",
+       "show": "2011",
+       "s": 121.7155,
+       "e": 122.016
+      },
+      {
+       "say": ".",
+       "show": ".",
+       "s": 122.016,
+       "e": 122.6049
+      }
+     ]
+    }
+   ],
+   "start": 93.77189583333336,
+   "end": 123.29991666666672
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Solusinya",
+    "Batasi di 80 %"
+   ],
+   "accent": "#f472b6",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "FITUR HP",
+     "start": 123.9499,
+     "end": 128.9732,
+     "units": [
+      {
+       "say": "Kabar",
+       "show": "Kabar",
+       "s": 123.9499,
+       "e": 124.1306
+      },
+      {
+       "say": "baiknya,",
+       "show": "baiknya,",
+       "s": 124.1306,
+       "e": 124.7315
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 124.984,
+       "e": 125.2123
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 125.2123,
+       "e": 125.4407
+      },
+      {
+       "say": "perlu",
+       "show": "perlu",
+       "s": 125.4407,
+       "e": 125.621
+      },
+      {
+       "say": "repot.",
+       "show": "repot.",
+       "s": 125.621,
+       "e": 126.1137
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 126.9181,
+       "e": 127.2306
+      },
+      {
+       "say": "modern",
+       "show": "modern",
+       "s": 127.2306,
+       "e": 127.5912
+      },
+      {
+       "say": "sudah",
+       "show": "sudah",
+       "s": 127.5912,
+       "e": 127.8195
+      },
+      {
+       "say": "punya",
+       "show": "punya",
+       "s": 127.8195,
+       "e": 128.0599
+      },
+      {
+       "say": "pengatur",
+       "show": "pengatur",
+       "s": 128.0599,
+       "e": 128.3724
+      },
+      {
+       "say": "sendiri.",
+       "show": "sendiri.",
+       "s": 128.3724,
+       "e": 128.9493
+      }
+     ]
+    },
+    {
+     "id": "c6s2",
+     "label": "IPHONE",
+     "start": 129.3732,
+     "end": 134.6406,
+     "units": [
+      {
+       "say": "Di",
+       "show": "Di",
+       "s": 129.3732,
+       "e": 129.4569
+      },
+      {
+       "say": "iPhone,",
+       "show": "iPhone,",
+       "s": 129.4569,
+       "e": 129.9977
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 130.2862,
+       "e": 130.5146
+      },
+      {
+       "say": "bisa",
+       "show": "bisa",
+       "s": 130.5146,
+       "e": 130.7309
+      },
+      {
+       "say": "membatasi",
+       "show": "membatasi",
+       "s": 130.7309,
+       "e": 131.1275
+      },
+      {
+       "say": "pengisian",
+       "show": "pengisian",
+       "s": 131.1276,
+       "e": 131.5122
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 131.5122,
+       "e": 131.8006
+      },
+      {
+       "say": "sampai",
+       "show": "sampai",
+       "s": 131.8006,
+       "e": 132.1011
+      },
+      {
+       "say": "delapan puluh persen",
+       "show": "80 %",
+       "s": 132.1011,
+       "e": 133.0506
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 133.291,
+       "e": 133.291
+      },
+      {
+       "say": "atau",
+       "show": "atau",
+       "s": 133.291,
+       "e": 133.5434
+      },
+      {
+       "say": "memilih",
+       "show": "memilih",
+       "s": 133.5434,
+       "e": 133.8679
+      },
+      {
+       "say": "batas",
+       "show": "batas",
+       "s": 133.868,
+       "e": 134.1564
+      },
+      {
+       "say": "lain.",
+       "show": "lain.",
+       "s": 134.1564,
+       "e": 134.6132
+      }
+     ]
+    },
+    {
+     "id": "c6s3",
+     "label": "SAMSUNG",
+     "start": 135.0406,
+     "end": 140.8169,
+     "units": [
+      {
+       "say": "Di",
+       "show": "Di",
+       "s": 135.0406,
+       "e": 135.1025
+      },
+      {
+       "say": "Samsung,",
+       "show": "Samsung,",
+       "s": 135.1025,
+       "e": 135.6794
+      },
+      {
+       "say": "ada",
+       "show": "ada",
+       "s": 135.9679,
+       "e": 136.1602
+      },
+      {
+       "say": "mode",
+       "show": "mode",
+       "s": 136.1602,
+       "e": 136.3284
+      },
+      {
+       "say": "maksimum",
+       "show": "Maximum",
+       "s": 136.3285,
+       "e": 136.7251
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 136.7251,
+       "e": 136.8452
+      },
+      {
+       "say": "berhenti",
+       "show": "berhenti",
+       "s": 136.8452,
+       "e": 137.1938
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 137.1938,
+       "e": 137.278
+      },
+      {
+       "say": "delapan puluh persen",
+       "show": "80 %",
+       "s": 137.278,
+       "e": 138.1674
+      },
+      {
+       "say": ",",
+       "show": ",",
+       "s": 138.4438,
+       "e": 138.4438
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 138.4438,
+       "e": 138.6482
+      },
+      {
+       "say": "mode",
+       "show": "mode",
+       "s": 138.6482,
+       "e": 138.8525
+      },
+      {
+       "say": "adaptif",
+       "show": "Adaptive",
+       "s": 138.8525,
+       "e": 139.2731
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 139.2732,
+       "e": 139.3933
+      },
+      {
+       "say": "menunda",
+       "show": "menunda",
+       "s": 139.3933,
+       "e": 139.7419
+      },
+      {
+       "say": "sampai",
+       "show": "sampai",
+       "s": 139.7419,
+       "e": 140.0664
+      },
+      {
+       "say": "kamu",
+       "show": "kamu",
+       "s": 140.0664,
+       "e": 140.2827
+      },
+      {
+       "say": "bangun.",
+       "show": "bangun.",
+       "s": 140.2827,
+       "e": 140.7875
+      }
+     ]
+    },
+    {
+     "id": "c6s4",
+     "label": "TANPA EFEK MEMORI",
+     "start": 141.2169,
+     "end": 147.8771,
+     "units": [
+      {
+       "say": "Baterai",
+       "show": "Baterai",
+       "s": 141.2169,
+       "e": 141.582
+      },
+      {
+       "say": "lithium",
+       "show": "lithium",
+       "s": 141.582,
+       "e": 141.8825
+      },
+      {
+       "say": "ion",
+       "show": "ion",
+       "s": 141.8825,
+       "e": 142.219
+      },
+      {
+       "say": "juga",
+       "show": "juga",
+       "s": 142.219,
+       "e": 142.4474
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 142.4474,
+       "e": 142.6637
+      },
+      {
+       "say": "punya",
+       "show": "punya",
+       "s": 142.6637,
+       "e": 142.8801
+      },
+      {
+       "say": "efek",
+       "show": "efek",
+       "s": 142.8801,
+       "e": 143.1325
+      },
+      {
+       "say": "memori.",
+       "show": "memori.",
+       "s": 143.1325,
+       "e": 143.6613
+      },
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 144.4647,
+       "e": 145.0656
+      },
+      {
+       "say": "mengisi",
+       "show": "mengisi",
+       "s": 145.3421,
+       "e": 145.6906
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 145.6906,
+       "e": 145.8829
+      },
+      {
+       "say": "sedikit",
+       "show": "sedikit",
+       "s": 145.883,
+       "e": 146.2676
+      },
+      {
+       "say": "demi",
+       "show": "demi",
+       "s": 146.2676,
+       "e": 146.4238
+      },
+      {
+       "say": "sedikit",
+       "show": "sedikit",
+       "s": 146.4238,
+       "e": 146.7483
+      },
+      {
+       "say": "justru",
+       "show": "justru",
+       "s": 146.7484,
+       "e": 147.0969
+      },
+      {
+       "say": "tidak",
+       "show": "tidak",
+       "s": 147.0969,
+       "e": 147.3132
+      },
+      {
+       "say": "masalah.",
+       "show": "masalah.",
+       "s": 147.3132,
+       "e": 147.8771
+      }
+     ]
+    },
+    {
+     "id": "c6s5",
+     "label": "MULAI MALAM INI",
+     "start": 148.2771,
+     "end": 154.218,
+     "units": [
+      {
+       "say": "Jadi,",
+       "show": "Jadi,",
+       "s": 148.2771,
+       "e": 148.8002
+      },
+      {
+       "say": "mulai",
+       "show": "mulai",
+       "s": 149.0527,
+       "e": 149.293
+      },
+      {
+       "say": "malam",
+       "show": "malam",
+       "s": 149.293,
+       "e": 149.4853
+      },
+      {
+       "say": "ini:",
+       "show": "ini:",
+       "s": 149.4853,
+       "e": 149.918
+      },
+      {
+       "say": "isi",
+       "show": "isi",
+       "s": 150.1945,
+       "e": 150.4469
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 150.4469,
+       "e": 150.6512
+      },
+      {
+       "say": "secukupnya,",
+       "show": "secukupnya,",
+       "s": 150.6512,
+       "e": 151.3964
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 151.6488,
+       "e": 151.781
+      },
+      {
+       "say": "tempat",
+       "show": "tempat",
+       "s": 151.781,
+       "e": 152.0454
+      },
+      {
+       "say": "yang",
+       "show": "yang",
+       "s": 152.0455,
+       "e": 152.1536
+      },
+      {
+       "say": "sejuk,",
+       "show": "sejuk,",
+       "s": 152.1536,
+       "e": 152.5743
+      },
+      {
+       "say": "dan",
+       "show": "dan",
+       "s": 152.8027,
+       "e": 153.019
+      },
+      {
+       "say": "jangan",
+       "show": "jangan",
+       "s": 153.019,
+       "e": 153.3195
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 153.3195,
+       "e": 153.3916
+      },
+      {
+       "say": "bawah",
+       "show": "bawah",
+       "s": 153.3916,
+       "e": 153.632
+      },
+      {
+       "say": "bantal.",
+       "show": "bantal.",
+       "s": 153.632,
+       "e": 154.1849
+      }
+     ]
+    },
+    {
+     "id": "c6s6",
+     "label": "KOMENTAR",
+     "start": 154.618,
+     "end": 158.9749,
+     "units": [
+      {
+       "say": "Kamu",
+       "show": "Kamu",
+       "s": 154.618,
+       "e": 154.7996
+      },
+      {
+       "say": "biasanya",
+       "show": "biasanya",
+       "s": 154.7996,
+       "e": 155.2683
+      },
+      {
+       "say": "mengisi",
+       "show": "mengisi",
+       "s": 155.2683,
+       "e": 155.5688
+      },
+      {
+       "say": "daya",
+       "show": "daya",
+       "s": 155.5688,
+       "e": 155.7731
+      },
+      {
+       "say": "HP",
+       "show": "HP",
+       "s": 155.7731,
+       "e": 156.0976
+      },
+      {
+       "say": "sampai",
+       "show": "sampai",
+       "s": 156.0976,
+       "e": 156.362
+      },
+      {
+       "say": "berapa",
+       "show": "berapa",
+       "s": 156.3621,
+       "e": 156.5904
+      },
+      {
+       "say": "persen?",
+       "show": "persen?",
+       "s": 156.5904,
+       "e": 157.0591
+      },
+      {
+       "say": "Tulis",
+       "show": "Tulis",
+       "s": 157.863,
+       "e": 158.2356
+      },
+      {
+       "say": "di",
+       "show": "di",
+       "s": 158.2356,
+       "e": 158.3197
+      },
+      {
+       "say": "komentar!",
+       "show": "komentar!",
+       "s": 158.3197,
+       "e": 158.9688
+      }
+     ]
+    }
+   ],
+   "start": 123.29991666666672,
+   "end": 162.98333333333332
+  }
+ ],
+ "total": 162.98333333333332,
+ "frames": 9779
+}

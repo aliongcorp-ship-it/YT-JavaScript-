@@ -1,0 +1,262 @@
+# AGENTS.md — JavaScript-28
+
+Channel **JavaScript-28** (YouTube Shorts, Indonesian). This repository is educational video-production
+automation software: it renders vertical explainer videos entirely from code — script → voice-over →
+code-drawn scenes → MP4 → Google Drive. It does no scraping, no spam and no social automation, and it
+stores no media. The whole production runs on a GitHub Actions runner.
+
+## Standing rules (set by the channel owner)
+
+### Visual quality
+
+- **Nothing penetrates or overlaps another visual object** — 3D models, props, text, labels, cards, icons.
+  Compute clearances for touching props, keep every prop and label inside the frame, put text in clear
+  space or on its own solid card, and check the settled frame and a mid-motion frame at full size.
+- **3D models must not be defective or badly shaped**: correct proportions, bevelled edges, no holes,
+  no stretched parts, no z-fighting, no floating pieces. Look at every plate at full size before using it.
+- **Natural, comfortable-to-the-eye look**: soft key light, muted colours, low bloom and grain. No neon,
+  no glowing text, no coloured wash over the set.
+- **No full-screen transitions.** A chapter change is a short film dissolve of the picture (the outgoing
+  plate stays until the incoming one is fully in). No wipes, shutters, sweeps, bands or flashes.
+- **Better 3D models, objects and main visuals.** Every topic builds its own set; the hero object is
+  detailed, well lit and fills the stage.
+- **Text motion is professional and simple**: type only fades (about 0.3 s). It never scales, bounces,
+  slides, shakes or glows. Motion belongs to the picture and to non-text elements (lines, bars, counters).
+- **Captions are kept and may be improved, never removed**: karaoke captions in a dark box with the
+  current word in yellow, one accent pill per sentence, two-line chapter title top-left, watermark.
+  No page numbers, chapter counter or progress bar.
+
+### Format and audio
+
+- 1080×1920, full frame, no white bars. 30 fps by default, 60 fps when the request asks for it
+  (`meta.fps: 60`). Duration more than 2:30 and at most 2:59 (`qa.py` enforces 150–179 s).
+- Audio deliverables are MP3 (voice-over) and AAC inside the MP4. **The pipeline never writes a WAV file.**
+- Voice: male, Indonesian, `id-ID-ArdiNeural` (edge-tts), rate `+4%`; speech at least 12 dB above music.
+- No generated or downloaded images. Every visual is drawn with code (Canvas 2D and the software 3D
+  rasteriser in `pro3d.js`); textures are procedural.
+- One timing source: captions, animation and sound effects are driven by `vo.json`.
+
+### GitHub protocol (anti-flag)
+
+- **One network request at a time**, through `studio/tools/net.sh` (accepts only `git` and `gh`): at least
+  6 s between requests, exponential backoff on HTTP 403/429. Never run git or gh in parallel or in a loop.
+- **At most 1–2 pushes per large task.** Accumulate and test, then one atomic commit with a
+  descriptive semantic message (never "fix", "update", "wip", "test" or "."). No micro-commit chains.
+- **`[skip ci]`** on every commit that only changes docs, skill text, memory notes or non-execution config.
+- No repeated repository creation, duplication, large forks or deletions. No social automation
+  (auto-star, follow, unfollow).
+- The repository stays **under 500 MB with no media or large binaries in history** (`.mp4`, `.mov`,
+  `.mp3`, `.wav`, raw images, render cache, `node_modules`). Media output and temp cache directories
+  are listed in `.gitignore` before `git add`.
+- Workflows use least-privilege `permissions`, `timeout-minutes` and `concurrency` with
+  cancel-in-progress.
+- **The whole production runs inside one GitHub Actions job on one GitHub-hosted runner** (owner's
+  decision of 13 December 2026): voice-over → scene check → full-quality 3D render → mix → QA →
+  `Paket-Video.txt` → Google Drive upload → deletion of every media file. Nothing is rendered
+  anywhere else and no media file is moved anywhere else.
+- **The chat agent writes text only**: script, scene code, `youtube.md`, configuration. It starts the
+  workflow and reads its result. **Its sandbox never renders, receives, stores or sends audio or
+  video**, and it never uploads to Drive.
+- **No GitHub Releases, no release tags, no automatic source archives, no workflow artifacts, no
+  video or media in the repository or on Releases pages** (from video #22 onward). The runner writes
+  nothing to the repository.
+- Keep `README.md` clear and informative: the project is legitimate educational video-production
+  automation software.
+
+### Delivery
+
+- Every finished video goes to **Google Drive in its own folder** named `<slug>` inside the Drive
+  folder `GOOGLE_DRIVE_FOLDER_ID`; that folder holds exactly two files: `<slug>.mp4` and
+  `Paket-Video.txt`.
+- `Paket-Video.txt` contains **only Judul, Deskripsi, Hashtag and Tag**, clearly separated — no
+  production notes, script outline, duration summary, loudness report or other text.
+- The runner uploads as a Google account (repository secrets `GOOGLE_OAUTH_CLIENT_ID`,
+  `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` and `GOOGLE_DRIVE_FOLDER_ID`), replaces
+  a file of the same name instead of duplicating it, and **verifies** every upload (size and
+  `md5Checksum` against the local file). Only after a verified upload does it delete the media on
+  the runner. A failed upload fails the run.
+- A service account (`GOOGLE_SERVICE_ACCOUNT_JSON`) is still accepted, but only for a folder in a
+  shared drive: a service account has no Drive storage, so it cannot create a file in a My Drive
+  folder however that folder is shared.
+- The agent does not upload, download or open media. It reports what the job summary says. Dropbox is
+  not used.
+
+### Research and topic selection
+
+Before each video, do open-source trend and search-intent discovery across the whole digital and
+computing spectrum: daily technical problems (laptop, PC, phone, internet, AI, smart devices), current
+tech news, historical events, the anatomy of cyberattacks and hackers, large digital-asset thefts,
+Bitcoin and crypto mysteries, turning points of innovation and failures of world technology
+infrastructure.
+
+Classify every candidate on four indicators:
+
+1. Public Outlier & Viral-Pattern Topics
+2. High-Pain-Point & Universal Tech Friction
+3. Evergreen Search-Intent Topics
+4. Breakout News & Emerging Tech Discourse
+
+For each selected topic write: **Klasifikasi & Substansi Topik** (public trend & narrative rationale),
+**three titles** (High-CTR, Curiosity-Gap, Search-Intent/SEO), a **scroll-stopping on-screen headline**
+and a **3-second voice-over hook**. Keep the candidate list in `studio/research/`.
+
+## How a video is made
+
+1. **Script** (agent, text) — `studio/topics/<slug>/script.json`: `meta` (`slug`, `title`, `voice`,
+   `rate`, `fps`, `lead`, `gap`, `chapterGap`, `tail`, `file`) and `chapters` (`id`,
+   `title: [line1, line2]`, `accent`, `sentences: [{ id, label, text }]`). In `text`,
+   `[spoken|display]` sets how a token is spoken versus shown (`[delapan koma lima|8,5]`); `^` starts a
+   superscript in captions. Six chapters, 25–35 sentences, about 300–350 spoken words; open with the
+   surprise in the first sentence. Speech is about 0.39 s per word at `+4%`: keep the total inside
+   2:30–2:59, because the runner refuses a voice-over outside 150–179 s before it renders anything.
+2. **Scenes** (agent, text) — `scenes.js`, `kit.js`, `look.js`, `models.js`, `set.js`, `stage.js`,
+   `c1.js … cN.js` (see "Rendering model" below). The code holds no absolute times: it asks `vo.json`
+   at run time (`s0(id)`, `K.wt(id, word, nth)`), so it is written against the sentence ids and the
+   caption words of `script.json`.
+3. **Package text** (agent, text) — `studio/topics/<slug>/youtube.md` with the four sections
+   `## Judul`, `## Deskripsi`, `## Hashtag`, `## Tag`.
+4. **Run** (the agent starts it, the runner does everything):
+   ```bash
+   tools/net.sh git push origin <branch>
+   tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
+   tools/net.sh gh run watch <run-id> --exit-status --interval 30
+   ```
+   One job on one runner: Drive preflight → voice-over → scene check → smoke test → plates → render
+   shards → assemble → QA → scan → package → upload → job summary → cleanup. A run takes roughly
+   1.5–2.5 hours.
+5. **Read the result** (agent, text) — the job summary is Markdown and is readable through the API:
+   ```bash
+   tools/net.sh gh api repos/aliongcorp-ship-it/YT-JavaScript-/actions/runs/<run-id>/jobs --jq '.jobs[0].check_run_url'
+   tools/net.sh gh api <check-run-url> --jq .output.summary
+   ```
+   A failed step writes its reason into an annotation. The agent cannot see the picture: the owner
+   reviews the video in Drive.
+6. **Remember** — add anything that cost time to "Lessons" below and commit the topic sources
+   (no media, no voice-over).
+
+### What the workflow needs from the owner (one-time)
+
+- `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN`: an OAuth 2.0
+  client of a Google Cloud project with the Drive API enabled, and the refresh token from a one-time
+  authorization by the account that owns the Drive folder (scope `https://www.googleapis.com/auth/drive`).
+  The runner uploads as that account, so the files are owned by a person who has storage. The refresh
+  token of an app that is still in "Testing" expires after 7 days: publish the app, or authorize again
+  when the preflight reports `invalid_grant`.
+- `GOOGLE_DRIVE_FOLDER_ID`: the id of the Drive folder that receives the per-video folders (the part
+  after `/folders/` in its address). That account needs Editor on the folder.
+- Alternative for a Google Workspace account: `GOOGLE_SERVICE_ACCOUNT_JSON`, the JSON key of a service
+  account that is **Content manager** of a shared drive, with `GOOGLE_DRIVE_FOLDER_ID` pointing to a
+  folder inside that shared drive. A service account cannot write to a My Drive folder.
+- All of these are repository secrets (Settings → Secrets and variables → Actions). They are never
+  printed, and the folder id never appears in a log.
+
+## Rendering model: plates + 2D direction
+
+The software rasteriser in `studio/web/engine/pro3d.js` (PBR shading, soft shadows, AO, depth of field,
+2x2 supersampling) needs 6–8 s per 1080×1920 frame, so it is never run per frame.
+
+- A **plate** is one still render of the 3D set, rendered 1.2× larger than the frame
+  (1296×2304) so a 2D camera can push in without softening. Plates are cached in
+  `studio/out/plates/<slug>/` and keyed by the source hash (`web/engine/plates.js`).
+- The **2D scene** draws the plate, moves a slow 2D camera over it (`scenes.camera(t)`), and animates
+  overlays (counters, lines, cards, icons, screen content). The lens stack (`look.js` → `drawPost`)
+  and the HUD run on top, so text stays crisp.
+- Object motion is a **short series of plates** (for example a lid opening in 10 steps) played back
+  with short cross-fades.
+- `engine.js` composes: backdrop → stage camera → `scenes.draw(t)` → `fx.drawWipe` (no-op in new
+  topics) → lens stack → HUD → `scenes.overlay(t)`.
+- The renderer is the Node canvas backend (`@napi-rs/canvas`); no browser is involved.
+
+Plate checklist for the human review: hero object complete and well proportioned · nothing intersects ·
+props inside the frame · soft key light with a rim light · contact shadow and AO on · depth of field on
+macro plates · the title area (y < 300) and the caption area (y > 1380) left calm.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `studio/topics/<slug>/` | One folder per video: `script.json`, scene code, `youtube.md`. |
+| `studio/pipeline/` | `vo.py` (voice-over), `render.mjs` (renderer), `assemble.py` (audio mix + mux), `qa.py` (quality gate), `package.py` (Paket-Video.txt), `drive_upload.py` (Google Drive upload + verification), `summary.py` (job summary), `build.py` (smoke, render, assemble, QA, scan, package, cleanup), `bootstrap.mjs`. |
+| `studio/web/engine/` | `gfx.js` (drawing toolkit), `hud.js` (title, captions, labels), `fx.js`, `engine.js`, `plates.js`, `pro3d.js` (3D rasteriser), `r3d.js`, `rig.js`. |
+| `studio/tools/` | `step.sh` (one workflow step: log + annotation on failure), `still.mjs`, `probe.mjs`, `scan.mjs` (one-frame jumps), `net.sh` (paced GitHub access). |
+| `studio/research/` | Candidate topics with their classification. |
+| `.github/workflows/studio.yml` | The whole production in one job on one GitHub-hosted runner. |
+| `video/` | v1 pipeline of video #1. Reference only; do not extend. |
+
+## Commands
+
+The agent's commands are text-only:
+
+```bash
+cd studio
+tools/net.sh git push origin <branch>
+tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
+tools/net.sh gh run watch <run-id> --exit-status --interval 30
+tools/net.sh gh api repos/aliongcorp-ship-it/YT-JavaScript-/actions/runs/<run-id>/jobs --jq '.jobs[0].check_run_url'
+tools/net.sh gh api <check-run-url> --jq .output.summary
+node --check topics/<slug>/scenes.js            # syntax only; nothing is drawn
+```
+
+The renderer, the still tool and `build.py` run on the GitHub Actions runner. They are listed here
+for reading the code, not for the agent's sandbox: `node tools/still.mjs <slug> --t 1,5,9`,
+`node pipeline/render.mjs --topic <slug> --mode full --shard 0 --shards 4`,
+`python pipeline/build.py --topic <slug> --shards 4`, `python pipeline/build.py --topic <slug> --clean`.
+
+## Lessons that cost time
+
+- `K.wt(id, word, nth)` throws when the word is not in that sentence, and it matches the caption form
+  (`show`), not the spoken form. The caption words come from `script.json` (`[spoken|shown]` → the
+  shown form). List them before writing a scene:
+  ```bash
+  python3 - <<'EOF'
+  import json, re
+  v = json.load(open('topics/<slug>/script.json'))
+  for c in v['chapters']:
+      for s in c['sentences']:
+          print(s['id'], ' '.join((m.group(1).split('|')[-1] if m.group(1) else m.group(2)) for m in re.finditer(r'\[([^\[\]]+)\]|(\S+)', s['text'])))
+  EOF
+  ```
+- `assemble.py` raises on an unknown sound kind (`pop, keypop, tick, ding, thud, error, chime, whoosh,
+  click`). List the kinds before the run: `grep -ho "K.ev('[a-z]*'" c*.js | sort | uniq -c`.
+- The agent can only run `node --check`. A helper that reads `t` outside `draw(t)` throws only in the
+  frames that call it, so the runner draws every 45th frame (smoke test) before the long render and
+  reports the first error in an annotation.
+- The font subset has no `≠` or `≈`; InterTight has no `→` (tofu). Use plain words or JetBrains Mono.
+- Never switch state with `t >= X ? a : b` at a shot boundary and never end a shot with a 0.01 s fade:
+  ease one continuous function across the boundary. Stills cannot show a one-frame pop; `scan.mjs` on
+  the finished file can (exit 1). Caption-unit swaps change only the caption band (y > 1500).
+- Two layouts must not overlap during a cross-fade, and a frame must not be empty between a headline
+  and its first item. Text that swaps in the same place: finish the first fade before the second starts.
+- `P(x, y, z)` projects with the camera of the last 3D draw; take projected points after it.
+- Text drawn before the 3D layer is painted over by it; draw text after the plate, and anything in the
+  bottom scrim (y 1330–1500) in `over()`. Signage stays above y 1370.
+- White props blow out under bloom: lower albedo, env and coat. A count-up must be right-aligned on its
+  final width. A stretched `scale.y` on a thin part reads as a bar.
+- `gh workflow run` checks out the branch: the workflow file, `script.json`, the scenes and
+  `youtube.md` must be pushed first, or the run fails at the input check or the scene check.
+- The agent's sandbox cannot download Actions logs or artifacts (`gh run view --log` ends with `EOF`).
+  A step's reason is only visible when the workflow writes it into an annotation (`tools/step.sh`),
+  and the result of a run is in the job summary.
+- A heredoc in a workflow `run` block starts on the line after the command: a failure branch written
+  between `<<'PY'` and `PY` is swallowed and the step dies with a shell syntax error (exit 2). Put the
+  branch after the terminator.
+- No media may enter the chat sandbox, and none can: the sandbox preview answers HTTP 403 without an
+  `e2b-traffic-access-token` header and the repository is public, so a relay from the runner into the
+  sandbox is impossible. The whole production therefore stays on the runner.
+- `drive.file` is not enough for a service account: it cannot see a folder it did not create (404).
+  `drive_upload.py` uses the `drive` scope and proves write access with a create-and-delete probe
+  before the render starts.
+- `vo.py --require 150 179` stops the run before the render when the narration is outside 2:30–2:59.
+  Change the script or `meta.gap` / `meta.chapterGap` / `meta.tail`.
+- A 1080×1920 render with grain reached 107 MB at CRF 18. The final encode uses CRF 20 and `qa.py`
+  fails above 100 MB.
+- The agent's sandbox is re-provisioned without warning. Recover with
+  `tools/net.sh git fetch origin <branch> && git reset --mixed origin/<branch>`.
+
+## Open issue: repository size
+
+GitHub reports the repository at about 1.95 GB (`size` 1,952,714 KB) although the history of the
+working branch is about 56 MB. The cause is 30 old snapshot tags (`studio-out-*`, `render-files-*`)
+and 21 Releases that hold the finished MP4s and voice-overs of videos #1–#21. All 21 finished videos
+are in Google Drive. Deleting those tags and releases is a destructive action that needs the owner's
+explicit go-ahead; the rules above apply from video #22 onward.

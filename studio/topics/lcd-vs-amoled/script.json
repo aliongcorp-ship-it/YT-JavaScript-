@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "slug": "lcd-vs-amoled",
+    "channel": "JavaScript-28",
+    "title": "Layar LCD vs AMOLED: Apa Bedanya dan Mana yang Cocok?",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.55,
+    "chapterGap": 2.0,
+    "tail": 5.5,
+    "look": 6,
+    "file": "lcd-vs-amoled.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Layar HP:", "LCD vs AMOLED"],
+      "accent": "#f2c14e",
+      "sentences": [
+        { "id": "c1s1", "label": "DUA JENIS LAYAR", "text": "Dua HP bisa menampilkan gambar yang sama, tapi layarnya belum tentu sama." },
+        { "id": "c1s2", "label": "LCD DAN AMOLED", "text": "Ada dua jenis layar yang paling umum di HP: LCD dan AMOLED." },
+        { "id": "c1s3", "label": "CARA KERJA BEDA", "text": "Keduanya terlihat mirip, tapi cara kerjanya sangat berbeda." },
+        { "id": "c1s4", "label": "SALAH PILIH", "text": "Salah pilih, mata cepat lelah, baterai boros, atau layar cepat rusak." },
+        { "id": "c1s5", "label": "MANA YANG COCOK", "text": "Jadi, apa bedanya, dan mana yang cocok buat kamu?" }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["LCD:", "lampu latar"],
+      "accent": "#7cc6fe",
+      "sentences": [
+        { "id": "c2s1", "label": "LCD", "text": "LCD adalah singkatan dari liquid crystal display, atau layar kristal cair." },
+        { "id": "c2s2", "label": "LAMPU LATAR", "text": "Di belakang layarnya, ada lampu latar yang terus menyala." },
+        { "id": "c2s3", "label": "KRISTAL CAIR", "text": "Cahaya itu melewati kristal cair, lalu filter warna, dan baru sampai ke mata kamu." },
+        { "id": "c2s4", "label": "HITAM ABU-ABU", "text": "Karena lampunya selalu menyala, hitam di layar LCD tidak pernah benar-benar hitam, melainkan abu-abu gelap." },
+        { "id": "c2s5", "label": "TANPA BURN-IN", "text": "Tapi, gambar diam tidak meninggalkan bayangan permanen, dan cahayanya stabil tanpa kedipan." },
+        { "id": "c2s6", "label": "LEBIH MURAH", "text": "HP dengan layar LCD juga biasanya lebih murah." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["AMOLED:", "piksel menyala"],
+      "accent": "#ff8a5c",
+      "sentences": [
+        { "id": "c3s1", "label": "AMOLED", "text": "AMOLED bekerja dengan cara yang berbeda." },
+        { "id": "c3s2", "label": "PIKSEL MENYALA SENDIRI", "text": "Setiap pikselnya menghasilkan cahaya sendiri, tanpa lampu latar." },
+        { "id": "c3s3", "label": "HITAM PEKAT", "text": "Saat layar menampilkan hitam, pikselnya benar-benar mati, dan hitamnya pun pekat." },
+        { "id": "c3s4", "label": "KONTRAS TINGGI", "text": "Kontrasnya jadi jauh lebih tinggi, dan warnanya terlihat lebih hidup." },
+        { "id": "c3s5", "label": "LEBIH TIPIS", "text": "Tanpa lapisan lampu, layar AMOLED juga bisa lebih tipis." },
+        { "id": "c3s6", "label": "RISIKO BURN-IN", "text": "Tapi, gambar diam terlalu lama bisa meninggalkan bayangan permanen, atau burn-in." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Bedanya", "saat dipakai"],
+      "accent": "#7fd1a8",
+      "sentences": [
+        { "id": "c4s1", "label": "1 BATERAI", "text": "Apa bedanya saat dipakai? Pertama, baterai." },
+        { "id": "c4s2", "label": "KONTEN GELAP", "text": "LCD memakai daya yang hampir sama, apa pun tampilannya. AMOLED lebih hemat saat gambar gelap." },
+        { "id": "c4s3", "label": "KONTEN TERANG", "text": "Sebaliknya, saat gambar putih terang, AMOLED bisa sama borosnya, bahkan lebih." },
+        { "id": "c4s4", "label": "2 SINAR MATAHARI", "text": "Kedua, di bawah sinar matahari: AMOLED kelas atas umumnya lebih terang." },
+        { "id": "c4s5", "label": "3 UNTUK MATA", "text": "Ketiga, untuk mata. Sebagian layar AMOLED meredup dengan berkedip sangat cepat, dan orang yang sensitif bisa cepat lelah. LCD biasanya lebih stabil." },
+        { "id": "c4s6", "label": "4 HARGA", "text": "Keempat, harga. AMOLED lebih mahal diproduksi, dan biaya ganti layarnya juga lebih tinggi." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Mana", "yang cocok?"],
+      "accent": "#b79cf2",
+      "sentences": [
+        { "id": "c5s1", "label": "PILIH SESUAI KEBUTUHAN", "text": "Jadi, mana yang cocok buat kamu?" },
+        { "id": "c5s2", "label": "AMOLED", "text": "Kalau kamu sering menonton film, main game, atau suka mode gelap, AMOLED lebih memuaskan." },
+        { "id": "c5s3", "label": "LCD", "text": "Kalau kamu sering membaca lama, atau ingin HP yang lebih terjangkau, LCD sudah cukup." },
+        { "id": "c5s4", "label": "LIHAT LANGSUNG", "text": "Tipsnya: lihat langsung layarnya di toko, terutama di ruangan gelap, lalu bandingkan warna hitamnya." },
+        { "id": "c5s5", "label": "RAWAT LAYARNYA", "text": "Untuk AMOLED, hindari gambar diam di kecerahan penuh terlalu lama." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Ringkasan", "dan tips"],
+      "accent": "#e6dfd0",
+      "sentences": [
+        { "id": "c6s1", "label": "RINGKASAN", "text": "Ringkasnya, ada tiga hal yang perlu diingat." },
+        { "id": "c6s2", "label": "LCD", "text": "LCD memakai lampu latar. Hitamnya abu-abu, tapi tahan gambar diam dan lebih murah." },
+        { "id": "c6s3", "label": "AMOLED", "text": "AMOLED menghasilkan cahaya dari tiap piksel. Hitamnya pekat dan lebih tipis, tapi bisa burn-in." },
+        { "id": "c6s4", "label": "KEBIASAAN", "text": "Pemakaianmu yang menentukan: mode gelap menghemat baterai di AMOLED, tetapi tidak di LCD." },
+        { "id": "c6s5", "label": "PILIH SESUAI KEBUTUHAN", "text": "Jadi, pilih sesuai kebutuhan kamu, bukan sekadar mengikuti tren." },
+        { "id": "c6s6", "label": "TERIMA KASIH", "text": "Kalau ada yang mau ditanyakan, tulis di komentar. Terima kasih sudah menonton." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "slug": "wifi-hp-tidak-bisa-connect",
+    "channel": "JavaScript-28",
+    "title": "WiFi HP Tidak Bisa Connect? 6 Penyebab dan Cara Mengatasinya",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.55,
+    "chapterGap": 2.0,
+    "tail": 5.5,
+    "look": 11,
+    "file": "wifi-hp-tidak-bisa-connect.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["WiFi HP tidak connect?", "belum tentu rusak"],
+      "accent": "#f6c453",
+      "sentences": [
+        { "id": "c1s1", "label": "WIFI TIDAK CONNECT", "text": "WiFi HP kamu tidak bisa connect, padahal sinyalnya penuh? Tenang, HP kamu belum tentu rusak." },
+        { "id": "c1s2", "label": "PENGATURAN ATAU ROUTER", "text": "Sering kali, penyebabnya ada di pengaturan HP atau di router, dan bisa kamu atasi sendiri dalam hitungan menit." },
+        { "id": "c1s3", "label": "ENAM CARA", "text": "Ada enam cara mudah untuk menyambungkannya kembali, tanpa reset pabrik dan tanpa ke servis." },
+        { "id": "c1s4", "label": "SIMAK", "text": "Simak sampai akhir, karena penyebab terakhir yang paling sering terlupakan." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Penyebabnya:", "pengaturan sampai router"],
+      "accent": "#59c3f0",
+      "sentences": [
+        { "id": "c2s1", "label": "WIFI MATI", "text": "Penyebab pertama, WiFi di HP kamu mati atau mode pesawat masih aktif." },
+        { "id": "c2s2", "label": "KATA SANDI", "text": "Berikutnya, kata sandi. Salah ketik satu huruf saja, HP akan menolak sambungan." },
+        { "id": "c2s3", "label": "SINYAL LEMAH", "text": "Sinyal router yang lemah juga bisa jadi penyebab. Jarak yang terlalu jauh atau terhalang dinding membuat sinyal putus-nyambung." },
+        { "id": "c2s4", "label": "ROUTER MACET", "text": "Router yang sudah lama menyala bisa macet, sehingga semua perangkat ikut terputus." },
+        { "id": "c2s5", "label": "JARINGAN TIDAK TERLIHAT", "text": "Ada juga jaringan yang tidak terlihat, karena HP kamu belum mendukung frekuensi [lima|5] gigahertz." },
+        { "id": "c2s6", "label": "PENGATURAN JARINGAN", "text": "Terakhir, pengaturan jaringan di HP yang bermasalah. Kadang, ini terjadi setelah update sistem." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Mulai dari yang mudah:", "WiFi dan sandi"],
+      "accent": "#7fd6a4",
+      "sentences": [
+        { "id": "c3s1", "label": "LANGKAH 1", "text": "Langkah pertama, nyalakan WiFi dan matikan mode pesawat." },
+        { "id": "c3s2", "label": "LANGKAH 1", "text": "Buka panel cepat, lalu ketuk ikon WiFi sampai menyala." },
+        { "id": "c3s3", "label": "LANGKAH 2", "text": "Langkah kedua, periksa kata sandinya. Ketik ulang dengan hati-hati, dan tampilkan sandi supaya tidak ada huruf yang meleset." },
+        { "id": "c3s4", "label": "LANGKAH 3", "text": "Langkah ketiga, dekatkan HP ke router. Kalau sinyalnya kembali penuh, berarti jaraknya yang jadi masalah." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Langkah berikutnya:", "router sampai HP"],
+      "accent": "#f59a6c",
+      "sentences": [
+        { "id": "c4s1", "label": "LANGKAH 4", "text": "Langkah keempat, restart router. Cabut kabel dayanya, tunggu sepuluh detik, lalu colokkan lagi." },
+        { "id": "c4s2", "label": "LANGKAH 5", "text": "Langkah kelima, lupakan jaringan lalu sambung kembali. Ini menghapus sambungan lama yang mungkin sudah rusak." },
+        { "id": "c4s3", "label": "LANGKAH 6", "text": "Langkah keenam, restart HP. Tekan dan tahan tombol daya sampai layarnya mati, lalu nyalakan lagi." },
+        { "id": "c4s4", "label": "LANGKAH 6", "text": "Kalau masih gagal, reset pengaturan jaringan. Foto dan data kamu tetap aman, tapi sandi WiFi yang tersimpan akan hilang." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Sentuhan akhir:", "VPN dan pembaruan"],
+      "accent": "#b9a5f5",
+      "sentences": [
+        { "id": "c5s1", "label": "VPN", "text": "Matikan VPN, karena VPN bisa mengganggu sambungan ke router." },
+        { "id": "c5s2", "label": "JARINGAN 2,4 GHZ", "text": "Kalau jaringan [lima|5] gigahertz tidak terlihat, sambung ke jaringan [dua koma empat|2,4] gigahertz." },
+        { "id": "c5s3", "label": "PEMBARUAN", "text": "Perbarui sistem HP dan firmware router, lalu biasakan me-restart router sebulan sekali. Kebiasaan kecil ini membuat sambungan WiFi tetap stabil." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Ringkasan:", "dan kapan ke servis"],
+      "accent": "#efe3c8",
+      "sentences": [
+        { "id": "c6s1", "label": "URUTAN", "text": "Jadi, urutannya: nyalakan WiFi, periksa sandi, dekatkan ke router, restart router, lupakan jaringan, lalu restart HP." },
+        { "id": "c6s2", "label": "KE SERVIS", "text": "Kalau HP kamu tetap tidak bisa connect ke WiFi mana pun, padahal perangkat lain bisa, kemungkinan antena WiFi di HP yang bermasalah. Bawalah ke tempat servis resmi." },
+        { "id": "c6s3", "label": "BAGIKAN", "text": "Kalau video ini membantu, bagikan ke teman yang sering mengeluh WiFi-nya putus. Sampai jumpa di video berikutnya." }
+      ]
+    }
+  ]
+}

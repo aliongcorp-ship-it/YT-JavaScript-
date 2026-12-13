@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "slug": "baterai-hp-tidak-bisa-dilepas",
+    "channel": "JavaScript-28",
+    "title": "Kenapa Baterai HP Sekarang Tidak Bisa Dilepas?",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.3,
+    "chapterGap": 1,
+    "tail": 4,
+    "look": 2,
+    "file": "kenapa-baterai-hp-sekarang-tidak-bisa-dilepas.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Baterai HP", "Dulu bisa dilepas"],
+      "accent": "#ff6b4a",
+      "sentences": [
+        { "id": "c1s1", "label": "DULU VS SEKARANG", "text": "Dulu, baterai HP bisa dilepas. Sekarang, hampir tidak ada." },
+        { "id": "c1s2", "label": "KENAPA?", "text": "HP kamu juga begitu? Kenapa semuanya berubah?" },
+        { "id": "c1s3", "label": "3 ALASAN", "text": "Jawabannya bukan karena produsen malas. Ada tiga alasan teknik di baliknya." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Dulu", "Buka, angkat, ganti"],
+      "accent": "#ffb84d",
+      "sentences": [
+        { "id": "c2s1", "label": "TUTUP PLASTIK", "text": "Dulu, tutup belakang HP cuma plastik yang bisa dibuka dengan kuku." },
+        { "id": "c2s2", "label": "BATERAI CADANGAN", "text": "Baterainya tinggal diangkat, lalu diganti dengan baterai cadangan yang sudah dicas." },
+        { "id": "c2s3", "label": "2 MENIT", "text": "Kalau baterai rusak, selesai dalam dua menit. Tidak perlu alat, tidak perlu biaya." },
+        { "id": "c2s4", "label": "SYARATNYA", "text": "Tapi ada syaratnya. Baterai harus punya rumah sendiri, pengunci, dan kontak yang kuat." },
+        { "id": "c2s5", "label": "MAKAN RUANG", "text": "Semua itu memakan ruang. HP-nya jadi lebih tebal, dan baterainya lebih kecil." },
+        { "id": "c2s6", "label": "CELAH", "text": "Dan tutup yang bisa dibuka berarti celah. Celah untuk air, debu, dan tekanan." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Sekarang", "Tertutup rapat"],
+      "accent": "#5aa9ff",
+      "sentences": [
+        { "id": "c3s1", "label": "SATU BLOK", "text": "Sekarang, HP adalah satu blok yang tertutup rapat." },
+        { "id": "c3s2", "label": "KACA + LOGAM", "text": "Punggungnya kaca, rangkanya logam, dan semua bagiannya direkat dengan lem." },
+        { "id": "c3s3", "label": "BATERAI KANTONG", "text": "Baterainya tipis seperti kantong, menempel langsung di rangka." },
+        { "id": "c3s4", "label": "TANPA CELAH", "text": "Tidak ada pengunci. Tidak ada tutup. Tidak ada celah." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Tiga alasan", "Tipis, tahan air, nirkabel"],
+      "accent": "#3ddc97",
+      "sentences": [
+        { "id": "c4s1", "label": "1. TAHAN AIR", "text": "Alasan pertama: tahan air dan debu." },
+        { "id": "c4s2", "label": "GARIS LEM", "text": "Tanpa tutup yang bisa dibuka, air hanya perlu ditahan di satu garis lem di sekeliling HP." },
+        { "id": "c4s3", "label": "IP68", "text": "Standar [enam delapan|IP68] berarti debu tidak bisa masuk, dan HP tahan direndam air sampai sekitar [satu setengah meter|1,5 m] selama [tiga puluh menit|30 menit]." },
+        { "id": "c4s4", "label": "STANDAR FLAGSHIP", "text": "HP kelas atas hampir semuanya sudah bersertifikat itu." },
+        { "id": "c4s5", "label": "2. RUANG", "text": "Alasan kedua: ruang. Tanpa rumah baterai dan tutup plastik, setiap milimeter bisa dipakai." },
+        { "id": "c4s6", "label": "TIPIS ATAU BESAR", "text": "Hasilnya, HP bisa dibuat lebih tipis, atau baterainya lebih besar. Kadang keduanya." },
+        { "id": "c4s7", "label": "3. MATERIAL", "text": "Alasan ketiga: material. Kaca dan logam terlihat lebih premium, dan kaca bisa ditembus gelombang pengisi daya nirkabel. Logam tidak." },
+        { "id": "c4s8", "label": "KACA KAKU", "text": "Tapi kaca yang kaku tidak bisa dijadikan tutup yang dibuka-tutup." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Konsekuensinya", "Susah diganti"],
+      "accent": "#ff5d73",
+      "sentences": [
+        { "id": "c5s1", "label": "BATERAI MENUA", "text": "Ada harganya. Baterai lithium-ion pasti menua. Setelah ratusan kali dicas, kapasitasnya turun." },
+        { "id": "c5s2", "label": "LEM + PANAS", "text": "Dulu, itu urusan dua menit. Sekarang, baterainya direkat dengan lem yang harus dipanaskan dan ditarik pelan-pelan." },
+        { "id": "c5s3", "label": "BAHAYA TERTUSUK", "text": "Salah tarik, baterai bisa tertusuk. Dan baterai yang tertusuk bisa terbakar." },
+        { "id": "c5s4", "label": "BELI BARU", "text": "Karena itu, banyak orang memilih beli HP baru. Padahal, sering kali hanya baterainya yang rusak." },
+        { "id": "c5s5", "label": "UMUR LEBIH PENDEK", "text": "Akibatnya, umur pakai HP jadi lebih pendek." },
+        { "id": "c5s6", "label": "ATURAN UNI EROPA", "text": "Mulai [Februari dua ribu dua puluh tujuh|Februari 2027], Uni Eropa mewajibkan baterai yang bisa dilepas dan diganti sendiri." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Jadi", "Aturannya berbalik"],
+      "accent": "#b08cff",
+      "sentences": [
+        { "id": "c6s1", "label": "BUKAN SEKADAR TREN", "text": "Jadi, baterai yang tidak bisa dilepas bukan sekadar tren." },
+        { "id": "c6s2", "label": "KONSEKUENSI DESAIN", "text": "Itu konsekuensi dari HP yang tipis, tahan air, dan bisa diisi daya tanpa kabel." },
+        { "id": "c6s3", "label": "BERBALIK", "text": "Tapi sekarang, aturannya mulai berbalik." },
+        { "id": "c6s4", "label": "KE DEPANNYA", "text": "Ke depannya, kita mungkin akan melihat lagi HP yang bisa dibuka." },
+        { "id": "c6s5", "label": "KOMENTAR", "text": "HP kamu masih bisa ganti baterai sendiri? Tulis di komentar!" }
+      ]
+    }
+  ]
+}
