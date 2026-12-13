@@ -108,13 +108,19 @@ jobs:
           RELAY_URL: ${{ inputs.relay_url }}
           RELAY_TOKEN: ${{ inputs.relay_token }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           case "$RELAY_URL" in
             https://*.e2b.app/*) ;;
             *) echo "relay_url must be an https://<port>-<sandbox>.e2b.app/ URL" >&2; exit 2 ;;
           esac
           tar -czf /tmp/vo.tar.gz -C "studio/topics/${{ inputs.topic }}" vo
-          curl --fail --silent --show-error --retry 3 --retry-delay 5 --max-time 300 \
+          code=$(curl --silent --show-error --retry 3 --retry-delay 5 --max-time 300 \
+            -o /tmp/relay.body -w '%{http_code}' \
             -H "Authorization: Bearer $RELAY_TOKEN" -H "Content-Type: application/gzip" \
-            --data-binary @/tmp/vo.tar.gz "$RELAY_URL"
-          rm -f /tmp/vo.tar.gz
+            --data-binary @/tmp/vo.tar.gz "$RELAY_URL")
+          if [ "$code" != "200" ] && [ "$code" != "201" ] && [ "$code" != "204" ]; then
+            # say why the hand-over failed: the status and the first bytes of the answer
+            echo "::error title=Voice-over relay failed::post=$code body=$(head -c 500 /tmp/relay.body | tr '\n' '|')"
+            exit 1
+          fi
+          rm -f /tmp/vo.tar.gz /tmp/relay.body

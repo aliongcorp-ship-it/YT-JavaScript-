@@ -37,7 +37,11 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   const okPath = req.method === 'POST' && url.pathname === `/vo/${topic}`;
   const given = crypto.createHash('sha256').update(String(req.headers.authorization || '').replace(/^Bearer\s+/i, '')).digest();
-  if (!okPath || !crypto.timingSafeEqual(given, want)) {
+  const authOk = crypto.timingSafeEqual(given, want);
+  if (!okPath || !authOk) {
+    // every refused request is logged: a proxy in front of the sandbox can drop the method, the path
+    // or the Authorization header, and the workflow annotation alone would not show which
+    console.error(`vo_relay: refused ${req.method} ${url.pathname} (path ${okPath ? 'ok' : 'wrong'}, token ${authOk ? 'ok' : 'wrong'})`);
     res.writeHead(404, { 'Content-Type': 'text/plain' });
     res.end('not found');
     return;
