@@ -10,10 +10,16 @@ Each upload is verified (size and md5Checksum against the local file) before thi
 success; only then may the caller delete the local files. The receipt is written to
 studio/out/deliver/<slug>/upload.json for the job summary.
 
-Credentials: a Google service account key in GOOGLE_SERVICE_ACCOUNT_JSON and the target folder id
-in GOOGLE_DRIVE_FOLDER_ID (both repository secrets). Neither is ever printed. The service account
-needs Content manager or Manager in the shared drive, or Editor on the folder. The `drive` scope is
-required: with `drive.file` a service account cannot see a folder it did not create.
+Credentials (repository secrets), tried in this order; the target folder id is in
+GOOGLE_DRIVE_FOLDER_ID. No secret is ever printed.
+
+1. OAuth 2.0 as a Google account: GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET and
+   GOOGLE_OAUTH_REFRESH_TOKEN. The account uploads, so the files are owned by a person who has
+   storage. This is the only way that works with a personal Gmail account: a service account has no
+   Drive storage and cannot create a file in a My Drive folder, however the folder is shared.
+2. A Google service account key in GOOGLE_SERVICE_ACCOUNT_JSON. It can only write to a folder in a
+   shared drive where it is a member (Content manager or Manager). The `drive` scope is required:
+   with `drive.file` a service account cannot see a folder it did not create.
 """
 import argparse
 import hashlib
@@ -62,9 +68,36 @@ def describe(e) -> str:
 
 
 def service():
+    """The Drive client, who it acts as, and the credential kind ("oauth" or "service_account")."""
+    refresh = os.environ.get("GOOGLE_OAUTH_REFRESH_TOKEN", "").strip()
+    if refresh:
+        client_id = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "").strip()
+        client_secret = os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET", "").strip()
+        if not client_id or not client_secret:
+            die("GOOGLE_OAUTH_REFRESH_TOKEN is set but GOOGLE_OAUTH_CLIENT_ID or GOOGLE_OAUTH_CLIENT_SECRET is missing")
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build
+
+        try:
+            creds = Credentials(
+                token=None,
+                refresh_token=refresh,
+                token_uri="https://oauth2.googleapis.com/token",
+                client_id=client_id,
+                client_secret=client_secret,
+            )
+        except Exception as e:  # never echo the library message, it can quote the credentials
+            die(f"the OAuth credentials were rejected ({type(e).__name__})")
+        # no scopes on purpose: the refresh then keeps whatever was granted at authorization time
+        return build("drive", "v3", credentials=creds, cache_discovery=False), "the connected Google account", "oauth"
+
     raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
     if not raw:
-        die("GOOGLE_SERVICE_ACCOUNT_JSON is empty: add the service account key as a repository secret")
+        die(
+            "no Google credentials: add GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET and "
+            "GOOGLE_OAUTH_REFRESH_TOKEN (upload as your Google account), or GOOGLE_SERVICE_ACCOUNT_JSON "
+            "(a service account that can write to a shared drive)"
+        )
     try:
         info = json.loads(raw)
     except json.JSONDecodeError as e:
@@ -78,7 +111,17 @@ def service():
         creds = service_account.Credentials.from_service_account_info(info, scopes=[SCOPE])
     except Exception as e:  # malformed private key: never echo the library message, it can quote the key
         die(f"the service account key was rejected ({type(e).__name__})")
-    return build("drive", "v3", credentials=creds, cache_discovery=False), info["client_email"]
+    return build("drive", "v3", credentials=creds, cache_discovery=False), info["client_email"], "service_account"
+
+
+def account_email(svc, who: str) -> str:
+    """The address of the account behind the client, for the messages (falls back to `who`)."""
+    from googleapiclient.errors import HttpError
+
+    try:
+        return svc.about().get(fields="user(emailAddress)").execute()["user"]["emailAddress"]
+    except (HttpError, KeyError, TypeError):
+        return who
 
 
 def folder_meta(svc, fid: str) -> dict:
@@ -87,16 +130,21 @@ def folder_meta(svc, fid: str) -> dict:
     try:
         return svc.files().get(fileId=fid, supportsAllDrives=True, fields="id,name,mimeType,driveId").execute()
     except HttpError as e:
-        die(f"the service account cannot read the target folder ({describe(e)})")
+        die(f"the Google account behind the credentials cannot read the target folder ({describe(e)})")
 
 
-def check(svc, email: str, parent: str, meta: dict) -> None:
+def check(svc, who: str, kind: str, parent: str, meta: dict) -> None:
     """Prove that the runner may write to the target folder before hours of rendering start."""
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaIoBaseUpload
 
     if meta.get("mimeType") != FOLDER_MIME:
         die("GOOGLE_DRIVE_FOLDER_ID is not a folder")
+    remedy = (
+        "give that account Editor on the folder"
+        if kind == "oauth"
+        else "give it Content manager or Manager in the shared drive, or Editor on the folder"
+    )
     name = f".studio-preflight-{os.environ.get('GITHUB_RUN_ID', 'local')}"
     try:
         probe = svc.files().create(
@@ -106,18 +154,15 @@ def check(svc, email: str, parent: str, meta: dict) -> None:
             fields="id",
         ).execute()
     except HttpError as e:
-        die(
-            f"the service account {email} cannot write to the target folder ({describe(e)}): "
-            "give it Content manager or Manager in the shared drive, or Editor on the folder"
-        )
+        die(f"{'the account' if kind == 'oauth' else 'the service account'} {who} cannot write to the target folder ({describe(e)}): {remedy}")
     try:
         svc.files().delete(fileId=probe["id"], supportsAllDrives=True).execute()
     except HttpError as e:
         die(
             f"the write probe '{name}' was created but could not be deleted ({describe(e)}): "
-            "remove it in Drive and give the service account Content manager or Manager"
+            f"remove it in Drive and {remedy}"
         )
-    print("drive: preflight ok", flush=True)
+    print(f"drive: preflight ok as {who}", flush=True)
 
 
 def find(svc, folder: str, name: str, drive_id, mime=None) -> list:
@@ -188,13 +233,13 @@ def main() -> None:
     args = ap.parse_args()
     if not args.check and not args.topic:
         ap.error("--topic or --check is required")
-    svc, email = service()
+    svc, who, kind = service()
     parent = os.environ.get("GOOGLE_DRIVE_FOLDER_ID", "").strip()
     if not parent:
         die("GOOGLE_DRIVE_FOLDER_ID is empty: add the target Drive folder id as a repository secret")
     meta = folder_meta(svc, parent)
     if args.check:
-        check(svc, email, parent, meta)
+        check(svc, account_email(svc, who) if kind == "oauth" else who, kind, parent, meta)
         return
 
     slug = args.topic
@@ -232,7 +277,8 @@ def main() -> None:
     print(f"drive: delivered to the folder '{slug}' ({folder})", flush=True)
 
 
-if __name__ == "__main__":
+def run() -> None:
+    """main() with every failure turned into one line on stderr and exit code 1."""
     try:
         main()
     except SystemExit:
@@ -242,4 +288,13 @@ if __name__ == "__main__":
     except Exception as e:
         if type(e).__name__ == "HttpError":
             die(f"Google Drive error ({describe(e)})")
+        if type(e).__name__ == "RefreshError" and "invalid_grant" in str(e):
+            die(
+                "the Google authorization is no longer valid (invalid_grant): the refresh token expired, "
+                "was revoked or belongs to another OAuth client; authorize again and update the secrets"
+            )
         die(f"{type(e).__name__}: {e}")
+
+
+if __name__ == "__main__":
+    run()

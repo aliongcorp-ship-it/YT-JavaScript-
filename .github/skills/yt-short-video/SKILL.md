@@ -77,9 +77,11 @@ tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards
 tools/net.sh gh run watch <run-id> --exit-status --interval 30
 ```
 
-The runner needs two repository secrets, set once by the owner (details in `AGENTS.md`):
-`GOOGLE_SERVICE_ACCOUNT_JSON` (service account key, member of the Drive folder or shared drive) and
-`GOOGLE_DRIVE_FOLDER_ID` (the folder that receives the per-video folders).
+The runner needs these repository secrets, set once by the owner (details in `AGENTS.md`):
+`GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` and `GOOGLE_OAUTH_REFRESH_TOKEN` (the runner
+uploads as that Google account) and `GOOGLE_DRIVE_FOLDER_ID` (the folder that receives the per-video
+folders). A service account key (`GOOGLE_SERVICE_ACCOUNT_JSON`) is accepted only for a folder in a
+shared drive.
 
 One job on one runner, in this order: Drive preflight (a create-and-delete probe, so a wrong
 credential fails in a minute, not after hours) → voice-over (`vo.py --require 150 179`) → scene check

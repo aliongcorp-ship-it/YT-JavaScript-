@@ -39,6 +39,9 @@ tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards
 tools/net.sh gh run watch <run-id> --exit-status --interval 30
 ```
 
-The workflow needs two repository secrets: `GOOGLE_SERVICE_ACCOUNT_JSON` (a Google service account
-key with access to the Drive folder) and `GOOGLE_DRIVE_FOLDER_ID`. See `AGENTS.md` for the complete
-rules and `.github/skills/yt-short-video/SKILL.md` for the step-by-step production guide.
+The workflow needs these repository secrets: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`
+and `GOOGLE_OAUTH_REFRESH_TOKEN` (the runner uploads as that Google account) and
+`GOOGLE_DRIVE_FOLDER_ID` (the folder that receives the videos). A service account key
+(`GOOGLE_SERVICE_ACCOUNT_JSON`) works instead only when the target folder is in a shared drive. See
+`AGENTS.md` for the complete rules and `.github/skills/yt-short-video/SKILL.md` for the step-by-step
+production guide.

@@ -70,10 +70,14 @@ stores no media. The whole production runs on a GitHub Actions runner.
   `Paket-Video.txt`.
 - `Paket-Video.txt` contains **only Judul, Deskripsi, Hashtag and Tag**, clearly separated — no
   production notes, script outline, duration summary, loudness report or other text.
-- The runner uploads with a Google service account (repository secrets `GOOGLE_SERVICE_ACCOUNT_JSON`
-  and `GOOGLE_DRIVE_FOLDER_ID`), replaces a file of the same name instead of duplicating it, and
-  **verifies** every upload (size and `md5Checksum` against the local file). Only after a verified
-  upload does it delete the media on the runner. A failed upload fails the run.
+- The runner uploads as a Google account (repository secrets `GOOGLE_OAUTH_CLIENT_ID`,
+  `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` and `GOOGLE_DRIVE_FOLDER_ID`), replaces
+  a file of the same name instead of duplicating it, and **verifies** every upload (size and
+  `md5Checksum` against the local file). Only after a verified upload does it delete the media on
+  the runner. A failed upload fails the run.
+- A service account (`GOOGLE_SERVICE_ACCOUNT_JSON`) is still accepted, but only for a folder in a
+  shared drive: a service account has no Drive storage, so it cannot create a file in a My Drive
+  folder however that folder is shared.
 - The agent does not upload, download or open media. It reports what the job summary says. Dropbox is
   not used.
 
@@ -132,13 +136,18 @@ and a **3-second voice-over hook**. Keep the candidate list in `studio/research/
 
 ### What the workflow needs from the owner (one-time)
 
-- `GOOGLE_SERVICE_ACCOUNT_JSON`: the JSON key of a Google service account. In Google Cloud enable the
-  Drive API for its project, create the service account and download a JSON key.
+- `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN`: an OAuth 2.0
+  client of a Google Cloud project with the Drive API enabled, and the refresh token from a one-time
+  authorization by the account that owns the Drive folder (scope `https://www.googleapis.com/auth/drive`).
+  The runner uploads as that account, so the files are owned by a person who has storage. The refresh
+  token of an app that is still in "Testing" expires after 7 days: publish the app, or authorize again
+  when the preflight reports `invalid_grant`.
 - `GOOGLE_DRIVE_FOLDER_ID`: the id of the Drive folder that receives the per-video folders (the part
-  after `/folders/` in its address).
-- In Google Drive add the service account's e-mail address (`…@….iam.gserviceaccount.com`) to that
-  shared drive as **Content manager** (or share the folder with it as Editor).
-- Both values are repository secrets (Settings → Secrets and variables → Actions). They are never
+  after `/folders/` in its address). That account needs Editor on the folder.
+- Alternative for a Google Workspace account: `GOOGLE_SERVICE_ACCOUNT_JSON`, the JSON key of a service
+  account that is **Content manager** of a shared drive, with `GOOGLE_DRIVE_FOLDER_ID` pointing to a
+  folder inside that shared drive. A service account cannot write to a My Drive folder.
+- All of these are repository secrets (Settings → Secrets and variables → Actions). They are never
   printed, and the folder id never appears in a log.
 
 ## Rendering model: plates + 2D direction

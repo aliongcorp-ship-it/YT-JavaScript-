@@ -20,7 +20,8 @@ Google Drive. Read `AGENTS.md` for the full rules and the command list.
 - One atomic commit per task, descriptive message, `[skip ci]` for docs-only changes, all network calls
   through `studio/tools/net.sh`.
 - Delivery: one Google Drive folder per video with exactly `<slug>.mp4` and `Paket-Video.txt`
-  (Judul, Deskripsi, Hashtag, Tag only). The runner uploads with a service account, verifies size and
+  (Judul, Deskripsi, Hashtag, Tag only). The runner uploads as a Google account (OAuth refresh
+  token), verifies size and
   `md5Checksum`, then deletes every media file.
 
 ## Where things are
