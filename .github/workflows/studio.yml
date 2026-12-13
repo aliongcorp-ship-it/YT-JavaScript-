@@ -56,13 +56,6 @@ jobs:
           [[ "$SHARDS" =~ ^[1-9][0-9]?$ ]] || { echo "::error title=Bad shards::'$SHARDS' is not a number between 1 and 99"; exit 1; }
           [ -f "studio/topics/$TOPIC/script.json" ] || { echo "::error title=Unknown topic::studio/topics/$shown/script.json is not on this branch"; exit 1; }
 
-      - name: List the secret names (temporary diagnostic)
-        env:
-          ALL_SECRETS: ${{ toJSON(secrets) }}
-        run: |
-          names=$(printf '%s' "$ALL_SECRETS" | jq -r 'keys[]' 2>/dev/null | grep -E '^[A-Za-z0-9_]+$' | sort | tr '\n' ' ')
-          echo "::error title=Secret names visible to this job::${names:-none}"
-
       - name: Install the dependencies
         run: |
           set -euo pipefail
