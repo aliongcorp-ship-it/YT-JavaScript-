@@ -14,11 +14,14 @@ Google Drive. Read `AGENTS.md` for the full rules and the command list.
 - Captions, animation and sound effects come from `studio/topics/<slug>/vo/vo.json`; never hand-time them.
 - Nothing penetrates or overlaps another visual object; models are well shaped; the look is natural and
   muted (no neon); no full-screen transitions; text only fades.
-- No media, voice-over, tags or Releases in the repository. No heavy rendering on GitHub runners.
-  One atomic commit per task, descriptive message, `[skip ci]` for docs-only changes, all network calls
+- No media, voice-over, tags, Releases or workflow artifacts in the repository. The whole production
+  runs in one GitHub Actions job on one GitHub-hosted runner. The chat agent writes text only (script,
+  scene code, configuration) and never renders, receives, stores or sends audio or video.
+- One atomic commit per task, descriptive message, `[skip ci]` for docs-only changes, all network calls
   through `studio/tools/net.sh`.
 - Delivery: one Google Drive folder per video with exactly `<slug>.mp4` and `Paket-Video.txt`
-  (Judul, Deskripsi, Hashtag, Tag only). Verify the upload, then delete all temporary files.
+  (Judul, Deskripsi, Hashtag, Tag only). The runner uploads with a service account, verifies size and
+  `md5Checksum`, then deletes every media file.
 
 ## Where things are
 
@@ -26,22 +29,27 @@ Google Drive. Read `AGENTS.md` for the full rules and the command list.
 - Engine: `studio/web/engine/` (`gfx.js`, `hud.js`, `fx.js`, `engine.js`, `plates.js`, `pro3d.js`,
   `r3d.js`, `rig.js`).
 - Topic: `studio/topics/<slug>/` (`script.json`, scene code, `youtube.md`). The voice-over in `vo/` is
-  temporary and ignored by git.
-- Pipeline: `studio/pipeline/` (`vo.py`, `render.mjs`, `assemble.py`, `qa.py`, `package.py`, `build.py`).
-- Tools: `studio/tools/` (`still.mjs`, `probe.mjs`, `scan.mjs`, `net.sh`, `vo_relay.mjs`).
-- Workflow: `.github/workflows/studio.yml` — one light job (voice-over + scene check).
+  built on the runner and never committed.
+- Pipeline: `studio/pipeline/` (`vo.py`, `render.mjs`, `assemble.py`, `qa.py`, `package.py`,
+  `drive_upload.py`, `summary.py`, `build.py`).
+- Tools: `studio/tools/` (`step.sh`, `still.mjs`, `probe.mjs`, `scan.mjs`, `net.sh`).
+- Workflow: `.github/workflows/studio.yml` — one job: voice-over, render, package, upload, cleanup.
 
 ## Build, run, verify
 
+The agent pushes text and starts the run; the runner does the work:
+
 ```bash
-cd studio && npm ci --no-audit --no-fund
-node tools/still.mjs <slug> --t 1.2,9.3 --sheet 3 --scale 0.4 --out /tmp/stills   # contact sheet
-node pipeline/render.mjs --topic <slug> --mode smoke --step 10                  # every 10th frame draws
-python pipeline/build.py --topic <slug> --shards 2                              # render, assemble, QA, scan, package
-python pipeline/build.py --topic <slug> --clean                                 # after the verified Drive upload
+cd studio
+tools/net.sh git push origin <branch>
+tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
+tools/net.sh gh run watch <run-id> --exit-status --interval 30
+tools/net.sh gh api repos/aliongcorp-ship-it/YT-JavaScript-/actions/runs/<run-id>/jobs --jq '.jobs[0].check_run_url'
+tools/net.sh gh api <check-run-url> --jq .output.summary
 ```
 
-`qa.py` must pass and `scan.mjs` must exit 0 before delivery.
+`qa.py` must pass and `scan.mjs` must exit 0 before the upload. The job summary carries the result;
+a failed step writes its reason into an annotation.
 
 ## Style
 

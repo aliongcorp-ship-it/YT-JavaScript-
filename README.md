@@ -12,8 +12,10 @@ script.json → voice-over (MP3) → code-drawn scenes (Canvas 2D + software 3D)
 - No scraping, no spam, no social automation, no bots.
 - No media in the repository: no video, audio, images, render cache or `node_modules` in the history.
   The repository holds source code, rules and research notes only.
-- GitHub Actions runs one light job (voice-over synthesis and a scene syntax check). Video rendering
-  runs on the render machine, never on GitHub-hosted runners. No Releases and no tags are created.
+- One GitHub Actions job on one GitHub-hosted runner does the whole production: voice-over synthesis,
+  full-quality 3D render, audio mix, quality gate, `Paket-Video.txt`, upload to Google Drive with
+  verification, then deletion of every media file. No Releases, tags or artifacts are created.
+- A person or a chat agent writes the script and the scene code (text only); the runner does the rest.
 - Each finished video is uploaded to its own Google Drive folder with exactly two files:
   `<slug>.mp4` and `Paket-Video.txt` (Judul, Deskripsi, Hashtag, Tag).
 
@@ -22,22 +24,21 @@ script.json → voice-over (MP3) → code-drawn scenes (Canvas 2D + software 3D)
 | Path | Purpose |
 | --- | --- |
 | `studio/topics/<slug>/` | One folder per video: `script.json`, scene code, `youtube.md`. |
-| `studio/pipeline/` | Voice-over, renderer, audio mix, quality gate, package, build and cleanup. |
+| `studio/pipeline/` | Voice-over, renderer, audio mix, quality gate, package, Drive upload, build and cleanup. |
 | `studio/web/engine/` | Drawing toolkit, HUD, 3D rasteriser, plate cache. |
-| `studio/tools/` | Stills, frame scan, paced GitHub access, voice-over receiver. |
+| `studio/tools/` | Workflow step wrapper, stills, frame scan, paced GitHub access. |
 | `studio/research/` | Candidate topics and their classification. |
-| `.github/workflows/studio.yml` | Light job: voice-over + scene check. |
+| `.github/workflows/studio.yml` | The whole production in one job. |
 | `AGENTS.md` | Standing rules, pipeline description, lessons. |
 
 ## Run it
 
 ```bash
-cd studio && npm ci --no-audit --no-fund        # three, fonts, @napi-rs/canvas
-node tools/still.mjs <slug> --t 1,5,9 --out /tmp/stills
-python pipeline/build.py --topic <slug> --shards 2
-python pipeline/build.py --topic <slug> --clean   # after the verified Google Drive upload
+cd studio
+tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
+tools/net.sh gh run watch <run-id> --exit-status --interval 30
 ```
 
-Python needs `numpy`, `imageio-ffmpeg` and `edge-tts`; ffmpeg must be on the path or provided by
-`imageio-ffmpeg`. See `AGENTS.md` for the complete rules and `.github/skills/yt-short-video/SKILL.md`
-for the step-by-step production guide.
+The workflow needs two repository secrets: `GOOGLE_SERVICE_ACCOUNT_JSON` (a Google service account
+key with access to the Drive folder) and `GOOGLE_DRIVE_FOLDER_ID`. See `AGENTS.md` for the complete
+rules and `.github/skills/yt-short-video/SKILL.md` for the step-by-step production guide.

@@ -9,7 +9,7 @@
 //   smoke    draws every --step-th frame without writing anything (catches exceptions before the long render)
 //   plates   builds every 3D plate of the topic once (scenes.warm), so parallel shards only load them
 //
-// Rendering runs on the machine that invokes this script. It is never run on GitHub-hosted runners.
+// Rendering runs where this script is invoked: the GitHub Actions runner of the studio workflow.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';

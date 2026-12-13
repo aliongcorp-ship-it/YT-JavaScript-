@@ -1,10 +1,9 @@
 name: studio
 
-# Light work only. GitHub-hosted runners never render video, never write media into the repository and
-# never create tags or releases. The single job builds the voice-over (the text-to-speech endpoint is
-# not reachable from the render machine), checks the scene code, and hands the voice-over to the
-# render machine. Rendering, assembly, QA and the Google Drive upload run on the render machine
-# (studio/pipeline/build.py) and never touch GitHub.
+# One self-contained production run on a single GitHub-hosted runner: voice-over, full-quality 3D
+# render, audio mix, quality gate, Paket-Video.txt, upload to Google Drive, then deletion of every
+# media file. The repository, its tags and its Releases are never written to, no artifact is kept,
+# and no media file leaves the runner except through the upload to Google Drive.
 on:
   workflow_dispatch:
     inputs:
@@ -12,13 +11,10 @@ on:
         description: Topic slug (studio/topics/<slug>)
         required: true
         type: string
-      relay_url:
-        description: Optional https://<port>-<sandbox>.e2b.app/vo/<slug> (the render machine that receives the voice-over)
+      shards:
+        description: Parallel render processes (4 fits the 4-core runner)
         required: false
-        type: string
-      relay_token:
-        description: One-time token for relay_url
-        required: false
+        default: '4'
         type: string
 
 permissions:
@@ -29,10 +25,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  vo:
-    name: voice-over and scene check
+  produce:
+    name: voice-over, render, package, upload
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 340
+    env:
+      TOPIC: ${{ inputs.topic }}
+      SHARDS: ${{ inputs.shards }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
@@ -44,83 +43,71 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install the voice-over dependencies
-        run: pip install --disable-pip-version-check edge-tts==7.4.2 numpy imageio-ffmpeg
-
-      - name: Probe the text-to-speech endpoint
-        run: |
-          set -o pipefail
-          # the heredoc body starts on the line after the command, so the failure branch comes after PY
-          if ! python - <<'PY' 2>&1 | tee /tmp/tts_probe.log
-          import asyncio, time, edge_tts
-          async def main():
-              t = time.time()
-              voices = await edge_tts.list_voices()
-              ids = [v["ShortName"] for v in voices if v["ShortName"].startswith("id-")]
-              print("edge-tts", getattr(edge_tts, "__version__", "?"), "voices", len(voices), "indonesian", ids, f"{time.time()-t:.1f}s")
-              t = time.time()
-              n = 0
-              async for ch in edge_tts.Communicate("Uji coba suara.", "id-ID-ArdiNeural", rate="+4%", boundary="WordBoundary").stream():
-                  n += len(ch.get("data", b"")) if ch["type"] == "audio" else 0
-              print("synth bytes", n, f"{time.time()-t:.1f}s")
-          asyncio.run(main())
-          PY
-          then
-            echo "::error title=Text-to-speech endpoint failed::$(tail -c 2000 /tmp/tts_probe.log | tr '\n' '|')"
-            exit 1
-          fi
-
-      - name: Synthesize the voice-over (MP3 only, nothing is committed)
-        run: |
-          set -o pipefail
-          python studio/pipeline/vo.py --topic "${{ inputs.topic }}" 2>&1 | tee /tmp/vo.log || {
-            echo "::error title=Voice-over failed::$(tail -c 2500 /tmp/vo.log | tr '\n' '|')"
-            exit 1
-          }
-
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Install the studio dependencies
-        run: npm ci --prefix studio --no-audit --no-fund
+      - name: Check the inputs
+        run: |
+          set -euo pipefail
+          shown=${TOPIC//[^a-zA-Z0-9._-]/?}
+          [[ "$TOPIC" =~ ^[a-z0-9-]+$ ]] || { echo "::error title=Bad topic::'$shown' is not a lower-case slug"; exit 1; }
+          [[ "$SHARDS" =~ ^[1-9][0-9]?$ ]] || { echo "::error title=Bad shards::'$SHARDS' is not a number between 1 and 99"; exit 1; }
+          [ -f "studio/topics/$TOPIC/script.json" ] || { echo "::error title=Unknown topic::studio/topics/$shown/script.json is not on this branch"; exit 1; }
+
+      - name: Install the dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check edge-tts==7.4.2 numpy imageio-ffmpeg google-auth google-api-python-client
+          npm ci --prefix studio --no-audit --no-fund
+          if command -v ffmpeg >/dev/null; then ffmpeg -version | head -1; else echo "no system ffmpeg: imageio-ffmpeg is used instead"; fi
+
+      - name: Check the Google Drive access
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: bash studio/tools/step.sh "Drive preflight" python studio/pipeline/drive_upload.py --check
+
+      - name: Build the voice-over
+        run: bash studio/tools/step.sh "Voice-over" python studio/pipeline/vo.py --topic "$TOPIC" --require 150 179
 
       - name: Check the scene code
         working-directory: studio
+        run: |
+          bash tools/step.sh "Scene check" bash -c '
+            set -euo pipefail
+            test -f "topics/$TOPIC/scenes.js" || { echo "topics/$TOPIC/scenes.js is missing: write the scenes first"; exit 1; }
+            for f in topics/"$TOPIC"/*.js; do node --check "$f"; done
+            node tools/still.mjs "$TOPIC" --events --out /tmp/studio_out
+          '
+
+      - name: Render, mix, check and package
+        working-directory: studio
+        run: bash tools/step.sh "Build" python pipeline/build.py --topic "$TOPIC" --shards "$SHARDS"
+
+      - name: Upload to Google Drive
+        working-directory: studio
         env:
-          TOPIC: ${{ inputs.topic }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: bash tools/step.sh "Drive upload" python pipeline/drive_upload.py --topic "$TOPIC"
+
+      - name: Write the result summary
+        if: ${{ !cancelled() }}
+        working-directory: studio
+        run: python pipeline/summary.py --topic "$TOPIC" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Delete the media files
+        if: success()
+        working-directory: studio
         run: |
           set -euo pipefail
-          for f in topics/"$TOPIC"/*.js; do node --check "$f"; done
-          # The events check needs the voice-over timings. A runner only has them once the voice-over
-          # was relayed to the render machine and a later run brought it back, so the first run of a
-          # topic stops at the syntax check.
-          if [ -f "topics/$TOPIC/vo/vo.json" ]; then
-            node tools/still.mjs "$TOPIC" --events --out /tmp/studio_out
-          else
-            echo "no voice-over on this runner: syntax check only"
-          fi
-
-      - name: Send the voice-over to the render machine
-        if: ${{ inputs.relay_url != '' }}
-        env:
-          RELAY_URL: ${{ inputs.relay_url }}
-          RELAY_TOKEN: ${{ inputs.relay_token }}
-        run: |
-          set -uo pipefail
-          case "$RELAY_URL" in
-            https://*.e2b.app/*) ;;
-            *) echo "relay_url must be an https://<port>-<sandbox>.e2b.app/ URL" >&2; exit 2 ;;
-          esac
-          tar -czf /tmp/vo.tar.gz -C "studio/topics/${{ inputs.topic }}" vo
-          code=$(curl --silent --show-error --retry 3 --retry-delay 5 --max-time 300 \
-            -o /tmp/relay.body -w '%{http_code}' \
-            -H "Authorization: Bearer $RELAY_TOKEN" -H "Content-Type: application/gzip" \
-            --data-binary @/tmp/vo.tar.gz "$RELAY_URL")
-          if [ "$code" != "200" ] && [ "$code" != "201" ] && [ "$code" != "204" ]; then
-            # say why the hand-over failed: the status and the first bytes of the answer
-            echo "::error title=Voice-over relay failed::post=$code body=$(head -c 500 /tmp/relay.body | tr '\n' '|')"
+          python pipeline/build.py --topic "$TOPIC" --clean
+          left=$(find out "topics/$TOPIC" -type f \( -name '*.mp4' -o -name '*.mp3' -o -name '*.jpg' -o -name '*.rgba' -o -name 'Paket-Video.txt' \) 2>/dev/null | wc -l || true)
+          left=${left// /}
+          echo "media files left for $TOPIC: $left"
+          if [ "$left" -ne 0 ]; then
+            echo "::error title=Cleanup incomplete::$left media files are still on the runner"
             exit 1
           fi
-          rm -f /tmp/vo.tar.gz /tmp/relay.body

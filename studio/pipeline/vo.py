@@ -164,10 +164,22 @@ def trim(x, thr=0.012, pre=0.02, post=0.07):
     return y, a / SR
 
 
+def require_total(total: float, window) -> None:
+    """Stop before the long render when the narration is too short or too long (qa.py would fail later)."""
+    if window and not (window[0] < total <= window[1]):
+        print(
+            f"vo: total {total:.2f}s is outside the required {window[0]:.0f}-{window[1]:.0f}s; "
+            "change the script or meta.gap / meta.chapterGap / meta.tail",
+            flush=True,
+        )
+        sys.exit(3)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--topic", required=True)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--require", nargs=2, type=float, metavar=("MIN", "MAX"), help="fail when the total duration is not inside this window in seconds")
     args = ap.parse_args()
     tdir = ROOT / "topics" / args.topic
     script = json.loads((tdir / "script.json").read_text(encoding="utf-8"))
@@ -247,6 +259,7 @@ def main():
             vm.write_text(json.dumps({**old, "fps": fps}, indent=1), encoding="utf-8")
         vj.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"vo: reuse {mp3.relative_to(ROOT)} ({data['total']:.2f}s, {data['frames']} frames, {data['engine']})", flush=True)
+        require_total(float(data["total"]), args.require)
         return
 
     cache = ROOT / "build" / "tts"
@@ -345,6 +358,7 @@ def main():
     )
     for ch in chapters:
         print(f"  {ch['id']} {ch['start']:7.2f} -> {ch['end']:7.2f}", flush=True)
+    require_total(total, args.require)
 
 
 if __name__ == "__main__":
