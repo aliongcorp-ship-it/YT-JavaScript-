@@ -264,8 +264,12 @@ def main():
                 try:
                     bounds, eng = await synth_edge(s["say"], meta["voice"], meta["rate"], p), "edge-tts"
                 except Exception as e:
-                    print(f"vo: edge-tts failed for {s['id']} ({e}); falling back to gTTS", flush=True)
-                    bounds, eng = synth_gtts(s["say"], p), "gTTS"
+                    print(f"vo: edge-tts failed for {s['id']} ({e!r}); falling back to gTTS", flush=True)
+                    try:
+                        bounds, eng = synth_gtts(s["say"], p), "gTTS"
+                    except Exception as e2:
+                        # the fallback hides the real reason when gTTS is not installed: name both
+                        raise RuntimeError(f"edge-tts failed for {s['id']}: {e!r}; gTTS fallback failed: {e2!r}") from e
                 side.write_text(json.dumps(bounds))
             engines.append(eng)
             return load_clip(s, p, bounds)

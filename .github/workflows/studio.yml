@@ -47,8 +47,34 @@ jobs:
       - name: Install the voice-over dependencies
         run: pip install --disable-pip-version-check edge-tts==7.4.2 numpy imageio-ffmpeg
 
+      - name: Probe the text-to-speech endpoint
+        run: |
+          set -o pipefail
+          python - <<'PY' 2>&1 | tee /tmp/tts_probe.log || {
+            echo "::error title=Text-to-speech endpoint failed::$(tail -c 2000 /tmp/tts_probe.log | tr '\n' '|')"
+            exit 1
+          }
+          import asyncio, time, edge_tts
+          async def main():
+              t = time.time()
+              voices = await edge_tts.list_voices()
+              ids = [v["ShortName"] for v in voices if v["ShortName"].startswith("id-")]
+              print("edge-tts", getattr(edge_tts, "__version__", "?"), "voices", len(voices), "indonesian", ids, f"{time.time()-t:.1f}s")
+              t = time.time()
+              n = 0
+              async for ch in edge_tts.Communicate("Uji coba suara.", "id-ID-ArdiNeural", rate="+4%", boundary="WordBoundary").stream():
+                  n += len(ch.get("data", b"")) if ch["type"] == "audio" else 0
+              print("synth bytes", n, f"{time.time()-t:.1f}s")
+          asyncio.run(main())
+          PY
+
       - name: Synthesize the voice-over (MP3 only, nothing is committed)
-        run: python studio/pipeline/vo.py --topic "${{ inputs.topic }}"
+        run: |
+          set -o pipefail
+          python studio/pipeline/vo.py --topic "${{ inputs.topic }}" 2>&1 | tee /tmp/vo.log || {
+            echo "::error title=Voice-over failed::$(tail -c 2500 /tmp/vo.log | tr '\n' '|')"
+            exit 1
+          }
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -60,10 +86,19 @@ jobs:
 
       - name: Check the scene code
         working-directory: studio
+        env:
+          TOPIC: ${{ inputs.topic }}
         run: |
           set -euo pipefail
-          for f in topics/"${{ inputs.topic }}"/*.js; do node --check "$f"; done
-          node tools/still.mjs "${{ inputs.topic }}" --events --out /tmp/studio_out
+          for f in topics/"$TOPIC"/*.js; do node --check "$f"; done
+          # The events check needs the voice-over timings. A runner only has them once the voice-over
+          # was relayed to the render machine and a later run brought it back, so the first run of a
+          # topic stops at the syntax check.
+          if [ -f "topics/$TOPIC/vo/vo.json" ]; then
+            node tools/still.mjs "$TOPIC" --events --out /tmp/studio_out
+          else
+            echo "no voice-over on this runner: syntax check only"
+          fi
 
       - name: Send the voice-over to the render machine
         if: ${{ inputs.relay_url != '' }}

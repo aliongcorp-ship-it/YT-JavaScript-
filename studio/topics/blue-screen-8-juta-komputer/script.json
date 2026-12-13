@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "slug": "blue-screen-8-juta-komputer",
+    "channel": "JavaScript-28",
+    "title": "Satu Update, 8,5 Juta Komputer Mati: Hari Paling Gelap Windows",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.5,
+    "chapterGap": 1.9,
+    "tail": 5.5,
+    "file": "blue-screen-8-juta-komputer.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Satu file kecil,", "8,5 juta komputer mati"],
+      "accent": "#5aa9f0",
+      "sentences": [
+        { "id": "c1s1", "label": "19 JULI 2024", "text": "Tanggal [sembilan belas|19] Juli [dua ribu dua puluh empat|2024], satu file kecil membuat [delapan koma lima|8,5] juta komputer Windows di seluruh dunia macet total." },
+        { "id": "c1s2", "label": "LAYAR BIRU", "text": "Layar biru muncul di mana-mana, dari kantor, bank, sampai rumah sakit. Dan ini bukan serangan siber." },
+        { "id": "c1s3", "label": "SATU UPDATE", "text": "Penyebabnya satu update keamanan yang salah, yang dikirim ke semua komputer sekaligus." },
+        { "id": "c1s4", "label": "SIMAK", "text": "Simak sampai akhir, ada cara supaya komputer kamu tidak ikut jadi korban." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Siapa pengirimnya:", "CrowdStrike"],
+      "accent": "#f2b84b",
+      "sentences": [
+        { "id": "c2s1", "label": "PERUSAHAAN KEAMANAN", "text": "[Crowd Strike|CrowdStrike] adalah perusahaan keamanan siber besar. Perangkat lunak mereka, Falcon, dipasang di banyak komputer perusahaan." },
+        { "id": "c2s2", "label": "SENSOR FALCON", "text": "Falcon bekerja seperti penjaga di inti sistem, supaya bisa melihat ancaman sejak komputer menyala." },
+        { "id": "c2s3", "label": "CHANNEL FILE 291", "text": "Pukul [empat lewat sembilan menit|04.09] waktu universal, [Crowd Strike|CrowdStrike] mengirim pembaruan bernama Channel File [dua ratus sembilan puluh satu|291]." },
+        { "id": "c2s4", "label": "78 MENIT", "text": "File itu rusak. [Tujuh puluh delapan|78] menit kemudian ditarik, tapi jutaan komputer sudah keburu mengunduhnya." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["21 kolom,", "20 yang diisi"],
+      "accent": "#ef7d6a",
+      "sentences": [
+        { "id": "c3s1", "label": "ANGKA 21", "text": "Di balik layar, ada satu kesalahan hitung. Aturan baru itu butuh [dua puluh satu|21] kolom data." },
+        { "id": "c3s2", "label": "ANGKA 20", "text": "Tapi sensor Falcon hanya menyiapkan [dua puluh|20]. Kolom ke-[dua puluh satu|21] tidak pernah ada." },
+        { "id": "c3s3", "label": "BACA DI LUAR BATAS", "text": "Saat sensor membaca kolom itu, ia masuk ke memori yang bukan miliknya, dan Windows langsung berhenti." },
+        { "id": "c3s4", "label": "BOOT LOOP", "text": "Komputer restart sendiri, memuat sensor yang sama, dan macet lagi. Layar biru terus berulang." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Dampaknya:", "bandara sampai rumah sakit"],
+      "accent": "#f59a6c",
+      "sentences": [
+        { "id": "c4s1", "label": "PENERBANGAN", "text": "Akibatnya, lebih dari [empat ribu tujuh ratus|4.700] penerbangan dibatalkan, dan lebih dari [empat puluh dua|42] ribu tertunda." },
+        { "id": "c4s2", "label": "RUMAH SAKIT", "text": "Rumah sakit menunda operasi, bank berhenti melayani, dan layanan [sembilan satu satu|911] di beberapa negara bagian ikut terganggu." },
+        { "id": "c4s3", "label": "INDONESIA", "text": "Di Indonesia, Citilink dan Indonesia AirAsia harus [cek in|check-in] manual, dan antrean di Soekarno-Hatta memanjang." },
+        { "id": "c4s4", "label": "KERUGIAN", "text": "Perusahaan besar Amerika Serikat diperkirakan merugi [lima koma empat|5,4] miliar dolar." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Cara memperbaikinya:", "Safe Mode"],
+      "accent": "#7fd6a4",
+      "sentences": [
+        { "id": "c5s1", "label": "SATU PER SATU", "text": "Tidak ada tombol ajaib. Setiap komputer harus diperbaiki satu per satu, selama berhari-hari." },
+        { "id": "c5s2", "label": "SAFE MODE", "text": "Caranya, nyalakan komputer dalam Safe Mode, lalu masuk ke folder driver [Crowd Strike|CrowdStrike]." },
+        { "id": "c5s3", "label": "HAPUS FILE", "text": "Hapus file C [nol nol nol nol nol dua sembilan satu|-00000291], lalu restart. Komputer pun kembali normal." },
+        { "id": "c5s4", "label": "BITLOCKER", "text": "Masalahnya, komputer [Bit Locker|BitLocker] butuh kunci [empat puluh delapan|48] digit, yang sering tersimpan di server yang ikut macet." },
+        { "id": "c5s5", "label": "PULIH", "text": "Sekitar [sembilan puluh sembilan|99] persen komputer baru pulih sepuluh hari kemudian." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Pelajarannya:", "jangan kirim ke semua"],
+      "accent": "#b9a5f5",
+      "sentences": [
+        { "id": "c6s1", "label": "JANGAN SEKALIGUS", "text": "Pelajaran pertama, jangan kirim update ke semua orang sekaligus. [Crowd Strike|CrowdStrike] sekarang melepas pembaruan secara bertahap." },
+        { "id": "c6s2", "label": "CADANGAN", "text": "Pelajaran kedua, simpan kunci pemulihan dan cadangan data di tempat yang aman." },
+        { "id": "c6s3", "label": "BUKAN HACKER", "text": "Dan ingat, kejadian ini bukan ulah hacker. Satu kesalahan hitung sudah cukup untuk melumpuhkan dunia." },
+        { "id": "c6s4", "label": "TANYA", "text": "Pernahkah komputer kamu tiba-tiba blue screen? Tulis di komentar, apa penyebabnya." }
+      ]
+    }
+  ]
+}
