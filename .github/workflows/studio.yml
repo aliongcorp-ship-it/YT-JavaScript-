@@ -50,10 +50,8 @@ jobs:
       - name: Probe the text-to-speech endpoint
         run: |
           set -o pipefail
-          python - <<'PY' 2>&1 | tee /tmp/tts_probe.log || {
-            echo "::error title=Text-to-speech endpoint failed::$(tail -c 2000 /tmp/tts_probe.log | tr '\n' '|')"
-            exit 1
-          }
+          # the heredoc body starts on the line after the command, so the failure branch comes after PY
+          if ! python - <<'PY' 2>&1 | tee /tmp/tts_probe.log
           import asyncio, time, edge_tts
           async def main():
               t = time.time()
@@ -67,6 +65,10 @@ jobs:
               print("synth bytes", n, f"{time.time()-t:.1f}s")
           asyncio.run(main())
           PY
+          then
+            echo "::error title=Text-to-speech endpoint failed::$(tail -c 2000 /tmp/tts_probe.log | tr '\n' '|')"
+            exit 1
+          fi
 
       - name: Synthesize the voice-over (MP3 only, nothing is committed)
         run: |
