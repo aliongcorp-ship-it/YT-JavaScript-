@@ -70,11 +70,11 @@ export function c2(K, ST) {
 
   // ---------------------------------------------------------------- cameras
   const cam = rig([
-    [ch.start, { look: [0.1, 1.35, 0.5], yaw: 10, pitch: 12, dist: 13.6, fov: 30, blur: 0 }],
-    [B1 + 1.2, { look: [0.1, 1.35, 0.5], yaw: 6, pitch: 12, dist: 13.0, fov: 30, blur: 0, ease: MOVE.drift }],
+    [ch.start, { look: [-0.05, 1.3, 0.5], yaw: 8, pitch: 12, dist: 14.6, fov: 30, blur: 0 }],
+    [B1 + 1.2, { look: [-0.05, 1.3, 0.5], yaw: 5, pitch: 12, dist: 14.1, fov: 30, blur: 0, ease: MOVE.drift }],
     // the phone: WiFi off and airplane mode
-    [tWiFi + 0.5, { look: [0.1, 1.45, 0.3], yaw: -4, pitch: 8, dist: 9.4, fov: 30, blur: 0.7, focus: [0, 1.5, 0], ease: MOVE.glide }],
-    [B2, { look: [0.1, 1.45, 0.3], yaw: -6, pitch: 8, dist: 9.2, fov: 30, blur: 0.7, focus: [0, 1.5, 0], ease: MOVE.drift }],
+    [tWiFi + 0.5, { look: [0.12, 1.2, 0.3], yaw: -4, pitch: 8, dist: 12.4, fov: 30, blur: 0.7, focus: [0, 1.5, 0], ease: MOVE.glide }],
+    [B2, { look: [0.12, 1.2, 0.3], yaw: -6, pitch: 8, dist: 12.2, fov: 30, blur: 0.7, focus: [0, 1.5, 0], ease: MOVE.drift }],
     // macro: the password with one wrong letter
     [tSalah + 0.3, { look: [0.0, 1.75, 0.2], yaw: 5, pitch: 6, dist: 6.4, fov: 30, blur: 1.6, focus: [0, 1.8, 0.05], ease: MOVE.push }],
     [B3, { look: [0.0, 1.75, 0.2], yaw: 8, pitch: 6, dist: 6.1, fov: 30, blur: 1.6, focus: [0, 1.8, 0.05], ease: MOVE.drift }],
@@ -82,14 +82,14 @@ export function c2(K, ST) {
     [tJarak + 0.4, { look: [0.85, 1.0, 0.2], yaw: 26, pitch: 16, dist: 16.5, fov: 30, blur: 0, ease: MOVE.glide }],
     [B4, { look: [0.85, 1.0, 0.2], yaw: 30, pitch: 16, dist: 16.2, fov: 30, blur: 0, ease: MOVE.drift }],
     // the router is stuck: the devices around it
-    [tSemua + 0.3, { look: [1.2, 0.9, 0.2], yaw: 6, pitch: 13, dist: 10.6, fov: 30, blur: 0.5, focus: [1.6, 0.5, 0.2], ease: MOVE.glide }],
-    [B5, { look: [1.2, 0.9, 0.2], yaw: 9, pitch: 13, dist: 10.3, fov: 30, blur: 0.5, focus: [1.6, 0.5, 0.2], ease: MOVE.drift }],
+    [tSemua + 0.3, { look: [0.9, 1.05, 0.2], yaw: -30, pitch: 13, dist: 11.9, fov: 30, blur: 0.5, focus: [1.6, 0.5, 0.2], ease: MOVE.glide }],
+    [B5, { look: [0.9, 1.05, 0.2], yaw: -34, pitch: 13, dist: 11.6, fov: 30, blur: 0.5, focus: [1.6, 0.5, 0.2], ease: MOVE.drift }],
     // the frequency cards
-    [tTidak + 0.5, { look: [0.9, 0.9, 0.5], yaw: -6, pitch: 12, dist: 9.6, fov: 30, blur: 0.7, focus: [1.4, 0.5, 0.9], ease: MOVE.glide }],
-    [B6, { look: [0.9, 0.9, 0.5], yaw: -9, pitch: 12, dist: 9.3, fov: 30, blur: 0.7, focus: [1.4, 0.5, 0.9], ease: MOVE.drift }],
+    [tTidak + 0.5, { look: [0.92, 1.12, 0.5], yaw: 14, pitch: 12, dist: 11.8, fov: 30, blur: 0.7, focus: [1.4, 0.5, 0.9], ease: MOVE.glide }],
+    [B6, { look: [0.92, 1.12, 0.5], yaw: 18, pitch: 12, dist: 11.5, fov: 30, blur: 0.7, focus: [1.4, 0.5, 0.9], ease: MOVE.drift }],
     // the network settings: a slow orbit around the row
-    [B6 + 1.4, { look: [0, 1.05, 0.6], yaw: -12, pitch: 15, dist: 12.6, fov: 30, blur: 0, ease: MOVE.glide }],
-    [END, { look: [0, 1.05, 0.6], yaw: 12, pitch: 15, dist: 12.2, fov: 30, blur: 0, ease: MOVE.drift }],
+    [B6 + 1.4, { look: [0.17, 1.05, 0.6], yaw: -4, pitch: 15, dist: 13.3, fov: 30, blur: 0, ease: MOVE.glide }],
+    [END, { look: [0.17, 1.05, 0.6], yaw: 6, pitch: 15, dist: 13.0, fov: 30, blur: 0, ease: MOVE.drift }],
   ]);
 
   function draw(t) {
@@ -148,7 +148,7 @@ export function c2(K, ST) {
       const tp = POS.devices[i];
       b.visible = true;
       b.position.set(tp[0], (1 - Math.min(1, k)) * 0.5, tp[2]);
-      b.rotation.set(0, -0.18 + i * 0.18, 0);
+      b.rotation.set(0, -0.52 + i * 0.2, 0); // turned towards the camera, which watches from the left
       b.scale.setScalar(Math.max(0.001, k));
       b.userData.lit(E.outCubic(prog(t, tTerputus - 0.2 + i * 0.08, tTerputus + 0.1 + i * 0.08)), C.red);
     });
@@ -159,7 +159,7 @@ export function c2(K, ST) {
       const q = p.freqs[0];
       q.visible = sink < 0.999;
       q.position.set(POS.freq5[0], (1 - Math.min(1, f5)) * 0.5 - sink * 1.3, POS.freq5[2]);
-      q.rotation.y = -0.22;
+      q.rotation.y = 0.18; // turned towards the camera, which watches from the right
       q.scale.setScalar(Math.max(0.001, f5));
       q.userData.lit(E.outCubic(prog(t, B5 + 0.3, B5 + 0.6)) * (1 - sink), '#59c3f0');
     }
@@ -168,7 +168,7 @@ export function c2(K, ST) {
       const q = p.freqs[1];
       q.visible = true;
       q.position.set(POS.freq24[0], (1 - Math.min(1, f24)) * 0.5, POS.freq24[2]);
-      q.rotation.y = 0.12;
+      q.rotation.y = 0.3;
       q.scale.setScalar(Math.max(0.001, f24));
       q.userData.lit(E.outCubic(prog(t, tTerlihat - 0.1, tTerlihat + 0.3)), '#7fd1a8');
     }

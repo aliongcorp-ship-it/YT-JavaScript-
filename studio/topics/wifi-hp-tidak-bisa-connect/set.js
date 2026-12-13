@@ -34,7 +34,7 @@ export const POS = {
   calendar: [0.95, 0, 1.05],
   service: [1.0, 0, 1.0],
   antenna: [0.95, 0, 1.0],
-  update: [1.5, 0, 0.9],
+  update: [1.2, 0, 1.0],
 };
 /** Where cause plaque i (0..5) stands in the row in front of the phone. */
 export const causePos = (i) => [(i - 2.5) * 0.52, 0, 1.6 + 0.06 * Math.abs(i - 2.5)];
@@ -807,9 +807,34 @@ export function buildSet(K) {
     apply();
   };
   /** A rig camera written in the zone's own frame (x = 0 at its centre), moved to the current zone. */
+  let lastCam = null;
+  /** Horizontal place of a zone-local point in the last camera: -1 is the left frame edge, 1 the right one. */
+  const ndcX = (p) => {
+    const c = lastCam;
+    if (!c) return 0;
+    const f = [c.target[0] - c.pos[0], c.target[1] - c.pos[1], c.target[2] - c.pos[2]];
+    const fl = Math.hypot(f[0], f[1], f[2]);
+    const rl = Math.hypot(f[0], f[2]) || 1;
+    const v = [p[0] + (ZONES[cur] || 0) - c.pos[0], p[1] - c.pos[1], p[2] - c.pos[2]];
+    const z = (f[0] * v[0] + f[1] * v[1] + f[2] * v[2]) / fl;
+    const x = (-f[2] * v[0] + f[0] * v[2]) / rl;
+    return x / (z * Math.tan((c.fov * Math.PI) / 360) * (K.W / K.H));
+  };
+  /**
+   * The meter belongs to the wide shots. When the frame edge would cut it, it slides out to the left
+   * and it comes back as soon as the frame is wide enough to hold it whole.
+   */
+  const park = () => {
+    const p = P[cur];
+    if (!p || !lastCam || !p.meter.visible) return;
+    const cut = clamp01((-1 - ndcX([POS.meter[0] - 0.46, 0.4, POS.meter[2]])) / 0.12);
+    if (cut > 0) p.meter.position.x -= 3.4 * E3(cut);
+  };
   const cam = (c) => {
     const zx = ZONES[cur] || 0;
-    return { ...c, pos: [c.pos[0] + zx, c.pos[1], c.pos[2]], target: [c.target[0] + zx, c.target[1], c.target[2]] };
+    lastCam = { pos: [c.pos[0] + zx, c.pos[1], c.pos[2]], target: [c.target[0] + zx, c.target[1], c.target[2]], fov: c.fov };
+    park();
+    return { ...c, pos: lastCam.pos, target: lastCam.target };
   };
   /** Zone-local world point -> canvas pixel (camera of the last draw3d). */
   const pt = (x, y, z) => K.P(x + (ZONES[cur] || 0), y, z);

@@ -69,17 +69,17 @@ export function c4(K, ST) {
   const cam = rig([
     [ch.start, { look: [0.3, 1.0, 0.4], yaw: -6, pitch: 13, dist: 14.2, fov: 30, blur: 0 }],
     [B1 + 1.5, { look: [0.3, 1.0, 0.4], yaw: -3, pitch: 13, dist: 13.8, fov: 30, blur: 0, ease: MOVE.drift }],
-    [tCabut - 0.3, { look: [0.9, 0.7, 0.4], yaw: 4, pitch: 14, dist: 8.6, fov: 30, blur: 0.8, focus: [0.8, 0.2, 0.4], ease: MOVE.glide }],
-    [B2, { look: [0.9, 0.7, 0.4], yaw: 7, pitch: 14, dist: 8.3, fov: 30, blur: 0.8, focus: [0.8, 0.2, 0.4], ease: MOVE.drift }],
+    [tCabut - 0.3, { look: [0.68, 1.15, 0.4], yaw: 4, pitch: 14, dist: 9.8, fov: 30, blur: 0.8, focus: [0.8, 0.2, 0.4], ease: MOVE.glide }],
+    [B2, { look: [0.68, 1.15, 0.4], yaw: 7, pitch: 14, dist: 9.5, fov: 30, blur: 0.8, focus: [0.8, 0.2, 0.4], ease: MOVE.drift }],
     // the page of the network
-    [tLupakan + 0.3, { look: [0.1, 1.5, 0.3], yaw: 6, pitch: 8, dist: 8.8, fov: 30, blur: 0.8, focus: [0, 1.5, 0], ease: MOVE.glide }],
-    [B3, { look: [0.1, 1.5, 0.3], yaw: 9, pitch: 8, dist: 8.5, fov: 30, blur: 0.8, focus: [0, 1.5, 0], ease: MOVE.drift }],
+    [tLupakan + 0.3, { look: [0.78, 1.45, 0.3], yaw: 6, pitch: 8, dist: 10.5, fov: 30, blur: 0.8, focus: [0, 1.5, 0], ease: MOVE.glide }],
+    [B3, { look: [0.78, 1.45, 0.3], yaw: 9, pitch: 8, dist: 10.2, fov: 30, blur: 0.8, focus: [0, 1.5, 0], ease: MOVE.drift }],
     // the power button
-    [tTekan + 0.3, { look: [0.25, 1.5, 0.3], yaw: 12, pitch: 8, dist: 9.4, fov: 30, blur: 0.7, focus: [0.3, 1.5, 0], ease: MOVE.glide }],
-    [B4, { look: [0.25, 1.5, 0.3], yaw: 15, pitch: 8, dist: 9.1, fov: 30, blur: 0.7, focus: [0.3, 1.5, 0], ease: MOVE.drift }],
+    [tTekan + 0.3, { look: [0.78, 1.45, 0.3], yaw: 12, pitch: 8, dist: 10.5, fov: 30, blur: 0.7, focus: [0.3, 1.5, 0], ease: MOVE.glide }],
+    [B4, { look: [0.78, 1.45, 0.3], yaw: 15, pitch: 8, dist: 10.2, fov: 30, blur: 0.7, focus: [0.3, 1.5, 0], ease: MOVE.drift }],
     // the reset
-    [tReset + 0.4, { look: [0.5, 1.25, 0.4], yaw: -4, pitch: 11, dist: 10.6, fov: 30, blur: 0.6, focus: [0.6, 1.2, 0.5], ease: MOVE.glide }],
-    [END, { look: [0.5, 1.25, 0.4], yaw: -7, pitch: 11, dist: 10.3, fov: 30, blur: 0.6, focus: [0.6, 1.2, 0.5], ease: MOVE.drift }],
+    [tReset + 0.4, { look: [0.5, 1.05, 0.4], yaw: -4, pitch: 11, dist: 10.6, fov: 30, blur: 0.6, focus: [0.6, 1.2, 0.5], ease: MOVE.glide }],
+    [END, { look: [0.5, 1.05, 0.4], yaw: -7, pitch: 11, dist: 10.3, fov: 30, blur: 0.6, focus: [0.6, 1.2, 0.5], ease: MOVE.drift }],
   ]);
 
   /** The countdown figure with its unit, centred on x. */

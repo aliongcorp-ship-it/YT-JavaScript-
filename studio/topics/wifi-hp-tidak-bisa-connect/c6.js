@@ -61,14 +61,14 @@ export function c6(K, ST) {
     [ch.start, { look: [0.15, 1.15, 0.5], yaw: -6, pitch: 15, dist: 13.8, fov: 30, blur: 0 }],
     [B2, { look: [0.15, 1.15, 0.5], yaw: 2, pitch: 15, dist: 13.5, fov: 30, blur: 0, ease: MOVE.drift }],
     // the antenna board and the service sign
-    [tAntena + 0.3, { look: [0.7, 1.2, 0.5], yaw: 4, pitch: 10, dist: 10.4, fov: 30, blur: 0.6, focus: [0.9, 1.2, 0.6], ease: MOVE.glide }],
-    [B3, { look: [0.7, 1.2, 0.5], yaw: 8, pitch: 10, dist: 10.1, fov: 30, blur: 0.6, focus: [0.9, 1.2, 0.6], ease: MOVE.drift }],
+    [tAntena + 0.3, { look: [1.0, 1.2, 0.5], yaw: 4, pitch: 10, dist: 11.3, fov: 30, blur: 0.6, focus: [0.9, 1.2, 0.6], ease: MOVE.glide }],
+    [B3, { look: [1.0, 1.2, 0.5], yaw: 8, pitch: 10, dist: 11.0, fov: 30, blur: 0.6, focus: [0.9, 1.2, 0.6], ease: MOVE.drift }],
     // goodbye
-    [tBagikan + 0.4, { look: [0.2, 1.4, 0.3], yaw: -4, pitch: 9, dist: 10.2, fov: 30, blur: 0.6, focus: [0, 1.5, 0], ease: MOVE.glide }],
-    [tSampai, { look: [0.2, 1.4, 0.3], yaw: -7, pitch: 9, dist: 9.9, fov: 30, blur: 0.6, focus: [0, 1.5, 0], ease: MOVE.drift }],
+    [tBagikan + 0.4, { look: [0.5, 1.35, 0.3], yaw: -4, pitch: 9, dist: 11.2, fov: 30, blur: 0.6, focus: [0, 1.5, 0], ease: MOVE.glide }],
+    [tSampai, { look: [0.5, 1.35, 0.3], yaw: -7, pitch: 9, dist: 10.9, fov: 30, blur: 0.6, focus: [0, 1.5, 0], ease: MOVE.drift }],
     // the router: see you in the next video
-    [tSampai + 1.3, { look: [0.75, 1.15, 0.2], yaw: -8, pitch: 9, dist: 9.6, fov: 30, blur: 0.6, focus: [0.8, 1.2, 0.1], ease: MOVE.push }],
-    [END, { look: [0.75, 1.15, 0.2], yaw: -11, pitch: 9, dist: 9.2, fov: 30, blur: 0.6, focus: [0.8, 1.2, 0.1], ease: MOVE.drift }],
+    [tSampai + 1.3, { look: [0.75, 1.05, 0.2], yaw: -8, pitch: 9, dist: 10.2, fov: 30, blur: 0.6, focus: [0.8, 1.2, 0.1], ease: MOVE.push }],
+    [END, { look: [0.75, 1.05, 0.2], yaw: -11, pitch: 9, dist: 9.9, fov: 30, blur: 0.6, focus: [0.8, 1.2, 0.1], ease: MOVE.drift }],
   ]);
 
   function draw(t) {

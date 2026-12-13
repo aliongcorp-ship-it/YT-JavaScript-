@@ -46,8 +46,8 @@ export function c3(K, ST) {
   // ---------------------------------------------------------------- cameras
   const cam = rig([
     [ch.start, { look: [0.2, 1.25, 0.4], yaw: 8, pitch: 12, dist: 12.6, fov: 30, blur: 0 }],
-    [tNyalakan + 0.5, { look: [0.2, 1.3, 0.3], yaw: 2, pitch: 10, dist: 10.4, fov: 30, blur: 0.7, focus: [0, 1.4, 0], ease: MOVE.glide }],
-    [B2, { look: [0.2, 1.3, 0.3], yaw: 0, pitch: 10, dist: 10.2, fov: 30, blur: 0.7, focus: [0, 1.4, 0], ease: MOVE.drift }],
+    [tNyalakan + 0.5, { look: [0.45, 1.25, 0.3], yaw: 2, pitch: 10, dist: 11.6, fov: 30, blur: 0.7, focus: [0, 1.4, 0], ease: MOVE.glide }],
+    [B2, { look: [0.45, 1.25, 0.3], yaw: 0, pitch: 10, dist: 11.4, fov: 30, blur: 0.7, focus: [0, 1.4, 0], ease: MOVE.drift }],
     // the tap on the WiFi tile
     [tKetuk + 0.5, { look: [0.0, 1.75, 0.2], yaw: -6, pitch: 7, dist: 7.6, fov: 30, blur: 1.4, focus: [0, 1.8, 0.05], ease: MOVE.push }],
     [B3, { look: [0.0, 1.75, 0.2], yaw: -8, pitch: 7, dist: 7.4, fov: 30, blur: 1.4, focus: [0, 1.8, 0.05], ease: MOVE.drift }],
