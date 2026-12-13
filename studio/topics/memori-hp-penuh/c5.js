@@ -151,20 +151,20 @@ export function c5(K, ST) {
       bigNum(v, W / 2, 592, 112, color, { sym: 'approx', unit: 'MB' });
       K.ctx.restore();
     };
-    P('RESOLUSI LEBIH RENDAH', B1 + 0.4, tVideo - 0.2, { size: 38, icon: 'camera' });
-    P('UNTUK VIDEO SEHARI-HARI', tVideo - 0.1, tUkuran - 0.2, { size: 38, icon: 'video' });
+    P('RESOLUSI LEBIH RENDAH', B1 + 0.4, tVideo - 0.2, { size: 40, icon: 'camera' });
+    P('UNTUK VIDEO SEHARI-HARI', tVideo - 0.1, tUkuran - 0.2, { size: 40, icon: 'video' });
     P('UKURAN FILE TURUN JAUH', tUkuran - 0.1, B2 + 0.1, { size: 40, icon: 'disk' });
     num(350, tVideo - 0.1, tTurun - 0.45, C.paper);
     num(100, tTurun - 0.15, B2 + 0.1, '#9be564');
     // keep an eye on it
     P('PANTAU PENYIMPANAN', B2 + 0.4, tRutin - 0.2, { icon: 'search' });
     P('SECARA RUTIN', tRutin - 0.1, tBuka - 0.2, { icon: 'calendar' });
-    P('BUKA PENGATURAN PENYIMPANAN', tBuka - 0.1, tLihat - 0.2, { size: 36, icon: 'list' });
-    P('LIHAT APLIKASI TERBESAR', tLihat - 0.1, B3 + 0.1, { size: 38, icon: 'chip' });
+    P('BUKA PENGATURAN PENYIMPANAN', tBuka - 0.1, tLihat - 0.2, { size: 40, icon: 'list' });
+    P('LIHAT APLIKASI TERBESAR', tLihat - 0.1, B3 + 0.1, { size: 40, icon: 'chip' });
     // habits
-    P('PERIKSA FOLDER UNDUHAN', B3 + 0.4, tSebulan - 0.2, { size: 38, icon: 'box' });
+    P('PERIKSA FOLDER UNDUHAN', B3 + 0.4, tSebulan - 0.2, { size: 40, icon: 'box' });
     P('SEBULAN SEKALI', tSebulan - 0.1, tJangan - 0.2, { icon: 'calendar' });
-    P('JANGAN TUMPUK FOTO LAMA', tJangan - 0.1, tKebiasaan - 0.2, { size: 38, icon: 'photo' });
+    P('JANGAN TUMPUK FOTO LAMA', tJangan - 0.1, tKebiasaan - 0.2, { size: 40, icon: 'photo' });
     P('KEBIASAAN KECIL', tKebiasaan - 0.1, tMemori - 0.2);
     P('MEMORI TETAP LEGA', tMemori - 0.1, END, { ok: true });
   }

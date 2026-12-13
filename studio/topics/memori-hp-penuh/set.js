@@ -962,19 +962,32 @@ export function buildSet(K) {
 
   // ---- screens
   const uiKey = new Map();
-  /**
-   * Screen of a phone (see drawUI); only redraws when the options change. `from` is the screen it
-   * replaces: it is drawn first and the new one fades in over it with o.x (0..1).
-   */
+  const uiTmp = mkCanvas(SCREEN_PX.w, SCREEN_PX.h);
+  const uiTmpCtx = uiTmp.getContext('2d');
   const ui = (ph, o, from = null) => {
     const key = JSON.stringify([o, from]);
     if (uiKey.get(ph) === key) return;
     uiKey.set(ph, key);
     ph.userData.setScreen((g, w, h) => {
-      if (from) drawUI(g, w, h, from);
-      if (from && (o.x ?? 1) < 1) g.globalAlpha = o.x;
-      drawUI(g, w, h, o);
-      g.globalAlpha = 1;
+      const x = from ? o.x ?? 1 : 1;
+      if (x >= 1) {
+        drawUI(g, w, h, o);
+        return;
+      }
+      // The new screen is drawn on a canvas of its own and laid over the old one: drawUI sets the
+      // alpha of its layers itself, so it cannot be faded through the context it draws into.
+      drawUI(g, w, h, from);
+      const t = uiTmpCtx;
+      t.setTransform(1, 0, 0, 1, 0, 0);
+      t.globalAlpha = 1;
+      t.globalCompositeOperation = 'source-over';
+      t.clearRect(0, 0, w, h);
+      drawUI(t, w, h, o);
+      g.save();
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalAlpha = x;
+      g.drawImage(uiTmp, 0, 0);
+      g.restore();
     });
   };
   /**

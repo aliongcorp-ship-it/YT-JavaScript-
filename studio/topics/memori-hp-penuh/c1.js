@@ -154,7 +154,7 @@ export function c1(K, ST) {
     // six ways
     P('6 CARA MUDAH', tEnam - 0.3, tMengosongkan - 0.2);
     P('KOSONGKAN RUANG', tMengosongkan - 0.1, tTanpa - 0.2);
-    P('TANPA HAPUS FOTO & VIDEO', tTanpa - 0.1, tPenting - 0.2, { size: 38, icon: 'photo' });
+    P('TANPA HAPUS FOTO & VIDEO', tTanpa - 0.1, tPenting - 0.2, { size: 40, icon: 'photo' });
     P('YANG PENTING', tPenting - 0.1, B4 + 0.1, { ok: true });
     // the last one
     P('SIMAK SAMPAI AKHIR', B4 + 0.3, tPenyebab - 0.25);

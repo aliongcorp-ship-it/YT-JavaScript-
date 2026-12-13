@@ -169,16 +169,16 @@ export function c4(K, ST) {
     P('TIDAK DIPAKAI LAGI', tTidak - 0.1, B2 + 0.1, { icon: 'cross' });
     // step 5
     kicker(5, rise(t, B2 + 0.3) * span(t, B2 + 0.3, B3 + 0.1));
-    P('HAPUS APLIKASI JARANG DIPAKAI', B2 + 0.5, tSatu - 0.2, { size: 36, icon: 'trash' });
+    P('HAPUS APLIKASI JARANG DIPAKAI', B2 + 0.5, tSatu - 0.2, { size: 40, icon: 'trash' });
     P('SATU GAME', tSatu - 0.1, tGigabita - 0.2, { icon: 'game' });
     P('BISA BEBERAPA GIGABITA', tGigabita - 0.2, tJauh - 0.2, { size: 40, icon: 'disk' });
     P('LEBIH BESAR DARI FOTO', tJauh - 0.1, B3 + 0.1, { size: 40, icon: 'photo' });
     // step 6
     kicker(6, rise(t, B3 + 0.3) * span(t, B3 + 0.3, END));
-    P('PINDAHKAN FOTO & VIDEO', B3 + 0.5, tPenyimpanan - 0.2, { size: 38, icon: 'cloud' });
+    P('PINDAHKAN FOTO & VIDEO', B3 + 0.5, tPenyimpanan - 0.2, { size: 40, icon: 'cloud' });
     P('KE PENYIMPANAN AWAN', tPenyimpanan - 0.1, tMemori - 0.2, { size: 40, icon: 'cloud' });
     P('MEMORI JADI LEGA', tMemori - 0.1, tSemua - 0.2, { ok: true });
-    P('FILE TETAP BISA DIBUKA', tSemua - 0.1, END, { size: 38, icon: 'phone' });
+    P('FILE TETAP BISA DIBUKA', tSemua - 0.1, END, { size: 40, icon: 'phone' });
   }
 
   return { draw, over };

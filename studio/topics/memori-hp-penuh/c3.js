@@ -171,8 +171,8 @@ export function c3(K, ST) {
     // step 1
     kicker(1, rise(t, B1 + 0.2) * span(t, B1 + 0.2, B2 + 0.1));
     P('BERSIHKAN CACHE', B1 + 0.5, tBuka - 0.2, { icon: 'trash' });
-    P('BUKA PENGATURAN PENYIMPANAN', tBuka - 0.1, tPilih - 0.2, { size: 36, icon: 'search' });
-    P('PILIH APLIKASI TERBESAR', tPilih - 0.1, tLalu - 0.2, { size: 38, icon: 'list' });
+    P('BUKA PENGATURAN PENYIMPANAN', tBuka - 0.1, tPilih - 0.2, { size: 40, icon: 'search' });
+    P('PILIH APLIKASI TERBESAR', tPilih - 0.1, tLalu - 0.2, { size: 40, icon: 'list' });
     P('KETUK HAPUS CACHE', tKetuk - 0.1, tData - 0.2, { icon: 'cross' });
     P('DATA LOGIN TETAP AMAN', tData - 0.1, B2 + 0.1, { icon: 'lock' });
     // step 2
@@ -184,7 +184,7 @@ export function c3(K, ST) {
     // step 3
     kicker(3, rise(t, B3 + 0.3) * span(t, B3 + 0.3, END));
     P('ATUR MEDIA CHAT', B3 + 0.5, tMatikan - 0.2, { icon: 'comment' });
-    P('MATIKAN SIMPAN OTOMATIS', tMatikan - 0.1, tHapus3 - 0.2, { size: 38, icon: 'switch' });
+    P('MATIKAN SIMPAN OTOMATIS', tMatikan - 0.1, tHapus3 - 0.2, { size: 40, icon: 'switch' });
     P('HAPUS MEDIA LAMA', tHapus3 - 0.1, END, { icon: 'trash' });
   }
 

@@ -220,7 +220,7 @@ export function c2(K, ST) {
     P('CACHE MENUMPUK', B3 + 0.3, tData - 0.2, { icon: 'layers' });
     P('DATA SEMENTARA', tData - 0.1, tMempercepat - 0.2, { icon: 'clock' });
     P('MEMPERCEPAT APLIKASI', tMempercepat - 0.1, tTapi - 0.2, { size: 40, icon: 'speed' });
-    P('LAMA-LAMA MEMAKAN RUANG', tLama - 0.1, B4 + 0.1, { size: 38, fill: C.red, icon: 'disk' });
+    P('LAMA-LAMA MEMAKAN RUANG', tLama - 0.1, B4 + 0.1, { size: 40, fill: C.red, icon: 'disk' });
     // duplicates and downloads
     P('FILE GANDA', B4 + 0.3, tUnduhan - 0.2, { icon: 'layers' });
     P('FILE UNDUHAN', tUnduhan - 0.1, tTerlupakan - 0.2, { icon: 'disk' });
@@ -228,7 +228,7 @@ export function c2(K, ST) {
     // the system
     P('SISTEM & DATA APLIKASI', B5 + 0.4, tKategori - 0.2, { size: 40, icon: 'chip' });
     P('TERLIHAT BESAR', tTerlihat - 0.1, tSebagiannya - 0.2, { fill: C.red, icon: 'disk' });
-    P('SEBAGIAN TIDAK BISA DIHAPUS', tSebagiannya - 0.1, END, { size: 36, icon: 'lock' });
+    P('SEBAGIAN TIDAK BISA DIHAPUS', tSebagiannya - 0.1, END, { size: 40, icon: 'lock' });
     const q = ST.pt(SYS[0], 0.3, SYS[2]);
     ban(q.x, q.y, 74, rise(t, tSebagiannya + 0.3, 0.45) * span(t, tSebagiannya + 0.1, END));
   }
