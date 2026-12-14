@@ -53,7 +53,9 @@ stores no media. The whole production runs on a GitHub Actions runner.
 - **The whole production runs inside one GitHub Actions job on one GitHub-hosted runner** (owner's
   decision of 13 December 2026): voice-over → scene check → full-quality 3D render → mix → QA →
   `Paket-Video.txt` → Google Drive upload → deletion of every media file. Nothing is rendered
-  anywhere else and no media file is moved anywhere else.
+  anywhere else and no media file is moved anywhere else. The agent may draw single preview stills
+  in its own sandbox to check layout (`tools/still.mjs`): they are pictures, not audio or video,
+  and they never leave the sandbox.
 - **The chat agent writes text only**: script, scene code, `youtube.md`, configuration. It starts the
   workflow and reads its result. **Its sandbox never renders, receives, stores or sends audio or
   video**, and it never uploads to Drive.
@@ -122,15 +124,22 @@ and a **3-second voice-over hook**. Keep the candidate list in `studio/research/
    tools/net.sh gh run watch <run-id> --exit-status --interval 30
    ```
    One job on one runner: Drive preflight → voice-over → scene check → smoke test → plates → render
-   shards → assemble → QA → scan → package → upload → job summary → cleanup. A run takes roughly
-   1.5–2.5 hours.
-5. **Read the result** (agent, text) — the job summary is Markdown and is readable through the API:
+   shards → assemble → QA → scan → package → upload → job summary → cleanup. A plate topic takes
+   about 10 minutes with 4 shards (#22: 9 min); a live-3D topic takes 35–50 minutes with 16 shards
+   (#20: 37 min, #21: 42 min).
+5. **Read the result** (agent, text) — the step conclusions are readable through the API:
+   ```bash
+   tools/net.sh gh run view <run-id> --json jobs --jq '.jobs[0] | {conclusion, steps: [.steps[] | {name, conclusion}]}'
+   ```
+   The job summary is written to the run page, but the API returns no summary for a successful run
+   (`gh api <check-run-url> --jq .output.summary` is null), so read the steps. A failed step writes
+   its reason into an annotation:
    ```bash
    tools/net.sh gh api repos/aliongcorp-ship-it/YT-JavaScript-/actions/runs/<run-id>/jobs --jq '.jobs[0].check_run_url'
-   tools/net.sh gh api <check-run-url> --jq .output.summary
+   tools/net.sh gh api <check-run-url>/annotations --jq '.[] | {path, message}'
    ```
-   A failed step writes its reason into an annotation. The agent cannot see the picture: the owner
-   reviews the video in Drive.
+   The two deliverables are then verified in the Drive folder with the Google Drive connector. The
+   agent cannot see the picture: the owner reviews the video in Drive.
 6. **Remember** — add anything that cost time to "Lessons" below and commit the topic sources
    (no media, no voice-over).
 
@@ -150,26 +159,28 @@ and a **3-second voice-over hook**. Keep the candidate list in `studio/research/
 - All of these are repository secrets (Settings → Secrets and variables → Actions). They are never
   printed, and the folder id never appears in a log.
 
-## Rendering model: plates + 2D direction
+## Rendering model: live 3D or plates
 
 The software rasteriser in `studio/web/engine/pro3d.js` (PBR shading, soft shadows, AO, depth of field,
-2x2 supersampling) needs 6–8 s per 1080×1920 frame, so it is never run per frame.
+2x2 supersampling) needs 6–8 s per 1080×1920 frame. A topic uses it in one of two ways.
 
-- A **plate** is one still render of the 3D set, rendered 1.2× larger than the frame
-  (1296×2304) so a 2D camera can push in without softening. Plates are cached in
-  `studio/out/plates/<slug>/` and keyed by the source hash (`web/engine/plates.js`).
-- The **2D scene** draws the plate, moves a slow 2D camera over it (`scenes.camera(t)`), and animates
-  overlays (counters, lines, cards, icons, screen content). The lens stack (`look.js` → `drawPost`)
-  and the HUD run on top, so text stays crisp.
-- Object motion is a **short series of plates** (for example a lid opening in 10 steps) played back
-  with short cross-fades.
-- `engine.js` composes: backdrop → stage camera → `scenes.draw(t)` → `fx.drawWipe` (no-op in new
-  topics) → lens stack → HUD → `scenes.overlay(t)`.
-- The renderer is the Node canvas backend (`@napi-rs/canvas`); no browser is involved.
+- **Live 3D** (videos #20, #21 and later): every frame is rendered in 3D and filmed with the bezier
+  camera rig (`web/engine/rig.js`, keys `{ t, look, yaw, pitch, dist, fov, focus, blur, ease }`). The
+  topic's `kit.js` runs the 3D layer, `set.js` and `stage.js` build the set in code, `scenes.js`
+  returns `{ draw, overlay, camera, K, ST }`. The renderer splits the frames into shards that render
+  in parallel.
+- **Plates** (video #22): the 3D set is rendered once per composition as a still **plate**, the frame
+  plus a margin of 108 px on every side (1296×2136), so a 2D camera can push in without softening.
+  Plates are cached in `studio/out/plates/<slug>/` and keyed by the source hash
+  (`web/engine/plates.js`). The 2D scene draws the plate, moves a slow 2D camera over it
+  (`scenes.camera(t)`) and animates overlays; object motion is a short series of plates.
+- Both: `engine.js` composes backdrop → stage camera → `scenes.draw(t)` → `fx.drawWipe` (no-op in
+  new topics) → lens stack → HUD → `scenes.overlay(t)`. The renderer is the Node canvas backend
+  (`@napi-rs/canvas`); no browser is involved.
 
-Plate checklist for the human review: hero object complete and well proportioned · nothing intersects ·
-props inside the frame · soft key light with a rim light · contact shadow and AO on · depth of field on
-macro plates · the title area (y < 300) and the caption area (y > 1380) left calm.
+Checklist for the human review: hero object complete and well proportioned · nothing intersects ·
+props inside the frame · soft key light with a rim light · contact shadow and AO on · depth of field
+on macro shots · the title area (y < 300) and the caption area (y > 1380) left calm.
 
 ## Layout
 
@@ -178,29 +189,32 @@ macro plates · the title area (y < 300) and the caption area (y > 1380) left ca
 | `studio/topics/<slug>/` | One folder per video: `script.json`, scene code, `youtube.md`. |
 | `studio/pipeline/` | `vo.py` (voice-over), `render.mjs` (renderer), `assemble.py` (audio mix + mux), `qa.py` (quality gate), `package.py` (Paket-Video.txt), `drive_upload.py` (Google Drive upload + verification), `summary.py` (job summary), `build.py` (smoke, render, assemble, QA, scan, package, cleanup), `bootstrap.mjs`. |
 | `studio/web/engine/` | `gfx.js` (drawing toolkit), `hud.js` (title, captions, labels), `fx.js`, `engine.js`, `plates.js`, `pro3d.js` (3D rasteriser), `r3d.js`, `rig.js`. |
-| `studio/tools/` | `step.sh` (one workflow step: log + annotation on failure), `still.mjs`, `probe.mjs`, `scan.mjs` (one-frame jumps), `net.sh` (paced GitHub access). |
+| `studio/tools/` | `step.sh` (one workflow step: log + annotation on failure), `still.mjs` (preview stills, contact sheets, `--events`, `--diff`; runs in the sandbox too), `probe.mjs`, `scan.mjs` (one-frame jumps), `net.sh` (paced GitHub access). |
 | `studio/research/` | Candidate topics with their classification. |
 | `.github/workflows/studio.yml` | The whole production in one job on one GitHub-hosted runner. |
 | `video/` | v1 pipeline of video #1. Reference only; do not extend. |
 
 ## Commands
 
-The agent's commands are text-only:
+The agent's commands:
 
 ```bash
 cd studio
+npm ci                                             # once per sandbox, for the still tool
 tools/net.sh git push origin <branch>
-tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
+tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=16
 tools/net.sh gh run watch <run-id> --exit-status --interval 30
-tools/net.sh gh api repos/aliongcorp-ship-it/YT-JavaScript-/actions/runs/<run-id>/jobs --jq '.jobs[0].check_run_url'
-tools/net.sh gh api <check-run-url> --jq .output.summary
-node --check topics/<slug>/scenes.js            # syntax only; nothing is drawn
+tools/net.sh gh run view <run-id> --json jobs --jq '.jobs[0] | {conclusion, steps: [.steps[] | {name, conclusion}]}'
+node --check topics/<slug>/scenes.js              # syntax only; nothing is drawn
+node tools/still.mjs <slug> --t 1,5,9 --out /tmp/stills   # preview stills; needs topics/<slug>/vo/vo.json
+node tools/still.mjs <slug> --diff 24.2,25.2      # frame-to-frame differences of a short window
 ```
 
-The renderer, the still tool and `build.py` run on the GitHub Actions runner. They are listed here
-for reading the code, not for the agent's sandbox: `node tools/still.mjs <slug> --t 1,5,9`,
-`node pipeline/render.mjs --topic <slug> --mode full --shard 0 --shards 4`,
-`python pipeline/build.py --topic <slug> --shards 4`, `python pipeline/build.py --topic <slug> --clean`.
+Use 16 shards for a live-3D topic and 4 for a plate topic. The still tool runs in the agent's sandbox
+as well as on the runner; it draws pictures with the Node canvas backend and never writes audio or
+video. `render.mjs` and `build.py` run only on the GitHub Actions runner:
+`node pipeline/render.mjs --topic <slug> --mode full --shard 0 --shards 16`,
+`python pipeline/build.py --topic <slug> --shards 16`, `python pipeline/build.py --topic <slug> --clean`.
 
 ## Lessons that cost time
 
@@ -218,9 +232,18 @@ for reading the code, not for the agent's sandbox: `node tools/still.mjs <slug> 
   ```
 - `assemble.py` raises on an unknown sound kind (`pop, keypop, tick, ding, thud, error, chime, whoosh,
   click`). List the kinds before the run: `grep -ho "K.ev('[a-z]*'" c*.js | sort | uniq -c`.
-- The agent can only run `node --check`. A helper that reads `t` outside `draw(t)` throws only in the
-  frames that call it, so the runner draws every 45th frame (smoke test) before the long render and
-  reports the first error in an annotation.
+- The agent can run `node --check` and the still tool, not the renderer. A helper that reads `t`
+  outside `draw(t)` throws only in the frames that call it, so a few stills do not prove the whole
+  video: the runner draws every 45th frame (smoke test) before the long render and reports the first
+  error in an annotation.
+- The still tool needs `topics/<slug>/vo/vo.json`, and the sandbox has no numpy for `vo.py`: write a
+  stand-in `vo.json` with the sentences of `script.json` for layout checks. `vo/` is gitignored and
+  never committed; the runner builds the real voice-over.
+- Check framing with numbers, not by eye: print the screen box of every visible prop at a few times
+  and look for a box that leaves the frame (x < 40 or x > 1040) or reaches the caption area
+  (y > 1380). A box does not prove that the prop is visible; confirm with a still.
+- An effect that grows from a prop is drawn in front of whatever stands in its way: keep its radius
+  below the distance to the neighbouring prop. The speaker's ripple stays under 0.8 for that reason.
 - The font subset has no `≠` or `≈`; InterTight has no `→` (tofu). Use plain words or JetBrains Mono.
 - Never switch state with `t >= X ? a : b` at a shot boundary and never end a shot with a 0.01 s fade:
   ease one continuous function across the boundary. Stills cannot show a one-frame pop; `scan.mjs` on
@@ -251,12 +274,11 @@ for reading the code, not for the agent's sandbox: `node tools/still.mjs <slug> 
 - A 1080×1920 render with grain reached 107 MB at CRF 18. The final encode uses CRF 20 and `qa.py`
   fails above 100 MB.
 - The agent's sandbox is re-provisioned without warning. Recover with
-  `tools/net.sh git fetch origin <branch> && git reset --mixed origin/<branch>`.
+  `tools/net.sh git fetch origin <branch> && git reset --mixed origin/<branch>`. Files under `/tmp`,
+  `node_modules/` and gitignored paths are gone then; `npm ci` restores the modules.
 
-## Open issue: repository size
+## Repository size
 
-GitHub reports the repository at about 1.95 GB (`size` 1,952,714 KB) although the history of the
-working branch is about 56 MB. The cause is 30 old snapshot tags (`studio-out-*`, `render-files-*`)
-and 21 Releases that hold the finished MP4s and voice-overs of videos #1–#21. All 21 finished videos
-are in Google Drive. Deleting those tags and releases is a destructive action that needs the owner's
-explicit go-ahead; the rules above apply from video #22 onward.
+GitHub reports the repository at 57 MB (`size` 57,168 KB on 14 December 2026). The 21 Releases and
+the snapshot tags that held the finished MP4s and voice-overs of videos #1–#21 were deleted with the
+owner's go-ahead; four small tags remain. All finished videos are in Google Drive.
