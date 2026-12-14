@@ -43,14 +43,17 @@ The agent pushes text and starts the run; the runner does the work:
 ```bash
 cd studio
 tools/net.sh git push origin <branch>
-tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=16
+tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
 tools/net.sh gh run watch <run-id> --exit-status --interval 30
+tools/net.sh gh run view <run-id> --json status,conclusion
 tools/net.sh gh run view <run-id> --json jobs --jq '.jobs[0] | {conclusion, steps: [.steps[] | {name, conclusion}]}'
 ```
 
-`qa.py` must pass and `scan.mjs` must exit 0 before the upload. Use 16 shards for a live-3D topic
-and 4 for a plate topic. The API returns no job summary for a successful run: read the step
-conclusions; a failed step writes its reason into an annotation
+`qa.py` must pass and `scan.mjs` must exit 0 before the upload. Use 4 shards (the default) for both
+kinds of topic; 16 shards were used for #23 and were not shown to be faster. A plate run takes
+about 10 minutes (#22), a live-3D run about 2 hours (#23). `gh run watch` can exit 0 while the run
+is still going: trust only `status: completed` from `gh run view`. The API returns no job summary
+for a successful run: read the step conclusions; a failed step writes its reason into an annotation
 (`gh api <check-run-url>/annotations`).
 
 ## Style

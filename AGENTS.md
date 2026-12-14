@@ -80,8 +80,9 @@ stores no media. The whole production runs on a GitHub Actions runner.
 - A service account (`GOOGLE_SERVICE_ACCOUNT_JSON`) is still accepted, but only for a folder in a
   shared drive: a service account has no Drive storage, so it cannot create a file in a My Drive
   folder however that folder is shared.
-- The agent does not upload, download or open media. It reports what the job summary says. Dropbox is
-  not used.
+- The agent does not upload, download or open media. It reports the step conclusions of the run and
+  the metadata of the two Drive files (name, size, `md5Checksum`, duration, 1080×1920); the text of
+  `Paket-Video.txt` can be read through the Drive connector. Dropbox is not used.
 
 ### Research and topic selection
 
@@ -125,8 +126,11 @@ and a **3-second voice-over hook**. Keep the candidate list in `studio/research/
    ```
    One job on one runner: Drive preflight → voice-over → scene check → smoke test → plates → render
    shards → assemble → QA → scan → package → upload → job summary → cleanup. A plate topic takes
-   about 10 minutes with 4 shards (#22: 9 min); a live-3D topic takes 35–50 minutes with 16 shards
-   (#20: 37 min, #21: 42 min).
+   about 10 minutes (#22: 9 min, 4 shards); a live-3D topic takes about 2 hours (#23: 2 h 3 min with
+   16 shards, 2 h 2 min of it in the render step). More than 4 shards have not been shown to be
+   faster, so 4 (the default) is the recommendation.
+   `gh run watch` can exit 0 while the run is still going (#23: after 22 minutes): confirm the end
+   with `gh run view <run-id> --json status,conclusion`.
 5. **Read the result** (agent, text) — the step conclusions are readable through the API:
    ```bash
    tools/net.sh gh run view <run-id> --json jobs --jq '.jobs[0] | {conclusion, steps: [.steps[] | {name, conclusion}]}'
@@ -202,19 +206,21 @@ The agent's commands:
 cd studio
 npm ci                                             # once per sandbox, for the still tool
 tools/net.sh git push origin <branch>
-tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=16
+tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
 tools/net.sh gh run watch <run-id> --exit-status --interval 30
+tools/net.sh gh run view <run-id> --json status,conclusion
 tools/net.sh gh run view <run-id> --json jobs --jq '.jobs[0] | {conclusion, steps: [.steps[] | {name, conclusion}]}'
 node --check topics/<slug>/scenes.js              # syntax only; nothing is drawn
 node tools/still.mjs <slug> --t 1,5,9 --out /tmp/stills   # preview stills; needs topics/<slug>/vo/vo.json
 node tools/still.mjs <slug> --diff 24.2,25.2      # frame-to-frame differences of a short window
 ```
 
-Use 16 shards for a live-3D topic and 4 for a plate topic. The still tool runs in the agent's sandbox
-as well as on the runner; it draws pictures with the Node canvas backend and never writes audio or
-video. `render.mjs` and `build.py` run only on the GitHub Actions runner:
-`node pipeline/render.mjs --topic <slug> --mode full --shard 0 --shards 16`,
-`python pipeline/build.py --topic <slug> --shards 16`, `python pipeline/build.py --topic <slug> --clean`.
+Use 4 shards (the workflow default) for both kinds of topic; 16 shards were used for #23 and were not
+shown to be faster. The still tool runs in the agent's sandbox as well as on the runner; it draws
+pictures with the Node canvas backend and never writes audio or video. `render.mjs` and `build.py`
+run only on the GitHub Actions runner:
+`node pipeline/render.mjs --topic <slug> --mode full --shard 0 --shards 4`,
+`python pipeline/build.py --topic <slug> --shards 4`, `python pipeline/build.py --topic <slug> --clean`.
 
 ## Lessons that cost time
 
@@ -259,7 +265,11 @@ video. `render.mjs` and `build.py` run only on the GitHub Actions runner:
   `youtube.md` must be pushed first, or the run fails at the input check or the scene check.
 - The agent's sandbox cannot download Actions logs or artifacts (`gh run view --log` ends with `EOF`).
   A step's reason is only visible when the workflow writes it into an annotation (`tools/step.sh`),
-  and the result of a run is in the job summary.
+  and the result of a run is read from the step conclusions (the API returns no job summary for a
+  successful run).
+- `gh run watch --exit-status` is not a reliable end signal: it exited 0 after 22 minutes while #23
+  was still rendering. Ask `gh run view <run-id> --json status,conclusion` every few minutes and
+  trust only `completed`. A live-3D run takes about 2 hours, so do not start a second one meanwhile.
 - A heredoc in a workflow `run` block starts on the line after the command: a failure branch written
   between `<<'PY'` and `PY` is swallowed and the step dies with a shell syntax error (exit 2). Put the
   branch after the terminator.

@@ -76,9 +76,13 @@ Push the topic sources first, then start the run:
 
 ```bash
 tools/net.sh git push origin <branch>
-tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=16
+tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
 tools/net.sh gh run watch <run-id> --exit-status --interval 30
+tools/net.sh gh run view <run-id> --json status,conclusion
 ```
+
+`gh run watch` can exit 0 while the run is still going (#23: after 22 minutes), so the end is
+confirmed with `gh run view <run-id> --json status,conclusion`, not with the exit code of the watch.
 
 The runner needs these repository secrets, set once by the owner (details in `AGENTS.md`):
 `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` and `GOOGLE_OAUTH_REFRESH_TOKEN` (the runner
@@ -90,8 +94,9 @@ One job on one runner, in this order: Drive preflight (a create-and-delete probe
 credential fails in a minute, not after hours) → voice-over (`vo.py --require 150 179`) → scene check
 (`node --check`, `still.mjs --events`) → smoke test → plates → render shards → assemble → QA → scan →
 package → upload with verification (size and `md5Checksum`) → job summary → deletion of every media
-file. A run takes about 10 minutes for a plate topic (4 shards) and 35–50 minutes for a live-3D
-topic (16 shards).
+file. A run takes about 10 minutes for a plate topic (#22: 9 min, 4 shards) and about 2 hours for a
+live-3D topic (#23: 2 h 3 min with 16 shards, 2 h 2 min of it in the render step). More than 4
+shards have not been shown to be faster.
 
 When a stage fails, its annotation on the run carries the reason (the Actions log cannot be
 downloaded from the sandbox). Fix the text, push, run again.
