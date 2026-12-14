@@ -1,7 +1,8 @@
-// Persistent HUD (v4): chapter lockup with a glint, channel mark, section kicker, captions and a
-// hairline progress bar. The lens stack in fx.js runs before this layer, so all text stays crisp.
+// Persistent HUD (v5): chapter lockup with a glint, channel mark, section kicker and captions.
+// No progress bar and no chapter counter: the picture never tells the viewer how far along the video is.
+// The lens stack in fx.js runs before this layer, so all text stays crisp.
 // All text comes from vo.json, so captions are always the words that were spoken.
-import { SANS, MONO, DISPLAY, clamp, prog, lerp, E, rr, rgba, glow, drawText, richRuns } from './gfx.js';
+import { SANS, MONO, DISPLAY, clamp, prog, lerp, E, rr, rgba, drawText, richRuns } from './gfx.js';
 
 const TITLE_X = 56;
 const TITLE_SIZE = 60;
@@ -70,29 +71,12 @@ export function createHud({ ctx, W, H, vo }) {
       const dx = -26 * E.inCubic(out);
       ctx.save();
       ctx.globalAlpha = 1 - E.inCubic(out);
-      // kicker: chapter index and a rule that draws on
-      const k0 = E.outExpo(prog(t, t0, t0 + 0.55));
-      const idx = String(i + 1).padStart(2, '0');
-      const tot = '/ ' + String(n).padStart(2, '0');
-      ctx.font = `700 22px ${MONO}`;
-      ctx.letterSpacing = '2px';
-      ctx.textBaseline = 'alphabetic';
-      ctx.textAlign = 'left';
-      ctx.fillStyle = ch.accent;
-      ctx.fillText(idx, TITLE_X + dx, 108 + (1 - k0) * 10);
-      const w0 = ctx.measureText(idx).width;
-      ctx.fillStyle = 'rgba(255,255,255,0.42)';
-      ctx.fillText(tot, TITLE_X + dx + w0 + 12, 108 + (1 - k0) * 10);
-      const w1 = ctx.measureText(tot).width;
-      ctx.fillStyle = rgba(ch.accent, 0.75);
-      ctx.fillRect(TITLE_X + dx + w0 + w1 + 30, 99, 76 * k0, 2);
-      ctx.letterSpacing = '0px';
       // headline: each line rises out of its own mask
       ch.title.forEach((line, j) => {
         const k = E.outExpo(prog(t, t0 + 0.06 + j * 0.09, t0 + 0.7 + j * 0.09));
         if (k <= 0) return;
         const size = fitLine(line, 900, TITLE_SIZE);
-        const by = 180 + j * 66;
+        const by = 150 + j * 68;
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, by - size * 0.98, W, size * 1.28);
@@ -264,21 +248,6 @@ export function createHud({ ctx, W, H, vo }) {
     ctx.restore();
   }
 
-  /** Hairline progress bar with chapter ticks and a glowing head. */
-  function drawProgress(t) {
-    const acc = accentAt(t);
-    const k = clamp(t / total);
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,0.1)';
-    ctx.fillRect(0, 0, W, 6);
-    ctx.fillStyle = acc;
-    ctx.fillRect(0, 0, W * k, 6);
-    ctx.fillStyle = 'rgba(3,5,11,0.92)';
-    for (const ch of chapters) if (ch.start > 0) ctx.fillRect(W * (ch.start / total) - 1.5, 0, 3, 6);
-    glow(ctx, W * k, 3, 54, acc, 0.6);
-    ctx.restore();
-  }
-
   function draw(t) {
     ctx.save();
     // dark scrims keep the title and captions legible on any scene (never white)
@@ -297,7 +266,6 @@ export function createHud({ ctx, W, H, vo }) {
     ctx.fillRect(0, 1500, W, H - 1500);
     drawTitle(t);
     drawWatermark();
-    drawProgress(t);
     drawLabel(t);
     drawCaption(t);
     ctx.restore();

@@ -1,0 +1,207 @@
+{
+ "meta": {
+  "slug": "penipuan-suara-ai",
+  "channel": "JavaScript-28",
+  "title": "Telepon dari \"Anak\" yang Minta Transfer: Suara AI yang Menipu",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "fps": 30,
+  "lead": 0.45,
+  "gap": 0.5,
+  "chapterGap": 1.6,
+  "tail": 4.5,
+  "file": "penipuan-suara-ai.mp4"
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Telepon dari",
+    "anakmu sendiri"
+   ],
+   "accent": "#ef7d6a",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "TELEPON DARURAT",
+     "text": "Kalau kamu dapat telepon dari anakmu yang minta transfer mendadak, bisa jadi itu bukan suaranya."
+    },
+    {
+     "id": "c1s2",
+     "label": "KASUS MALANG",
+     "text": "Di Malang, seorang warga kehilangan [delapan puluh juta rupiah|Rp80 juta] setelah suara teman dekatnya ditiru kecerdasan buatan."
+    },
+    {
+     "id": "c1s3",
+     "label": "NOMOR BARU",
+     "text": "Pelakunya menelepon dari nomor baru, dan korban percaya karena suaranya sangat mirip."
+    },
+    {
+     "id": "c1s4",
+     "label": "VOICE CLONING",
+     "text": "Modus ini disebut voice cloning, dan bahannya bisa diambil dari video di media sosial."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Bagaimana",
+    "suara itu ditiru"
+   ],
+   "accent": "#f2b84b",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "BAHAN BAKU",
+     "text": "Caranya sederhana. Penipu hanya perlu [tiga sampai sepuluh|3–10] detik suara dari video atau pesan suara yang kamu unggah."
+    },
+    {
+     "id": "c2s2",
+     "label": "PROSES AI",
+     "text": "Algoritma AI lalu membuat tiruan yang sangat mirip, lengkap dengan intonasi dan gaya bicara."
+    },
+    {
+     "id": "c2s3",
+     "label": "TANPA AKSES",
+     "text": "Tidak perlu akses ke ponselmu, dan tidak perlu kata sandi. Cukup rekaman yang sudah ada di internet."
+    },
+    {
+     "id": "c2s4",
+     "label": "SEMAKIN MUDAH",
+     "text": "Karena itu, semakin banyak rekaman suaramu yang tersebar, semakin mudah suaramu ditiru."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Skalanya",
+    "di Indonesia"
+   ],
+   "accent": "#5aa9f0",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "LAPORAN AI",
+     "text": "Di Indonesia, OJK dan IASC mencatat [seribu tiga ratus tujuh puluh sembilan|1.379] laporan penipuan yang terindikasi memakai AI."
+    },
+    {
+     "id": "c3s2",
+     "label": "13 KE 1.366",
+     "text": "Angkanya baru [tiga belas|13] laporan di akhir 2024, lalu melonjak menjadi [seribu tiga ratus enam puluh enam|1.366] pada 2025 sampai pertengahan 2026."
+    },
+    {
+     "id": "c3s3",
+     "label": "MODUS TERBANYAK",
+     "text": "Modus terbanyak adalah video deepfake tokoh publik untuk menawarkan investasi palsu."
+    },
+    {
+     "id": "c3s4",
+     "label": "SUARA TIRUAN",
+     "text": "Panggilan dengan suara tiruan juga termasuk modus yang dilaporkan."
+    },
+    {
+     "id": "c3s5",
+     "label": "737.686 LAPORAN",
+     "text": "Secara keseluruhan, IASC menerima [tujuh ratus tiga puluh tujuh ribu enam ratus delapan puluh enam|737.686] laporan penipuan sampai [dua puluh delapan Oktober 2026|28 Oktober 2026]."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Jebakan",
+    "rasa mendesak"
+   ],
+   "accent": "#f59a6c",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "MENDESAK",
+     "text": "Modus ini berhasil karena terdengar seperti orang yang kita percaya, dan biasanya dibarengi rasa mendesak."
+    },
+    {
+     "id": "c4s2",
+     "label": "CERITA DARURAT",
+     "text": "Mereka membuat cerita darurat, misalnya kecelakaan, ponsel rusak, atau rekening terblokir."
+    },
+    {
+     "id": "c4s3",
+     "label": "TUJUANNYA",
+     "text": "Tujuannya satu: korban segera transfer ke rekening baru tanpa sempat memverifikasi."
+    },
+    {
+     "id": "c4s4",
+     "label": "BISA DIREKAYASA",
+     "text": "OJK meminta masyarakat memeriksa ulang lewat jalur lain, karena suara, foto, atau video bisa direkayasa."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Enam cara",
+    "melindungi diri"
+   ],
+   "accent": "#7fd6a4",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "TUTUP, HUBUNGI LAGI",
+     "text": "Pertama, jangan panik. Tutup telepon, lalu hubungi nomor lama anakmu atau kerabat itu."
+    },
+    {
+     "id": "c5s2",
+     "label": "TANYA RAHASIA",
+     "text": "Kedua, tanyakan hal yang hanya keluarga tahu, misalnya nama hewan peliharaan."
+    },
+    {
+     "id": "c5s3",
+     "label": "JANGAN TRANSFER",
+     "text": "Ketiga, jangan pernah transfer ke rekening baru yang belum pernah kamu pakai."
+    },
+    {
+     "id": "c5s4",
+     "label": "KATA SANDI",
+     "text": "Keempat, buat kata sandi keluarga untuk keadaan darurat. Suara bisa ditiru, tapi rahasia keluarga tidak."
+    },
+    {
+     "id": "c5s5",
+     "label": "BATASI UNGGAHAN",
+     "text": "Kelima, batasi unggahan video dan pesan suara yang menampilkan suaramu."
+    },
+    {
+     "id": "c5s6",
+     "label": "LAPOR SEGERA",
+     "text": "Kalau sudah terlanjur transfer, segera hubungi bank dan lapor ke IASC melalui Kontak OJK [seratus lima puluh tujuh|157]."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Pelajarannya",
+    "verifikasi dulu"
+   ],
+   "accent": "#b9a5f5",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "BUKAN MILIKNYA",
+     "text": "Suara yang kamu dengar bisa jadi bukan milik orang yang kamu sayangi."
+    },
+    {
+     "id": "c6s2",
+     "label": "TUTUP, HUBUNGI, TRANSFER",
+     "text": "Yang tidak bisa ditiru penipu adalah kebiasaan sederhana ini: tutup, hubungi lagi, baru transfer."
+    },
+    {
+     "id": "c6s3",
+     "label": "TULIS DI KOMENTAR",
+     "text": "Tulis di komentar, siapa yang paling perlu kamu kirimi video ini."
+    }
+   ]
+  }
+ ]
+}

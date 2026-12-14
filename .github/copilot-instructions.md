@@ -45,12 +45,16 @@ cd studio
 tools/net.sh git push origin <branch>
 tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
 tools/net.sh gh run watch <run-id> --exit-status --interval 30
-tools/net.sh gh api repos/aliongcorp-ship-it/YT-JavaScript-/actions/runs/<run-id>/jobs --jq '.jobs[0].check_run_url'
-tools/net.sh gh api <check-run-url> --jq .output.summary
+tools/net.sh gh run view <run-id> --json status,conclusion
+tools/net.sh gh run view <run-id> --json jobs --jq '.jobs[0] | {conclusion, steps: [.steps[] | {name, conclusion}]}'
 ```
 
-`qa.py` must pass and `scan.mjs` must exit 0 before the upload. The job summary carries the result;
-a failed step writes its reason into an annotation.
+`qa.py` must pass and `scan.mjs` must exit 0 before the upload. Use 4 shards (the default) for both
+kinds of topic; 16 shards were used for #23 and were not shown to be faster. A plate run takes
+about 10 minutes (#22), a live-3D run about 2 hours (#23). `gh run watch` can exit 0 while the run
+is still going: trust only `status: completed` from `gh run view`. The API returns no job summary
+for a successful run: read the step conclusions; a failed step writes its reason into an annotation
+(`gh api <check-run-url>/annotations`).
 
 ## Style
 
@@ -61,9 +65,9 @@ a failed step writes its reason into an annotation.
 - Sound kinds are limited to `pop, keypop, tick, ding, thud, error, chime, whoosh, click`.
 - Channel identity: chapter title top-left, yellow current-word captions in a dark box, accent pill
   labels, `JavaScript-28` watermark. No page numbers, chapter counter or progress bar.
-- 3D is rendered once per composition as a plate (1.2× frame size, 2x2 supersampling, PBR materials,
-  soft shadows, AO, depth of field); the 2D scene moves a slow camera over the plate and animates
-  overlays. Object motion is a short series of plates.
+- 3D is either rendered live for every frame with the camera rig, or once per composition as a plate
+  (the frame plus a 108 px margin, 2x2 supersampling, PBR materials, soft shadows, AO, depth of
+  field) over which the 2D scene moves a slow camera.
 - Chapter change is a film dissolve of the picture; never a wipe, shutter, sweep or flash.
 - Do not leave a frame empty while the narrator talks, and never let two layouts overlap in a
   cross-fade. Every shot fades in and out over about 0.3 s.

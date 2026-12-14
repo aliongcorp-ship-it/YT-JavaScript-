@@ -39,17 +39,19 @@ total inside 2:30–2:59.
 
 ## 3. Scenes (text only)
 
-Rendering model (details in `AGENTS.md`, "Rendering model"): 3D is rendered once per composition as a
-**plate** (1.2× frame size, 2x2 supersampling, soft shadows, AO, depth of field), cached in
-`studio/out/plates/<slug>/`; the 2D scene draws the plate, moves a slow 2D camera over it and animates
-overlays. Object motion is a short series of plates. The Node canvas backend draws every frame; no
+Rendering model (details in `AGENTS.md`, "Rendering model"): **live 3D**, where every frame is
+rendered in 3D and filmed with the camera rig (videos #20, #21 and later), or **plates**, where 3D is
+rendered once per composition as a plate (the frame plus a 108 px margin, 1296×2136, cached in
+`studio/out/plates/<slug>/`) and the 2D scene moves a slow camera over it (video #22). Both: 2x2
+supersampling, soft shadows, AO, depth of field. The Node canvas backend draws every frame; no
 browser.
 
-- `models.js` (hero objects), `set.js` (environment, lights), `stage.js` (plate builder), `kit.js`
-  (2D helpers), `look.js` (HUD, lens stack, dissolve), `scenes.js`, `c1.js … cN.js`.
-- Each chapter module is `cN(K, ST)` → `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so
-  anything in the bottom scrim (y 1330–1500) belongs there. `scenes.js` exposes `warm()` (build every
-  plate) and `camera(t)`.
+- `models.js` (hero objects), `set.js` (environment, lights, zones), `stage.js` (prop and plate
+  builders), `kit.js` (3D layer and 2D helpers), `look.js` (stage effects and HUD), `scenes.js`,
+  `c1.js … cN.js`.
+- Each chapter module returns `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in
+  the bottom scrim (y 1330–1500) belongs there. `scenes.js` exposes `camera(t)` and, for a plate
+  topic, `warm()` (build every plate).
 - Timing: `s0(id)` for a sentence and `K.wt(id, word, nth)` for the moment a word is spoken; `wt`
   throws when the word is not in that sentence. The timings come from `vo.json` at run time, so the
   code is written against the sentence ids and caption words of `script.json`.
@@ -58,8 +60,9 @@ browser.
   text. Chapter change = film dissolve of the picture (no wipe, no shutter, no flash). Text only fades.
 - Geometry: nothing intersects or overlaps; text sits in clear space or on its own card; every prop and
   label stays inside the frame; the title area (y < 300) and the caption area (y > 1380) stay calm.
-- The agent cannot draw a frame. It runs `node --check` on every file; the runner's scene check and
-  smoke test (every 45th frame) report the first runtime error as an annotation on the run.
+- The agent checks layout with preview stills (`npm ci`, then `node tools/still.mjs <slug> --t 1,5,9
+  --out /tmp/stills`; it needs `vo/vo.json`) and runs `node --check` on every file; the runner's scene
+  check and smoke test (every 45th frame) report the first runtime error as an annotation on the run.
 
 ## 4. Package text
 
@@ -75,7 +78,11 @@ Push the topic sources first, then start the run:
 tools/net.sh git push origin <branch>
 tools/net.sh gh workflow run studio.yml --ref <branch> -f topic=<slug> -f shards=4
 tools/net.sh gh run watch <run-id> --exit-status --interval 30
+tools/net.sh gh run view <run-id> --json status,conclusion
 ```
+
+`gh run watch` can exit 0 while the run is still going (#23: after 22 minutes), so the end is
+confirmed with `gh run view <run-id> --json status,conclusion`, not with the exit code of the watch.
 
 The runner needs these repository secrets, set once by the owner (details in `AGENTS.md`):
 `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` and `GOOGLE_OAUTH_REFRESH_TOKEN` (the runner
@@ -87,23 +94,25 @@ One job on one runner, in this order: Drive preflight (a create-and-delete probe
 credential fails in a minute, not after hours) → voice-over (`vo.py --require 150 179`) → scene check
 (`node --check`, `still.mjs --events`) → smoke test → plates → render shards → assemble → QA → scan →
 package → upload with verification (size and `md5Checksum`) → job summary → deletion of every media
-file. A run takes roughly 1.5–2.5 hours.
+file. A run takes about 10 minutes for a plate topic (#22: 9 min, 4 shards) and about 2 hours for a
+live-3D topic (#23: 2 h 3 min with 16 shards, 2 h 2 min of it in the render step). More than 4
+shards have not been shown to be faster.
 
 When a stage fails, its annotation on the run carries the reason (the Actions log cannot be
 downloaded from the sandbox). Fix the text, push, run again.
 
 ## 6. Read the result
 
-The job summary is Markdown and is readable through the API:
+The step conclusions are readable through the API:
 
 ```bash
-tools/net.sh gh api repos/aliongcorp-ship-it/YT-JavaScript-/actions/runs/<run-id>/jobs --jq '.jobs[0].check_run_url'
-tools/net.sh gh api <check-run-url> --jq .output.summary
+tools/net.sh gh run view <run-id> --json jobs --jq '.jobs[0] | {conclusion, steps: [.steps[] | {name, conclusion}]}'
 ```
 
-It lists the voice-over length and engine, the number of sound events, the smoke test, the render
-time, the frame scan, every QA check, the audio figures, the two deliverables with their sha256 and
-their Google Drive ids. Report those numbers; the owner reviews the picture in Drive.
+The API returns no job summary for a successful run (`gh api <check-run-url> --jq .output.summary` is
+null), so read the steps. A failed step writes its reason into an annotation:
+`tools/net.sh gh api <check-run-url>/annotations --jq '.[] | {path, message}'`. Then verify the two
+files in the Drive folder with the Google Drive connector. The owner reviews the picture in Drive.
 
 ## 7. Remember
 
