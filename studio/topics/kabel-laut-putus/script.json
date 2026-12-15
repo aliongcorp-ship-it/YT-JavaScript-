@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "slug": "kabel-laut-putus",
+  "channel": "JavaScript-28",
+  "title": "Internet Lemot Padahal Sinyal Penuh? Bisa Jadi Kabel Lautnya Putus",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "fps": 30,
+  "lead": 0.45,
+  "gap": 0.5,
+  "chapterGap": 1.6,
+  "tail": 4.5,
+  "file": "kabel-laut-putus.mp4"
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Internet lemot,",
+    "sinyal penuh"
+   ],
+   "accent": "#ef7d6a",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "SINYAL PENUH",
+     "text": "Sinyal di ponselmu penuh, tapi videonya macet dan halaman web loading terus."
+    },
+    {
+     "id": "c1s2",
+     "label": "BUKAN PONSELMU",
+     "text": "Kalau begitu, yang bermasalah belum tentu ponselmu."
+    },
+    {
+     "id": "c1s3",
+     "label": "KABEL DASAR LAUT",
+     "text": "Hampir semua internet antarnegara berjalan lewat kabel di dasar laut, dan kabel itu bisa putus."
+    },
+    {
+     "id": "c1s4",
+     "label": "OKT–NOV 2026",
+     "text": "Pada Oktober dan November 2026, dua kabel laut terganggu dan internet satu negara melambat."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Internet lewat",
+    "kabel laut"
+   ],
+   "accent": "#f2b84b",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "99 PERSEN",
+     "text": "Lebih dari [sembilan puluh sembilan persen|99%] lalu lintas internet antarbenua lewat kabel bawah laut, bukan satelit."
+    },
+    {
+     "id": "c2s2",
+     "label": "2 SENTIMETER",
+     "text": "Kabelnya tidak besar. Di laut dalam, diameternya hanya sekitar [dua sentimeter,|2 cm] seukuran selang taman."
+    },
+    {
+     "id": "c2s3",
+     "label": "LAPISAN KABEL",
+     "text": "Di dalamnya ada serat kaca setipis rambut yang membawa data sebagai cahaya, dilindungi tembaga, baja, dan plastik."
+    },
+    {
+     "id": "c2s4",
+     "label": "600 SISTEM",
+     "text": "Ada sekitar [enam ratus|600] sistem kabel aktif di dunia, dengan panjang total lebih dari [satu setengah juta|1,5 juta] kilometer."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Kenapa kabel",
+    "laut putus"
+   ],
+   "accent": "#5aa9f0",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "KAPAL",
+     "text": "Kabel ini terlihat rapuh, tapi sebagian besar gangguan justru datang dari kapal."
+    },
+    {
+     "id": "c3s2",
+     "label": "80 PERSEN",
+     "text": "Jangkar yang terseret dan alat tangkap ikan menyumbang sekitar [delapan puluh persen|80%] dari semua gangguan."
+    },
+    {
+     "id": "c3s3",
+     "label": "GEMPA",
+     "text": "Gempa dan arus dasar laut juga bisa merusaknya."
+    },
+    {
+     "id": "c3s4",
+     "label": "150–200 PER TAHUN",
+     "text": "Setiap tahun ada sekitar [seratus lima puluh sampai dua ratus|150–200] gangguan kabel di seluruh dunia."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Kenapa internetnya",
+    "jadi lambat"
+   ],
+   "accent": "#f59a6c",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "PINDAH JALUR",
+     "text": "Saat satu kabel putus, internet tidak langsung mati. Operator memindahkan lalu lintas ke kabel lain."
+    },
+    {
+     "id": "c4s2",
+     "label": "JALUR LEBIH PANJANG",
+     "text": "Jalur cadangannya lebih panjang dan sudah sibuk, sehingga data harus berdesakan."
+    },
+    {
+     "id": "c4s3",
+     "label": "LUAR NEGERI LAMBAT",
+     "text": "Akibatnya, situs dan aplikasi yang servernya di luar negeri terasa lambat, sementara yang lokal masih normal."
+    },
+    {
+     "id": "c4s4",
+     "label": "300 GIGABIT",
+     "text": "Pada [dua Oktober 2026,|2 Oktober 2026] segmen kabel Filipina–Singapura putus. Kapasitas sekitar [tiga ratus gigabit per detik|300 Gbps] hilang, dan operator memindahkan lalu lintas ke kabel lain."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Berapa lama",
+    "diperbaiki"
+   ],
+   "accent": "#7fd6a4",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "KAPAL PERBAIKAN",
+     "text": "Memperbaiki kabel laut butuh kapal khusus. Kapal itu mengangkat kabel dari dasar laut, memotong bagian yang rusak, lalu menyambungkannya lagi."
+    },
+    {
+     "id": "c5s2",
+     "label": "3 MINGGU",
+     "text": "Butuh waktu berminggu-minggu. Rata-rata, kapal baru berlayar sekitar [tiga minggu|3 minggu] setelah gangguan dilaporkan."
+    },
+    {
+     "id": "c5s3",
+     "label": "PAKISTAN 10 HARI",
+     "text": "Di Pakistan, kabel SEA-ME-WE 5 putus pada [delapan belas November 2026|18 November 2026] dan baru pulih [sepuluh hari|10 hari] kemudian."
+    },
+    {
+     "id": "c5s4",
+     "label": "3.400 METER",
+     "text": "Di Indonesia, kabel Palapa Ring di Sulawesi Utara rusak setelah gempa, di kedalaman [tiga ribu empat ratus meter,|3.400 meter] dan akses internet dijaga dengan satelit."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Apa yang bisa",
+    "kamu lakukan"
+   ],
+   "accent": "#b9a5f5",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "CEK, PINDAH",
+     "text": "Kalau internetmu melambat, cek dulu pengumuman operator. Kalau satu operator kena, pindah dari Wi-Fi ke data seluler atau sebaliknya."
+    },
+    {
+     "id": "c6s2",
+     "label": "KURANGI, SIMPAN",
+     "text": "Kurangi unduhan besar, dan simpan dulu yang penting untuk dipakai luring."
+    },
+    {
+     "id": "c6s3",
+     "label": "TETAP JALAN",
+     "text": "Kabel laut bisa putus kapan saja, tapi jaringan yang punya banyak jalur akan tetap jalan, hanya lebih pelan."
+    },
+    {
+     "id": "c6s4",
+     "label": "TULIS DI KOMENTAR",
+     "text": "Tulis di komentar, pernahkah kamu mengalami internet lemot padahal sinyal penuh?"
+    }
+   ]
+  }
+ ]
+}
