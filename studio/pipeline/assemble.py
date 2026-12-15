@@ -192,88 +192,56 @@ def envelope(x, win=0.03, hop=0.01):
 
 # ----------------------------------------------------------------------------- sound effects
 def sfx(kind, p, rng):
-    if kind == "tick":
-        n = int(0.06 * SR)
-        t = np.arange(n) / SR
-        return (np.sin(2 * np.pi * 2100 * t) + 0.5 * np.sin(2 * np.pi * 4200 * t)) * np.exp(-t / 0.008) * 0.16
-    if kind == "pop":
-        n = int(0.14 * SR)
-        t = np.arange(n) / SR
-        f = 380 * (1 + 2.2 * t / 0.14)
-        ph = 2 * np.pi * np.cumsum(f) / SR
-        return np.sin(ph) * np.exp(-t / 0.035) * 0.25
-    if kind == "keypop":
-        n = int(0.12 * SR)
-        t = np.arange(n) / SR
-        f0 = 520 * 2 ** (p / 12)
-        f = f0 * (1 + 0.9 * np.exp(-t / 0.012))
-        ph = 2 * np.pi * np.cumsum(f) / SR
-        x = np.sin(ph) * np.exp(-t / 0.03)
-        c = int(0.004 * SR)
-        x[:c] += rng.standard_normal(c) * 0.3
-        return x * 0.22
-    if kind == "ding":
-        n = int(1.0 * SR)
-        t = np.arange(n) / SR
-        f0 = 1318.5
-        x = (
-            np.sin(2 * np.pi * f0 * t) * np.exp(-t / 0.30)
-            + 0.35 * np.sin(2 * np.pi * 2.0 * f0 * t) * np.exp(-t / 0.16)
-            + 0.12 * np.sin(2 * np.pi * 3.01 * f0 * t) * np.exp(-t / 0.09)
-        )
-        k = int(0.003 * SR)
-        x[:k] *= np.linspace(0, 1, k)
-        return x * 0.22
+    """Short, layered procedural effects; deterministic when passed a seeded RNG.
+
+    These are designed sounds, not recordings of real objects. Small independent
+    variations keep repeated cues from sounding like the exact same sample.
+    """
+    durations = {"tick": .075, "pop": .15, "keypop": .13, "ding": .65,
+                 "thud": .35, "error": .38, "chime": .85,
+                 "whoosh": .55, "click": .12}
+    if kind not in durations:
+        raise ValueError(kind)
+    dur = durations[kind]
+    t = np.arange(int(dur * SR)) / SR
+    noise = rng.standard_normal(len(t))
+    # A little pitch and timbre drift per event, not random timing changes.
+    drift = rng.uniform(.96, 1.04)
+    def reson(f, decay, amp=1):
+        return amp * np.sin(2 * np.pi * f * drift * t) * np.exp(-t / decay)
+    def grain(width):
+        return np.convolve(noise, np.ones(width) / width, mode="same")
+    if kind in ("tick", "click", "keypop", "pop"):
+        pitch = 2 ** (p / 12) if kind == "keypop" else 1
+        f = {"tick": 1800, "click": 950, "keypop": 690, "pop": 470}[kind] * pitch
+        x = grain(5) * np.exp(-t / .004) * .13
+        x += reson(f, .022, .075) + reson(f * 2.37, .011, .035)
+        if kind == "click":
+            d = int(.047 * SR)
+            x[d:] += grain(7)[:-d] * np.exp(-t[:-d] / .005) * .045
+        return x
     if kind == "thud":
-        n = int(0.45 * SR)
-        t = np.arange(n) / SR
-        f = 48 + 95 * np.exp(-t / 0.03)
-        ph = 2 * np.pi * np.cumsum(f) / SR
-        x = np.sin(ph) * np.exp(-t / 0.11)
-        c = int(0.012 * SR)
-        x[:c] += rng.standard_normal(c) * np.linspace(0.5, 0, c)
-        return x * 0.40
+        phase = 2 * np.pi * np.cumsum((62 + 65 * np.exp(-t / .025)) * drift) / SR
+        return .20 * np.sin(phase) * np.exp(-t / .085) + .12 * grain(20) * np.exp(-t / .018)
     if kind == "error":
-        n = int(0.42 * SR)
-        t = np.arange(n) / SR
-        x = np.tanh(3 * np.sin(2 * np.pi * 196 * t)) + np.tanh(3 * np.sin(2 * np.pi * 207.65 * t))
-        env = np.minimum(1, t / 0.006) * np.minimum(1, (0.42 - t) / 0.12)
-        return x * env * (0.75 + 0.25 * np.sin(2 * np.pi * 28 * t)) * 0.11
-    if kind == "chime":
-        n = int(1.3 * SR)
-        x = np.zeros(n)
-        t = np.arange(n) / SR
-        for i, f in enumerate([1046.5, 1318.5, 1568.0, 2093.0]):
-            d = int(i * 0.07 * SR)
-            tt = t[: n - d]
-            x[d:] += np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.32) + 0.3 * np.sin(2 * np.pi * 2 * f * tt) * np.exp(-tt / 0.12)
-        return x * 0.10
-    if kind == "whoosh":
-        dur = 0.62
-        n = int(dur * SR)
-        t = np.arange(n) / SR
-        noise = rng.standard_normal(n)
-        fc = 300 + 3600 * np.sin(np.pi * t / dur) ** 2
-        fcoef = 2 * np.sin(np.pi * fc / SR)
-        out = np.zeros(n)
-        low = 0.0
-        band = 0.0
-        q = 0.7
-        for i in range(n):
-            low += fcoef[i] * band
-            high = noise[i] - low - q * band
-            band += fcoef[i] * high
-            out[i] = band
-        return out * np.sin(np.pi * t / dur) ** 1.5 * 0.16
-    if kind == "click":
-        n = int(0.12 * SR)
-        x = np.zeros(n)
-        for d0, g in ((0.0, 1.0), (0.07, 0.7)):
-            c = int(0.006 * SR)
-            i = int(d0 * SR)
-            x[i : i + c] += rng.standard_normal(c) * np.linspace(1, 0, c) * g
-        return x * 0.3
-    raise ValueError(kind)
+        # A restrained two-note muted alert rather than a harsh square-wave buzz.
+        x = reson(330, .095, .09) + reson(661, .045, .025)
+        d = int(.13 * SR)
+        tt = t[:-d]
+        x[d:] += .075 * np.sin(2 * np.pi * 277 * drift * tt) * np.exp(-tt / .10)
+        return x
+    if kind in ("ding", "chime"):
+        x = np.zeros_like(t)
+        freqs = [1046] if kind == "ding" else [784, 988, 1175]
+        for i, f in enumerate(freqs):
+            d = int(i * .085 * SR)
+            tt = t[:len(t)-d]
+            x[d:] += (.09 * np.sin(2*np.pi*f*drift*tt)*np.exp(-tt/.22)
+                      + .025 * np.sin(2*np.pi*f*2.71*drift*tt)*np.exp(-tt/.07))
+        x += .025 * grain(5) * np.exp(-t / .004)
+        return x
+    # Airy transition: broadband friction with a smooth rise and fall.
+    return grain(9) * np.sin(np.pi * t / dur) ** 2 * .19
 
 
 def fast_env(x, win=0.012):
@@ -326,17 +294,22 @@ def build_audio(vo: dict, events: list, total: float):
 
     rng = np.random.default_rng(7)
     sbus = np.zeros((n, 2))
-    cache = {}
     ev = list(events)
     for ch in vo["chapters"][1:]:  # chapter wipes
         ev.append({"type": "whoosh", "t": round(ch["start"] - 0.3, 3), "gain": 0.9})
     for e in ev:
-        kind = e["type"]
-        p = e.get("p", 0)
-        key = (kind, p if kind == "keypop" else 0)
-        if key not in cache:
-            cache[key] = sfx(kind, p, rng)
-        add(sbus, e["t"], cache[key] * e.get("gain", 1.0))
+        sig = sfx(e["type"], e.get("p", 0), rng)
+        gain = e.get("gain", 1.0) * rng.uniform(.92, 1.0)
+        # Keep the voice anchored centrally; subtle stereo placement and two
+        # quiet early reflections give depth without a long distracting reverb.
+        pan = float(np.clip(e.get("pan", rng.uniform(.36, .64)), 0, 1))
+        gl, gr = pan_gains(pan)
+        start = e["t"]
+        add(sbus, start, sig * gain, gl, gr)
+        add(sbus, start + .027, sig * gain * .11, gr, gl)
+        add(sbus, start + .053, sig * gain * .055, gl, gr)
+    # Reduce masking when the narrator speaks, while preserving cue transients.
+    sbus *= (1.0 - .32 * speech)[:, None]
 
     # keep stacked effects in check, then leave headroom for the limiter in loudnorm()
     sbus = np.tanh(sbus / 0.42) * 0.42

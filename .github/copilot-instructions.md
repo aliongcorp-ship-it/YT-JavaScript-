@@ -78,3 +78,6 @@ for a successful run: read the step conclusions; a failed step writes its reason
   covers; a fingertip fades out towards the hand; a screen never shows the same sentence twice.
 - Verify any number shown on screen against a source first.
 - Keep instructions and docs short; prefer editing existing files over adding new ones.
+- Prefer purposeful, varied, quiet sound cues over repeated synthetic beeps; audition the actual
+  mix and verify narration clarity. Procedural effects are not recorded foley.
+- Give hero 3D objects recognizable construction and materials; check close-ups and collisions.

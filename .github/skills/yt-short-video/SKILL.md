@@ -124,3 +124,9 @@ files in the Drive folder with the Google Drive connector. The owner reviews the
 ## 7. Remember
 
 Commit the topic sources (no media, no voice-over) and record anything that cost time in `AGENTS.md`.
+
+Sound design: use effects sparingly and match them to visible actions. The procedural palette
+varies cues deterministically, places them subtly in stereo and ducks them under narration; it
+is not recorded foley. Audition the finished mix, especially repeated cues, and verify speech
+clarity and loudness. Improve hero objects with meaningful geometry, materials and readable
+close-ups rather than adding random detail.

@@ -312,3 +312,11 @@ run only on the GitHub Actions runner:
 GitHub reports the repository at 57 MB (`size` 57,168 KB on 14 December 2026). The 21 Releases and
 the snapshot tags that held the finished MP4s and voice-overs of videos #1–#21 were deleted with the
 owner's go-ahead; four small tags remain. All finished videos are in Google Drive.
+
+## Sound design lesson
+
+The original cue palette replayed one synthetic sample per kind in the centre; repeated
+identical UI tones made effects distracting. The replacement uses short layered procedural
+cues with seeded per-event variation, restrained stereo and early reflections, and ducks the
+SFX bus under speech. These are synthesized effects, not recorded foley. Listen to the final
+mix and check loudness and speech intelligibility; automated numerical tests cannot judge taste.
