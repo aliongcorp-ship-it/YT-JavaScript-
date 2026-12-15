@@ -60,6 +60,13 @@ browser.
   text. Chapter change = film dissolve of the picture (no wipe, no shutter, no flash). Text only fades.
 - Geometry: nothing intersects or overlaps; text sits in clear space or on its own card; every prop and
   label stays inside the frame; the title area (y < 300) and the caption area (y > 1380) stay calm.
+- Layout check for a live-3D topic: `node tools/check3d.mjs <slug>` lists the props that pass through
+  each other, the props cut by an edge of the picture and the props that cover each other in the
+  picture. Fix what it lists and confirm with a still; an object that enters or leaves the picture
+  during a camera move is not a defect, a sliver at the border of a settled shot is.
+- Staging: a small repeating prop (token, plaque, card) stands beside the large prop, never in front
+  of its base; a prop that pops in or out is hidden below 12 % of its size; a cap overlaps the part it
+  covers; a fingertip fades out towards the hand; a screen never shows the same sentence twice.
 - The agent checks layout with preview stills (`npm ci`, then `node tools/still.mjs <slug> --t 1,5,9
   --out /tmp/stills`; it needs `vo/vo.json`) and runs `node --check` on every file; the runner's scene
   check and smoke test (every 45th frame) report the first runtime error as an annotation on the run.

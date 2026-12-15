@@ -29,9 +29,9 @@ export function c3(K, ST) {
   const tSampai = wt('c3s5', 'sampai');
   const RED = '#ff6b5e';
   const PLQ = [
-    [-2.6, 0, 1.3],
-    [-1.85, 0, 1.4],
-    [-1.1, 0, 1.5],
+    [-3.58, 0, 1.3],
+    [-2.86, 0, 1.4],
+    [-2.14, 0, 1.5],
   ];
   // the reports: four rows of ten small tiles on the desk in front of the laptop
   const layTiles = (p) => {
@@ -39,10 +39,10 @@ export function c3(K, ST) {
     T.forEach((tl, n) => {
       const i = n % 10;
       tl.mesh.position.x = (i - 4.5) * 0.27;
-      tl.mesh.position.z = ((n - i) / 10) * 0.27;
+      tl.mesh.position.z = ((n - i) / 10) * 0.42;
       if (tl.mesh.visible) tl.mesh.scale.multiplyScalar(0.62);
     });
-    p.tiles.position.set(1.275, 0, 0.55);
+    p.tiles.position.set(1.35, 0, 0.85);
   };
 
   K.ev('whoosh', ch.start + 0.1, { gain: 0.5 });
@@ -64,14 +64,14 @@ export function c3(K, ST) {
     [ch.start, { look: [1.3, 1.0, 0.3], yaw: 8, pitch: 16, dist: 12.8, fov: 30, blur: 0 }],
     [B2, { look: [1.3, 1.0, 0.3], yaw: 3, pitch: 16, dist: 12.2, fov: 30, blur: 0, ease: MOVE.drift }],
     // the two bars
-    [t13 + 0.3, { look: [1.89, 1.2, 0.1], yaw: 4, pitch: 11, dist: 16.0, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B3, { look: [1.89, 1.2, 0.1], yaw: 7, pitch: 11, dist: 15.7, fov: 30, blur: 0, ease: MOVE.drift }],
+    [t13 + 0.3, { look: [1.8, 1.2, 0.1], yaw: 4, pitch: 11, dist: 16.0, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B3, { look: [1.8, 1.2, 0.1], yaw: 7, pitch: 11, dist: 15.7, fov: 30, blur: 0, ease: MOVE.drift }],
     // the modus: three plaques
-    [tDeepfake + 0.2, { look: [-2.05, 0.85, 0.8], yaw: 3, pitch: 12, dist: 9.6, fov: 30, blur: 0.5, focus: [-2.05, 0.4, 1.4], ease: MOVE.glide }],
-    [B5, { look: [-2.05, 0.85, 0.8], yaw: 7, pitch: 12, dist: 9.3, fov: 30, blur: 0.5, focus: [-2.05, 0.4, 1.4], ease: MOVE.drift }],
+    [tDeepfake + 0.2, { look: [-2.55, 0.85, 0.8], yaw: 1, pitch: 12, dist: 11.6, fov: 30, blur: 0.5, focus: [-2.8, 0.4, 1.4], ease: MOVE.glide }],
+    [B5, { look: [-2.55, 0.85, 0.8], yaw: 3, pitch: 12, dist: 11.4, fov: 30, blur: 0.5, focus: [-2.8, 0.4, 1.4], ease: MOVE.drift }],
     // the total: the card stands in front of the keyboard, below the screen with the list of modus
-    [t737 - 0.3, { look: [1.92, 1.25, 0.3], yaw: -2, pitch: 11, dist: 16.0, fov: 30, blur: 0.6, focus: [2.6, 0.5, 2.9], ease: MOVE.glide }],
-    [END, { look: [1.92, 1.25, 0.3], yaw: -5, pitch: 11, dist: 15.7, fov: 30, blur: 0.6, focus: [2.6, 0.5, 2.9], ease: MOVE.drift }],
+    [t737 - 0.3, { look: [1.92, 1.25, 0.3], yaw: -2, pitch: 14, dist: 16.0, fov: 30, blur: 0.6, focus: [2.6, 0.5, 2.9], ease: MOVE.glide }],
+    [END, { look: [1.92, 1.25, 0.3], yaw: -5, pitch: 14, dist: 15.7, fov: 30, blur: 0.6, focus: [2.6, 0.5, 2.9], ease: MOVE.drift }],
   ]);
 
   function draw(t) {
@@ -85,24 +85,28 @@ export function c3(K, ST) {
     layTiles(p);
     // ---- the two periods
     const sink = E.inCubic(prog(t, B5, B5 + 0.5));
-    const up = E.outCubic(prog(t, B2 + 0.2, B2 + 0.8));
-    const b1 = E.outCubic(prog(t, t13 - 0.1, t13 + 0.25));
+    // the bars rise once the camera has arrived at them
+    const up = E.outCubic(prog(t, t13 + 0.3, t13 + 0.8));
+    const b1 = E.outCubic(prog(t, t13 + 0.3, t13 + 0.65));
     const b2 = E.outCubic(prog(t, t1366 - 0.1, t1366 + 1.3));
     p.bars.forEach((b, i) => {
-      b.visible = up > 0 && sink < 0.999;
-      b.position.set(i ? 3.6 : 2.95, -sink * 3.0 - (1 - up) * 0.6, 0.55);
+      // the bars pop up beside the laptop and shrink away again; they never pass through the desk
+      const s = up * (1 - sink);
+      b.visible = s > 0.04;
+      b.position.set(i ? 3.72 : 3.12, 0, -0.2);
+      b.scale.setScalar(Math.max(0.04, s));
       b.userData.set(i ? b2 : b1);
     });
     // ---- the modus that were reported
     const plq = (i, t0, hex) => {
       const b = p.plaques[i];
       const k = pop(t, t0, 0.42) * (1 - E.inCubic(prog(t, B5 + 0.05, B5 + 0.35)));
-      if (k <= 0) return;
+      if (k <= 0.12) return;
       const at = PLQ[i - 2];
       b.visible = true;
       b.position.set(at[0], (1 - Math.min(1, k)) * 0.5, at[2]);
       b.rotation.set(0, 0.12, 0);
-      b.scale.setScalar(Math.max(0.001, k));
+      b.scale.setScalar(k);
       b.userData.lit(E.outCubic(prog(t, t0 + 0.1, t0 + 0.4)), hex);
     };
     plq(2, tDeepfake - 0.1, acc);
@@ -114,12 +118,12 @@ export function c3(K, ST) {
     p.speaker.userData.ripple(t, vk, RED);
     // ---- the card of the total
     const ck = pop(t, tIASC - 0.1, 0.42);
-    if (ck > 0) {
+    if (ck > 0.12) {
       const q = p.cardB;
       q.visible = true;
       q.position.set(2.6, (1 - Math.min(1, ck)) * 0.5, 3.0);
       q.rotation.set(0, -0.1, 0);
-      q.scale.setScalar(Math.max(0.001, ck) * 0.78);
+      q.scale.setScalar(ck * 0.78);
       q.userData.lit(E.outCubic(prog(t, t737, t737 + 0.3)), '#5aa9f0');
     }
     // ---- the report on the laptop

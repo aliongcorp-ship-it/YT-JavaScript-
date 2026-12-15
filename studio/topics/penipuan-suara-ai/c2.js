@@ -37,7 +37,7 @@ export function c2(K, ST) {
   const LAP = [3.6, 0, 1.0];
   const yawOf = (x) => -(x - LAP[0]) * 0.1;
   // the recordings: three rows of five small tiles in front of the speaker, the middle ones first
-  const REC = { cols: 5, rows: 3, pitch: 0.3, size: 0.68, x: 0.725, z: 0.5, first: 5 };
+  const REC = { cols: 5, rows: 3, pitch: 0.3, size: 0.68, x: 0.725, z: 0.62, first: 5 };
   const recKey = (n) => Math.abs((n % REC.cols) - (REC.cols - 1) / 2) + Math.floor(n / REC.cols) * 1.1;
   const REC_RANK = [];
   [...Array(REC.cols * REC.rows).keys()]
@@ -62,18 +62,18 @@ export function c2(K, ST) {
 
   // ---------------------------------------------------------------- cameras
   const cam = rig([
-    [ch.start, { look: [3.6, 1.2, -0.2], yaw: 6, pitch: 10, dist: 11.9, fov: 30, blur: 0.5, focus: [3.6, 1.2, -1.5] }],
-    [B1 + 1.6, { look: [3.6, 1.2, -0.2], yaw: 5, pitch: 10, dist: 11.6, fov: 30, blur: 0.5, focus: [3.6, 1.2, -1.5], ease: MOVE.drift }],
-    [B2, { look: [3.6, 1.2, -0.2], yaw: 1, pitch: 10, dist: 11.4, fov: 30, blur: 0.5, focus: [3.6, 1.2, -1.5], ease: MOVE.drift }],
+    [ch.start, { look: [3.6, 1.05, -0.1], yaw: 6, pitch: 15, dist: 12.2, fov: 30, blur: 0.5, focus: [3.6, 1.2, -2.1] }],
+    [B1 + 1.6, { look: [3.6, 1.05, -0.1], yaw: 5, pitch: 15, dist: 11.9, fov: 30, blur: 0.5, focus: [3.6, 1.2, -2.1], ease: MOVE.drift }],
+    [B2, { look: [3.6, 1.05, -0.1], yaw: 1, pitch: 15, dist: 11.7, fov: 30, blur: 0.5, focus: [3.6, 1.2, -2.1], ease: MOVE.drift }],
     // the clone: the plaques in front of the laptop
-    [tLengkap + 0.3, { look: [3.7, 1.05, 0.1], yaw: -3, pitch: 12, dist: 12.1, fov: 30, blur: 0.4, focus: [3.7, 0.6, 0.6], ease: MOVE.glide }],
-    [B3, { look: [3.7, 1.05, 0.1], yaw: -6, pitch: 12, dist: 11.8, fov: 30, blur: 0.4, focus: [3.7, 0.6, 0.6], ease: MOVE.drift }],
+    [tLengkap + 0.3, { look: [3.7, 1.0, -0.1], yaw: -3, pitch: 15, dist: 12.2, fov: 30, blur: 0.4, focus: [3.7, 0.5, 1.5], ease: MOVE.glide }],
+    [B3, { look: [3.7, 1.0, -0.1], yaw: -6, pitch: 15, dist: 11.9, fov: 30, blur: 0.4, focus: [3.7, 0.5, 1.5], ease: MOVE.drift }],
     // the phone: locked, and no password
-    [tAkses + 0.2, { look: [-0.3, 1.3, 0.3], yaw: 2, pitch: 12, dist: 13.2, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B4, { look: [-0.3, 1.3, 0.3], yaw: 5, pitch: 12, dist: 12.9, fov: 30, blur: 0, ease: MOVE.drift }],
+    [tAkses + 0.2, { look: [-0.1, 1.3, 0.3], yaw: 2, pitch: 12, dist: 13.2, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B4, { look: [-0.1, 1.3, 0.3], yaw: 5, pitch: 12, dist: 12.9, fov: 30, blur: 0, ease: MOVE.drift }],
     // the recordings spread over the desk
-    [tSemakin + 0.5, { look: [-0.5, 1.45, 0.9], yaw: 0, pitch: 24, dist: 14.0, fov: 30, blur: 0, ease: MOVE.glide }],
-    [END, { look: [-0.5, 1.45, 0.9], yaw: 3, pitch: 24, dist: 13.7, fov: 30, blur: 0, ease: MOVE.drift }],
+    [tSemakin + 0.5, { look: [-0.3, 1.45, 0.9], yaw: 0, pitch: 24, dist: 14.0, fov: 30, blur: 0, ease: MOVE.glide }],
+    [END, { look: [-0.3, 1.45, 0.9], yaw: 3, pitch: 24, dist: 13.7, fov: 30, blur: 0, ease: MOVE.drift }],
   ]);
 
   function draw(t) {
@@ -81,6 +81,10 @@ export function c2(K, ST) {
     ST.zone('cause');
     const p = ST.props();
     const ph = p.phone;
+    // the laptop leaves the picture together with the camera and stays away for the last two shots,
+    // so that no edge of its lid shows at the right border
+    const lk = prog(t, B3, tAkses + 0.2);
+    p.laptop.position.x += 1.3 * lk * lk * (3 - 2 * lk);
     // ---- the voice: a sample from the feed, the clone, then the copies
     const samp = E.outCubic(prog(t, t310, t310 + 0.3)) * (1 - E.inCubic(prog(t, B2, B2 + 0.4)));
     const clone = E.outCubic(prog(t, tTiruan - 0.2, tTiruan + 0.3)) * (1 - E.inCubic(prog(t, B3, B3 + 0.4)));
@@ -93,19 +97,19 @@ export function c2(K, ST) {
     p.speaker.userData.ripple(t, vk * E.outCubic(prog(t, tAkses - 0.5, tAkses + 0.1)), vhex);
     // ---- what the clone has: three plaques in front of the laptop, then two in front of the phone
     const out = B3 + 0.05;
-    plaque(K, p.plaques[18], t, t310 - 0.1, out, { pos: [2.65, 0, 1.0], yaw: yawOf(2.65), hex: acc });
-    plaque(K, p.plaques[19], t, tTiruan - 0.1, out + 0.04, { pos: [3.35, 0, 1.05], yaw: yawOf(3.35), hex: acc });
-    plaque(K, p.plaques[20], t, tIntonasi - 0.1, out + 0.08, { pos: [4.05, 0, 1.1], yaw: yawOf(4.05), hex: acc });
-    plaque(K, p.plaques[21], t, tGaya - 0.1, out + 0.12, { pos: [4.75, 0, 1.15], yaw: yawOf(4.75), hex: acc });
+    plaque(K, p.plaques[18], t, t310 - 0.1, out, { pos: [2.65, 0, 1.5], yaw: yawOf(2.65), hex: acc, scale: 0.8 });
+    plaque(K, p.plaques[19], t, tTiruan - 0.1, out + 0.04, { pos: [3.35, 0, 1.55], yaw: yawOf(3.35), hex: acc, scale: 0.8 });
+    plaque(K, p.plaques[20], t, tIntonasi - 0.1, out + 0.08, { pos: [4.05, 0, 1.6], yaw: yawOf(4.05), hex: acc, scale: 0.8 });
+    plaque(K, p.plaques[21], t, tGaya - 0.1, out + 0.12, { pos: [4.75, 0, 1.65], yaw: yawOf(4.75), hex: acc, scale: 0.8 });
     plaque(K, p.plaques[16], t, tAkses - 0.1, END, { pos: [-1.45, 0, 1.25], hex: acc });
     plaque(K, p.plaques[17], t, tTidak - 0.1, END, { pos: [-0.75, 0, 1.3], hex: acc });
     // ---- the password cards: not needed
     passCards(K, p, t, B3 + 0.2, B4 + 0.05, {
       out: tKata,
       pos: [
-        [0.15, 0.012, 1.45],
-        [0.65, 0.012, 1.57],
-        [1.15, 0.012, 1.45],
+        [0.05, 0.012, 1.45],
+        [0.67, 0.012, 1.57],
+        [1.29, 0.012, 1.45],
       ],
     });
     // ---- the recordings: a few in front of the speaker, then more and more

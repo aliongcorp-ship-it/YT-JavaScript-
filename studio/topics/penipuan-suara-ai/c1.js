@@ -27,7 +27,7 @@ export function c1(K, ST) {
   const tVideo = wt('c1s4', 'video');
   const RED = '#ff6b5e';
   const tJawab = tTelepon + 0.3;
-  const tKartu = B2 + 0.25;
+  const tKartu = tKehilangan + 0.35;
   const tUang = tKehilangan - 0.35;
   const tHilang = tRp80 + 0.45;
 
@@ -46,12 +46,12 @@ export function c1(K, ST) {
 
   // ---------------------------------------------------------------- cameras
   const cam = rig([
-    [0, { look: [0.3, 1.7, 0.3], yaw: 10, pitch: 8, dist: 10.4, fov: 30, blur: 0.5, focus: [0, 1.5, 0] }],
-    [tJawab + 0.6, { look: [0.3, 1.68, 0.3], yaw: 6, pitch: 8, dist: 10.0, fov: 30, blur: 0.5, focus: [0, 1.5, 0], ease: MOVE.glide }],
-    [B2, { look: [0.3, 1.68, 0.3], yaw: 4, pitch: 8, dist: 9.8, fov: 30, blur: 0.5, focus: [0, 1.5, 0], ease: MOVE.drift }],
+    [0, { look: [0.3, 1.7, 0.3], yaw: 5, pitch: 8, dist: 10.9, fov: 30, blur: 0.5, focus: [0, 1.5, 0] }],
+    [tJawab + 0.6, { look: [0.3, 1.68, 0.3], yaw: 3, pitch: 8, dist: 10.5, fov: 30, blur: 0.5, focus: [0, 1.5, 0], ease: MOVE.glide }],
+    [B2 - 0.6, { look: [0.3, 1.68, 0.3], yaw: 1, pitch: 8, dist: 10.3, fov: 30, blur: 0.5, focus: [0, 1.5, 0], ease: MOVE.drift }],
     // the case of Malang: the card and the money
-    [tKehilangan + 0.3, { look: [-0.45, 1.36, 0.6], yaw: -4, pitch: 13, dist: 12.8, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B3, { look: [-0.45, 1.36, 0.6], yaw: -6, pitch: 13, dist: 12.5, fov: 30, blur: 0, ease: MOVE.drift }],
+    [tKehilangan - 0.1, { look: [-0.2, 1.36, 0.6], yaw: -4, pitch: 13, dist: 13.6, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B3, { look: [-0.2, 1.36, 0.6], yaw: -6, pitch: 13, dist: 13.3, fov: 30, blur: 0, ease: MOVE.drift }],
     // the two plaques
     [tNomor + 0.4, { look: [0.1, 1.3, 0.5], yaw: 2, pitch: 12, dist: 12.6, fov: 30, blur: 0, ease: MOVE.glide }],
     [B4, { look: [0.1, 1.3, 0.5], yaw: 5, pitch: 12, dist: 12.3, fov: 30, blur: 0, ease: MOVE.drift }],
@@ -74,12 +74,12 @@ export function c1(K, ST) {
     p.speaker.userData.ripple(t, voice, RED);
     // ---- the case of Malang: the card and the money that leaves
     const ck = pop(t, tKartu, 0.42) * (1 - E.inCubic(prog(t, B3 + 0.05, B3 + 0.35)));
-    if (ck > 0) {
+    if (ck > 0.12) {
       const q = p.cardA;
       q.visible = true;
-      q.position.set(-1.4, (1 - Math.min(1, ck)) * 0.5, 1.25);
+      q.position.set(-1.35, (1 - Math.min(1, ck)) * 0.5, 1.5);
       q.rotation.set(0, 0.22, 0);
-      q.scale.setScalar(Math.max(0.001, ck));
+      q.scale.setScalar(ck);
       q.userData.lit(E.outCubic(prog(t, tRp80, tRp80 + 0.3)), RED);
     }
     money(K, p, t, { t0: tUang, dt: 0.07, out: tHilang, dx: 3.8, x: 0.45, z: 1.75, row: 0.5, scale: 0.8 });

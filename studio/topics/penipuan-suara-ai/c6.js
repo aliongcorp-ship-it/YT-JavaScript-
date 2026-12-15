@@ -24,9 +24,9 @@ export function c6(K, ST) {
   const GREEN = '#7fd1a8';
   const COLS = ['#9be564', '#ffc857', '#5ad1c8', '#ff8a5c', '#c3a6ff', '#f5e6c8'];
   const PLQ = [
-    [-0.8, 0, 1.7],
-    [0, 0, 1.75],
-    [0.8, 0, 1.7],
+    [-1.3, 0, 1.7],
+    [-0.5, 0, 1.75],
+    [0.3, 0, 1.7],
   ];
   const tSambung = tHubungi + 0.55;
   const TOK_T = Array.from({ length: 6 }, (_, i) => tKomentar + i * 0.13);
@@ -76,12 +76,12 @@ export function c6(K, ST) {
     const plq = (i, t0) => {
       const b = p.plaques[i];
       const k = pop(t, t0, 0.42) * (1 - E.inCubic(prog(t, B3 + 0.05 + (i - 12) * 0.04, B3 + 0.35 + (i - 12) * 0.04)));
-      if (k <= 0) return;
+      if (k <= 0.12) return;
       const at = PLQ[i - 12];
       b.visible = true;
       b.position.set(at[0], (1 - Math.min(1, k)) * 0.5, at[2]);
       b.rotation.set(0, -at[0] * 0.12, 0);
-      b.scale.setScalar(Math.max(0.001, k));
+      b.scale.setScalar(k);
       b.userData.lit(E.outCubic(prog(t, t0 + 0.1, t0 + 0.4)), GREEN);
     };
     plq(12, tTutup - 0.1);
@@ -90,13 +90,13 @@ export function c6(K, ST) {
     // ---- the six ways
     p.tokens.forEach((tk, i) => {
       const k = pop(t, B3 + 0.3 + i * 0.1, 0.42);
-      if (k <= 0) return;
+      if (k <= 0.12) return;
       const tp = tokenPos(i);
       const hop = 0.16 * Math.sin(Math.PI * prog(t, TOK_T[i] - 0.1, TOK_T[i] + 0.35));
       tk.visible = true;
       tk.position.set(tp[0], (1 - Math.min(1, k)) * 0.5 + hop, tp[2]);
       tk.rotation.set(0, -tp[0] * 0.12, 0);
-      tk.scale.setScalar(Math.max(0.001, k));
+      tk.scale.setScalar(k);
       tk.userData.lit(E.outCubic(prog(t, TOK_T[i] - 0.05, TOK_T[i] + 0.3)), COLS[i]);
     });
     // ---- the screen

@@ -38,17 +38,17 @@ export function c5(K, ST) {
   const t157 = wt('c5s6', '157');
   const RED = '#ff6b5e';
   const GREEN = '#7fd1a8';
-  const TOKEN = [1.65, 0, 0.45];
+  const TOKEN = [2.0, 0, 0.3];
   // the uploads: three rows of seven small tiles in front of the speaker and the laptop
   const layTiles = (p) => {
     const T = p.tiles.userData.tiles;
     T.forEach((tl, n) => {
       const i = n % 7;
-      tl.mesh.position.x = (i - 3) * 0.3;
+      tl.mesh.position.x = (i - 3) * 0.28;
       tl.mesh.position.z = ((n - i) / 7) * 0.3;
       if (tl.mesh.visible) tl.mesh.scale.multiplyScalar(0.68);
     });
-    p.tiles.position.set(1.65, 0, 0.85);
+    p.tiles.position.set(1.3, 0, 1.15);
   };
   const tSambung = tLama + 0.6;
   const tUang = B3 + 0.3;
@@ -77,23 +77,23 @@ export function c5(K, ST) {
 
   // ---------------------------------------------------------------- cameras
   const cam = rig([
-    [ch.start, { look: [0.35, 1.3, 0.3], yaw: 6, pitch: 10, dist: 12.6, fov: 30, blur: 0.5, focus: [0, 1.4, 0] }],
-    [B2, { look: [0.35, 1.3, 0.3], yaw: 2, pitch: 10, dist: 12.3, fov: 30, blur: 0.5, focus: [0, 1.4, 0], ease: MOVE.drift }],
+    [ch.start, { look: [0.48, 1.3, 0.3], yaw: 6, pitch: 10, dist: 13.0, fov: 30, blur: 0.5, focus: [0, 1.4, 0] }],
+    [B2, { look: [0.48, 1.3, 0.3], yaw: 2, pitch: 10, dist: 12.8, fov: 30, blur: 0.5, focus: [0, 1.4, 0], ease: MOVE.drift }],
     // the family question
-    [tTanyakan + 0.4, { look: [0.2, 1.3, 0.25], yaw: -4, pitch: 8, dist: 12.4, fov: 30, blur: 0.8, focus: [0, 1.5, 0], ease: MOVE.glide }],
-    [B3, { look: [0.2, 1.3, 0.25], yaw: -7, pitch: 8, dist: 12.1, fov: 30, blur: 0.8, focus: [0, 1.5, 0], ease: MOVE.drift }],
+    [tTanyakan + 0.4, { look: [0.45, 1.3, 0.25], yaw: -4, pitch: 8, dist: 13.2, fov: 30, blur: 0.8, focus: [0, 1.5, 0], ease: MOVE.glide }],
+    [B3, { look: [0.45, 1.3, 0.25], yaw: -7, pitch: 8, dist: 13.0, fov: 30, blur: 0.8, focus: [0, 1.5, 0], ease: MOVE.drift }],
     // the money stays
-    [tRekening + 0.2, { look: [0.1, 1.3, 0.6], yaw: 3, pitch: 14, dist: 13.0, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B4, { look: [0.1, 1.3, 0.6], yaw: 6, pitch: 14, dist: 12.7, fov: 30, blur: 0, ease: MOVE.drift }],
+    [tRekening + 0.2, { look: [0.42, 1.3, 0.6], yaw: 3, pitch: 14, dist: 13.6, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B4, { look: [0.42, 1.3, 0.6], yaw: 6, pitch: 14, dist: 13.4, fov: 30, blur: 0, ease: MOVE.drift }],
     // the family password
-    [tBuat + 0.8, { look: [0.2, 1.3, 0.5], yaw: -4, pitch: 13, dist: 12.8, fov: 30, blur: 0.5, focus: [1.1, 0.4, 0.6], ease: MOVE.glide }],
-    [B5, { look: [0.2, 1.3, 0.5], yaw: -7, pitch: 13, dist: 12.5, fov: 30, blur: 0.5, focus: [1.1, 0.4, 0.6], ease: MOVE.drift }],
+    [tBuat + 0.8, { look: [0.42, 1.3, 0.5], yaw: -4, pitch: 13, dist: 13.7, fov: 30, blur: 0.5, focus: [1.1, 0.4, 0.6], ease: MOVE.glide }],
+    [B5, { look: [0.42, 1.3, 0.5], yaw: -7, pitch: 13, dist: 13.5, fov: 30, blur: 0.5, focus: [1.1, 0.4, 0.6], ease: MOVE.drift }],
     // fewer uploads
     [tUnggahan + 0.4, { look: [0.87, 1.3, 0.6], yaw: 3, pitch: 16, dist: 13.8, fov: 30, blur: 0, ease: MOVE.glide }],
     [B6, { look: [0.87, 1.3, 0.6], yaw: 6, pitch: 16, dist: 13.5, fov: 30, blur: 0, ease: MOVE.drift }],
     // the money is gone: call the bank
-    [tTerlanjur + 0.4, { look: [0.1, 1.3, 0.5], yaw: -3, pitch: 12, dist: 12.6, fov: 30, blur: 0, ease: MOVE.glide }],
-    [END, { look: [0.1, 1.3, 0.5], yaw: -6, pitch: 12, dist: 12.3, fov: 30, blur: 0, ease: MOVE.drift }],
+    [tTerlanjur + 0.4, { look: [0.42, 1.3, 0.5], yaw: -3, pitch: 12, dist: 13.6, fov: 30, blur: 0, ease: MOVE.glide }],
+    [END, { look: [0.42, 1.3, 0.5], yaw: -6, pitch: 12, dist: 13.4, fov: 30, blur: 0, ease: MOVE.drift }],
   ]);
 
   function draw(t) {
@@ -112,24 +112,25 @@ export function c5(K, ST) {
     // ---- 1: hang up
     if (t < B2) fingerSeq(K, p, t, [[tTutup, ST.px(ph, 180, 650)]]);
     // ---- 3: the new account, and the money that stays
-    plaque(K, p.plaques[11], t, tRekening - 0.1, B4 + 0.05, { pos: [0.95, 0, 1.4], hex: RED });
+    plaque(K, p.plaques[11], t, tRekening - 0.1, B4 + 0.05, { pos: [0.55, 0, 1.25], hex: RED });
     // the money stays until the uploads take over the desk, and comes back when it is too late
-    if (t < B6) money(K, p, t, { t0: tUang, dt: 0.06, away: B5 + 0.1, x: -0.35, z: 1.6, row: 0.5, scale: 0.8 });
-    else money(K, p, t, { t0: B6 + 0.3, dt: 0.06, out: tKirim, dx: -3.8, x: -0.35, z: 1.6, row: 0.5, scale: 0.8 });
+    if (t < B6) money(K, p, t, { t0: tUang, dt: 0.06, away: B5 + 0.1, x: -0.6, z: 1.6, row: 0.5, scale: 0.8 });
+    else money(K, p, t, { t0: B6 + 0.3, dt: 0.06, out: tKirim, dx: -3.8, x: -0.6, z: 1.6, row: 0.5, scale: 0.8 });
     // ---- 4: the family password and the safe
     passCards(K, p, t, tBuat + 0.1, B5 + 0.05, {
       pos: [
-        [0.52, 0.012, 1.5],
-        [1.02, 0.012, 1.62],
-        [1.52, 0.012, 1.5],
+        [0.1, 0.012, 1.55],
+        [0.66, 0.012, 1.67],
+        [1.22, 0.012, 1.55],
       ],
     });
     const sk = pop(t, tRahasia - 0.1, 0.42) * (1 - E.inCubic(prog(t, B5 + 0.05, B5 + 0.35)));
-    if (sk > 0) {
+    if (sk > 0.12) {
+      // the safe stands left of the phone, behind the money, clear of the speaker
       p.safe.visible = true;
-      p.safe.position.set(0.95, (1 - Math.min(1, sk)) * 0.5, 0.45);
-      p.safe.rotation.y = -0.12;
-      p.safe.scale.setScalar(Math.max(0.001, sk));
+      p.safe.position.set(-1.15, (1 - Math.min(1, sk)) * 0.5, 0.75);
+      p.safe.rotation.y = 0.12;
+      p.safe.scale.setScalar(sk);
       p.safe.userData.lit(E.outCubic(prog(t, tRahasia, tRahasia + 0.3)), GREEN);
     }
     // ---- 5: fewer uploads
