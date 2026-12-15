@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "slug": "atasi-blue-screen",
+  "channel": "JavaScript-28",
+  "title": "Laptop Blue Screen? Jangan Langsung Reset!",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "fps": 30,
+  "lead": 0.45,
+  "gap": 0.5,
+  "chapterGap": 1.6,
+  "tail": 4.5,
+  "file": "atasi-blue-screen.mp4"
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Laptop tiba-tiba",
+    "blue screen?"
+   ],
+   "accent": "#78bdf0",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "JANGAN LANGSUNG RESET",
+     "text": "Lagi kerja, laptop tiba-tiba menampilkan layar error lalu restart. Kalau ini terjadi, jangan langsung panik atau buru-buru reset."
+    },
+    {
+     "id": "c1s2",
+     "label": "STOP CODE",
+     "text": "Itu bisa jadi stop code error, yang sering disebut blue screen. Pada beberapa versi Windows terbaru, tampilannya bisa berwarna hitam."
+    },
+    {
+     "id": "c1s3",
+     "label": "CATAT KODENYA",
+     "text": "Kalau sempat, foto atau catat kode yang muncul dan kapan masalahnya terjadi. Kode ini adalah petunjuk, bukan vonis pasti."
+    },
+    {
+     "id": "c1s4",
+     "label": "LANGKAH AMAN",
+     "text": "Mari mulai dari langkah yang aman, sebelum mencoba perbaikan yang bisa mengubah sistem atau menghapus data."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Apa penyebab",
+    "blue screen?"
+   ],
+   "accent": "#f1b66b",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "BUKAN SATU PENYEBAB",
+     "text": "Layar error muncul ketika Windows menghadapi masalah serius dan harus berhenti atau memulai ulang."
+    },
+    {
+     "id": "c2s2",
+     "label": "HARDWARE ATAU DRIVER",
+     "text": "Penyebabnya bisa dari perangkat keras, driver, atau perangkat lunak. Jadi layar biru bukan berarti pasti RAM rusak."
+    },
+    {
+     "id": "c2s3",
+     "label": "APA YANG BERUBAH?",
+     "text": "Ingat-ingat, apakah masalah muncul setelah memasang perangkat, memperbarui driver, atau menginstal aplikasi tertentu?"
+    },
+    {
+     "id": "c2s4",
+     "label": "CEK PETUNJUK",
+     "text": "Catat perubahan terakhir dan pesan error yang berulang. Informasi ini membantu mencari penyebab, termasuk saat meminta bantuan teknisi."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Mulai dari",
+    "yang sederhana"
+   ],
+   "accent": "#9dd5aa",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "JIKA BISA MASUK WINDOWS",
+     "text": "Kalau laptop berhasil masuk Windows dan terlihat normal, segera cadangkan file penting ke media lain atau penyimpanan awan."
+    },
+    {
+     "id": "c3s2",
+     "label": "LEPAS PERANGKAT BARU",
+     "text": "Matikan komputer, lalu lepaskan perangkat eksternal yang baru dipasang, seperti adaptor atau penyimpanan USB. Nyalakan lagi dan lihat apakah masalah berulang."
+    },
+    {
+     "id": "c3s3",
+     "label": "PERIKSA UPDATE",
+     "text": "Periksa pembaruan Windows dan driver yang sesuai dari sumber resmi, terutama jika masalah terus muncul."
+    },
+    {
+     "id": "c3s4",
+     "label": "RUANG PENYIMPANAN",
+     "text": "Pastikan penyimpanan tidak hampir penuh. Jangan menghapus file sistem secara acak hanya karena menemukan tutorial di internet."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Kalau gagal",
+    "masuk Windows"
+   ],
+   "accent": "#f2c075",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "MENU RECOVERY",
+     "text": "Jika Windows gagal memulai berulang kali, lingkungan pemulihan Windows bisa muncul secara otomatis."
+    },
+    {
+     "id": "c4s2",
+     "label": "SAFE MODE",
+     "text": "Dari menu itu pilih Troubleshoot, Advanced options, Startup Settings, lalu Restart. Setelah menyala, pilih Safe Mode."
+    },
+    {
+     "id": "c4s3",
+     "label": "MODE TERBATAS",
+     "text": "Safe Mode menjalankan Windows dengan layanan dan driver dasar. Jika error tidak muncul di sana, itu bisa membantu mempersempit penyebabnya."
+    },
+    {
+     "id": "c4s4",
+     "label": "KUNCI BITLOCKER",
+     "text": "Pada perangkat yang terenkripsi, beberapa alat pemulihan mungkin meminta kunci BitLocker. Siapkan kunci pemulihan sebelum melanjutkan."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Perbaiki tanpa",
+    "asal hapus"
+   ],
+   "accent": "#c2a6ed",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "BARU SELESAI UPDATE?",
+     "text": "Jika masalah mulai tepat setelah pembaruan Windows, menu pemulihan menyediakan opsi untuk mencopot pembaruan terbaru."
+    },
+    {
+     "id": "c5s2",
+     "label": "RESTORE POINT",
+     "text": "Jika tersedia titik pemulihan, System Restore dapat mengembalikan file sistem dan pengaturan ke kondisi sebelumnya."
+    },
+    {
+     "id": "c5s3",
+     "label": "ADA KONSEKUENSI",
+     "text": "Namun aplikasi dan driver yang dipasang setelah titik tersebut bisa ikut berubah. Baca pilihan dan risikonya sebelum menyetujui."
+    },
+    {
+     "id": "c5s4",
+     "label": "JANGAN RESET TERBURU-BURU",
+     "text": "Reset atau instal ulang adalah langkah lanjutan, bukan langkah pertama. Beberapa pilihan pemulihan dapat menghapus data."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Kapan perlu",
+    "teknisi?"
+   ],
+   "accent": "#ef9c83",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "JIKA TERUS BERULANG",
+     "text": "Kalau error terus muncul, komputer tidak bisa masuk, atau kamu tidak yakin dengan langkahnya, minta bantuan teknisi terpercaya."
+    },
+    {
+     "id": "c6s2",
+     "label": "BAWA INFORMASINYA",
+     "text": "Tunjukkan foto stop code, kapan error muncul, dan perubahan yang baru dilakukan. Ini lebih berguna daripada menebak kerusakan."
+    },
+    {
+     "id": "c6s3",
+     "label": "JAGA FILE PENTING",
+     "text": "Biasakan mencadangkan file secara berkala dan simpan kunci pemulihan BitLocker di tempat yang aman."
+    },
+    {
+     "id": "c6s4",
+     "label": "PUNYA PENGALAMAN?",
+     "text": "Pernah mengalami blue screen? Ceritakan kode atau gejalanya di komentar, tanpa membagikan informasi pribadi."
+    }
+   ]
+  }
+ ]
+}

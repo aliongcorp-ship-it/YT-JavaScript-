@@ -132,3 +132,6 @@ clarity and loudness. Improve hero objects with meaningful geometry, materials a
 close-ups rather than adding random detail.
 Check hero-model close-ups for unsupported glyphs and cropped edges. The automated collision
 checker does not inspect custom zone children unless they are registered as scene props.
+For device troubleshooting, use meaningful close-ups and readable in-world screens that change with
+the explanation. Verify instructions with the platform vendor; protect backups and recovery keys,
+and distinguish a diagnostic clue from a confirmed fault. Check every shot, not just geometry counts.

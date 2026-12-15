@@ -82,3 +82,5 @@ for a successful run: read the step conclusions; a failed step writes its reason
   mix and verify narration clarity. Procedural effects are not recorded foley.
 - Give hero 3D objects recognizable construction and materials; check close-ups and collisions.
 - Inspect custom hero geometry manually: the prop checker cannot see unregistered zone children.
+- Device repair stories must show safe steps and data-loss caveats, backed by platform documentation;
+  build close-ups around the narrated action rather than repeating a static overview.

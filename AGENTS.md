@@ -323,3 +323,7 @@ mix and check loudness and speech intelligibility; automated numerical tests can
 - Video #25: bundled canvas fonts may not contain the Bitcoin glyph; draw the mark explicitly and
   inspect the rendered close-up rather than trusting font fallback. `check3d.mjs` only inspects
   registered `ST.props()`: a custom hero added directly to a zone needs separate visual checks.
+- Video #26: build a laptop as separate beveled lid, deck, individual keys, hinges, webcam and
+  removable peripherals, then use motivated screen and hardware close-ups instead of holding the
+  same full shot. Check screen text and cropped edges at phone size. Recovery guidance must mention
+  data-loss risk and BitLocker recovery keys; Safe Mode and a stop code are diagnostic, not proof.
