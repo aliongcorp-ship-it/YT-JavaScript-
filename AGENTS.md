@@ -14,6 +14,22 @@ stores no media. The whole production runs on a GitHub Actions runner.
   space or on its own solid card, and check the settled frame and a mid-motion frame at full size.
 - **3D models must not be defective or badly shaped**: correct proportions, bevelled edges, no holes,
   no stretched parts, no z-fighting, no floating pieces. Look at every plate at full size before using it.
+- **Check geometry with numbers, then with a still.** For a live-3D topic
+  `node tools/check3d.mjs <slug>` lists, for every visible prop, the props that pass through each
+  other, the props cut by an edge of the picture and the props that cover each other in the picture.
+  Fix what it lists. An object that enters or leaves the picture during a camera move is not a
+  defect; a sliver at the border of a settled shot is. A box is not proof that a prop is visible:
+  confirm with a still.
+- **Staging rules that keep a repair small**:
+  - a small prop that repeats (step token, plaque, card) stands beside the large prop, never in
+    front of its base; give it its own place in the picture and widen the shot if the frame has no room;
+  - a prop that pops in or out scales to zero and is hidden below 12 % of its size (a speck on the
+    desk reads as a defect);
+  - when a camera move leaves a subject, slide the neighbouring large prop out with the camera if
+    its edge would stay in the picture as a sliver;
+  - a cap or lid overlaps the part it covers by a few millimetres, so that no seam shows;
+  - a fingertip fades out towards the hand (alpha in its texture) instead of ending in a cut;
+  - a screen never shows the same sentence twice.
 - **Natural, comfortable-to-the-eye look**: soft key light, muted colours, low bloom and grain. No neon,
   no glowing text, no coloured wash over the set.
 - **No full-screen transitions.** A chapter change is a short film dissolve of the picture (the outgoing
@@ -193,7 +209,7 @@ on macro shots · the title area (y < 300) and the caption area (y > 1380) left 
 | `studio/topics/<slug>/` | One folder per video: `script.json`, scene code, `youtube.md`. |
 | `studio/pipeline/` | `vo.py` (voice-over), `render.mjs` (renderer), `assemble.py` (audio mix + mux), `qa.py` (quality gate), `package.py` (Paket-Video.txt), `drive_upload.py` (Google Drive upload + verification), `summary.py` (job summary), `build.py` (smoke, render, assemble, QA, scan, package, cleanup), `bootstrap.mjs`. |
 | `studio/web/engine/` | `gfx.js` (drawing toolkit), `hud.js` (title, captions, labels), `fx.js`, `engine.js`, `plates.js`, `pro3d.js` (3D rasteriser), `r3d.js`, `rig.js`. |
-| `studio/tools/` | `step.sh` (one workflow step: log + annotation on failure), `still.mjs` (preview stills, contact sheets, `--events`, `--diff`; runs in the sandbox too), `probe.mjs`, `scan.mjs` (one-frame jumps), `net.sh` (paced GitHub access). |
+| `studio/tools/` | `step.sh` (one workflow step: log + annotation on failure), `still.mjs` (preview stills, contact sheets, `--events`, `--diff`; runs in the sandbox too), `check3d.mjs` (pass-through, frame edges, picture overlap of the props of a live-3D topic), `probe.mjs`, `scan.mjs` (one-frame jumps), `net.sh` (paced GitHub access). |
 | `studio/research/` | Candidate topics with their classification. |
 | `.github/workflows/studio.yml` | The whole production in one job on one GitHub-hosted runner. |
 | `video/` | v1 pipeline of video #1. Reference only; do not extend. |
@@ -213,6 +229,7 @@ tools/net.sh gh run view <run-id> --json jobs --jq '.jobs[0] | {conclusion, step
 node --check topics/<slug>/scenes.js              # syntax only; nothing is drawn
 node tools/still.mjs <slug> --t 1,5,9 --out /tmp/stills   # preview stills; needs topics/<slug>/vo/vo.json
 node tools/still.mjs <slug> --diff 24.2,25.2      # frame-to-frame differences of a short window
+node tools/check3d.mjs <slug>                     # props that pass through each other, are cut by the frame or cover each other
 ```
 
 Use 4 shards (the workflow default) for both kinds of topic; 16 shards were used for #23 and were not
@@ -279,6 +296,9 @@ run only on the GitHub Actions runner:
 - `drive.file` is not enough for a service account: it cannot see a folder it did not create (404).
   `drive_upload.py` uses the `drive` scope and proves write access with a create-and-delete probe
   before the render starts.
+- `pro3d.js` `_shade`: the branch for mip-mapped textures sampled the texture but did not use it, so
+  a surface with `tex(..., { mips: true })` kept the base colour (fixed 15 December 2026, video #23).
+  After a change in the shading code, render one close-up of a textured prop.
 - `vo.py --require 150 179` stops the run before the render when the narration is outside 2:30–2:59.
   Change the script or `meta.gap` / `meta.chapterGap` / `meta.tail`.
 - A 1080×1920 render with grain reached 107 MB at CRF 18. The final encode uses CRF 20 and `qa.py`

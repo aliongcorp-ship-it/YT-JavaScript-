@@ -17,7 +17,7 @@ export const LAPTOP_PX = { w: 960, h: 600 };
 /** Where the props stand (zone-local). */
 export const POS = {
   laptop: [3.6, 0, -0.7],
-  speaker: [1.1, 0, -0.75],
+  speaker: [1.3, 0, -0.1],
   clock: [5.55, 0, -0.3],
   cardA: [-1.4, 0, 1.45],
   cardB: [3.1, 0, 0.4],
@@ -37,10 +37,12 @@ export const POS = {
 const ZONE_POS = {
   // the laptop stays out of the picture until the last shot of the hook
   hook: { laptop: [4.3, 0, -0.7] },
-  scale: { laptop: [1.2, 0, -0.7], speaker: [-1.45, 0, -0.6], tiles: [1.2, 0, 1.7], mount: false },
+  // the laptop stands further back: the plaques in front of it do not reach its keyboard in the picture
+  cause: { laptop: [3.6, 0, -1.3] },
+  scale: { laptop: [1.2, 0, -0.7], speaker: [-1.25, 0, -0.6], tiles: [1.2, 0, 1.7], mount: false },
   // the stories of the scammer: a smaller laptop with the script stands right of the phone, the alarm
   // clock in front of its keyboard; the speaker stays left of the phone, behind it
-  trap: { laptop: [1.95, 0, -1.3], laptopS: 0.72, speaker: [-1.15, 0, -1.2], clock: [2.1, 0, 2.15] },
+  trap: { laptop: [1.95, 0, -1.9], laptopS: 0.72, speaker: [-1.38, 0, -0.2], clock: [1.95, 0, 2.5] },
   // no laptop in the last two chapters: there it would only be a sliver at the right edge
   guard: { tiles: [2.55, 0, 1.6], laptop: [5.2, 0, -0.7] },
   sum: { laptop: [5.2, 0, -0.7] },
@@ -88,7 +90,7 @@ const ZONE_PLAQUES = {
   sum: [4, 12, 13, 14],
 };
 /** Where token i (0..5) stands in the row in front of the phone. */
-export const tokenPos = (i) => [(i - 2.5) * 0.5, 0, 1.6 + 0.07 * Math.abs(i - 2.5)];
+export const tokenPos = (i) => [(i - 2.5) * 0.5, 0, 1.95 + 0.07 * Math.abs(i - 2.5)];
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const prog = (t, a, b) => clamp01((t - a) / (b - a));
 const E3 = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -200,12 +202,13 @@ function cardB(g, w, h) {
 export function stepToken(K, ST, t, n, t0, t1 = Infinity, o = {}) {
   const tk = ST.props().tokens[n - 1];
   const k = K.pop(t, t0, 0.42) * (1 - K.E.inCubic(K.prog(t, t1, t1 + 0.3)));
-  if (k <= 0) return;
+  // below 12 % it would only be a dark speck on the desk
+  if (k <= 0.12) return;
   const at = o.pos || tokenPos(n - 1);
   tk.visible = true;
   tk.position.set(at[0], (1 - Math.min(1, k)) * 0.5, at[2]);
   tk.rotation.set(0, -at[0] * 0.12, 0);
-  tk.scale.setScalar(Math.max(0.001, k));
+  tk.scale.setScalar(k);
   tk.userData.lit(K.E.outCubic(K.prog(t, t0, t0 + 0.3)), o.hex || '#ffd166');
 }
 /**
@@ -214,21 +217,21 @@ export function stepToken(K, ST, t, n, t0, t1 = Infinity, o = {}) {
  */
 export function plaque(K, b, t, t0, t1 = Infinity, o = {}) {
   const k = K.pop(t, t0, 0.42) * (1 - K.E.inCubic(K.prog(t, t1, t1 + 0.3)));
-  if (k <= 0) return 0;
+  // below 12 % it would only be a dark speck on the desk
+  if (k <= 0.12) return 0;
   const at = o.pos || [0, 0, 1.6];
   b.visible = true;
   b.position.set(at[0], at[1] + (1 - Math.min(1, k)) * 0.5, at[2]);
   b.rotation.set(0, o.yaw ?? -at[0] * 0.12, 0);
-  b.scale.setScalar(Math.max(0.001, k) * (o.scale ?? 1));
+  b.scale.setScalar(k * (o.scale ?? 1));
   b.userData.lit(o.k ?? K.E.outCubic(K.prog(t, t0 + 0.1, t0 + 0.4)), o.hex || '#ffd166');
   return k;
 }
 /**
  * The money: eight bundles in two stacks of four in front of the phone. o: t0 (the first bundle
  * lands), dt (delay between two bundles), out (the moment the money leaves), dx / dz (how far it
- * slides away), sink (how far it sinks into the desk), x and z (where the stacks stand), row (the
- * two stacks one behind the other, this far apart), away (the moment the money sinks into the desk),
- * scale (size of the stacks).
+ * slides away), x and z (where the stacks stand), row (the two stacks one behind the other, this far
+ * apart), away (the moment the money shrinks away on the spot), scale (size of the stacks).
  */
 export function money(K, p, t, o = {}) {
   const t0 = o.t0 ?? 0;
@@ -249,15 +252,21 @@ export function money(K, p, t, o = {}) {
     const side = o.row === undefined ? (i < 4 ? -0.52 : 0.52) : 0;
     const back = o.row === undefined ? 0 : i < 4 ? -o.row / 2 : o.row / 2;
     b.visible = true;
-    b.position.set(x + side + (o.dx ?? 0) * leave, lvl * 0.116 + (1 - e) * 0.9 - (o.sink ?? 0) * leave - away * 0.6, z + back + (o.dz ?? 0) * leave + (lvl % 2) * 0.02);
+    b.position.set(x + side + (o.dx ?? 0) * leave, lvl * 0.116 + (1 - e) * 0.9, z + back + (o.dz ?? 0) * leave + (lvl % 2) * 0.02);
     b.rotation.set(0, (lvl - 1.5) * 0.05 + leave * 0.4, 0);
-    b.scale.setScalar((0.55 + 0.45 * e) * (1 - away) * (o.scale ?? 1));
+    const sc = (0.55 + 0.45 * e) * (1 - away) * (o.scale ?? 1);
+    // below 12 % a bundle would only be a speck on the desk
+    if (sc < 0.12) {
+      b.visible = false;
+      return;
+    }
+    b.scale.setScalar(sc);
   });
 }
 /**
- * The tiles of the grid: tile n (row-major) shows at t0 + n * dt. With o.keep, every tile from
- * number keep on sinks away from o.tOut. o.max: only the first max tiles take part; o.from: the
- * tiles before this number are already there.
+ * The tiles of the grid: tile n (row-major) drops in at t0 + n * dt. With o.keep, every tile from
+ * number keep on shrinks away on the spot from o.tOut. o.max: only the first max tiles take part;
+ * o.from: the tiles before this number are already there.
  */
 export function tiles(K, p, t, o = {}) {
   let any = false;
@@ -274,10 +283,16 @@ export function tiles(K, p, t, o = {}) {
       tl.mesh.visible = false;
       return;
     }
+    const sc = (0.5 + 0.5 * e) * (1 - sink);
+    // below 12 % a tile would only be a speck on the desk
+    if (sc < 0.12) {
+      tl.mesh.visible = false;
+      return;
+    }
     tl.mesh.visible = true;
     any = true;
-    tl.mesh.position.y = 0.03 + (1 - e) * 0.22 - sink * 0.25;
-    tl.mesh.scale.setScalar(Math.max(0.001, (0.5 + 0.5 * e) * (1 - sink)));
+    tl.mesh.position.y = 0.03 + (1 - e) * 0.22;
+    tl.mesh.scale.setScalar(sc);
   });
   p.tiles.visible = any;
 }
@@ -289,15 +304,18 @@ export function passCards(K, p, t, t0, t1 = Infinity, o = {}) {
   const P0 = o.pos || POS.pass;
   p.pass.forEach((q, i) => {
     const k = K.pop(t, t0 + i * 0.1, 0.42) * (1 - K.E.inCubic(K.prog(t, t1, t1 + 0.3)));
-    if (k <= 0) return;
-    const fly = o.out === undefined ? 0 : K.E.inCubic(K.prog(t, o.out + i * 0.08, o.out + i * 0.08 + 0.7));
+    if (k <= 0.12) return;
+    // the right card leaves first and the others follow, so that the cards never cross or touch
+    const fly = o.out === undefined ? 0 : K.E.inCubic(K.prog(t, o.out + (2 - i) * 0.15, o.out + (2 - i) * 0.15 + 0.7));
     if (fly >= 1) return;
     const P = P0[i];
     const yaw = [-0.22, 0.04, 0.26][i];
     q.visible = true;
-    q.position.set(P[0] + fly * 3.4, P[1] + 0.12 + (1 - Math.min(1, k)) * 0.3 + Math.sin(fly * Math.PI) * 0.7, P[2] + fly * 0.6);
+    // the card stands on its edge; while it pops in it comes down from above, and it rises while it
+    // turns away, so that no corner ever dips into the desk (the overshoot of the pop grows upwards)
+    q.position.set(P[0] + fly * 3.4, P[1] + 0.12 * Math.max(1, k) + (1 - Math.min(1, k)) * 0.3 + Math.sin(fly * Math.PI * 0.5) * 0.9, P[2] + fly * 0.6);
     q.rotation.set(-(o.lean ?? 0.25) - fly * 2.4, yaw + fly * 1.6, 0);
-    q.scale.setScalar(Math.max(0.001, k));
+    q.scale.setScalar(k);
   });
 }
 /**
@@ -306,7 +324,10 @@ export function passCards(K, p, t, t0, t1 = Infinity, o = {}) {
  * It comes in before the first tap, glides from one point to the next and leaves after the last one.
  */
 export function fingerSeq(K, p, t, taps) {
-  const DEF = [0.42, -0.5, 0.76];
+  // the hand comes from the right, in front, almost level: it never dips into the desk
+  const DEF = [0.5, -0.12, 0.86];
+  // the tip stays this far in front of the glass: the pad touches it, it does not sink into it
+  const CLEAR = 0.028;
   const dirOf = (tap) => tap[2] || DEF;
   const first = taps[0][0];
   const last = taps[taps.length - 1][0];
@@ -329,7 +350,7 @@ export function fingerSeq(K, p, t, taps) {
     const dist = Math.hypot(b[1][0] - a[1][0], b[1][1] - a[1][1], b[1][2] - a[1][2]);
     lift = Math.sin(Math.PI * k) * Math.min(0.12, dist * 0.6);
   }
-  const away = (1 - kIn) * 0.9 + kOut * 1.1 + lift;
+  const away = (1 - kIn) * 0.9 + kOut * 1.1 + lift + CLEAR;
   p.finger.visible = true;
   p.finger.position.set(pt[0] + D[0] * away, pt[1] + D[1] * away, pt[2] + D[2] * away);
   K.face(p.finger, [pt[0] - D[0], pt[1] - D[1], pt[2] - D[2]]);
@@ -370,12 +391,12 @@ export function buildSet(K) {
     const tokens = Array.from({ length: 6 }, (_, i) => buildToken(i + 1));
     const safe = buildSafe();
     const pass = Array.from({ length: 3 }, () => buildPassCard());
-    const bars = [buildBar(0.1, '#f2b84b'), buildBar(2.7, '#5aa9f0')];
+    const bars = [buildBar(0.1, '#f2b84b', 0.5, '13'), buildBar(2.7, '#5aa9f0', 0.5, '1.366')];
     const tg = TILES[name];
     const tilesG = buildTiles(tg.cols, tg.rows, tg.pitch);
     const moneyB = Array.from({ length: 8 }, () => buildMoney());
-    const cardMalang = buildLeanCard({ w: 1.4, h: 1.0, draw: cardA });
-    const cardIasc = buildLeanCard({ w: 2.3, h: 1.3, draw: cardB });
+    const cardMalang = buildLeanCard({ w: 1.25, h: 0.9, draw: cardA });
+    const cardIasc = buildLeanCard({ w: 2.6, h: 0.95, draw: cardB });
     const finger = buildFinger();
     Z[name].add(wall, mount, laptop, speaker, clock, ...Object.values(plaques), ...tokens, safe, ...pass, ...bars, tilesG, ...moneyB, cardMalang, cardIasc, finger);
     P[name] = { wall, mount, stand, phone, laptop, speaker, clock, plaques, tokens, safe, pass, bars, tiles: tilesG, money: moneyB, cardA: cardMalang, cardB: cardIasc, finger, zp };

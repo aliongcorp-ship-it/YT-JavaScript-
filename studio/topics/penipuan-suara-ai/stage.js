@@ -3,7 +3,7 @@
 // speaker, the alarm clock, the bars and tiles of the report, the bundles of banknotes and the
 // leaning card. Everything is built in code; no image files.
 // Local frame: x right, y up, +z towards the viewer; y = 0 is the desk top.
-import { THREE, box, lathe, quad, cyl, ring, dome, slabParts, extrude, mat, tex, lin } from '../../web/engine/pro3d.js';
+import { THREE, box, lathe, quad, cyl, ring, dome, slabParts, extrude, rrPath, mat, tex, lin, normalMap } from '../../web/engine/pro3d.js';
 import { rslab, flat, up } from './props.js';
 import { DIM, roundPoly } from './models.js';
 import { TAU, mk, mkCanvas, cv, seeded, merged, M4, seg, q4, brushedGrain } from './geo.js';
@@ -478,9 +478,12 @@ export function buildPlaque(o = {}) {
   back.position.set(0, h * 0.55 + 0.02, -d / 2 - 0.003);
   const band = litBand(w * 0.9, 0.035, d + 0.02);
   band.mesh.position.set(0, h * 0.55 + 0.02 - h * 0.4 - 0.035, 0);
-  const foot = mk(box(w * 0.72, 0.02, d + 0.14), steel());
-  foot.position.y = 0.01;
-  root.add(slab, label, back, band.mesh, foot);
+  // a brass frame shows as a thin rim around the slab; the foot is a rounded plate
+  const frame = rslab(w + 0.036, h + 0.036, d * 0.6, 0.075, brass({ color: lin('#8f7440'), rough: 0.36 }));
+  frame.position.y = h / 2 + 0.02;
+  const foot = flat(rslab(w * 0.8, d + 0.16, 0.024, 0.05, steel()));
+  foot.position.y = 0.012;
+  root.add(slab, frame, label, back, band.mesh, foot);
   root.userData = { lit: band.lit };
   return root;
 }
@@ -539,23 +542,28 @@ export function buildSafe() {
 /** A card with a lock and a row of dots: the picture is on the +z side. */
 export function buildPassCard() {
   const root = new THREE.Group();
-  const slab = mk(box(0.56, 0.24, 0.012), paper('#fbf8f1', { rough: 0.6 }));
+  const slab = rslab(0.56, 0.24, 0.012, 0.035, paper('#fbf8f1', { rough: 0.6 }));
   slab.position.z = -0.0065;
   const q = mk(
     quad(0.52, 0.2),
     mat({
       tex: tex(
-        cv(260, 100, (g, w, h) => {
+        cv(520, 200, (g, w, h) => {
           g.fillStyle = '#fbf8f1';
           g.fillRect(0, 0, w, h);
-          drawIcon(g, 'lock', 36, h / 2, 46, '#2a2d33');
+          g.strokeStyle = 'rgba(42,45,51,0.4)';
+          g.lineWidth = 4;
+          rrect(g, 8, 8, w - 16, h - 16, 22);
+          g.stroke();
+          drawIcon(g, 'lock', 78, h / 2, 92, '#2a2d33');
           g.fillStyle = '#2a2d33';
           for (let i = 0; i < 7; i++) {
             g.beginPath();
-            g.arc(88 + i * 24, h / 2, 7, 0, TAU);
+            g.arc(172 + i * 46, h / 2, 13, 0, TAU);
             g.fill();
           }
         }),
+        { mips: true },
       ),
       rough: 0.6,
       env: 0.05,
@@ -569,32 +577,97 @@ export function buildPassCard() {
 // ------------------------------------------------------------------ the laptop
 export const LAPTOP = { w: 3.0, d: 2.0, t: 0.07, sw: 2.8, sh: 1.75, lean: 0.28 };
 function deckCanvas(g, w, h) {
+  // aluminium deck: a well with six rows of keys and their legends, grilles left and right, a trackpad
   g.fillStyle = '#aab0b9';
   g.fillRect(0, 0, w, h);
-  const kx = w * 0.07;
-  const ky = h * 0.07;
-  const kw = w * 0.86;
-  const kh = h * 0.56;
-  rrect(g, kx - 8, ky - 8, kw + 16, kh + 16, 12);
-  g.fillStyle = '#8f959e';
+  const kx = w * 0.085;
+  const ky = h * 0.06;
+  const kw = w * 0.83;
+  const kh = h * 0.6;
+  rrect(g, kx - w * 0.008, ky - w * 0.008, kw + w * 0.016, kh + w * 0.016, w * 0.012);
+  g.fillStyle = '#858b94';
   g.fill();
-  const rows = [14, 14, 13, 12, 9];
-  const gap = 6;
-  const rh = (kh - gap * 4) / 5;
-  rows.forEach((n, r) => {
-    const kw2 = (kw - gap * (n - 1)) / n;
-    for (let i = 0; i < n; i++) {
-      const space = r === 4 && i === 3;
-      if (r === 4 && i > 3 && i < 7) continue;
-      const ww = space ? kw2 * 4 + gap * 3 : kw2;
-      rrect(g, kx + i * (kw2 + gap), ky + r * (rh + gap), ww, rh, 6);
-      g.fillStyle = '#1b1e24';
+  const gap = w * 0.006;
+  const U = (n) => (n === 1 ? '' : n === 2 ? '◀' : n === 3 ? '▲▼' : n === 4 ? '▶' : n);
+  const rows = [
+    { h: 0.62, keys: [['esc', 1.3], ['F1', 1], ['F2', 1], ['F3', 1], ['F4', 1], ['F5', 1], ['F6', 1], ['F7', 1], ['F8', 1], ['F9', 1], ['F10', 1], ['F11', 1], ['F12', 1], ['del', 1]] },
+    { h: 1, keys: [['`', 1], ['1', 1], ['2', 1], ['3', 1], ['4', 1], ['5', 1], ['6', 1], ['7', 1], ['8', 1], ['9', 1], ['0', 1], ['-', 1], ['=', 1], ['back', 1.6]] },
+    { h: 1, keys: [['tab', 1.5], ['Q', 1], ['W', 1], ['E', 1], ['R', 1], ['T', 1], ['Y', 1], ['U', 1], ['I', 1], ['O', 1], ['P', 1], ['[', 1], [']', 1], ['\\', 1.1]] },
+    { h: 1, keys: [['caps', 1.8], ['A', 1], ['S', 1], ['D', 1], ['F', 1], ['G', 1], ['H', 1], ['J', 1], ['K', 1], ['L', 1], [';', 1], ["'", 1], ['enter', 1.9]] },
+    { h: 1, keys: [['shift', 2.3], ['Z', 1], ['X', 1], ['C', 1], ['V', 1], ['B', 1], ['N', 1], ['M', 1], [',', 1], ['.', 1], ['/', 1], ['shift', 2.3]] },
+    { h: 1.05, keys: [['fn', 1], ['ctrl', 1], ['alt', 1], ['cmd', 1.25], ['', 5.2], ['cmd', 1.25], ['alt', 1], [1, 1], [2, 1], [3, 1]] },
+  ];
+  const sum = rows.reduce((s, r) => s + r.h, 0);
+  const unit = (kh - gap * (rows.length - 1)) / sum;
+  let y = ky;
+  rows.forEach((row) => {
+    const rh = unit * row.h;
+    const total = row.keys.reduce((s, k) => s + k[1], 0);
+    const uw = (kw - gap * (row.keys.length - 1)) / total;
+    let x = kx;
+    row.keys.forEach(([lab, n]) => {
+      const ww = uw * n;
+      const rad = Math.min(w * 0.007, rh * 0.3);
+      // the side of the key, then its top face
+      rrect(g, x, y + w * 0.002, ww, rh, rad);
+      g.fillStyle = '#0f1114';
       g.fill();
-    }
+      rrect(g, x, y, ww, rh - w * 0.003, rad);
+      g.fillStyle = '#1e2127';
+      g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.06)';
+      g.fillRect(x + rad, y + 1.5, ww - rad * 2, 2);
+      if (lab) {
+        const word = lab.length > 1;
+        const fs = Math.round(rh * (word ? 0.26 : 0.44));
+        g.font = `600 ${fs}px Inter`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillStyle = '#b4bac4';
+        const cy = y + (rh - w * 0.003) / 2 + 1;
+        if (word) g.fillText(lab, x + ww / 2, cy);
+        else if (typeof lab === 'number') {
+          // the arrow keys: small triangles
+          const s = rh * 0.14;
+          g.beginPath();
+          if (lab === 1) {
+            g.moveTo(x + ww / 2 - s, cy);
+            g.lineTo(x + ww / 2 + s * 0.6, cy - s);
+            g.lineTo(x + ww / 2 + s * 0.6, cy + s);
+          } else if (lab === 3) {
+            g.moveTo(x + ww / 2 + s, cy);
+            g.lineTo(x + ww / 2 - s * 0.6, cy - s);
+            g.lineTo(x + ww / 2 - s * 0.6, cy + s);
+          } else {
+            g.moveTo(x + ww / 2, cy - s * 1.5);
+            g.lineTo(x + ww / 2 - s, cy - s * 0.3);
+            g.lineTo(x + ww / 2 + s, cy - s * 0.3);
+            g.moveTo(x + ww / 2, cy + s * 1.5);
+            g.lineTo(x + ww / 2 - s, cy + s * 0.3);
+            g.lineTo(x + ww / 2 + s, cy + s * 0.3);
+          }
+          g.fill();
+        } else g.fillText(lab, x + ww / 2, cy);
+      }
+      x += ww + gap;
+    });
+    y += rh + gap;
   });
-  rrect(g, w * 0.36, h * 0.72, w * 0.28, h * 0.22, 10);
-  g.fillStyle = '#9da3ad';
+  // the grilles beside the keyboard
+  g.fillStyle = '#4c5159';
+  const dot = Math.max(1.6, w * 0.0016);
+  for (const gx of [w * 0.03, w * 0.945]) for (let j = 0; j < 34; j++) for (let i = 0; i < 4; i++) {
+    g.beginPath();
+    g.arc(gx + i * w * 0.008, ky + w * 0.012 + j * w * 0.0086, dot, 0, TAU);
+    g.fill();
+  }
+  // the trackpad
+  rrect(g, w * 0.36, h * 0.715, w * 0.28, h * 0.225, w * 0.01);
+  g.fillStyle = '#a1a7b0';
   g.fill();
+  g.strokeStyle = '#878d96';
+  g.lineWidth = Math.max(1.5, w * 0.0012);
+  g.stroke();
 }
 /**
  * A laptop with a screen canvas of 960 x 600. userData: px { w, h }, draw (the painter of its
@@ -609,7 +682,17 @@ export function buildLaptop(draw) {
   base.position.y = t / 2 + 0.01;
   const foot = mk(box(w - 0.3, 0.01, d - 0.3), plastic('#1b1e22'));
   foot.position.y = 0.005;
-  const deck = mk(quad(w - 0.14, d - 0.14), mat({ tex: tex(cv(1024, 660, deckCanvas)), rough: 0.5, env: 0.2 }));
+  const deck = mk(quad(w - 0.14, d - 0.14), mat({ tex: tex(cv(2048, 1320, deckCanvas), { mips: true }), rough: 0.5, env: 0.2 }));
+  // the hinge and the ports on the left side
+  const hinge = mk(cyl(0.028, w * 0.74, 16), plastic('#1b1e22'));
+  hinge.rotation.y = Math.PI / 2;
+  hinge.position.set(0, t + 0.012, -d / 2 + 0.035);
+  root.add(hinge);
+  for (const [z, len] of [[-0.5, 0.13], [-0.24, 0.13]]) {
+    const port = mk(box(0.012, 0.026, len), plastic('#101216'));
+    port.position.set(-w / 2 - 0.002, t / 2 + 0.01, z);
+    root.add(port);
+  }
   deck.rotation.x = -Math.PI / 2;
   deck.position.set(0, t + 0.01 + 0.004, 0);
   root.add(base, foot, deck);
@@ -624,7 +707,12 @@ export function buildLaptop(draw) {
   const screen = mk(quad(sw, sh), mat({ color: [0.004, 0.004, 0.006], tex: null, glow: 1, rough: 0.08, env: 0.03, coat: 0.08, coatRough: 0.03 }));
   screen.position.set(0, LH / 2 + 0.02, LT / 2 + 0.007);
   screen.userData.noShadow = true;
-  lid.add(slab, bezel, screen);
+  // the camera notch at the top of the screen, with its lens
+  const notch = mk(extrude(rrPath(0.4, 0.11, 0.035, 6, 0, 0), 0.004, { z0: 0 }), mat({ color: [0.006, 0.006, 0.009], rough: 0.12, env: 0.25, coat: 0.6, coatRough: 0.04 }));
+  notch.position.set(0, LH / 2 + 0.02 + sh / 2 - 0.02, LT / 2 + 0.009);
+  const lens = mk(cyl(0.014, 0.004, 16), mat({ color: lin('#16233a'), rough: 0.08, env: 0.7, coat: 1, coatRough: 0.02 }));
+  lens.position.set(0, LH / 2 + 0.02 + sh / 2 - 0.03, LT / 2 + 0.013);
+  lid.add(slab, bezel, screen, notch, lens);
   lid.rotation.x = -lean;
   root.add(lid);
   const canvas = mkCanvas(960, 600);
@@ -651,32 +739,73 @@ export function buildLaptop(draw) {
 }
 
 // ------------------------------------------------------------------ the smart speaker
-export const SPEAKER = { r: 0.4, h: 0.95 };
+export const SPEAKER = { r: 0.34, h: 0.84 };
+let FABRIC = null;
+/** Woven fabric: a colour tile and its normal map, 48 x 16 stitches for the speaker's side. */
+function fabric() {
+  if (FABRIC) return FABRIC;
+  const CW = 16;
+  const NU = 64;
+  const NV = 20;
+  const stitch = (g, a, b, thread) => {
+    for (let j = 0; j < NV; j++)
+      for (let i = 0; i < NU; i++) {
+        const x = i * CW;
+        const y = j * CW;
+        const k = (i + j) % 2;
+        g.fillStyle = k ? a : b;
+        rrect(g, x + 1.5, y + 1.5, CW - 3, CW - 3, 3.5);
+        g.fill();
+        if (thread) {
+          g.fillStyle = k ? 'rgba(170,180,196,0.16)' : 'rgba(140,150,166,0.10)';
+          g.fillRect(x + 3.5, y + (k ? 4.5 : 9), CW - 7, 2.5);
+        }
+      }
+  };
+  const col = cv(CW * NU, CW * NV, (g) => {
+    g.fillStyle = '#16191d';
+    g.fillRect(0, 0, CW * NU, CW * NV);
+    stitch(g, '#363c45', '#2b3038', true);
+  });
+  const hgt = cv(CW * NU, CW * NV, (g) => {
+    g.fillStyle = '#000';
+    g.fillRect(0, 0, CW * NU, CW * NV);
+    stitch(g, '#fff', '#b4b4b4', false);
+  });
+  FABRIC = { tex: tex(col, { mips: true, wrap: true }), nrm: normalMap(hgt, 2.0, true) };
+  return FABRIC;
+}
 /**
- * A smart speaker in fabric. userData.ring(k, hex) lights the ring on top; userData.ripple(t, k, hex)
- * sends three rings outwards, as sound does.
+ * A smart speaker in fabric, with a touch plate on top and four small lights on the front.
+ * userData.ring(k, hex) lights the ring on top and the lights; userData.ripple(t, k, hex) sends
+ * three rings outwards, as sound does. The rings stay within 0.48 of the axis, so they never reach
+ * the phone that stands next to the speaker or the edge of the picture.
  */
 export function buildSpeaker() {
   const { r, h } = SPEAKER;
   const root = new THREE.Group();
-  const prof = [
-    [0.001, 0],
-    [r - 0.05, 0],
-    [r, 0.05],
-    [r, h - 0.06],
-    [r - 0.04, h],
-    [0.001, h],
-  ];
-  const body = mk(lathe(prof, 44), mat({ color: lin('#3d424b'), rough: 0.92, env: 0.04, bump: { k: 300, a: 0.08, axis: 'y' } }));
-  up(body);
-  const cap = mk(cyl(r - 0.05, 0.012, 40), plastic('#1b1e23', { rough: 0.35, env: 0.3 }));
-  up(cap);
-  cap.position.y = h + 0.004;
+  const F = fabric();
+  const y0 = 0.05;
+  const y1 = h - 0.09;
+  const side = mk(lathe([[r, y0], [r, y1]], 56), mat({ tex: F.tex, rough: 0.96, env: 0.02, nrm: F.nrm, nrmK: 0.8 }));
+  up(side);
+  const base = mk(lathe([[0.001, 0], [r - 0.05, 0], [r - 0.01, 0.012], [r - 0.003, y0 - 0.004], [r - 0.016, y0 + 0.006]], 56), plastic('#15171a', { rough: 0.75 }));
+  up(base);
+  const top = mk(lathe([[r + 0.003, y1 - 0.014], [r + 0.005, y1 + 0.002], [r - 0.006, h - 0.04], [r - 0.04, h - 0.01], [r - 0.1, h], [0.001, h]], 56), plastic('#1c1f24', { rough: 0.28, env: 0.4 }));
+  up(top);
   const OFF = lin('#2a2d33');
   const ringM = mat({ color: OFF, rough: 0.4, env: 0.2, emissive: [0, 0, 0] });
-  const rg = mk(ring(r - 0.07, r - 0.13, h + 0.008, h + 0.016, 48), ringM);
+  const rg = mk(ring(r - 0.11, r - 0.16, h + 0.002, h + 0.009, 56), ringM);
   up(rg);
-  root.add(body, cap, rg);
+  const dotM = mat({ color: lin('#d8dde6'), rough: 0.4, env: 0.1, emissive: [0.1, 0.1, 0.11] });
+  const dots = new THREE.Group();
+  for (const a of [-0.39, -0.13, 0.13, 0.39]) {
+    const q = mk(box(0.024, 0.024, 0.008), dotM);
+    q.position.set(Math.sin(a) * (r + 0.001), 0.12, Math.cos(a) * (r + 0.001));
+    q.rotation.y = a;
+    dots.add(q);
+  }
+  root.add(side, base, top, rg, dots);
   const rip = [];
   for (let i = 0; i < 3; i++) {
     const m = mat({ color: [1, 1, 1], rough: 0.5, env: 0.1, emissive: [0, 0, 0], alpha: 0 });
@@ -684,24 +813,25 @@ export function buildSpeaker() {
     up(mesh);
     mesh.position.y = h + 0.03;
     mesh.visible = false;
+    mesh.userData.ripple = true;
     root.add(mesh);
     rip.push({ mesh, m });
   }
   root.userData = {
     ring(k, hex = '#7fd1a8') {
       const c = lin(hex);
-      ringM.emissive = c.map((v) => v * 1.5 * clamp01(k));
-      ringM.color = k > 0.02 ? c.map((v) => v * (0.3 + 0.7 * k)) : OFF;
+      const kk = clamp01(k);
+      ringM.emissive = c.map((v) => v * 1.5 * kk);
+      ringM.color = kk > 0.02 ? c.map((v) => v * (0.3 + 0.7 * kk)) : OFF;
+      dotM.emissive = c.map((v) => v * (0.1 + 0.9 * kk));
     },
     ripple(t, k = 1, hex = '#7fd1a8') {
       const c = lin(hex);
       rip.forEach(({ mesh, m }, i) => {
         const u = (t * 0.55 + i / 3) % 1;
-        // the rings stay close to the speaker (under 0.8): further out they would pass in front of
-        // the phone that stands next to it and run out of the frame
         const a = k * Math.pow(1 - u, 1.6);
         mesh.visible = a > 0.01;
-        mesh.scale.setScalar(0.38 + u * 0.42);
+        mesh.scale.setScalar(0.34 + u * 0.14);
         m.alpha = a * 0.85;
         m.emissive = c.map((v) => v * 0.8);
         m.color = c;
@@ -716,20 +846,52 @@ export function buildSpeaker() {
 export const CLOCK = { r: 0.4, d: 0.24 };
 function clockFace(g, w, h) {
   g.clearRect(0, 0, w, h);
+  const cx = w / 2;
+  const cy = h / 2;
+  const R = w / 2 - 2;
   g.fillStyle = '#f6f2e9';
   g.beginPath();
-  g.arc(w / 2, h / 2, w / 2 - 2, 0, TAU);
+  g.arc(cx, cy, R, 0, TAU);
+  g.fill();
+  // the dial sits a little below the rim: a soft shade towards the edge
+  const sh = g.createRadialGradient(cx, cy, R * 0.7, cx, cy, R);
+  sh.addColorStop(0, 'rgba(120,96,60,0)');
+  sh.addColorStop(1, 'rgba(120,96,60,0.24)');
+  g.fillStyle = sh;
+  g.beginPath();
+  g.arc(cx, cy, R, 0, TAU);
   g.fill();
   g.strokeStyle = '#2a2d33';
+  g.lineCap = 'butt';
+  // the minute track
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * TAU;
+    const big = i % 5 === 0;
+    const r0 = R * (big ? 0.87 : 0.905);
+    const r1 = R * 0.955;
+    g.lineWidth = big ? 7 : 3;
+    g.beginPath();
+    g.moveTo(cx + Math.sin(a) * r0, cy - Math.cos(a) * r0);
+    g.lineTo(cx + Math.sin(a) * r1, cy - Math.cos(a) * r1);
+    g.stroke();
+  }
+  // the hours: numerals at the quarters, bars in between
+  g.fillStyle = '#2a2d33';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = `800 ${Math.round(R * 0.24)}px Inter`;
+  [['12', 0], ['3', 1], ['6', 2], ['9', 3]].forEach(([s, q]) => {
+    const a = (q / 4) * TAU;
+    g.fillText(s, cx + Math.sin(a) * R * 0.71, cy - Math.cos(a) * R * 0.71 + R * 0.012);
+  });
   g.lineCap = 'round';
   for (let i = 0; i < 12; i++) {
+    if (i % 3 === 0) continue;
     const a = (i / 12) * TAU;
-    const r0 = w * (i % 3 === 0 ? 0.35 : 0.4);
-    const r1 = w * 0.45;
-    g.lineWidth = i % 3 === 0 ? 12 : 6;
+    g.lineWidth = 10;
     g.beginPath();
-    g.moveTo(w / 2 + Math.sin(a) * r0, h / 2 - Math.cos(a) * r0);
-    g.lineTo(w / 2 + Math.sin(a) * r1, h / 2 - Math.cos(a) * r1);
+    g.moveTo(cx + Math.sin(a) * R * 0.62, cy - Math.cos(a) * R * 0.62);
+    g.lineTo(cx + Math.sin(a) * R * 0.76, cy - Math.cos(a) * R * 0.76);
     g.stroke();
   }
 }
@@ -738,9 +900,9 @@ export function buildClock() {
   const { r, d } = CLOCK;
   const root = new THREE.Group();
   const Y = r + 0.12;
-  const body = mk(cyl(r, d, 48), mat({ color: lin('#c4553f'), rough: 0.35, env: 0.3, coat: 0.5, coatRough: 0.08 }));
+  const body = mk(cyl(r, d, 56), mat({ color: lin('#c4553f'), rough: 0.35, env: 0.3, coat: 0.5, coatRough: 0.08 }));
   body.position.y = Y;
-  const rim = mk(ring(r + 0.012, r - 0.05, d / 2 - 0.01, d / 2 + 0.012, 48), brass());
+  const rim = mk(ring(r + 0.012, r - 0.05, d / 2 - 0.01, d / 2 + 0.012, 56), brass());
   rim.position.y = Y;
   const face = mk(quad(r * 1.76, r * 1.76), mat({ tex: tex(cv(512, 512, clockFace)), texAlpha: true, rough: 0.55, env: 0.08 }));
   face.position.set(0, Y, d / 2 + 0.004);
@@ -753,27 +915,39 @@ export function buildClock() {
     root.add(grp);
     return grp;
   };
-  const hour = hand(0.2, 0.036, 0.014);
-  const minute = hand(0.3, 0.026, 0.024);
+  const hour = hand(0.17, 0.036, 0.014);
+  const minute = hand(0.25, 0.026, 0.024);
   const hub = mk(cyl(0.032, 0.03, 16), brass());
   hub.position.set(0, Y, d / 2 + 0.03);
   root.add(body, rim, face, hub);
   const bell = (sx) => {
     const g = new THREE.Group();
-    const b = mk(dome(0.15, 0, 0.11, 24, 6), brass());
-    up(b);
-    g.add(b);
+    const bellProf = [[0.001, 0], [0.15, 0]];
+    for (let i = 1; i <= 7; i++) {
+      const a = ((i / 7) * Math.PI) / 2;
+      bellProf.push([0.15 * Math.cos(a), 0.11 * Math.sin(a)]);
+    }
+    const b = up(mk(lathe(bellProf, 28), brass()));
+    const nut = mk(cyl(0.024, 0.03, 12), brass());
+    up(nut);
+    nut.position.y = 0.12;
+    g.add(b, nut);
     g.position.set(sx * 0.21, Y + r - 0.035, 0);
     g.rotation.z = -sx * 0.6;
     root.add(g);
     return g;
   };
   const bells = [bell(-1), bell(1)];
-  const hammer = mk(cyl(0.02, 0.2, 8), steel());
-  up(hammer);
-  hammer.position.set(0, Y + r + 0.06, 0);
-  const feet = mk(merged([seg([-0.2, 0.1, 0], [-0.31, 0, 0], 0.035, 10), seg([0.2, 0.1, 0], [0.31, 0, 0], 0.035, 10)]), plastic('#1b1e22'));
-  root.add(hammer, feet);
+  const hammer = new THREE.Group();
+  hammer.add(up(mk(cyl(0.012, 0.17, 8), steel())));
+  const ball = mk(ellipsoid(0.034, 0.034, 12, 8), steel());
+  ball.position.y = 0.1;
+  hammer.add(ball);
+  hammer.position.set(0, Y + r + 0.055, 0);
+  // two legs that end in rubber feet on the desk
+  const feet = mk(merged([seg([-0.2, 0.12, 0], [-0.3, 0.034, 0], 0.03, 10), seg([0.2, 0.12, 0], [0.3, 0.034, 0], 0.03, 10)]), plastic('#1b1e22'));
+  const pads = mk(merged([[cyl(0.046, 0.03, 14), M4(-0.3, 0.015, 0, -Math.PI / 2)], [cyl(0.046, 0.03, 14), M4(0.3, 0.015, 0, -Math.PI / 2)]]), plastic('#15171a', { rough: 0.8 }));
+  root.add(hammer, feet, pads);
   root.userData = {
     set(hh, mm) {
       hour.rotation.z = -(hh / 12) * TAU;
@@ -782,6 +956,8 @@ export function buildClock() {
     ring(k, t) {
       const s = Math.sin(t * 38) * 0.045 * clamp01(k);
       root.rotation.z = s;
+      // the foot that goes down stays on the desk
+      root.position.y = Math.abs(s) * 0.3;
       bells[0].rotation.z = 0.6 + s * 2;
       bells[1].rotation.z = -0.6 + s * 2;
     },
@@ -791,8 +967,11 @@ export function buildClock() {
 }
 
 // ------------------------------------------------------------------ the report: bars and tiles
-/** A bar of a bar chart: a rounded prism of height h whose foot is at y = 0. userData.set(k) grows it (0..1). */
-export function buildBar(h, hex, w = 0.5) {
+/**
+ * A bar of a bar chart: a rounded prism of height h whose foot is at y = 0, a glossy cap and a flag
+ * with its value. userData.set(k) grows it (0..1); the cap and the flag ride on its top.
+ */
+export function buildBar(h, hex, w = 0.5, label = '') {
   const root = new THREE.Group();
   const r = Math.min(0.06, h * 0.45, w * 0.45);
   const sp = slabParts(w, h, w, r, Math.min(0.03, r * 0.5), 6, 3);
@@ -803,27 +982,90 @@ export function buildBar(h, hex, w = 0.5) {
   slab.position.y = h / 2;
   body.add(slab);
   root.add(body);
+  const cs = slabParts(w + 0.03, w + 0.03, 0.035, 0.05, 0.012, 4, 2);
+  const capM = plastic(hex, { rough: 0.22, env: 0.4, coat: 0.7, coatRough: 0.05 });
+  const cap = new THREE.Group();
+  cap.add(mk(cs.front, capM), mk(cs.back, capM), mk(cs.side, capM));
+  flat(cap);
+  root.add(cap);
+  const flag = new THREE.Group();
+  const pole = up(mk(cyl(0.011, 0.16, 8), steel()));
+  pole.position.y = 0.08;
+  const plate = rslab(0.46, 0.21, 0.022, 0.035, paper('#fbf8f1', { rough: 0.6 }));
+  plate.position.set(0, 0.16 + 0.1, 0);
+  const face = mk(
+    quad(0.42, 0.17),
+    mat({
+      tex: tex(
+        cv(336, 136, (g, cw, ch) => {
+          g.fillStyle = '#fbf8f1';
+          g.fillRect(0, 0, cw, ch);
+          g.fillStyle = hex;
+          g.fillRect(0, ch - 16, cw, 16);
+          g.fillStyle = '#1b1e24';
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          let fs = 84;
+          g.font = `800 ${fs}px Inter`;
+          const tw = g.measureText(label).width;
+          if (tw > cw * 0.9) {
+            fs = Math.floor((fs * cw * 0.9) / tw);
+            g.font = `800 ${fs}px Inter`;
+          }
+          g.fillText(label, cw / 2, (ch - 16) / 2 + 4);
+        }),
+        { mips: true },
+      ),
+      rough: 0.6,
+      env: 0.05,
+    }),
+  );
+  face.position.set(0, 0.16 + 0.1, 0.0125);
+  flag.add(pole, plate, face);
+  root.add(flag);
   root.userData = {
     h,
     set(k) {
-      body.scale.y = Math.max(0.001, k);
+      const kk = Math.max(0.001, k);
+      body.scale.y = kk;
+      cap.position.y = h * kk + 0.0175;
+      flag.position.y = h * kk + 0.035;
     },
   };
+  root.userData.set(1);
   return root;
 }
 /** A grid of small report tiles lying on the desk. userData.tiles = [{ mesh, i, j }] in row-major order. */
 export function buildTiles(cols, rows, pitch = 0.44) {
   const root = new THREE.Group();
-  const sp = slabParts(0.36, 0.36, 0.06, 0.05, 0.015, 4, 2);
-  const plain = paper('#ece7db');
-  const side = paper('#d9d2c2');
-  const red = paper('#d9634f');
+  const sp = slabParts(0.36, 0.36, 0.06, 0.05, 0.02, 4, 2);
+  // the top of a tile is a little report: a heading and four lines
+  const sheet = (bg, ink, bar) =>
+    tex(
+      cv(128, 128, (g, w) => {
+        g.fillStyle = bg;
+        g.fillRect(0, 0, w, w);
+        g.fillStyle = bar;
+        rrect(g, 16, 18, 46, 13, 4);
+        g.fill();
+        g.fillStyle = ink;
+        for (let i = 0; i < 4; i++) {
+          rrect(g, 16, 46 + i * 17, i === 3 ? 58 : 96, 7, 3);
+          g.fill();
+        }
+      }),
+      { mips: true },
+    );
+  const plain = mat({ tex: sheet('#ece7db', 'rgba(60,66,78,0.30)', 'rgba(60,66,78,0.44)'), rough: 0.84, env: 0.04 });
+  const red = mat({ tex: sheet('#d9634f', 'rgba(255,240,230,0.55)', 'rgba(255,240,230,0.82)'), rough: 0.84, env: 0.04 });
+  const under = paper('#e4dfd2');
+  const side = paper('#cfc8b6');
   const tiles = [];
   for (let j = 0; j < rows; j++)
     for (let i = 0; i < cols; i++) {
       const mesh = new THREE.Group();
       const top = (i * 7 + j * 3) % 11 === 0 ? red : plain;
-      mesh.add(mk(sp.front, top), mk(sp.back, plain), mk(sp.side, side));
+      mesh.add(mk(sp.front, top), mk(sp.back, under), mk(sp.side, side));
       flat(mesh);
       mesh.position.set((i - (cols - 1) / 2) * pitch, 0.03, j * pitch);
       mesh.visible = false;
@@ -871,7 +1113,37 @@ export function buildMoney() {
   top.position.y = 0.113;
   const band = mk(box(0.16, 0.116, 0.468), paper('#efe6d2'));
   band.position.y = 0.058;
-  root.add(body, top, band);
+  const strap = mk(
+    quad(0.16, 0.468),
+    mat({
+      tex: tex(
+        cv(96, 280, (g, w, h) => {
+          g.fillStyle = '#efe6d2';
+          g.fillRect(0, 0, w, h);
+          g.strokeStyle = 'rgba(120,96,60,0.6)';
+          g.lineWidth = 3;
+          g.strokeRect(7, 7, w - 14, h - 14);
+          g.beginPath();
+          g.arc(w / 2, h / 2, 30, 0, TAU);
+          g.stroke();
+          g.fillStyle = '#7a5a34';
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.font = '800 30px Inter';
+          g.fillText('Rp', w / 2, h / 2 + 2);
+          g.font = '700 15px Inter';
+          g.fillText('BANK', w / 2, h / 2 - 62);
+          g.fillText('100.000', w / 2, h / 2 + 62);
+        }),
+        { mips: true },
+      ),
+      rough: 0.8,
+      env: 0.04,
+    }),
+  );
+  strap.rotation.x = -Math.PI / 2;
+  strap.position.y = 0.118;
+  root.add(body, top, band, strap);
   return root;
 }
 
@@ -905,37 +1177,110 @@ export function buildLeanCard(o = {}) {
 /** A fingertip: the tip is at the origin, the finger extends along -z (after the half turn inside). */
 export function buildFinger() {
   const root = new THREE.Group();
-  const skin = mat({ color: lin('#e8b99b'), rough: 0.56, env: 0.14, bump: { k: 500, a: 0.02 } });
+  const FLAT = 0.86;
+  // radius along the finger: the pad, two joints, the knuckle, then the long part towards the hand
   const prof = [
     [0.001, 0],
-    [0.045, 0.012],
-    [0.075, 0.05],
-    [0.088, 0.12],
-    [0.09, 0.72],
-    [0.084, 0.9],
-    [0.062, 1.02],
-    [0.03, 1.09],
-    [0.001, 1.11],
+    [0.039, 0.008],
+    [0.067, 0.03],
+    [0.085, 0.065],
+    [0.095, 0.11],
+    [0.099, 0.17],
+    [0.098, 0.27],
+    [0.102, 0.33],
+    [0.099, 0.39],
+    [0.1, 0.5],
+    [0.107, 0.64],
+    [0.112, 0.69],
+    [0.108, 0.74],
+    [0.113, 0.9],
+    [0.12, 1.15],
+    [0.127, 1.45],
+    [0.131, 1.75],
+    [0.001, 1.76],
   ];
-  const m = mk(lathe(prof, 18), skin);
+  const len = prof.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - prof[i][0], p[1] - prof[i][1]), 0);
+  /** Share of the profile length at z (the texture's v). */
+  const vAt = (z) => {
+    let s = 0;
+    for (let i = 1; i < prof.length; i++) {
+      const l = Math.hypot(prof[i][0] - prof[i - 1][0], prof[i][1] - prof[i - 1][1]);
+      if (z <= prof[i][1]) return (s + (l * (z - prof[i - 1][1])) / (prof[i][1] - prof[i - 1][1])) / len;
+      s += l;
+    }
+    return 1;
+  };
+  const skinTex = tex(
+    cv(256, 512, (g, w, h) => {
+      g.fillStyle = '#d9a180';
+      g.fillRect(0, 0, w, h);
+      // the tip and the pad are redder
+      const tip = g.createLinearGradient(0, 0, 0, h * 0.16);
+      tip.addColorStop(0, 'rgba(222,128,112,0.42)');
+      tip.addColorStop(1, 'rgba(222,128,112,0)');
+      g.fillStyle = tip;
+      g.fillRect(0, 0, w, h * 0.16);
+      const pad = g.createLinearGradient(0, 0, w, 0);
+      pad.addColorStop(0.25, 'rgba(222,128,112,0)');
+      pad.addColorStop(0.75, 'rgba(222,128,112,0.26)');
+      pad.addColorStop(1, 'rgba(222,128,112,0)');
+      g.fillStyle = pad;
+      g.fillRect(0, 0, w, h);
+      // the creases of the two joints: deeper on the pad side (u = 0.75), a blush on the knuckle (u = 0.25)
+      for (const [z, n] of [[0.33, 2], [0.69, 3]]) {
+        const y = vAt(z) * h;
+        for (let i = 0; i < n; i++) {
+          const yy = y + (i - (n - 1) / 2) * 7;
+          g.fillStyle = 'rgba(150,84,66,0.20)';
+          g.fillRect(0, yy - 1.5, w, 3);
+          g.fillStyle = 'rgba(150,84,66,0.26)';
+          g.fillRect(w * 0.5, yy - 1.5, w * 0.5, 3);
+        }
+        const kn = g.createRadialGradient(w * 0.25, y, 2, w * 0.25, y, 46);
+        kn.addColorStop(0, 'rgba(214,120,104,0.30)');
+        kn.addColorStop(1, 'rgba(214,120,104,0)');
+        g.fillStyle = kn;
+        g.fillRect(0, y - 50, w, 100);
+      }
+      const rnd = seeded(11);
+      for (let i = 0; i < 900; i++) {
+        g.fillStyle = rnd() > 0.5 ? 'rgba(255,236,220,0.05)' : 'rgba(120,70,50,0.05)';
+        g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 5, 1.5);
+      }
+      // the far end fades out, so that the finger never shows a cut end in the picture
+      g.globalCompositeOperation = 'destination-in';
+      const fade = g.createLinearGradient(0, h * 0.32, 0, h * 0.8);
+      fade.addColorStop(0, 'rgba(0,0,0,1)');
+      fade.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = fade;
+      g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'source-over';
+    }),
+    { mips: true },
+  );
+  const skin = mat({ tex: skinTex, texAlpha: true, rough: 0.58, env: 0.12 });
+  const m = mk(lathe(prof, 24), skin);
   m.rotation.y = Math.PI;
+  m.scale.y = FLAT;
   root.add(m);
   const rad = (z) => {
     for (let i = 1; i < prof.length; i++) if (z <= prof[i][1]) return lerp(prof[i - 1][0], prof[i][0], (z - prof[i - 1][1]) / (prof[i][1] - prof[i - 1][1]));
     return prof[prof.length - 1][0];
   };
-  const ni = 8;
-  const nj = 6;
+  // the nail: rounded at the free edge and at the root, a little above the skin
+  const ni = 10;
+  const nj = 8;
   const pos = [];
   const nor = [];
   const uvs = [];
   const P = [];
   for (let j = 0; j <= nj; j++)
     for (let i = 0; i <= ni; i++) {
-      const a = lerp(-0.9, 0.9, i / ni);
-      const z = lerp(0.02 + 0.035 * (a / 0.9) ** 2, 0.155, j / nj);
-      const r = rad(z) + 0.004;
-      P.push({ p: [Math.sin(a) * r, Math.cos(a) * r, z], n: [Math.sin(a), Math.cos(a), 0], uv: [i / ni, j / nj] });
+      const a = lerp(-0.82, 0.82, i / ni);
+      const e = (a / 0.82) ** 2;
+      const z = lerp(0.018 + 0.04 * e, 0.17 - 0.03 * e, j / nj);
+      const r = rad(z) + 0.0045;
+      P.push({ p: [Math.sin(a) * r, Math.cos(a) * r * FLAT, z], n: [Math.sin(a), Math.cos(a), 0], uv: [i / ni, j / nj] });
     }
   const at = (i, j) => P[j * (ni + 1) + i];
   for (let j = 0; j < nj; j++)
@@ -951,7 +1296,21 @@ export function buildFinger() {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  const nail = mk(g, mat({ color: lin('#f8e3d9'), rough: 0.24, env: 0.35, coat: 0.7, coatRough: 0.08, double: true }));
+  const nailTex = tex(
+    cv(128, 128, (g2, w, h) => {
+      g2.fillStyle = '#f1cfc4';
+      g2.fillRect(0, 0, w, h);
+      g2.fillStyle = '#fbf0ea';
+      g2.fillRect(0, 0, w, h * 0.13);
+      g2.beginPath();
+      g2.ellipse(w / 2, h, w * 0.3, h * 0.2, 0, 0, TAU);
+      g2.fill();
+      g2.fillStyle = 'rgba(255,255,255,0.18)';
+      g2.fillRect(w * 0.36, h * 0.2, w * 0.1, h * 0.6);
+    }),
+    { mips: true },
+  );
+  const nail = mk(g, mat({ tex: nailTex, rough: 0.22, env: 0.4, coat: 0.8, coatRough: 0.06, double: true }));
   nail.rotation.y = Math.PI;
   root.add(nail);
   return root;

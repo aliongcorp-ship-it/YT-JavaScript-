@@ -14,6 +14,8 @@ Google Drive. Read `AGENTS.md` for the full rules and the command list.
 - Captions, animation and sound effects come from `studio/topics/<slug>/vo/vo.json`; never hand-time them.
 - Nothing penetrates or overlaps another visual object; models are well shaped; the look is natural and
   muted (no neon); no full-screen transitions; text only fades.
+- Before a live-3D render, `node tools/check3d.mjs <slug>` must list no prop that passes through
+  another; fix the props it reports as cut by the frame in a settled shot or as covering each other.
 - No media, voice-over, tags, Releases or workflow artifacts in the repository. The whole production
   runs in one GitHub Actions job on one GitHub-hosted runner. The chat agent writes text only (script,
   scene code, configuration) and never renders, receives, stores or sends audio or video.
@@ -33,7 +35,7 @@ Google Drive. Read `AGENTS.md` for the full rules and the command list.
   built on the runner and never committed.
 - Pipeline: `studio/pipeline/` (`vo.py`, `render.mjs`, `assemble.py`, `qa.py`, `package.py`,
   `drive_upload.py`, `summary.py`, `build.py`).
-- Tools: `studio/tools/` (`step.sh`, `still.mjs`, `probe.mjs`, `scan.mjs`, `net.sh`).
+- Tools: `studio/tools/` (`step.sh`, `still.mjs`, `check3d.mjs`, `probe.mjs`, `scan.mjs`, `net.sh`).
 - Workflow: `.github/workflows/studio.yml` — one job: voice-over, render, package, upload, cleanup.
 
 ## Build, run, verify
@@ -71,5 +73,8 @@ for a successful run: read the step conclusions; a failed step writes its reason
 - Chapter change is a film dissolve of the picture; never a wipe, shutter, sweep or flash.
 - Do not leave a frame empty while the narrator talks, and never let two layouts overlap in a
   cross-fade. Every shot fades in and out over about 0.3 s.
+- A small repeating prop (token, plaque, card) stands beside the large prop, never in front of its
+  base; a prop that pops in or out is hidden below 12 % of its size; a cap overlaps the part it
+  covers; a fingertip fades out towards the hand; a screen never shows the same sentence twice.
 - Verify any number shown on screen against a source first.
 - Keep instructions and docs short; prefer editing existing files over adding new ones.

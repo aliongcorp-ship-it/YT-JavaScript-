@@ -30,9 +30,9 @@ export function c4(K, ST) {
   const RED = '#ff6b5e';
   // the wide shot of the whole desk: the three plaques stand in front of the phone, the clock in front of the laptop
   const PLQ = [
-    [-0.72, 0, 2.4],
-    [0.14, 0, 2.5],
-    [1.0, 0, 2.4],
+    [-0.55, 0, 2.4],
+    [0.25, 0, 2.5],
+    [1.05, 0, 2.4],
   ];
   const PLQ2 = PLQ;
   const tUang = B3 + 0.45;
@@ -57,17 +57,17 @@ export function c4(K, ST) {
   // ---------------------------------------------------------------- cameras
   const cam = rig([
     // one wide shot of the whole desk: speaker, phone and laptop stand side by side
-    [ch.start, { look: [0.68, 1.3, 0.35], yaw: -2, pitch: 11.5, dist: 16.3, fov: 30, blur: 0 }],
-    [B2, { look: [0.68, 1.3, 0.35], yaw: 0, pitch: 11.5, dist: 16.1, fov: 30, blur: 0, ease: MOVE.drift }],
+    [ch.start, { look: [0.45, 1.3, 0.35], yaw: -2, pitch: 11.5, dist: 16.3, fov: 30, blur: 0 }],
+    [B2, { look: [0.45, 1.3, 0.35], yaw: 0, pitch: 11.5, dist: 16.1, fov: 30, blur: 0, ease: MOVE.drift }],
     // the stories: plaques in front of the phone, the script on the laptop
-    [tKecelakaan + 0.3, { look: [0.68, 1.25, 0.45], yaw: 1, pitch: 13.5, dist: 16.1, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B3, { look: [0.68, 1.25, 0.45], yaw: 3, pitch: 13.5, dist: 15.9, fov: 30, blur: 0, ease: MOVE.drift }],
+    [tKecelakaan + 0.3, { look: [0.45, 1.25, 0.45], yaw: 1, pitch: 13.5, dist: 16.1, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B3, { look: [0.45, 1.25, 0.45], yaw: 3, pitch: 13.5, dist: 15.9, fov: 30, blur: 0, ease: MOVE.drift }],
     // the transfer
-    [tTransfer + 0.2, { look: [0.68, 1.35, 0.4], yaw: -1, pitch: 12.5, dist: 16.0, fov: 30, blur: 0, ease: MOVE.glide }],
-    [B4, { look: [0.68, 1.35, 0.4], yaw: -3, pitch: 12.5, dist: 15.8, fov: 30, blur: 0, ease: MOVE.drift }],
+    [tTransfer + 0.2, { look: [0.45, 1.35, 0.4], yaw: -1, pitch: 12.5, dist: 16.0, fov: 30, blur: 0, ease: MOVE.glide }],
+    [B4, { look: [0.45, 1.35, 0.4], yaw: -3, pitch: 12.5, dist: 15.8, fov: 30, blur: 0, ease: MOVE.drift }],
     // check through another channel
-    [tSuara + 0.2, { look: [0.73, 1.2, 0.35], yaw: 0, pitch: 12, dist: 16.4, fov: 30, blur: 0, ease: MOVE.glide }],
-    [END, { look: [0.73, 1.2, 0.35], yaw: 2, pitch: 12, dist: 16.2, fov: 30, blur: 0, ease: MOVE.drift }],
+    [tSuara + 0.2, { look: [0.5, 1.2, 0.35], yaw: 0, pitch: 12, dist: 16.4, fov: 30, blur: 0, ease: MOVE.glide }],
+    [END, { look: [0.5, 1.2, 0.35], yaw: 2, pitch: 12, dist: 16.2, fov: 30, blur: 0, ease: MOVE.drift }],
   ]);
 
   function draw(t) {
@@ -83,25 +83,26 @@ export function c4(K, ST) {
     const hurry = E.outCubic(prog(t, tMendesak - 0.1, tMendesak + 0.3)) * (1 - E.inCubic(prog(t, tMemeriksa, tMemeriksa + 0.4)));
     const mm = (t * 24) % 60;
     p.clock.visible = true;
+    p.clock.scale.setScalar(0.8);
     p.clock.userData.set(9 + mm / 60, mm);
     p.clock.userData.ring(hurry, t);
     // ---- the three stories, then the three things that can be faked
     const plq = (i, t0, t1, hex, at, size = 1) => {
       const b = p.plaques[i];
       const k = pop(t, t0, 0.42) * (1 - E.inCubic(prog(t, t1, t1 + 0.3)));
-      if (k <= 0) return;
+      if (k <= 0.12) return;
       b.visible = true;
       b.position.set(at[0], (1 - Math.min(1, k)) * 0.5, at[2]);
       b.rotation.set(0, -at[0] * 0.12, 0);
-      b.scale.setScalar(Math.max(0.001, k) * size);
+      b.scale.setScalar(k * size);
       b.userData.lit(E.outCubic(prog(t, t0 + 0.1, t0 + 0.4)), hex);
     };
-    plq(5, tKecelakaan - 0.1, B3 + 0.05, RED, PLQ[0], 1.2);
-    plq(6, tPonsel - 0.1, B3 + 0.09, RED, PLQ[1], 1.2);
-    plq(7, tRekening - 0.1, B3 + 0.13, RED, PLQ[2], 1.2);
-    plq(8, tSuara - 0.1, END, acc, PLQ2[0], 1.2);
-    plq(9, tFoto - 0.1, END, acc, PLQ2[1], 1.2);
-    plq(10, tVideo - 0.1, END, acc, PLQ2[2], 1.2);
+    plq(5, tKecelakaan - 0.1, B3 + 0.05, RED, PLQ[0], 1.1);
+    plq(6, tPonsel - 0.1, B3 + 0.09, RED, PLQ[1], 1.1);
+    plq(7, tRekening - 0.1, B3 + 0.13, RED, PLQ[2], 1.1);
+    plq(8, tSuara - 0.1, END, acc, PLQ2[0], 1.1);
+    plq(9, tFoto - 0.1, END, acc, PLQ2[1], 1.1);
+    plq(10, tVideo - 0.1, END, acc, PLQ2[2], 1.1);
     // ---- the money leaves to the new account
     money(K, p, t, { t0: tUang, dt: 0.06, out: tKirim, dx: -3.8, x: 0.3, z: 1.65, row: 0.5 });
     // ---- the screens

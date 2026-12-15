@@ -182,7 +182,7 @@ function ask(g, w, h, o) {
   g.fill();
   TF(g, o.q1, w / 2, 432, 28, w - 80, '#ffffff', 800, 'center');
   T(g, o.q2, w / 2, 476, 20, C.mute, 600, 'center');
-  T(g, 'Hanya keluarga yang tahu', w / 2, 592, 18, C.mute, 600, 'center');
+  T(g, 'Jangan diberikan ke siapa pun', w / 2, 592, 18, C.mute, 600, 'center');
 }
 /** What to do when the money is already gone. */
 function bank(g, w, h) {

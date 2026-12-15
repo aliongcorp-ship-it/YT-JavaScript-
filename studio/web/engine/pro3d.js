@@ -1103,6 +1103,23 @@ export class Raster {
       cb = S2L[s4[2] | 0];
       ca = s4[3] / 255;
       ta0 = ca;
+      // the sample is the albedo, like the plain path below (until December 2026 a mip-mapped texture
+      // was sampled but never used: the surface kept the base colour, usually light grey)
+      if (m.tint) {
+        r *= 1 - ca + cr * ca;
+        g *= 1 - ca + cg * ca;
+        b *= 1 - ca + cb * ca;
+      } else {
+        r = r * (1 - ca) + cr * ca;
+        g = g * (1 - ca) + cg * ca;
+        b = b * (1 - ca) + cb * ca;
+      }
+      if (m.glow) {
+        const gk = ca * m.glow;
+        gr = cr * gk;
+        gg = cg * gk;
+        gb = cb * gk;
+      }
     } else if (m.tex) {
       const T = m.tex;
       const fx = u * T.w - 0.5;
