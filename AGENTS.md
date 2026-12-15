@@ -320,3 +320,6 @@ identical UI tones made effects distracting. The replacement uses short layered 
 cues with seeded per-event variation, restrained stereo and early reflections, and ducks the
 SFX bus under speech. These are synthesized effects, not recorded foley. Listen to the final
 mix and check loudness and speech intelligibility; automated numerical tests cannot judge taste.
+- Video #25: bundled canvas fonts may not contain the Bitcoin glyph; draw the mark explicitly and
+  inspect the rendered close-up rather than trusting font fallback. `check3d.mjs` only inspects
+  registered `ST.props()`: a custom hero added directly to a zone needs separate visual checks.

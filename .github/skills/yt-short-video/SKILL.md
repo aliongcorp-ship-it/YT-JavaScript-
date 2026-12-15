@@ -130,3 +130,5 @@ varies cues deterministically, places them subtly in stereo and ducks them under
 is not recorded foley. Audition the finished mix, especially repeated cues, and verify speech
 clarity and loudness. Improve hero objects with meaningful geometry, materials and readable
 close-ups rather than adding random detail.
+Check hero-model close-ups for unsupported glyphs and cropped edges. The automated collision
+checker does not inspect custom zone children unless they are registered as scene props.

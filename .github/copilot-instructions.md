@@ -81,3 +81,4 @@ for a successful run: read the step conclusions; a failed step writes its reason
 - Prefer purposeful, varied, quiet sound cues over repeated synthetic beeps; audition the actual
   mix and verify narration clarity. Procedural effects are not recorded foley.
 - Give hero 3D objects recognizable construction and materials; check close-ups and collisions.
+- Inspect custom hero geometry manually: the prop checker cannot see unregistered zone children.

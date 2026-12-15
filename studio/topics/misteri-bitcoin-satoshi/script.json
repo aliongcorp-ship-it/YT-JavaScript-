@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "slug": "misteri-bitcoin-satoshi",
+  "channel": "JavaScript-28",
+  "title": "Benarkah Satoshi Punya 1,1 Juta Bitcoin?",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "fps": 30,
+  "lead": 0.45,
+  "gap": 0.5,
+  "chapterGap": 1.6,
+  "tail": 4.5,
+  "file": "misteri-bitcoin-satoshi.mp4"
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Harta Bitcoin",
+    "yang misterius"
+   ],
+   "accent": "#f2b84b",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "SATOSHI NAKAMOTO",
+     "text": "Pencipta Bitcoin dikenal dengan nama Satoshi Nakamoto, tapi identitas asli di balik nama itu masih jadi misteri."
+    },
+    {
+     "id": "c1s2",
+     "label": "BUKAN SATU DOMPET",
+     "text": "Ada perkiraan bahwa penambang awal yang diduga Satoshi mengumpulkan sekitar [satu koma satu juta|1,1 juta] bitcoin."
+    },
+    {
+     "id": "c1s3",
+     "label": "MASIH PERKIRAAN",
+     "text": "Tapi tunggu dulu. Angka itu bukan saldo satu dompet yang sudah dipastikan milik Satoshi."
+    },
+    {
+     "id": "c1s4",
+     "label": "JEJAK DI BLOCKCHAIN",
+     "text": "Itu adalah perkiraan dari jejak penambangan awal di blockchain. Bagaimana para peneliti sampai pada angka sebesar itu?"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Awal mula",
+    "Bitcoin"
+   ],
+   "accent": "#e3a65a",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "WHITEPAPER 2008",
+     "text": "Pada Oktober 2008, Satoshi menerbitkan dokumen yang menjelaskan sistem uang digital bernama Bitcoin."
+    },
+    {
+     "id": "c2s2",
+     "label": "BLOK PERTAMA",
+     "text": "Pada Januari 2009, blok pertama Bitcoin dibuat. Blok ini sering disebut blok genesis."
+    },
+    {
+     "id": "c2s3",
+     "label": "PENAMBANG AWAL",
+     "text": "Di masa awal, komputer penambang membantu mengamankan jaringan dan mendapat hadiah saat berhasil membuat blok."
+    },
+    {
+     "id": "c2s4",
+     "label": "HADIAH BLOK",
+     "text": "Saat itu hadiahnya [lima puluh|50] bitcoin per blok. Banyak orang bisa menambang, jadi tidak semua blok awal otomatis milik Satoshi."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Pola",
+    "Patoshi"
+   ],
+   "accent": "#7fc8e8",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "SERGIO LERNER",
+     "text": "Pada 2013, peneliti Sergio Demian Lerner menemukan pola yang berbeda di data blok awal Bitcoin."
+    },
+    {
+     "id": "c3s2",
+     "label": "POLA PATOSHI",
+     "text": "Pola itu disebut Patoshi. Bayangkan seperti pola langkah yang berulang, bukan nama pemilik yang tertulis di setiap blok."
+    },
+    {
+     "id": "c3s3",
+     "label": "SEKITAR 22 RIBU BLOK",
+     "text": "Dalam analisis berikutnya, Lerner memperkirakan pola tersebut berkaitan dengan sekitar [dua puluh dua ribu|22 ribu] blok."
+    },
+    {
+     "id": "c3s4",
+     "label": "SEKITAR 1,1 JUTA BTC",
+     "text": "Dengan hadiah awal lima puluh bitcoin per blok, hasilnya mendekati [satu koma satu juta|1,1 juta] bitcoin."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Apakah pasti",
+    "milik Satoshi?"
+   ],
+   "accent": "#ef8d74",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "BUKAN BUKTI PASTI",
+     "text": "Lerner menghubungkan penambang Patoshi dengan Satoshi melalui bukti tidak langsung, tetapi hubungannya belum terbukti secara pasti."
+    },
+    {
+     "id": "c4s2",
+     "label": "HASIL BISA BERBEDA",
+     "text": "Peneliti lain mendapat angka berbeda, tergantung cara mereka menentukan blok mana yang cocok dengan pola itu."
+    },
+    {
+     "id": "c4s3",
+     "label": "BUKAN SATU AKUN",
+     "text": "Koin yang diperkirakan terkait pola ini juga tersebar di banyak keluaran blok, bukan satu rekening raksasa yang terverifikasi."
+    },
+    {
+     "id": "c4s4",
+     "label": "JANGAN LANGSUNG PERCAYA",
+     "text": "Jadi kalau kamu melihat judul sensasional tentang dompet Satoshi, cek dulu apakah itu fakta atau hanya perkiraan."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Kenapa koin",
+    "bisa diam?"
+   ],
+   "accent": "#93d6b6",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "KUNCI PRIVAT",
+     "text": "Untuk mengirim bitcoin, seseorang membutuhkan kunci privat yang sesuai untuk menandatangani transaksi."
+    },
+    {
+     "id": "c5s2",
+     "label": "BLOCKCHAIN TERBUKA",
+     "text": "Blockchain bisa menunjukkan riwayat transaksi secara publik, tetapi tidak menunjukkan siapa yang memegang sebuah kunci privat."
+    },
+    {
+     "id": "c5s3",
+     "label": "ALASANNYA TIDAK DIKETAHUI",
+     "text": "Bila koin lama tidak bergerak, alasannya bisa bermacam-macam. Kita tidak bisa memastikan pemiliknya lupa kunci, sengaja menyimpan, atau alasan lain."
+    },
+    {
+     "id": "c5s4",
+     "label": "BLOK GENESIS BERBEDA",
+     "text": "Ada satu detail khusus: hadiah blok genesis tidak bisa dibelanjakan karena cara blok pertama diprogram."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Yang perlu",
+    "diingat"
+   ],
+   "accent": "#bba6ef",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "IDENTITAS BELUM TERBUKTI",
+     "text": "Identitas Satoshi belum terbukti, dan jumlah bitcoin yang sering dikaitkan dengannya tetap merupakan estimasi."
+    },
+    {
+     "id": "c6s2",
+     "label": "POLA BUKAN IDENTITAS",
+     "text": "Pola penambangan adalah petunjuk menarik, tapi pola saja tidak membuktikan siapa pemilik semua koin tersebut."
+    },
+    {
+     "id": "c6s3",
+     "label": "JAGA KUNCI PRIVAT",
+     "text": "Kalau kamu memakai dompet kripto, jangan pernah membagikan kunci privat atau frasa pemulihan kepada siapa pun."
+    },
+    {
+     "id": "c6s4",
+     "label": "TULIS DI KOMENTAR",
+     "text": "Menurutmu, apakah identitas Satoshi suatu hari akan terungkap? Tulis pendapatmu di komentar."
+    }
+   ]
+  }
+ ]
+}
