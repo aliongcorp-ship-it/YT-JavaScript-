@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "slug": "kenapa-harga-naik",
+    "channel": "JavaScript-28",
+    "title": "Kenapa Harga Naik Terus? Jawabannya 1 Angka",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.45,
+    "gap": 0.55,
+    "chapterGap": 1.8,
+    "tail": 5.0,
+    "file": "kenapa-harga-naik.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Harga naik di mana-mana,", "bukan kebetulan"],
+      "accent": "#f2b84b",
+      "sentences": [
+        { "id": "c1s1", "label": "BELANJA BULANAN", "text": "Bensin naik, tiket pesawat naik, belanja bulanan naik. Penyebabnya satu angka, bukan satu barang." },
+        { "id": "c1s2", "label": "SATU ANGKA", "text": "Angka itu bernama CPI, dan setiap bulan ia mengatur isi dompet kamu diam-diam." },
+        { "id": "c1s3", "label": "DUA MENIT", "text": "Dalam dua menit kamu akan paham kenapa harga tidak pernah berhenti naik." },
+        { "id": "c1s4", "label": "SEBELUM TERTINGGAL", "text": "Dan apa yang bisa kamu lakukan sebelum gaji kamu tertinggal jauh." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Satu keranjang,", "satu angka: CPI"],
+      "accent": "#6fb6e8",
+      "sentences": [
+        { "id": "c2s1", "label": "INDEKS HARGA KONSUMEN", "text": "CPI adalah singkatan dari Indeks Harga Konsumen, daftar belanja rakyat yang dipantau tiap bulan." },
+        { "id": "c2s2", "label": "YANG KAMU BELI", "text": "Isinya barang yang benar-benar kamu beli: beras, minyak goreng, telur, sampai ongkos angkut." },
+        { "id": "c2s3", "label": "TIAP AWAL BULAN", "text": "Tiap awal bulan, Badan Pusat Statistik menghitung berapa persen harga naik dibanding tahun lalu." },
+        { "id": "c2s4", "label": "NAMANYA INFLASI", "text": "Angka itulah yang sehari-hari kita sebut inflasi, dan angka itulah yang dikutip semua berita." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Dari minyak dunia", "ke tiket pesawat"],
+      "accent": "#f08a5d",
+      "sentences": [
+        { "id": "c3s1", "label": "MINYAK DUNIA", "text": "Semua rantai ini dimulai dari harga minyak dunia yang bergerak setiap hari." },
+        { "id": "c3s2", "label": "POM BENSIN", "text": "Minyak naik, harga bensin di pom ikut naik beberapa hari kemudian." },
+        { "id": "c3s3", "label": "BAHAN BAKAR MASKAPAI", "text": "Ongkos bahan bakar maskapai juga ikut naik, dan itu tagihan terbesar penerbangan." },
+        { "id": "c3s4", "label": "TIKET PESAWAT", "text": "Makanya tiket pesawat tidak pernah turun sendiri, walau bensin di jalan terasa murah." },
+        { "id": "c3s5", "label": "SATU ANGKA DI DUNIA", "text": "Satu angka di dunia mengubah harga hampir semua barang di rak toko." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Isi sama,", "angka berubah"],
+      "accent": "#7fd1a8",
+      "sentences": [
+        { "id": "c4s1", "label": "KERANJANG BELANJA", "text": "Sekarang lihat keranjang belanja ini. Isinya sama persis, cuma beda waktu belanja." },
+        { "id": "c4s2", "label": "TAHUN LALU", "text": "Seratus dolar tahun lalu mengisi keranjang ini sampai penuh." },
+        { "id": "c4s3", "label": "TAHUN INI", "text": "Tahun ini, isi yang sama butuh [seratus tiga koma tujuh|103,70] dolar." },
+        { "id": "c4s4", "label": "YANG BERUBAH", "text": "Barangnya tidak berubah sedikit pun. Yang berubah cuma angka di struk belanja." },
+        { "id": "c4s5", "label": "NAIK 3,7 PERSEN", "text": "Naik [tiga koma tujuh|3,7] persen dalam setahun, tanpa kamu sadari." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Upah vs harga:", "siapa yang menang"],
+      "accent": "#ef7d6a",
+      "sentences": [
+        { "id": "c5s1", "label": "SIAPA YANG MENANG", "text": "Lalu siapa yang menang selama ini, harga atau upah?" },
+        { "id": "c5s2", "label": "HAMPIR SELALU HARGA", "text": "Jawaban jujurnya hampir selalu harga. Upah naik sekali setahun, harga naik tiap bulan." },
+        { "id": "c5s3", "label": "CONTOH NYATA", "text": "Contohnya tahun lalu: upah naik [satu koma tiga|1,3] persen, harga naik [satu koma empat|1,4] persen." },
+        { "id": "c5s4", "label": "SELISIH MENUMPUK", "text": "Selisihnya terdengar kecil, tapi terus menumpuk sampai gaji terasa tidak pernah cukup." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Kenapa ini penting", "buat dompet kamu"],
+      "accent": "#b9a5f5",
+      "sentences": [
+        { "id": "c6s1", "label": "NYAWA RENCANA KEUANGAN", "text": "CPI penting buat dompetmu karena di angka itulah gaji, pensiun, dan harga diatur." },
+        { "id": "c6s2", "label": "DAYA BELI", "text": "Kalau CPI naik [tiga|3] persen, seratus rupiah kamu jadi [sembilan puluh tujuh|97] rupiah." },
+        { "id": "c6s3", "label": "ANGKA INI PENTING", "text": "Makanya angka ini bukan cuma berita ekonomi, tapi nyawa dari rencana keuangan kamu." },
+        { "id": "c6s4", "label": "CEK KE BPS", "text": "Cek rilisnya tiap awal bulan di situs BPS, gratis dan cuma butuh satu menit." },
+        { "id": "c6s5", "label": "TANYA KE KAMU", "text": "Kota kamu terakhir naik apa harganya? Tulis di komentar." }
+      ]
+    }
+  ]
+}
