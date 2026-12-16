@@ -27,7 +27,7 @@ export function figure(K, str, unit, x, y, size, color, k, o = {}) {
   const { ctx, DISPLAY, E, clamp } = K;
   const us = size * (o.unitK ?? 0.34);
   ctx.save();
-  ctx.globalAlpha *= clamp(k * 2.2);
+  ctx.globalAlpha *= clamp(k);
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
   ctx.shadowColor = 'rgba(0,0,0,0.7)';
@@ -60,7 +60,7 @@ export function timeline(K, x, y, w, a, b, k, col, label, p) {
   if (k <= 0.001) return;
   const { ctx, MONO, DISPLAY, clamp, rr } = K;
   ctx.save();
-  ctx.globalAlpha *= clamp(k * 2.2);
+  ctx.globalAlpha *= clamp(k);
   ctx.textBaseline = 'middle';
   // dark scrim so labels stay legible over bright plate areas (receipt, paper)
   rr(ctx, x - 18, y - 30, w + 36, 60, 14);
@@ -95,7 +95,7 @@ export function stat(K, x, y, w, h, k, o = {}) {
   const { ctx, C, clamp, disp, mono } = K;
   K.card(x, y, w, h, k, { r: 28, accent: o.color, fill: 'rgba(11,13,18,0.92)' });
   ctx.save();
-  ctx.globalAlpha *= clamp(k * 2.4);
+  ctx.globalAlpha *= clamp(k);
   K.badge(o.icon, x + 80, y + 80, 44, 1, o.color);
   const size = K.fit(o.value, w - 60, o.vSize || 150, 800, K.DISPLAY, -4);
   disp(o.value, x + 30, y + h - 122, size, '#ffffff', { weight: 800 });
@@ -111,7 +111,7 @@ export function row(K, x, y, w, k, o = {}) {
   const h = o.h || 132;
   K.card(x, y, w, h, k, { r: 24, accent: o.color, fill: 'rgba(11,13,18,0.92)' });
   ctx.save();
-  ctx.globalAlpha *= clamp(k * 2.4);
+  ctx.globalAlpha *= clamp(k);
   K.badge(o.icon, x + 84, y + h / 2, 42, 1, o.color);
   disp(o.title, x + 152, y + h / 2 - 12, K.fit(o.title, w - 200, 46, 800), C.paper, { weight: 800 });
   sans(o.sub, x + 154, y + h / 2 + 34, 30, C.dim, { weight: 600 });
@@ -226,7 +226,7 @@ export function minis(K, y, n, fixed, k) {
   const gap = 24;
   const x0 = K.W / 2 - (n * w + (n - 1) * gap) / 2;
   ctx.save();
-  ctx.globalAlpha *= clamp(k * 2.2);
+  ctx.globalAlpha *= clamp(k);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   for (let i = 0; i < n; i++) {

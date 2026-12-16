@@ -76,7 +76,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
    * most of the fade and dropped it in the last frame, which the frame-jump scan reads as a
    * one-frame jump (two counter cards: 6.0 against 0.5 around them).
    */
-  const span = (t, a, b, din = 0.35, dout = 0.3) => Math.min(E.outCubic(prog(t, a, a + din)), 1 - prog(t, b - dout, b));
+  const span = (t, a, b, din = 0.35, dout = 0.45) => Math.min(E.outCubic(prog(t, a, a + din)), 1 - prog(t, b - dout, b));
 
   /** Camera shake from an impact. */
   function impact(t, t0, amp = 16) {
@@ -247,7 +247,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     const h = size * 1.5;
     const x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
     ctx.save();
-    ctx.globalAlpha *= clamp(k * 2.4);
+    ctx.globalAlpha *= clamp(k);
     ctx.fillStyle = C.soft;
     rr(ctx, x0 + 3, y - h / 2 + 6, w, h, h / 2);
     ctx.fill();
@@ -287,7 +287,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     if (k <= 0) return;
     const off = o.shadow ?? 9;
     ctx.save();
-    ctx.globalAlpha *= clamp(k * 2.4) * (o.alpha ?? 1);
+    ctx.globalAlpha *= clamp(k) * (o.alpha ?? 1);
     if (o.rot) {
       ctx.translate(x + w / 2, y + h / 2);
       ctx.rotate(o.rot);
@@ -377,7 +377,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(o.rot ?? -0.1);
-    ctx.globalAlpha *= clamp(k * 3);
+    ctx.globalAlpha *= clamp(k);
     // a rubber stamp with a lit rim: on a dark screen a plain outline reads as a grey smudge
     ctx.shadowColor = 'rgba(0,0,0,0.55)';
     ctx.shadowBlur = 22;
@@ -416,7 +416,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     const k1 = E.outCubic(clamp(k * 2));
     const k2 = E.outExpo(clamp(k * 2 - 0.5));
     ctx.save();
-    ctx.globalAlpha *= clamp(k * 3);
+    ctx.globalAlpha *= clamp(k);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     // anchor: a ring with a dot
