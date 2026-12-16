@@ -84,3 +84,5 @@ for a successful run: read the step conclusions; a failed step writes its reason
 - Inspect custom hero geometry manually: the prop checker cannot see unregistered zone children.
 - Device repair stories must show safe steps and data-loss caveats, backed by platform documentation;
   build close-ups around the narrated action rather than repeating a static overview.
+- Use multiple distinct, story-motivated 3D scenes per video; changing captions on one repeated
+  composition is not enough. Inspect each shot for framing, contact and visual accuracy.

@@ -327,3 +327,7 @@ mix and check loudness and speech intelligibility; automated numerical tests can
   removable peripherals, then use motivated screen and hardware close-ups instead of holding the
   same full shot. Check screen text and cropped edges at phone size. Recovery guidance must mention
   data-loss risk and BitLocker recovery keys; Safe Mode and a stop code are diagnostic, not proof.
+- Video #27: the viewer explicitly rejected a single repeated template. Plan and review multiple
+  topic-specific compositions, not only the same object with different captions. This episode uses
+  twelve distinct 3D shots across six chapters. Check individual mechanical connections: the HDD
+  head must connect to its actuator, and a tilted SSD must not penetrate the display surface.

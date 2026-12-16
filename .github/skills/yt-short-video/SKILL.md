@@ -135,3 +135,6 @@ checker does not inspect custom zone children unless they are registered as scen
 For device troubleshooting, use meaningful close-ups and readable in-world screens that change with
 the explanation. Verify instructions with the platform vendor; protect backups and recovery keys,
 and distinguish a diagnostic clue from a confirmed fault. Check every shot, not just geometry counts.
+Avoid repeating one visual template for an entire video. Storyboard multiple topic-specific 3D
+compositions, using cutaways, close-ups, environments and demonstrations where they clarify the
+narration. Review every scene and verify that mechanical parts actually connect and props are grounded.

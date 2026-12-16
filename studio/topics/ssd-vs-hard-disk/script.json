@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "slug": "ssd-vs-hard-disk",
+  "channel": "JavaScript-28",
+  "title": "Kenapa Laptop Pakai SSD Terasa Lebih Cepat?",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "fps": 30,
+  "lead": 0.45,
+  "gap": 0.45,
+  "chapterGap": 1.5,
+  "tail": 4.2,
+  "file": "ssd-vs-hard-disk.mp4"
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Laptop lama",
+    "terasa lambat?"
+   ],
+   "accent": "#f4b65d",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "HDD ATAU SSD?",
+     "text": "Laptop terasa lama saat dinyalakan atau membuka aplikasi? Salah satu penyebabnya bisa jadi jenis penyimpanan yang digunakan."
+    },
+    {
+     "id": "c1s2",
+     "label": "BUKAN CUMA KAPASITAS",
+     "text": "HDD dan SSD sama-sama menyimpan file, aplikasi, dan sistem operasi. Tapi cara keduanya mengambil data sangat berbeda."
+    },
+    {
+     "id": "c1s3",
+     "label": "DUA CARA BERBEDA",
+     "text": "Di dalam hard disk ada piringan yang berputar. Sementara SSD menyimpan data pada chip memori, tanpa piringan atau lengan bergerak."
+    },
+    {
+     "id": "c1s4",
+     "label": "KENAPA TERASA CEPAT?",
+     "text": "Perbedaan inilah yang sering membuat komputer terasa jauh lebih responsif setelah pindah dari hard disk ke SSD."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Di dalam",
+    "hard disk"
+   ],
+   "accent": "#e89970",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "PIRINGAN BERPUTAR",
+     "text": "Hard disk menyimpan data secara magnetis di atas piringan yang terus berputar saat bekerja."
+    },
+    {
+     "id": "c2s2",
+     "label": "LENGAN PEMBACA",
+     "text": "Sebuah lengan menggerakkan kepala baca dan tulis ke lokasi data. Kepala ini melayang sangat dekat di atas permukaan piringan."
+    },
+    {
+     "id": "c2s3",
+     "label": "MENUNGGU POSISI",
+     "text": "Untuk menemukan data, mekanismenya perlu bergerak dan menunggu bagian piringan yang tepat lewat di bawah kepala."
+    },
+    {
+     "id": "c2s4",
+     "label": "BANYAK FILE KECIL",
+     "text": "Saat mencari banyak file kecil di lokasi berbeda, waktu tunggu mekanis itu bisa membuat respons terasa lebih lambat."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Di dalam",
+    "SSD"
+   ],
+   "accent": "#7fc8e6",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "TANPA BAGIAN BERGERAK",
+     "text": "SSD memakai chip memori flash untuk menyimpan data tanpa perlu menggerakkan lengan atau menunggu piringan berputar."
+    },
+    {
+     "id": "c3s2",
+     "label": "CHIP DAN CONTROLLER",
+     "text": "Ada juga controller, semacam pengatur yang mengelola letak data dan membantu menjaga kondisi memori."
+    },
+    {
+     "id": "c3s3",
+     "label": "DATA BISA DICARI CEPAT",
+     "text": "Karena aksesnya elektronik, SSD umumnya jauh lebih cepat saat membuka banyak file kecil dan menjalankan aplikasi."
+    },
+    {
+     "id": "c3s4",
+     "label": "TETAP BERVARIASI",
+     "text": "Namun hasilnya tidak selalu sama. Kecepatan tergantung model SSD, perangkat, suhu, dan jenis pekerjaan yang dilakukan."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "SATA dan",
+    "NVMe"
+   ],
+   "accent": "#c5a8ec",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "BENTUK BISA BERBEDA",
+     "text": "SSD tidak selalu berbentuk kotak. Ada model dua setengah inci, ada juga yang berbentuk papan kecil bernama M.2."
+    },
+    {
+     "id": "c4s2",
+     "label": "SATA DAN NVMe",
+     "text": "SATA dan NVMe adalah cara berbeda untuk berkomunikasi dengan komputer. SSD NVMe memakai jalur PCI Express dan sering lebih cepat."
+    },
+    {
+     "id": "c4s3",
+     "label": "M.2 BUKAN JAMINAN",
+     "text": "Tapi M.2 adalah bentuk fisik, bukan jaminan jenis koneksinya. Ada SSD M.2 SATA dan ada yang NVMe."
+    },
+    {
+     "id": "c4s4",
+     "label": "CEK KOMPATIBILITAS",
+     "text": "Sebelum membeli, periksa buku panduan atau spesifikasi laptop: slot, ukuran, serta jenis SSD yang didukung."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Apakah SSD",
+    "pasti aman?"
+   ],
+   "accent": "#88d2ad",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "LEBIH TAHAN GUNCANGAN",
+     "text": "Karena tidak memiliki bagian mekanis yang bergerak, SSD umumnya lebih tahan terhadap guncangan daripada hard disk."
+    },
+    {
+     "id": "c5s2",
+     "label": "BUKAN BERARTI KEBAL",
+     "text": "Namun SSD tetap bisa rusak. Sel memori punya batas pemakaian, dan kerusakan elektronik juga bisa terjadi."
+    },
+    {
+     "id": "c5s3",
+     "label": "DUA-DUANYA BISA GAGAL",
+     "text": "Hard disk maupun SSD sama-sama bisa gagal tanpa memberi kesempatan menyelamatkan semua file."
+    },
+    {
+     "id": "c5s4",
+     "label": "CADANGKAN DATA",
+     "text": "Jadi jangan mengandalkan satu drive saja. Cadangkan data penting ke tempat lain secara rutin."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Mana yang",
+    "cocok untukmu?"
+   ],
+   "accent": "#efb47f",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "SSD UNTUK RESPONS",
+     "text": "Jika laptop masih memakai hard disk dan mendukung SSD, mengganti penyimpanan bisa mempercepat proses mulai dan membuka aplikasi."
+    },
+    {
+     "id": "c6s2",
+     "label": "HDD UNTUK KAPASITAS",
+     "text": "Hard disk masih menarik untuk penyimpanan besar dengan biaya per kapasitas yang sering lebih rendah."
+    },
+    {
+     "id": "c6s3",
+     "label": "BISA DIPAKAI BERSAMA",
+     "text": "Jika perangkat mendukung, keduanya juga bisa dipakai bersama: SSD untuk sistem dan hard disk untuk berkas besar."
+    },
+    {
+     "id": "c6s4",
+     "label": "CEK DAN CADANGKAN",
+     "text": "Sebelum mengganti, cek kompatibilitas dan cadangkan data. Kamu sekarang pakai hard disk atau SSD? Tulis di komentar!"
+    }
+   ]
+  }
+ ]
+}
