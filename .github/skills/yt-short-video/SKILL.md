@@ -57,9 +57,12 @@ field. The Node canvas backend draws every frame; no browser.
 
 - `models.js` (hero objects), `set.js` (environment, lights, zones), `stage.js` (prop and plate
   builders), `kit.js` (3D layer and 2D helpers), `look.js` (stage effects and HUD), `scenes.js`,
-  `c1.js … cN.js`. A full-2D topic drops `models.js`/`set.js`: the hero objects are drawn with
-  Canvas 2D paths inside `scenes.js` / the chapter modules, while `kit.js`, `stage.js` and
-  `look.js` (all 2D already) are reused unchanged.
+  `c1.js … cN.js`. A full-2D topic drops `models.js`/`set.js` and adds `art.js`: a library of
+  Canvas-2D hero objects (bills, buildings, charts, baskets, scales …), each taking
+  `(x, y, s, opts)`, while `kit.js`, `stage.js` and `look.js` (all 2D already) are reused
+  unchanged. Anchor every entrance at `s0(sentence) ± pad` — never at the sentence's last
+  word — and verify each figure/stamp/pill against the art beneath it with stills (see
+  `MEMORY.md` → "Full-2D topic pattern").
 - Each chapter module returns `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in
   the bottom scrim (y 1330–1500) belongs there. `scenes.js` exposes `camera(t)` and, for a plate
   topic, `warm()` (build every plate).
@@ -113,11 +116,14 @@ folders). A service account key (`GOOGLE_SERVICE_ACCOUNT_JSON`) is accepted only
 shared drive.
 
 One job on one runner, in this order: Drive preflight (a create-and-delete probe, so a wrong
-credential fails in a minute, not after hours) → voice-over (`vo.py --require 150 179`) → scene check
+credential fails in a minute, not after hours; a transient `HTTP 409` on the delete leaves the
+probe behind — trash the orphan `.studio-preflight-<runid>` with the Drive connector and
+re-dispatch) → voice-over (`vo.py --require 150 179`) → scene check
 (`node --check`, `still.mjs --events`) → smoke test → plates → render shards → assemble → QA → scan →
 package → upload with verification (size and `md5Checksum`) → job summary → deletion of every media
-file. A run takes about 10 minutes for a plate topic (#22: 9 min and #23: 8 min, both with 4 shards)
-and about 2 hours for a live-3D topic (16 shards, 2 h 2 min of it in the render step). More than 4
+file. A run takes about 10 minutes for a plate topic (#22: 9 min and #23: 8 min, both with 4 shards),
+about 8 minutes for a full-2D topic (#24: 7 m 36 s with 4 shards) and about 2 hours for a live-3D
+topic (16 shards, 2 h 2 min of it in the render step). More than 4
 shards have not been shown to be faster.
 
 When a stage fails, its annotation on the run carries the reason (the Actions log cannot be

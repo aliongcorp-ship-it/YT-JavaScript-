@@ -336,6 +336,13 @@ run only on the GitHub Actions runner:
 - The file viewer serves stale images on re-read and center-crops very tall ones: write each crop
   or contact sheet to a fresh filename before reading it, and split sheets into quadrants
   (≤ ≈1920 px tall) — three stills were misread on video #23 before this was noticed.
+- Tying an element's entrance to `K.wt(id, lastWord)` leaves the frame empty for the whole first
+  part of the sentence (video #24 c5: the history chart stayed blank until its sentence's final
+  word). Entrances anchor at `s0(sentence) ± pad`; keep `wt` for beat-synced accents only.
+- The Drive preflight probe can fail to delete with `HTTP 409 Conflict` even though the same
+  account deletes fine on every other run (video #24, run 49950898287). The run then dies before
+  the voice-over. Recovery: connector `search_files name contains '.studio-preflight'` →
+  `trash_file` the orphan → re-dispatch; the probe name embeds the run id, so the retry is clean.
 
 ## Repository size
 

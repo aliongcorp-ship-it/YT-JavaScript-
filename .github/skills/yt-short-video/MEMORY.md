@@ -1,6 +1,7 @@
 # Production memory — yt-short-video
 
-Durable, verified facts from completed runs (video #23, kenapa-harga-naik, 16 December 2026).
+Durable, verified facts from completed runs (video #23, kenapa-harga-naik, 16 December 2026;
+video #24, dolar-berapa-rupiah, 17 December 2026 — first full-2D build).
 Read before starting a topic; keep it current after every run that cost time. Gotcha-style lessons
 also live in `AGENTS.md` → "Lessons that cost time".
 
@@ -18,6 +19,11 @@ also live in `AGENTS.md` → "Lessons that cost time".
   `total = ceil((t + tail) × fps)/fps`). `vo/` is gitignored, never committed.
 - Chapter windows shift whenever meta changes — never hardcode times. Everything derives from
   `vo.json` at run time via `s0(id)` and `K.wt(id, word)`.
+- Formula re-verified on #24: 345 say-words at `+4%` with the same knobs (lead 0.8, gap 0.95,
+  chapterGap 2.8, tail 7.5) → **161.6 s** (0.335 × 345 + 0.8 + 0.95 × 25 + 2.8 × 5 + 7.5).
+- **Anchor entrances at `s0(sentence) ± pad`, never at `K.wt(last word)`** — a chart whose
+  reveal was tied to the sentence's last word sat on an empty frame for the first two seconds
+  of its sentence (#24 c5). `wt` is for beat-synced accents (marks, stamps), `s0` for entrances.
 - Elements are sentence-scoped (`span`): to screenshot one, find its window first with
   `node tools/still.mjs <slug> --events` (dumps every `K.ev` with times; pops/ticks mark the beats).
 
@@ -38,6 +44,30 @@ also live in `AGENTS.md` → "Lessons that cost time".
   ```
 
   Sweep every chapter boundary, every in-chapter view cut, and the calm interiors of all chapters.
+
+## Full-2D topic pattern (video #24, `dolar-berapa-rupiah`)
+
+- Copy only `kit.js`, `stage.js`, `look.js` from a 2D precedent — **never** `models.js`,
+  `set.js`, or the pro3d/plate path. New file: `art.js`, a library of Canvas-2D hero objects
+  (`dollarBill`, `rupiahFan`, `fedBuilding`, `staircase`, `basket`, `receipt`, `house`,
+  `historyChart`, `balanceScale`), each `(x, y, s, opts)` + local coordinates. Chapters stay
+  thin: windows (`s0`, `span`, `rise`) + `stage`/`kit` helpers around `art.*`.
+- Layout zones: art y 300–1360 (bg paints −48 px overscan), title y < 300, pills y 392,
+  captions y > 1380. `stage.figure` draws the number over a dark veil so figures may sit on
+  art; floor at 1348 keeps them clear of the caption. Every figure/stamp/pill needs a still
+  check against the art beneath it (2 collisions found and fixed this way: receipt vs
+  figure, scale coins vs stat cards).
+- `kit ico()` accepts a fixed icon list — unknown names are not validated at init and break
+  (or blank) at render time. Grep the `ico()` call sites in `kit.js` for the current names.
+- Verification loop before dispatch: (1) `node --check` every file, (2) `still.mjs --events`
+  (every `wt` must resolve — throws at init otherwise), (3) contact sheets at each sentence
+  start / beat (`--sheet 3 --scale 0.45 --out /tmp/<fresh>`; fresh dir per viewer rule),
+  (4) full `--diff` sweep in ~8 s ranges (21 ranges for 162 s), concatenate the per-frame
+  values and apply the real scan rule `d > 6·m + 2.5` in python → must be 0 (#24: worst
+  margin −1.29; 2D motion has big headroom).
+- CI end-to-end for 4849 frames: **7 m 36 s** with 4 shards (scene check + render + QA +
+  scan + upload) — much faster than plates. Folder on Drive is `<slug>` with
+  `<slug>.mp4` + `Paket-Video.txt` (26.5 MB for #24).
 
 ## Geometry / Raster gotchas (`pro3d.js`)
 
@@ -74,6 +104,10 @@ also live in `AGENTS.md` → "Lessons that cost time".
   `tools/net.sh gh api <check_run_url>/annotations --jq '.[] | {path, message}'`.
 - `gh run watch --exit-status` has returned 0 while a run was still going; confirm the end with
   `gh run view <id> --json status,conclusion` (trust only `completed` + conclusion `success`).
+- Drive preflight can fail with `HTTP 409 Conflict` on the delete of the write probe (file
+  created, delete refused — #24 run 49950898287, one-off). Recovery: connector `search_files
+  name contains '.studio-preflight'`, `trash_file` the orphan, re-dispatch — the probe name
+  embeds the run id, so a new run never collides.
 - Every git/gh call goes through `studio/tools/net.sh` (≥ 6 s apart, no parallel calls).
 - Docs / skill / memory commits carry `[skip ci]`.
 
