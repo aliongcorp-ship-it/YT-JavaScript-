@@ -1,10 +1,14 @@
 ---
 name: yt-short-video
-description: Produce a JavaScript-28 YouTube Short end to end in this repository - research and classify the topic, write the script and the scene code, then start one GitHub Actions run that builds the voice-over, renders the 3D video at full quality, writes Paket-Video.txt and uploads both files to Google Drive. Use when asked to make a new video, change an existing topic or fix a failed run.
+description: Produce a JavaScript-28 YouTube Short end to end in this repository - research and classify the topic, write the script and the scene code, then start one GitHub Actions run that builds the voice-over, renders the video at full quality (live 3D, 3D plates or full 2D), writes Paket-Video.txt and uploads both files to Google Drive. Use when asked to make a new video, change an existing topic or fix a failed run.
 license: MIT
 ---
 
 # JavaScript-28 Short: end-to-end
+
+**Read `MEMORY.md` (same folder) before starting** — it holds the verified timing calibration,
+the frame-jump scan rule and fix pattern, Raster/pro3d API facts, workflow gotchas and the
+stand-in `vo.json` recipe. Update it whenever a run costs time.
 
 The standing rules are in `AGENTS.md` (visual quality, format, GitHub protocol, delivery, research).
 The ones that are easiest to break: nothing overlaps or penetrates anything else · no full-screen
@@ -34,21 +38,31 @@ least one source before it goes on screen.
 `studio/topics/<slug>/script.json`: six chapters, 25–35 sentences, about 300–350 spoken words, the
 surprise in the first sentence. `meta.fps` is 30 by default (60 on request). `[spoken|display]` for
 numbers (`[delapan koma lima|8,5]`), `^` for a superscript. One short uppercase `label` per sentence;
-`title` is two lines; `accent` is a hex colour. Speech is about 0.39 s per word at `+4%`; keep the
-total inside 2:30–2:59.
+`title` is two lines; `accent` is a hex colour. Speech is about 0.35 s per word (measured on
+video #23: 0.335 s at `+4%`, 0.349 s at `+0%`); fine-tune the total with
+`meta.lead / gap / chapterGap / tail / rate` — never by re-drafting a final script — and keep
+the total inside 2:30–2:59 (aim ≈158 s for margin).
 
 ## 3. Scenes (text only)
 
 Rendering model (details in `AGENTS.md`, "Rendering model"): **live 3D**, where every frame is
-rendered in 3D and filmed with the camera rig (videos #20, #21 and later), or **plates**, where 3D is
+rendered in 3D and filmed with the camera rig (videos #20, #21), **plates**, where 3D is
 rendered once per composition as a plate (the frame plus a 108 px margin, 1296×2136, cached in
-`studio/out/plates/<slug>/`) and the 2D scene moves a slow camera over it (video #22). Both: 2x2
-supersampling, soft shadows, AO, depth of field. The Node canvas backend draws every frame; no
-browser.
+`studio/out/plates/<slug>/`) and the 2D scene moves a slow camera over it (video #22), or
+**full 2D**, where every visual is drawn with Canvas 2D each frame — no pro3d, no plates — for
+rich code-built illustrations that cross-dissolve at chapter edges (owner directive, 16 December
+2026; older precedents `nol-koma-satu`, `cas-hp-100w`; reuse the `kit.js`/`stage.js` overlay
+stack of `kenapa-harga-naik`). Both 3D modes: 2x2 supersampling, soft shadows, AO, depth of
+field. The Node canvas backend draws every frame; no browser.
 
 - `models.js` (hero objects), `set.js` (environment, lights, zones), `stage.js` (prop and plate
   builders), `kit.js` (3D layer and 2D helpers), `look.js` (stage effects and HUD), `scenes.js`,
-  `c1.js … cN.js`.
+  `c1.js … cN.js`. A full-2D topic drops `models.js`/`set.js` and adds `art.js`: a library of
+  Canvas-2D hero objects (bills, buildings, charts, baskets, scales …), each taking
+  `(x, y, s, opts)`, while `kit.js`, `stage.js` and `look.js` (all 2D already) are reused
+  unchanged. Anchor every entrance at `s0(sentence) ± pad` — never at the sentence's last
+  word — and verify each figure/stamp/pill against the art beneath it with stills (see
+  `MEMORY.md` → "Full-2D topic pattern").
 - Each chapter module returns `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in
   the bottom scrim (y 1330–1500) belongs there. `scenes.js` exposes `camera(t)` and, for a plate
   topic, `warm()` (build every plate).
@@ -88,6 +102,10 @@ tools/net.sh gh run watch <run-id> --exit-status --interval 30
 tools/net.sh gh run view <run-id> --json status,conclusion
 ```
 
+The `--ref <branch>` is not optional: the checkout follows the dispatch ref, and without it the
+run builds main — a topic that exists only on the branch then dies at the input check
+("Unknown topic … not on this branch").
+
 `gh run watch` can exit 0 while the run is still going (#23: after 22 minutes), so the end is
 confirmed with `gh run view <run-id> --json status,conclusion`, not with the exit code of the watch.
 
@@ -98,11 +116,14 @@ folders). A service account key (`GOOGLE_SERVICE_ACCOUNT_JSON`) is accepted only
 shared drive.
 
 One job on one runner, in this order: Drive preflight (a create-and-delete probe, so a wrong
-credential fails in a minute, not after hours) → voice-over (`vo.py --require 150 179`) → scene check
+credential fails in a minute, not after hours; a transient `HTTP 409` on the delete leaves the
+probe behind — trash the orphan `.studio-preflight-<runid>` with the Drive connector and
+re-dispatch) → voice-over (`vo.py --require 150 179`) → scene check
 (`node --check`, `still.mjs --events`) → smoke test → plates → render shards → assemble → QA → scan →
 package → upload with verification (size and `md5Checksum`) → job summary → deletion of every media
-file. A run takes about 10 minutes for a plate topic (#22: 9 min, 4 shards) and about 2 hours for a
-live-3D topic (#23: 2 h 3 min with 16 shards, 2 h 2 min of it in the render step). More than 4
+file. A run takes about 10 minutes for a plate topic (#22: 9 min and #23: 8 min, both with 4 shards),
+about 8 minutes for a full-2D topic (#24: 7 m 36 s with 4 shards) and about 2 hours for a live-3D
+topic (16 shards, 2 h 2 min of it in the render step). More than 4
 shards have not been shown to be faster.
 
 When a stage fails, its annotation on the run carries the reason (the Actions log cannot be
@@ -123,4 +144,7 @@ files in the Drive folder with the Google Drive connector. The owner reviews the
 
 ## 7. Remember
 
-Commit the topic sources (no media, no voice-over) and record anything that cost time in `AGENTS.md`.
+Commit the topic sources (no media, no voice-over) and record anything that cost time in `AGENTS.md`
+and `MEMORY.md` (same folder) — MEMORY.md holds the durable production facts: timing calibration,
+the scan rule and fix pattern, Raster/pro3d API behaviour, workflow gotchas, the stand-in `vo.json`
+recipe. Read MEMORY.md before starting a topic; update it whenever a run produces a new verified fact.

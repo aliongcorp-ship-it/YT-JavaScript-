@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "slug": "dolar-berapa-rupiah",
+    "channel": "JavaScript-28",
+    "title": "1 Dolar Berapa Rupiah? Tembus Rp18.438, Ini Penyebabnya",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.8,
+    "gap": 0.95,
+    "chapterGap": 2.8,
+    "tail": 7.5,
+    "file": "dolar-berapa-rupiah.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["1 DOLAR", "BERAPA RUPIAH?"],
+      "accent": "#f2c14e",
+      "sentences": [
+        { "id": "c1s1", "label": "PERTANYAAN", "text": "Satu dolar sekarang berapa rupiah?" },
+        { "id": "c1s2", "label": "HARI INI", "text": "Hari ini, [delapan belas ribu empat ratus tiga puluh delapan|Rp18.438]." },
+        { "id": "c1s3", "label": "REKOR", "text": "Dolar belum pernah semahal ini — rekor sepanjang sejarah." },
+        { "id": "c1s4", "label": "SETAHUN LALU", "text": "Setahun lalu masih [enam belas ribu enam ratus delapan puluh lima|Rp16.685] — rupiah melemah [sepuluh koma lima|10,5] persen dalam setahun." },
+        { "id": "c1s5", "label": "KITA BAHAS", "text": "Kenapa terus melemah? Dan dampaknya buat kita apa?" }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["DOLAR MENGUAT,", "RUPIAH TERTEKAN"],
+      "accent": "#5b9cf5",
+      "sentences": [
+        { "id": "c2s1", "label": "DI AMERIKA", "text": "Penyebab utamanya ada di Amerika." },
+        { "id": "c2s2", "label": "THE FED 9 DES", "text": "The Fed baru naikkan suku bunga — sekarang [empat|4] sampai [empat koma dua lima|4,25] persen." },
+        { "id": "c2s3", "label": "PROYEKSI 2027", "text": "Proyeksinya, masih naik lagi tahun [dua ribu dua puluh tujuh|2027]." },
+        { "id": "c2s4", "label": "DOLLAR INDEX", "text": "Akibatnya indeks dollar global ke [seratus lima koma sembilan lima|105,95] — tertinggi sejak [dua ribu dua puluh lima|2025]." },
+        { "id": "c2s5", "label": "MEKANISME", "text": "Bunga AS tinggi? Investor global buru dollar — aset lain dijual, rupiah ikut tertekan." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["BI ANGKAT", "BUNGA 5 KALI"],
+      "accent": "#e4574c",
+      "sentences": [
+        { "id": "c3s1", "label": "TIDAK DIAM", "text": "Bank Indonesia tidak tinggal diam." },
+        { "id": "c3s2", "label": "5 KALI NAIK", "text": "Bunga acuan naik lima kali — dari [empat koma tujuh lima|4,75] ke [enam koma dua lima|6,25] persen." },
+        { "id": "c3s3", "label": "TOTAL 150", "text": "Totalnya [seratus lima puluh|150] basis poin dalam setahun." },
+        { "id": "c3s4", "label": "SELISIH BUNGA", "text": "Tujuannya satu: jaga selisih bunga dengan Amerika, supaya investor tetap di rupiah." },
+        { "id": "c3s5", "label": "MENYUSUT", "text": "Dulu selisihnya [dua ratus|200] poin — sempat menyusut jadi [seratus tujuh puluh lima|175]." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["DAMPAKNYA", "BUAT KITA"],
+      "accent": "#f0a33c",
+      "sentences": [
+        { "id": "c4s1", "label": "BUAT KITA", "text": "Buat kita, dampaknya ada di harga harian." },
+        { "id": "c4s2", "label": "BARANG IMPOR", "text": "Barang impor naik: hp, laptop, sampai bahan baku pabrik — semuanya pakai dolar." },
+        { "id": "c4s3", "label": "INFLASI", "text": "Tekanan impor menaikkan inflasi — November lalu masih [tiga koma nol satu|3,01] persen." },
+        { "id": "c4s4", "label": "KPR", "text": "KPR bunga mengambang? Sekarang [sebelas|11] sampai [tiga belas koma lima|13,5] persen." },
+        { "id": "c4s5", "label": "CICILAN", "text": "Naiknya bunga acuan meredam rupiah — tapi membuat cicilan makin berat." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["30 TAHUN", "SEJARAHNYA"],
+      "accent": "#a78bfa",
+      "sentences": [
+        { "id": "c5s1", "label": "BERULANG", "text": "Ini bukan pertama kalinya rupiah tertekan." },
+        { "id": "c5s2", "label": "TAHUN 1998", "text": "Krisis moneter [sembilan puluh delapan|1998] — satu dolar pernah tembus [enam belas ribu sembilan ratus lima puluh|16.950]." },
+        { "id": "c5s3", "label": "2020 & 2025", "text": "Pandemi [dua ribu dua puluh|2020], ancaman tarif [dua ribu dua puluh lima|2025] — polanya selalu sama." },
+        { "id": "c5s4", "label": "30 TAHUN", "text": "[tiga puluh|30] tahun lalu cuma [dua ribu tiga ratus tiga puluh|2.330] — sekarang [delapan belas ribu empat ratus tiga puluh delapan|18.438]." },
+        { "id": "c5s5", "label": "POLA SAMA", "text": "Pola yang sama berulang: dollar menguat, modal pergi, rupiah tertekan." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["PANIK?", "BELUM TENTU"],
+      "accent": "#2fbf87",
+      "sentences": [
+        { "id": "c6s1", "label": "PANIK", "text": "Panik? Belum tentu." },
+        { "id": "c6s2", "label": "UNDVALUE", "text": "Bank Indonesia bilang rupiah saat ini undervalue — lebih murah dari fundamentalnya." },
+        { "id": "c6s3", "label": "FUNDAMENTAL", "text": "Inflasi terkendali di [tiga|3] persen — dan bunga acuan sudah [enam koma dua lima|6,25] persen." },
+        { "id": "c6s4", "label": "THE FED 2027", "text": "Yang perlu diwaspadai cuma satu: langkah The Fed tahun [dua ribu dua puluh tujuh|2027]." },
+        { "id": "c6s5", "label": "SEKARANG", "text": "Butuh dolar? Tukar dan rencanakan sekarang, jangan menunggu makin mahal." },
+        { "id": "c6s6", "label": "KOMENTAR", "text": "Satu dolar berapa rupiah hari ini? Tulis di komentar, jangan lupa subscribe!" }
+      ]
+    }
+  ]
+}

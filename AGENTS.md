@@ -34,6 +34,8 @@ stores no media. The whole production runs on a GitHub Actions runner.
   no glowing text, no coloured wash over the set.
 - **No full-screen transitions.** A chapter change is a short film dissolve of the picture (the outgoing
   plate stays until the incoming one is fully in). No wipes, shutters, sweeps, bands or flashes.
+- **No black lines or bands across the middle of the frame or over words.** Dividers, seams, scrims
+  and bars never cut the picture centre and never sit on top of text (owner, 16 December 2026).
 - **Better 3D models, objects and main visuals.** Every topic builds its own set; the hero object is
   detailed, well lit and fills the stage.
 - **Text motion is professional and simple**: type only fades (about 0.3 s). It never scales, bounces,
@@ -126,8 +128,11 @@ and a **3-second voice-over hook**. Keep the candidate list in `studio/research/
    `title: [line1, line2]`, `accent`, `sentences: [{ id, label, text }]`). In `text`,
    `[spoken|display]` sets how a token is spoken versus shown (`[delapan koma lima|8,5]`); `^` starts a
    superscript in captions. Six chapters, 25–35 sentences, about 300–350 spoken words; open with the
-   surprise in the first sentence. Speech is about 0.39 s per word at `+4%`: keep the total inside
-   2:30–2:59, because the runner refuses a voice-over outside 150–179 s before it renders anything.
+   surprise in the first sentence. Speech is about 0.35 s per word (measured on video #23:
+   0.335 s at `+4%`, 0.349 s at `+0%`); fine-tune the total with `meta.rate / lead / gap /
+   chapterGap / tail`, never by re-drafting a final script. Keep the total inside
+   2:30–2:59 (aim ≈158 s for margin), because the runner refuses a voice-over outside 150–179 s
+   before it renders anything.
 2. **Scenes** (agent, text) — `scenes.js`, `kit.js`, `look.js`, `models.js`, `set.js`, `stage.js`,
    `c1.js … cN.js` (see "Rendering model" below). The code holds no absolute times: it asks `vo.json`
    at run time (`s0(id)`, `K.wt(id, word, nth)`), so it is written against the sentence ids and the
@@ -179,22 +184,27 @@ and a **3-second voice-over hook**. Keep the candidate list in `studio/research/
 - All of these are repository secrets (Settings → Secrets and variables → Actions). They are never
   printed, and the folder id never appears in a log.
 
-## Rendering model: live 3D or plates
+## Rendering model: live 3D, plates or full 2D
 
 The software rasteriser in `studio/web/engine/pro3d.js` (PBR shading, soft shadows, AO, depth of field,
-2x2 supersampling) needs 6–8 s per 1080×1920 frame. A topic uses it in one of two ways.
+2x2 supersampling) needs 6–8 s per 1080×1920 frame. A topic uses it in one of three ways.
 
-- **Live 3D** (videos #20, #21 and later): every frame is rendered in 3D and filmed with the bezier
+- **Live 3D** (videos #20, #21): every frame is rendered in 3D and filmed with the bezier
   camera rig (`web/engine/rig.js`, keys `{ t, look, yaw, pitch, dist, fov, focus, blur, ease }`). The
   topic's `kit.js` runs the 3D layer, `set.js` and `stage.js` build the set in code, `scenes.js`
   returns `{ draw, overlay, camera, K, ST }`. The renderer splits the frames into shards that render
   in parallel.
-- **Plates** (video #22): the 3D set is rendered once per composition as a still **plate**, the frame
+- **Plates** (videos #22, #23): the 3D set is rendered once per composition as a still **plate**, the frame
   plus a margin of 108 px on every side (1296×2136), so a 2D camera can push in without softening.
   Plates are cached in `studio/out/plates/<slug>/` and keyed by the source hash
   (`web/engine/plates.js`). The 2D scene draws the plate, moves a slow 2D camera over it
   (`scenes.camera(t)`) and animates overlays; object motion is a short series of plates.
-- Both: `engine.js` composes backdrop → stage camera → `scenes.draw(t)` → `fx.drawWipe` (no-op in
+- **Full 2D** (owner, 16 December 2026): every visual is drawn with Canvas 2D each frame — no
+  `pro3d`, no plates. `scenes.js` exposes `draw / overlay / camera / K`; each chapter draws its own
+  detailed illustration (background, hero objects, motion) and cross-dissolves at the chapter edges.
+  The `kit.js` / `stage.js` overlay stack (pills, figures, cards) is 2D already and is reused
+  unchanged; older 2D precedents: `nol-koma-satu`, `cas-hp-100w`.
+- All three modes: `engine.js` composes backdrop → stage camera → `scenes.draw(t)` → `fx.drawWipe` (no-op in
   new topics) → lens stack → HUD → `scenes.overlay(t)`. The renderer is the Node canvas backend
   (`@napi-rs/canvas`); no browser is involved.
 
@@ -280,6 +290,8 @@ run only on the GitHub Actions runner:
   final width. A stretched `scale.y` on a thin part reads as a bar.
 - `gh workflow run` checks out the branch: the workflow file, `script.json`, the scenes and
   `youtube.md` must be pushed first, or the run fails at the input check or the scene check.
+  Always dispatch with `--ref <branch>`: without it the run builds **main**, and a topic that exists
+  only on the branch dies at the input check ("Unknown topic … not on this branch").
 - The agent's sandbox cannot download Actions logs or artifacts (`gh run view --log` ends with `EOF`).
   A step's reason is only visible when the workflow writes it into an annotation (`tools/step.sh`),
   and the result of a run is read from the step conclusions (the API returns no job summary for a
@@ -306,6 +318,31 @@ run only on the GitHub Actions runner:
 - The agent's sandbox is re-provisioned without warning. Recover with
   `tools/net.sh git fetch origin <branch> && git reset --mixed origin/<branch>`. Files under `/tmp`,
   `node_modules/` and gitignored paths are gone then; `npm ci` restores the modules.
+- `new THREE.LatheGeometry([r, z] arrays)` is invisible in this Raster (it reads `.x/.y`; plain
+  arrays give NaN geometry) and `THREE.SphereGeometry` renders as scattered shards. Round things
+  are built with pro3d `lathe(circleProfile(r))` (scale the profile with `.map(([r,z]) => [r, z*k])`
+  for ovals) — proven solid for tomatoes, eggs, baguettes (video #23). API facts in `MEMORY.md`.
+- A frame-jump spike (`tools/scan.mjs`: `d[f] > 6 × mean(±8 neighbours) + 2.5`) in a 2–3 frame
+  window means an element whose alpha saturates (`clamp(k × 2.2..3)`) inside an `outExpo` rise and
+  compresses its out-fade into `dout/3` frames. Fix: single-element alphas → `clamp(k)`, `span`
+  `dout` 0.45 (video #23: the NYAWA stamp at the c6 view cut). Verify locally with
+  `still.mjs --diff a,b` over every chapter boundary and view cut before dispatching — recipe in
+  `MEMORY.md`.
+- The `vo.py --require 150 179` gate cost a failed run on video #23 (137.7 s < 150 with the
+  script's original knobs). Target ≈158 s: 0.35 s/word × ~330 words ≈ 116 s of speech, then set
+  `meta.lead / gap / chapterGap / tail` so the total lands mid-band — calibration in `MEMORY.md`.
+- Dispatching without `--ref <branch>` builds main (run 49851756241: "Unknown topic … not on this
+  branch"). The checkout follows the dispatch ref; always pass it for a branch-only topic.
+- The file viewer serves stale images on re-read and center-crops very tall ones: write each crop
+  or contact sheet to a fresh filename before reading it, and split sheets into quadrants
+  (≤ ≈1920 px tall) — three stills were misread on video #23 before this was noticed.
+- Tying an element's entrance to `K.wt(id, lastWord)` leaves the frame empty for the whole first
+  part of the sentence (video #24 c5: the history chart stayed blank until its sentence's final
+  word). Entrances anchor at `s0(sentence) ± pad`; keep `wt` for beat-synced accents only.
+- The Drive preflight probe can fail to delete with `HTTP 409 Conflict` even though the same
+  account deletes fine on every other run (video #24, run 49950898287). The run then dies before
+  the voice-over. Recovery: connector `search_files name contains '.studio-preflight'` →
+  `trash_file` the orphan → re-dispatch; the probe name embeds the run id, so the retry is clean.
 
 ## Repository size
 
