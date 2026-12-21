@@ -1,0 +1,227 @@
+{
+ "meta": {
+  "slug": "juice-jacking-bandara",
+  "title": "Bahaya Colok Charger di Bandara? Waspadai Serangan Juice Jacking!",
+  "channel": "JavaScript-28",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "fps": 30,
+  "lead": 0.45,
+  "gap": 0.85,
+  "chapterGap": 1.8,
+  "tail": 6.0,
+  "file": "juice-jacking-bandara.mp4"
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "Bahaya colok charger di bandara?",
+    "waspadai juice jacking"
+   ],
+   "accent": "#ff453a",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "label": "CHARGER DI BANDARA",
+     "text": "Colok [charger|charger] kamu di [colokan|colokan] [gratis|gratis] [bandara|bandara], baterai penuh, semua aman?"
+    },
+    {
+     "id": "c1s2",
+     "label": "JEBAKAN TERSEMBUNYI",
+     "text": "Hati-hati. Di balik [colokan|colokan] [gratis|gratis] itu bisa ada [jebakan|jebakan] [tersembunyi|tersembunyi]."
+    },
+    {
+     "id": "c1s3",
+     "label": "BUKAN CUMA LISTRIK",
+     "text": "Namanya [juice jacking|juice jacking]: [USB|USB] yang [menguras|memindahkan] [data|data] di HP kamu, bukan cuma [listrik.|listrik.]"
+    },
+    {
+     "id": "c1s4",
+     "label": "MASALAH SEJAK 2011",
+     "text": "Istilah [dua ribu sebelas|2011] ini masih [dipakai|dipakai] [para|para] [penyerang|penyerang] sampai sekarang."
+    },
+    {
+     "id": "c1s5",
+     "label": "FBI BICARA",
+     "text": "Bahkan [ef be i|FBI] pernah [mengeluarkan peringatan|memperingatkan] [resmi|resmi] soal [colokan|colokan] [publik|publik] ini."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "Apa itu juice jacking?",
+    "bukan cuma listrik"
+   ],
+   "accent": "#64d2ff",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "label": "LISTRIK + DATA",
+     "text": "Kabel [USB|USB] bukan cuma [mengalirkan|mengalirkan] [listrik,|listrik,] tapi juga [mengirim|mentransfer] [data|data] ke [dalam|dalam] [HP|HP] kamu."
+    },
+    {
+     "id": "c2s2",
+     "label": "DUA JALUR",
+     "text": "Di dalam [kabel|kabel] kecil itu ada [dua jalur|dua jalur]: [daya|daya] dan [data.|data.]"
+    },
+    {
+     "id": "c2s3",
+     "label": "JALUR DAYA: AMAN",
+     "text": "Jalur [daya|daya] hanya [mengisi|mengisi] [baterai|baterai] [kamu|kamu] [saja.][Aman.]"
+    },
+    {
+     "id": "c2s4",
+     "label": "JALUR DATA: BAHAYA",
+     "text": "Tapi jalur [data|data] bisa [membaca|memindahkan] [semua|semua] yang [tersimpan|tersimpan] di [HP|HP] kamu, [termasuk|termasuk] [sandi.|sandi.]"
+    },
+    {
+     "id": "c2s5",
+     "label": "YANG MENGELOLA",
+     "text": "Colokan [publik|publik] di [bandara|bandara] atau [kafe|kafe] [biasanya|biasanya] terhubung ke [komputer pengelola|komputer pengelola] di [balik|balik] [dinding|dinding]."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "Cara kerjanya:",
+    "dari colokan ke data kamu"
+   ],
+   "accent": "#bf5af2",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "label": "TIGA LANGKAH",
+     "text": "Caranya [sederhana|sederhana]. [Penyerang|Penyerang] [mengubah|mengubah] [colokan|colokan] di [stasiun charging|stasiun charging] [jadi|jadi] [jebakan|jebakan]."
+    },
+    {
+     "id": "c3s2",
+     "label": "PASANG DI PORT",
+     "text": "Saat HP [disambungkan|disambungkan], [colokan|port] itu bisa [berpura-pura|berpura pura] jadi [keyboard|keyboard] [tersembunyi|tersembunyi]."
+    },
+    {
+     "id": "c3s3",
+     "label": "KEYBOARD TERSEMBUNYI",
+     "text": "Dia [mengetik|mengetik] [perintah|perintah] berbahaya di [layar|layar] HP kamu [tanpa|tanpa] [kamu|kamu] [disentuh|disentuh] sama [sekali.|sekali.]"
+    },
+    {
+     "id": "c3s4",
+     "label": "LAPORAN 2023",
+     "text": "[Tahun|Tahun] [dua ribu dua puluh tiga|2023], [ef be i|FBI] [memeringatkan|memperingatkan] [penggunaan|penggunaan] [colokan umum|colokan umum]."
+    },
+    {
+     "id": "c3s5",
+     "label": "AKTIVITAS DIPANTAU",
+     "text": "Begitu [tersambung|tersambung], [penyerang|penyerang] bisa [memantau|memantau] [aktivitas|aktivitas] HP kamu dari [jauh,|jauh,] kapan [saja.|saja.]"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "Risikonya nyata:",
+    "akun, foto, sampai uang"
+   ],
+   "accent": "#ff9f0a",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "label": "YANG BISA DICURI",
+     "text": "Yang [bisa|bisa] dicuri: [foto|foto], [kontak|kontak], [kata sandi|sandi], sampai [isi|isi] [rekening|rekening] [kamu|kamu] [sendiri|sendiri]."
+    },
+    {
+     "id": "c4s2",
+     "label": "SANDI TERSIMPAN",
+     "text": "Browser [HP|HP] menyimpan [kata sandi|sandi] itu. [Satu|Satu] colokan bisa [membuka|menjebol] [semuanya.|semuanya.]"
+    },
+    {
+     "id": "c4s3",
+     "label": "AKUN DIBAJAK",
+     "text": "[Malware|Malware] bisa [membajak|menjebol] akun [media sosial|media sosial] kamu, dan yang paling [bahaya|bahaya]: [rekening|rekening] [bank|bank]."
+    },
+    {
+     "id": "c4s4",
+     "label": "TERKUNCI TOTAL",
+     "text": "Ada [kasus|kasus] HP [dikunci|dikunci] [oleh|oleh] [penyerang|penyerang], lalu [ditebus|ditebus] dengan [uang|uang] tebusan [yang|yang] [fantastis|fantastis]."
+    },
+    {
+     "id": "c4s5",
+     "label": "PEMULIHAN LAMA",
+     "text": "Satu [colokan|colokan] yang salah, [masalah|masalah] bisa [berlanjut|berlanjut] [berbulan-bulan.|berbulan-bulan.]"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "Cara aman:",
+    "bawa charger sendiri"
+   ],
+   "accent": "#30d158",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "label": "CEGAH SEJAK AWAL",
+     "text": "Kabar baiknya, [menghindari|menghindari] [serangan|serangan] juice jacking itu [mudah|mudah] [sekali.|sekali.]"
+    },
+    {
+     "id": "c5s2",
+     "label": "1. CHARGER SENDIRI",
+     "text": "Pertama, bawa [charger|charger] [sendiri|sendiri] dan colok ke [stopkontak|stopkontak] [di|di] [kamar|kamar]."
+    },
+    {
+     "id": "c5s3",
+     "label": "2. KABEL POWER ONLY",
+     "text": "Kedua, pakai [kabel|kabel] [khusus|khusus] [pengisian|pengisian] yang [jalur|jalur] [datanya|datanya] sudah [diputus|diputus]."
+    },
+    {
+     "id": "c5s4",
+     "label": "3. ISI DI KAMAR",
+     "text": "Ketiga, isi [power bank|power bank] [dulu|dulu] dari [stopkontak|stopkontak] [kamar|kamar], bukan dari [tiang|tiang] [charging|charging]."
+    },
+    {
+     "id": "c5s5",
+     "label": "4. TANPA KABEL",
+     "text": "[Pengisian|Pengisian] [nirkabel|nirkabel] juga [aman|aman]: [tidak|tidak] ada [kabel|kabel] [data|data] sama [sekali.|sekali.]"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "Ingat:",
+    "bahayanya data, bukan listrik"
+   ],
+   "accent": "#ffd60a",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "label": "SOLUSI SEDERHANA",
+     "text": "Jadi, [juice jacking|juice jacking] itu [memang|memang] [nyata|nyata], tapi [bisa dicegah|bisa dicegah]."
+    },
+    {
+     "id": "c6s2",
+     "label": "LISTRIK vs DATA",
+     "text": "[Listrik|Listrik] di colokan [itu|itu] [memang|memang] [aman|aman]. Yang [berbahaya|berbahaya] adalah [jalur|jalur] [datanya.|datanya.]"
+    },
+    {
+     "id": "c6s3",
+     "label": "PAKAI PUNYA SENDIRI",
+     "text": "Ingat [ya|ya]: di [bandara|bandara], [lebih|lebih] aman colok [charger|charger] [sendiri|sendiri] ke [stopkontak|stopkontak] [kamar|kamar]."
+    },
+    {
+     "id": "c6s4",
+     "label": "PENGALAMAN KAMU?",
+     "text": "Pernah [colok|colok] HP ke [colokan|colokan] [umum|publik]? [Cerita|Cerita] [pengalamannya|pengalamannya] di [komentar|komentar]!"
+    },
+    {
+     "id": "c6s5",
+     "label": "SAMPAI KETEMU",
+     "text": "[Ikuti|Ikuti] [JavaScript dua delapan|JavaScript-28] untuk [tips|tips] [keamanan|keamanan] digital [yang|yang] [lainnya!|lainnya!]"
+    }
+   ]
+  }
+ ]
+}
