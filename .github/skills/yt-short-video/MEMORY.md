@@ -1,7 +1,9 @@
 # Production memory — yt-short-video
 
 Durable, verified facts from completed runs (video #23, kenapa-harga-naik, 16 December 2026;
-video #24, dolar-berapa-rupiah, 17 December 2026 — first full-2D build).
+video #24, dolar-berapa-rupiah, 17 December 2026 — first full-2D build;
+video #25, juice-jacking-bandara, 20 December 2026; video #26, apa-itu-api, 21 December 2026 —
+full-2D with the pro-motion art library).
 Read before starting a topic; keep it current after every run that cost time. Gotcha-style lessons
 also live in `AGENTS.md` → "Lessons that cost time".
 
@@ -21,6 +23,13 @@ also live in `AGENTS.md` → "Lessons that cost time".
   `vo.json` at run time via `s0(id)` and `K.wt(id, word)`.
 - Formula re-verified on #24: 345 say-words at `+4%` with the same knobs (lead 0.8, gap 0.95,
   chapterGap 2.8, tail 7.5) → **161.6 s** (0.335 × 345 + 0.8 + 0.95 × 25 + 2.8 × 5 + 7.5).
+- #26 (`apa-itu-api`) knob set for ~300 say-words at `+4%`: lead 0.8, gap 1.0, chapterGap 2.8,
+  tail 8.0 → stand-in **155.4 s** (0.335 × 289.6 + 0.8 + 1.0 × 24 + 2.8 × 5 + 8.0) — comfortable
+  margin above the 150 s floor even if edge-tts runs a few percent fast. Stand-in builder:
+  per-unit duration = 0.335 × `words_of(say)` at `+4%` (0.349 at `+0%`), then mirror vo.py's
+  timeline exactly (chapter start = `prev_end + chapterGap/2`, speech at `prev_end + chapterGap`,
+  `gap` between sentences, `total = ceil((t + tail) × fps)/fps`, `chapters[-1].end = total`,
+  earlier `end = next start`).
 - **Anchor entrances at `s0(sentence) ± pad`, never at `K.wt(last word)`** — a chart whose
   reveal was tied to the sentence's last word sat on an empty frame for the first two seconds
   of its sentence (#24 c5). `wt` is for beat-synced accents (marks, stamps), `s0` for entrances.
@@ -45,29 +54,60 @@ also live in `AGENTS.md` → "Lessons that cost time".
 
   Sweep every chapter boundary, every in-chapter view cut, and the calm interiors of all chapters.
 
-## Full-2D topic pattern (video #24, `dolar-berapa-rupiah`)
+## Full-2D topic pattern (video #24 `dolar-berapa-rupiah` = canonical template; #26 `apa-itu-api` = tech/motion layer)
 
 - Copy only `kit.js`, `stage.js`, `look.js` from a 2D precedent — **never** `models.js`,
   `set.js`, or the pro3d/plate path. New file: `art.js`, a library of Canvas-2D hero objects
-  (`dollarBill`, `rupiahFan`, `fedBuilding`, `staircase`, `basket`, `receipt`, `house`,
-  `historyChart`, `balanceScale`), each `(x, y, s, opts)` + local coordinates. Chapters stay
-  thin: windows (`s0`, `span`, `rise`) + `stage`/`kit` helpers around `art.*`.
+  (`dollarBill`, `rupiahFan`, `fedBuilding`, …; or `phoneUI`, `serverRack`, `browserWin`,
+  `jsonCard`, `dbCyl`, `appTile`, `flowPath`, `hub`, `cloche`, `contractDoc`, `chip`,
+  `statusCard`, `chevrons` in `apa-itu-api/art.js`), each `(x, y, s, opts)` + local coordinates,
+  plus shared `bg/glow/floorLine/shadow/dust/caps/glyphField` helpers. Chapters stay thin:
+  windows (`s0`, `span`, `rise`) + `stage`/`kit` helpers around `art.*`.
+- **Engine contract**: `createScenes({ ctx, W, H, vo, G, ev, hud, assets })` (one object);
+  chapters are factories `export function cN(K)` → `{ draw(t), over(t) }`; `active(t)` picks the
+  chapter, `edge()` dissolves in 0.22 s / out 0.16 s (last chapter fades over the final 0.3 s),
+  `camera(t)` = `{ z: 1.03 + 0.01·sin, x: 5·sin, y: 4·cos }` (art needs the 48 px overscan).
+  The `import * as cN` + `draw(K, t)` shape is NOT the contract — a stale file read suggested it
+  once and it renders nothing.
+- **Opening rule**: hero reveals at `CH.cN.start + 0.5` (before the first sentence is spoken);
+  flows/lanes only after both endpoint objects are on stage. `wt()` is for beat accents
+  (stamps, pops), `s0()` for entrances.
+- **pills windows** (stage.pills): `a_i = key_i − 0.1/0.15`, `b_i = a_{i+1} + 0.55`, last
+  `b = END − 0.5`. Overlap is safe — `pills()` enforces ≥0.9 s between starts and clamps
+  `b_i ≤ a_{i+1} − 0.05`; gaps (no pill on screen) are what look broken.
+- **script.json schema**: top level `meta` + `chapters` only; sentence key is `text`
+  (vo.py line: `parse_units(s["text"])`); meta = slug/title/channel/voice/rate/fps/lead/gap/
+  chapterGap/tail/file. Say-forms `[spoken|shown]` live inside `text`; `wt()` matches the
+  normalized `show` token (`norm()` strips non-alphanumerics, so `wt(id,'200')` finds `[dua ratus|200]`).
+- **SFX**: chapters emit `K.ev(...)` inside the factory; `assemble.py` auto-adds a `whoosh` at
+  every chapter start − 0.3 s (`chapters[1:]`) — a chapter whoosh of its own at `start + 0.15`
+  stacks with it (shipped precedent). Kinds: tick/pop/keypop/ding/thud/error/chime/whoosh/click.
+- `kit ico()` accepts a fixed icon list — unknown names are not validated at init and break
+  (or blank) at render time. Current names (grep the `ico()` if-chain in `kit.js`):
+  `ads bang bank battery bell bolt book box bug cable calendar call camera check chip clock cloud
+  coin comment crack cross disk door download drop eye file film finger folder game gear globe grid
+  hash hospital key lamp laptop layers list lock metal mic moon phone photo plane power ram reset
+  rocket search shield signal sim speaker speed sun switch thermo tower trash usb video walk wave
+  wifi wrench` (86 names; `apa-itu-api/art.js` appTile/`chip` rely on them).
 - Layout zones: art y 300–1360 (bg paints −48 px overscan), title y < 300, pills y 392,
   captions y > 1380. `stage.figure` draws the number over a dark veil so figures may sit on
   art; floor at 1348 keeps them clear of the caption. Every figure/stamp/pill needs a still
   check against the art beneath it (2 collisions found and fixed this way: receipt vs
   figure, scale coins vs stat cards).
-- `kit ico()` accepts a fixed icon list — unknown names are not validated at init and break
-  (or blank) at render time. Grep the `ico()` call sites in `kit.js` for the current names.
 - Verification loop before dispatch: (1) `node --check` every file, (2) `still.mjs --events`
   (every `wt` must resolve — throws at init otherwise), (3) contact sheets at each sentence
   start / beat (`--sheet 3 --scale 0.45 --out /tmp/<fresh>`; fresh dir per viewer rule),
-  (4) full `--diff` sweep in ~8 s ranges (21 ranges for 162 s), concatenate the per-frame
-  values and apply the real scan rule `d > 6·m + 2.5` in python → must be 0 (#24: worst
-  margin −1.29; 2D motion has big headroom).
+  (4) objective `getImageData` zone probes — title/art/caption/watermark ink counts at key
+  times (viewer images can be stale/foreign; probes are ground truth), (5) full `--diff`
+  sweep in ~8–10 s ranges, concatenate the per-frame values and apply the real scan rule
+  `d > 6·m + 2.5` in python → must be 0 (#24: worst margin −1.29; #26: 0 violations across
+  4661 frames, max d 6.96 on a chapter dissolve ramp — ramps pass, single-frame jumps don't).
 - CI end-to-end for 4849 frames: **7 m 36 s** with 4 shards (scene check + render + QA +
-  scan + upload) — much faster than plates. Folder on Drive is `<slug>` with
-  `<slug>.mp4` + `Paket-Video.txt` (26.5 MB for #24).
+  scan + upload) — much faster than plates. #26 (4661 frames) ~8 min. Folder on Drive is
+  `<slug>` with `<slug>.mp4` + `Paket-Video.txt` (26.5 MB for #24, 23.2 MB for #25).
+- `package.py` validates youtube.md fields (Judul ≤100, Tag ≤500, hashtag format, forbidden
+  words) **before** it looks for the final mp4 — running it locally and getting
+  "final … not found" means the text passed the lint.
 
 ## Geometry / Raster gotchas (`pro3d.js`)
 
@@ -128,12 +168,19 @@ also live in `AGENTS.md` → "Lessons that cost time".
 
 ## Sandbox environment (Arena)
 
-- The file viewer serves **stale** images on re-read: write crops/sheets to a fresh filename
-  every time before reading them.
+- The file viewer serves **stale** images on re-read — and on #26 one contact-sheet cell even
+  showed content from a different timestamp than the file it claimed to be. Write crops/sheets
+  to a fresh filename every time, but treat the picture as a hint only: confirm with
+  `getImageData` zone probes (ink counts per band) + md5 before acting on what you "see".
 - The viewer center-crops very tall images: split a 4×3 contact sheet into quadrants or strips
   no taller than ≈1920 px.
+- `read_file` once returned another topic's `scenes.js` when asked for the current one — verify
+  any file whose content you will copy or derive code from with `bash cat`/`sed` first.
 - The sandbox is re-provisioned without warning: recover with
-  `git fetch origin <branch> && git reset --hard origin/<branch>` (gitignored files such as
-  `vo/` and `out/` survive only if still present), then `npm ci` in `studio/`.
+  `git fetch origin <branch> && git reset --hard FETCH_HEAD` (set upstream with
+  `git branch --set-upstream-to=origin/<branch>`; diagnose local/remote drift with
+  `git reflog` + `git ls-remote`). Gitignored files such as `vo/` and `out/` survive only if
+  still present, and `studio/node_modules` is wiped — `cd studio && npm install` restores it
+  (registry.npmjs.org is reachable).
 - No audio, no video, no image generation in the sandbox: VO is built only by the runner,
   every visual is drawn with code, and the pipeline never writes WAV.

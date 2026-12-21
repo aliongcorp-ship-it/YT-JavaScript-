@@ -36,12 +36,15 @@ least one source before it goes on screen.
 ## 2. Script
 
 `studio/topics/<slug>/script.json`: six chapters, 25–35 sentences, about 300–350 spoken words, the
-surprise in the first sentence. `meta.fps` is 30 by default (60 on request). `[spoken|display]` for
-numbers (`[delapan koma lima|8,5]`), `^` for a superscript. One short uppercase `label` per sentence;
-`title` is two lines; `accent` is a hex colour. Speech is about 0.35 s per word (measured on
-video #23: 0.335 s at `+4%`, 0.349 s at `+0%`); fine-tune the total with
-`meta.lead / gap / chapterGap / tail / rate` — never by re-drafting a final script — and keep
-the total inside 2:30–2:59 (aim ≈158 s for margin).
+surprise in the first sentence. The top level is `meta` + `chapters` only; each sentence is
+`id` / `label` / `text` (vo.py reads `text` — there is no `say` key). `meta` carries
+slug/title/channel/voice/rate/fps/lead/gap/chapterGap/tail/file. `meta.fps` is 30 by default
+(60 on request). `[spoken|display]` for numbers (`[delapan koma lima|8,5]`), `^` for a superscript.
+One short uppercase `label` per sentence; `title` is two lines; `accent` is a hex colour. Speech is
+about 0.35 s per word (measured on video #23: 0.335 s at `+4%`, 0.349 s at `+0%`); fine-tune the
+total with `meta.lead / gap / chapterGap / tail / rate` — never by re-drafting a final script — and
+keep the total inside 2:30–2:59 (aim ≈158 s for margin; a comfortable `+4%` set with ~300 words is
+lead 0.8, gap 1.0, chapterGap 2.8, tail 8.0 → ≈155 s).
 
 ## 3. Scenes (text only)
 
@@ -51,21 +54,27 @@ rendered once per composition as a plate (the frame plus a 108 px margin, 1296×
 `studio/out/plates/<slug>/`) and the 2D scene moves a slow camera over it (video #22), or
 **full 2D**, where every visual is drawn with Canvas 2D each frame — no pro3d, no plates — for
 rich code-built illustrations that cross-dissolve at chapter edges (owner directive, 16 December
-2026; older precedents `nol-koma-satu`, `cas-hp-100w`; reuse the `kit.js`/`stage.js` overlay
-stack of `kenapa-harga-naik`). Both 3D modes: 2x2 supersampling, soft shadows, AO, depth of
-field. The Node canvas backend draws every frame; no browser.
+2026; **canonical template `dolar-berapa-rupiah`** — video #24 — copy its `kit.js`/`stage.js`/
+`look.js` and mirror its `scenes.js`/`cN.js` structure; `apa-itu-api` — video #26 — adds the
+tech-object `art.js` library and the pro-motion patterns). Both 3D modes: 2x2 supersampling,
+soft shadows, AO, depth of field. The Node canvas backend draws every frame; no browser.
 
 - `models.js` (hero objects), `set.js` (environment, lights, zones), `stage.js` (prop and plate
   builders), `kit.js` (3D layer and 2D helpers), `look.js` (stage effects and HUD), `scenes.js`,
   `c1.js … cN.js`. A full-2D topic drops `models.js`/`set.js` and adds `art.js`: a library of
-  Canvas-2D hero objects (bills, buildings, charts, baskets, scales …), each taking
-  `(x, y, s, opts)`, while `kit.js`, `stage.js` and `look.js` (all 2D already) are reused
-  unchanged. Anchor every entrance at `s0(sentence) ± pad` — never at the sentence's last
-  word — and verify each figure/stamp/pill against the art beneath it with stills (see
-  `MEMORY.md` → "Full-2D topic pattern").
-- Each chapter module returns `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in
-  the bottom scrim (y 1330–1500) belongs there. `scenes.js` exposes `camera(t)` and, for a plate
-  topic, `warm()` (build every plate).
+  Canvas-2D hero objects (bills, buildings, charts … or phoneUI, serverRack, browserWin,
+  jsonCard, hub, flowPath for tech topics), each taking `(x, y, s, opts)`, while `kit.js`,
+  `stage.js` and `look.js` (all 2D already) are reused unchanged. Anchor every entrance at
+  `s0(sentence) ± pad` — never at the sentence's last word — and verify each figure/stamp/pill
+  against the art beneath it with stills (see `MEMORY.md` → "Full-2D topic pattern").
+- Each chapter module is a factory `export function cN(K)` returning `{ draw(t), over(t) }`;
+  `scenes.js` matches the engine call `createScenes({ ctx, W, H, vo, G, ev, hud, assets })` and
+  does the per-chapter film dissolve with `active(t)` + `edge()` (in 0.22 s, out 0.16 s) and a
+  breathing `camera(t)` (z ≈ 1.03, ±5 px drift, art painted with 48 px overscan). Start the
+  chapter hero at `CH.cN.start + 0.5` so the first sentence never plays over an empty stage, and
+  reveal a flow/lane only after both endpoint objects are on stage. `over()` is drawn after the
+  HUD, so anything in the bottom scrim (y 1330–1500) belongs there. `scenes.js` exposes
+  `camera(t)` and, for a plate topic, `warm()` (build every plate).
 - Timing: `s0(id)` for a sentence and `K.wt(id, word, nth)` for the moment a word is spoken; `wt`
   throws when the word is not in that sentence. The timings come from `vo.json` at run time, so the
   code is written against the sentence ids and caption words of `script.json`.

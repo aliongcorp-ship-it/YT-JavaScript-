@@ -318,6 +318,22 @@ run only on the GitHub Actions runner:
 - The agent's sandbox is re-provisioned without warning. Recover with
   `tools/net.sh git fetch origin <branch> && git reset --mixed origin/<branch>`. Files under `/tmp`,
   `node_modules/` and gitignored paths are gone then; `npm ci` restores the modules.
+- A full-2D `scenes.js` must match the engine call exactly: `createScenes({ ctx, W, H, vo, G, ev,
+  hud, assets })` (one object), chapter modules are factories `export function cN(K)` returning
+  `{ draw(t), over(t) }`, and `active(t)` + `edge()` do the per-chapter film dissolve. The shape
+  `import * as cN` with `draw(K, t)` never renders — a stale file read once suggested it (#26).
+  Verify any file you copy logic from with `bash cat`/`sed` before writing derived code; `read_file`
+  has returned another topic's content once.
+- Never let a chapter open on an empty stage: start the hero at `CH.cN.start + 0.5` (before the
+  first sentence's words), and reveal a flow/lane only after both endpoint objects are on stage
+  (#26 `apa-itu-api` c2 and c3 played 4–5 s of narration over bare backdrop until fixed).
+- `script.json` top level is `meta` + `chapters` only, and each sentence key is `text`
+  (vo.py reads `s["text"]`; `say` is derived). Meta carries slug/title/channel/voice/rate/fps/
+  lead/gap/chapterGap/tail/file — `vo.py` exits on any other schema.
+- The file viewer can serve stale or foreign image content even on a fresh filename: validate
+  stills with objective `getImageData` zone probes (title / art / caption / watermark ink counts)
+  plus md5, and only then trust what the picture appears to show (#26: one contact-sheet cell
+  displayed another timestamp's content).
 - `new THREE.LatheGeometry([r, z] arrays)` is invisible in this Raster (it reads `.x/.y`; plain
   arrays give NaN geometry) and `THREE.SphereGeometry` renders as scattered shards. Round things
   are built with pro3d `lathe(circleProfile(r))` (scale the profile with `.map(([r,z]) => [r, z*k])`

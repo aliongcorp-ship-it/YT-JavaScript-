@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "slug": "apa-itu-api",
+    "title": "Apa Itu API Sebenarnya? Cara Aplikasi Saling Bertukar Data",
+    "channel": "JavaScript-28",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.8,
+    "gap": 1.0,
+    "chapterGap": 2.8,
+    "tail": 8.0,
+    "file": "apa-itu-api.mp4"
+  },
+  "chapters": [
+    { "id": "c1", "title": ["Apa itu API?", "kenapa semua saling terhubung"], "accent": "#64d2ff", "sentences": [
+      { "id": "c1s1", "label": "DI BALIK LAYAR", "text": "Buka aplikasi pesan makanan, menu restoran di ujung kota langsung muncul di layarmu." },
+      { "id": "c1s2", "label": "SATU PERTANYAAN", "text": "Di baliknya ada satu pertanyaan sederhana: bagaimana aplikasi bisa tahu?" },
+      { "id": "c1s3", "label": "TULANG PUNGGUNG", "text": "Jawabannya [a pi i|API], tulang punggung hampir semua aplikasi yang kamu pakai." },
+      { "id": "c1s4", "label": "DATA DARI PIHAK LAIN", "text": "Setiap kali aplikasi menampilkan data dari pihak lain, di situ API bekerja." },
+      { "id": "c1s5", "label": "KITA BONGKAR", "text": "Hari ini kita bongkar: apa itu API, cara kerjanya, dan kenapa penting." }
+    ]},
+    { "id": "c2", "title": ["API itu seperti", "pelayan restoran"], "accent": "#ffd60a", "sentences": [
+      { "id": "c2s1", "label": "KEPANJANGAN API", "text": "[a pi i|API] kepanjangan Application Programming Interface, antarmuka bagi aplikasi untuk saling bicara." },
+      { "id": "c2s2", "label": "ANALOGI PELAYAN", "text": "Bayangkan [a pi i|API] sebagai pelayan di restoran." },
+      { "id": "c2s3", "label": "PESAN, DAPUR, MEJA", "text": "Kamu pesan lewat pelayan, dapur menyiapkan, lalu makanan sampai ke meja." },
+      { "id": "c2s4", "label": "TIDAK PERLU MASUK DAPUR", "text": "Kamu tidak perlu masuk dapur, cukup tahu menu dan cara memesan." },
+      { "id": "c2s5", "label": "CUKUP TAHU ATURAN", "text": "Begitu juga aplikasi: cukup tahu aturan [a pi i|API], tanpa perlu tahu isi server." }
+    ]},
+    { "id": "c3", "title": ["Request masuk,", "response kembali"], "accent": "#30d158", "sentences": [
+      { "id": "c3s1", "label": "REQUEST DAN RESPONSE", "text": "Cara kerjanya selalu berurutan: [ri quest|request], lalu [ris pon|response]." },
+      { "id": "c3s2", "label": "PERMINTAAN DIKIRIM", "text": "Aplikasi mengirim permintaan, misalnya cuaca Jakarta hari ini." },
+      { "id": "c3s3", "label": "RESPONSE BERUPA JSON", "text": "Server memproses, lalu membalas dengan data terstruktur bernama [jay son|JSON]." },
+      { "id": "c3s4", "label": "FORMAT RINGAN", "text": "JSON adalah format teks ringan yang mudah dibaca mesin dan manusia." },
+      { "id": "c3s5", "label": "PULUHAN MILIDETIK", "text": "Balasan datang dalam puluhan milidetik, secepat kamu membalik halaman." }
+    ]},
+    { "id": "c4", "title": ["GET, POST, dan", "status code"], "accent": "#ff9f0a", "sentences": [
+      { "id": "c4s1", "label": "GET DAN POST", "text": "Metode menentukan maksud request: [get|GET] untuk mengambil, [post|POST] untuk mengirim." },
+      { "id": "c4s2", "label": "STATUS CODE", "text": "Status code memberi kabar hasil: [dua ratus|200] berhasil, [empat kosong empat|404] tidak ditemukan, [lima ratus|500] server bermasalah." },
+      { "id": "c4s3", "label": "LOGIN DAN BERANDA", "text": "Login ke aplikasi memakai [post|POST], membuka beranda memakai [get|GET]." },
+      { "id": "c4s4", "label": "KERANJANG BELANJA", "text": "Menambah keranjang adalah [post|POST], membatalkannya [diliit|DELETE]." },
+      { "id": "c4s5", "label": "PULUHAN REQUEST", "text": "Satu layar ponsel bisa memanggil puluhan [ri quest|request] dalam sekali buka." }
+    ]},
+    { "id": "c5", "title": ["API adalah kontrak", "yang disepakati"], "accent": "#bf5af2", "sentences": [
+      { "id": "c5s1", "label": "SEBUAH KONTRAK", "text": "Yang membuat [a pi i|API] andal adalah kontrak: aturan yang disepakati dua pihak." },
+      { "id": "c5s2", "label": "ISI BOLEH BERUBAH", "text": "Tim aplikasi dan tim server boleh berganti isi, asal aturan dipatuhi." },
+      { "id": "c5s3", "label": "TANPA API: MANUAL", "text": "Tanpa [a pi i|API], data harus disalin manual, lambat dan mudah rusak." },
+      { "id": "c5s4", "label": "HARI, BUKAN BULAN", "text": "Dengan [a pi i|API], layanan baru terhubung dalam hitungan hari, bukan bulan." },
+      { "id": "c5s5", "label": "SATU EKOSISTEM", "text": "Itu sebabnya peta, pembayaran, dan cuaca muncul di aplikasi yang berbeda." }
+    ]},
+    { "id": "c6", "title": ["Sekarang kamu tahu", "cara aplikasi bicara"], "accent": "#66d4cf", "sentences": [
+      { "id": "c6s1", "label": "CARA APLIKASI BICARA", "text": "Jadi, [a pi i|API] adalah cara aplikasi saling bertukar data secara teratur." },
+      { "id": "c6s2", "label": "REQUEST, PROSES, RESPONSE", "text": "[ri quest|request] masuk, server memproses, [ris pon|response] kembali terstruktur." },
+      { "id": "c6s3", "label": "TIAP KETUKAN LAYAR", "text": "Setiap ikon yang kamu ketuk kemungkinan memicu percakapan seperti ini." },
+      { "id": "c6s4", "label": "BAGIKAN KE TEMAN", "text": "Kalau video ini menambah wawasan, bagikan ke teman yang penasaran." },
+      { "id": "c6s5", "label": "SAMPAI KETEMU LAGI", "text": "Ikuti JavaScript-28 untuk penjelasan teknologi lugas berikutnya." }
+    ]}
+  ]
+}
