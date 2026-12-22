@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "slug": "enkripsi-end-to-end",
+    "title": "Apa Itu End-to-End Encryption? Kenapa Server Tidak Bisa Baca Pesanmu",
+    "channel": "JavaScript-28",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.8,
+    "gap": 1.1,
+    "chapterGap": 2.8,
+    "tail": 10.0,
+    "file": "enkripsi-end-to-end.mp4"
+  },
+  "chapters": [
+    { "id": "c1", "title": ["Server tidak bisa", "membaca pesanmu"], "accent": "#5b9cf5", "sentences": [
+      { "id": "c1s1", "label": "MILIARAN PESAN", "text": "Miliaran pesan melewati server setiap hari, dan tidak satu pun bisa dibaca server itu sendiri." },
+      { "id": "c1s2", "label": "END-TO-END ENCRYPTION", "text": "Kedengarannya mustahil? Inilah yang disebut [end tu end|end-to-end] [enkrip|encryption]." },
+      { "id": "c1s3", "label": "TERKUNCI DI HP", "text": "Pesanmu dikunci di HP pengirim dan hanya terbuka di HP penerima." },
+      { "id": "c1s4", "label": "KURIR BUTA", "text": "Server hanya jadi kurir buta: membawa amplop yang tertutup rapat." },
+      { "id": "c1s5", "label": "KITA BEDAH", "text": "Hari ini kita bedah cara kerjanya, dan apa yang sebenarnya masih terlihat." }
+    ]},
+    { "id": "c2", "title": ["Seperti surat", "dalam amplop tersegel"], "accent": "#e0a458", "sentences": [
+      { "id": "c2s1", "label": "DUA UJUNG", "text": "[end tu end|end-to-end] [enkrip|encryption] berarti enkripsi terjadi di dua ujung: dari HP ke HP." },
+      { "id": "c2s2", "label": "SURAT BERSEGEL", "text": "Bayangkan mengirim surat dalam amplop bersegel lilin." },
+      { "id": "c2s3", "label": "TIDAK PERNAH BUKA", "text": "Kurir membawa amplop itu, tapi tidak pernah membuka isinya." },
+      { "id": "c2s4", "label": "TANPA TAHU ISI", "text": "Begitu juga server: ia meneruskan data terenkripsi tanpa tahu isinya." },
+      { "id": "c2s5", "label": "KUNCI DI PEMILIK", "text": "Yang punya kunci pembuka hanya dua orang: pengirim dan penerima." }
+    ]},
+    { "id": "c3", "title": ["Dua kunci:", "publik dan privat"], "accent": "#43b07a", "sentences": [
+      { "id": "c3s1", "label": "PASANGAN KUNCI", "text": "Kuncinya tidak cuma satu, melainkan pasangan: kunci publik dan kunci privat." },
+      { "id": "c3s2", "label": "KUNCI PUBLIK", "text": "Kunci publik dipakai untuk mengunci, boleh dibagikan ke siapa saja." },
+      { "id": "c3s3", "label": "KUNCI PRIVAT", "text": "Kunci privat tidak pernah keluar dari HP, hanya untuk membuka." },
+      { "id": "c3s4", "label": "PUBLIK KE PRIVAT", "text": "Jadi pesan yang dikunci publik hanya bisa dibuka oleh privat yang cocok." },
+      { "id": "c3s5", "label": "KRIPTOGRAFI ASIMETRIS", "text": "Matematika yang menjaga pasangan ini disebut kriptografi asimetris." }
+    ]},
+    { "id": "c4", "title": ["Yang server lihat", "hanya teks acak"], "accent": "#d97757", "sentences": [
+      { "id": "c4s1", "label": "TEKS ACAK", "text": "Saat pesan berjalan, server hanya melihat teks acak, bukan isi pesanmu." },
+      { "id": "c4s2", "label": "TANPA ARTI", "text": "Foto atau pesan terlihat seperti deretan karakter tanpa arti." },
+      { "id": "c4s3", "label": "PENYADAP JUGA BUTA", "text": "Penyadap di jaringan pun hanya menangkap data yang sama: gulungan acak." },
+      { "id": "c4s4", "label": "JUTAAN TAHUN", "text": "Tanpa kunci privat, membuka data itu setara dengan jutaan tahun komputer." },
+      { "id": "c4s5", "label": "SEMUANYA BUTA", "text": "Itulah kenapa server, operator, hingga peretas jaringan tetap buta." }
+    ]},
+    { "id": "c5", "title": ["Aman dari baca,", "bukan dari jejak"], "accent": "#8f7fd6", "sentences": [
+      { "id": "c5s1", "label": "DIPAKAI DI MANA", "text": "Fitur ini dipakai WhatsApp, Signal, dan banyak aplikasi pesan modern." },
+      { "id": "c5s2", "label": "AKTIF OTOMATIS", "text": "Semuanya aktif otomatis, kamu tidak perlu mengatur apa pun." },
+      { "id": "c5s3", "label": "METADATA TETAP ADA", "text": "Tapi enkripsi tidak menutup semuanya: waktu kirim dan siapa penerima tetap tercatat." },
+      { "id": "c5s4", "label": "YANG TERLIHAT", "text": "Data pendamping seperti itu disebut metadata dan tetap terlihat oleh penyedia layanan." },
+      { "id": "c5s5", "label": "ISI TERJAGA", "text": "Jadi kamu terlindungi dari pembacaan isi, bukan dari jejak digital sepenuhnya." }
+    ]},
+    { "id": "c6", "title": ["Sekarang kamu tahu", "cara pesanmu dikunci"], "accent": "#4da6b0", "sentences": [
+      { "id": "c6s1", "label": "RINGKASAN", "text": "Jadi, [end tu end|end-to-end] [enkrip|encryption] mengunci pesan di ujung dan membukanya di ujung lain." },
+      { "id": "c6s2", "label": "KURIR BUTA", "text": "Server hanya kurir buta, kunci privat tidak pernah berpindah tangan." },
+      { "id": "c6s3", "label": "CENTANG HIJAU", "text": "Setiap centang hijau berarti pesanmu melewati jalur yang terkunci." },
+      { "id": "c6s4", "label": "BAGIKAN KE TEMAN", "text": "Kalau video ini menambah wawasan, bagikan ke teman yang penasaran." },
+      { "id": "c6s5", "label": "SAMPAI KETEMU LAGI", "text": "Ikuti JavaScript-28 untuk penjelasan teknologi lugas berikutnya." }
+    ]}
+  ]
+}
