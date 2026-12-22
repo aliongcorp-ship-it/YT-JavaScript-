@@ -359,6 +359,27 @@ run only on the GitHub Actions runner:
   account deletes fine on every other run (video #24, run 49950898287). The run then dies before
   the voice-over. Recovery: connector `search_files name contains '.studio-preflight'` →
   `trash_file` the orphan → re-dispatch; the probe name embeds the run id, so the retry is clean.
+- Canvas ignores an invalid `fillStyle`, so a kit helper that assigns a color directly
+  (`K.toggle(…, color, …)`) silently draws nothing/wrong when passed the `'r,g,b'` accent string
+  from `script.json` (video #27: the auto-lock switch rendered bone instead of purple). Art code
+  converts accents with its local `hx()`; raw kit color params get `A.hx(acc)`. Always probe the
+  rendered color of such an element, not just "is there ink".
+- A wrong helper call can be time-scoped: `stage.row` called with an options object as its 2nd
+  argument `node --check`s fine and renders every early frame, then throws `NumberExpected` in
+  `K.card` only at the times the row is on screen (video #27: first failure at t = 130 of 156).
+  Render each planned probe time to its own still BEFORE building contact sheets — one sheet
+  command otherwise dies with no frame output and no obvious culprit.
+- A push rejected as non-fast-forward after `git commit` usually means the sandbox branch sat on
+  an old base while the origin branch advanced (video #27: local `de67854`, origin `c2cbcee`,
+  with #25/#26 content lying around as untracked files). Do not force-push or re-commit blindly:
+  `git fetch origin <branch>`, prove every local leftover equals the remote copy
+  (`git diff FETCH_HEAD` / `git show FETCH_HEAD:<f> | cmp - <f>`), discard the duplicates, then
+  `git rebase FETCH_HEAD` and push. Check `git log -1` against the remote BEFORE committing next time.
+- The full-video `still.mjs --diff 0,end` sweep exceeds the 900 s command timeout (~0.2 s/frame
+  over 4692 frames) and prints nothing until the loop ends. Run ~6 chapter-aligned `--diff a,b`
+  segments as parallel background jobs into files, `wait`, then apply `d > 6·mean(±8) + 2.5` in
+  python over the concatenated values (video #27: 0 violations; every top-10 spike was a chapter
+  dissolve ramp of 6.0–6.55, which passes because its neighbours ramp with it).
 
 ## Repository size
 

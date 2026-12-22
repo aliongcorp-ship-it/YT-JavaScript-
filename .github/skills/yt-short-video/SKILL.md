@@ -56,7 +56,10 @@ rendered once per composition as a plate (the frame plus a 108 px margin, 1296×
 rich code-built illustrations that cross-dissolve at chapter edges (owner directive, 16 December
 2026; **canonical template `dolar-berapa-rupiah`** — video #24 — copy its `kit.js`/`stage.js`/
 `look.js` and mirror its `scenes.js`/`cN.js` structure; `apa-itu-api` — video #26 — adds the
-tech-object `art.js` library and the pro-motion patterns). Both 3D modes: 2x2 supersampling,
+tech-object `art.js` library and the pro-motion patterns; `enkripsi-end-to-end` — video #27 —
+is the matte/no-neon detailed-art layer to copy when the owner asks for richer main objects
+(heroes: chatPhone, sealedLetter, keyDetail, padlock, cipherCard, eyeBan, metadataTag,
+shieldPlate — all soft black shadows only). Both 3D modes: 2x2 supersampling,
 soft shadows, AO, depth of field. The Node canvas backend draws every frame; no browser.
 
 - `models.js` (hero objects), `set.js` (environment, lights, zones), `stage.js` (prop and plate
@@ -91,7 +94,11 @@ soft shadows, AO, depth of field. The Node canvas backend draws every frame; no 
   of its base; a prop that pops in or out is hidden below 12 % of its size; a cap overlaps the part it
   covers; a fingertip fades out towards the hand; a screen never shows the same sentence twice.
 - The agent checks layout with preview stills (`npm ci`, then `node tools/still.mjs <slug> --t 1,5,9
-  --out /tmp/stills`; it needs `vo/vo.json`) and runs `node --check` on every file; the runner's scene
+  --out /tmp/stills`; it needs `vo/vo.json`) and runs `node --check` on every file; render every
+  planned probe time individually first — a bad helper call crashes only in the frames that use
+  it, so `node --check` alone never proves a chapter. Accent colors: `script.json` holds
+  `'r,g,b'` strings for stamps/pills, but `K.rgba` and raw `fillStyle` params need `#hex` —
+  convert with the art layer's `hx()` (details in `MEMORY.md`). The runner's scene
   check and smoke test (every 45th frame) report the first runtime error as an annotation on the run.
 
 ## 4. Package text

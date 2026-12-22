@@ -3,7 +3,8 @@
 Durable, verified facts from completed runs (video #23, kenapa-harga-naik, 16 December 2026;
 video #24, dolar-berapa-rupiah, 17 December 2026 — first full-2D build;
 video #25, juice-jacking-bandara, 20 December 2026; video #26, apa-itu-api, 21 December 2026 —
-full-2D with the pro-motion art library).
+full-2D with the pro-motion art library; video #27, enkripsi-end-to-end, 21 December 2026 —
+matte/no-neon detailed art layer, run 50938226900 all-green).
 Read before starting a topic; keep it current after every run that cost time. Gotcha-style lessons
 also live in `AGENTS.md` → "Lessons that cost time".
 
@@ -30,6 +31,10 @@ also live in `AGENTS.md` → "Lessons that cost time".
   timeline exactly (chapter start = `prev_end + chapterGap/2`, speech at `prev_end + chapterGap`,
   `gap` between sentences, `total = ceil((t + tail) × fps)/fps`, `chapters[-1].end = total`,
   earlier `end = next start`).
+- #27 (`enkripsi-end-to-end`, 30 say-units) knob set: lead 0.8, gap 1.1, chapterGap 2.8,
+  tail 10.0 → stand-in **156.40 s / 4692 frames** (first attempt with gap 1.0 / tail 8.0 gave
+  only 152.00 s — 2 s above the floor). **Keep ≥ 4 s stand-in margin above 150 before dispatch**;
+  fix via `meta` only.
 - **Anchor entrances at `s0(sentence) ± pad`, never at `K.wt(last word)`** — a chart whose
   reveal was tied to the sentence's last word sat on an empty frame for the first two seconds
   of its sentence (#24 c5). `wt` is for beat-synced accents (marks, stamps), `s0` for entrances.
@@ -63,6 +68,24 @@ also live in `AGENTS.md` → "Lessons that cost time".
   `statusCard`, `chevrons` in `apa-itu-api/art.js`), each `(x, y, s, opts)` + local coordinates,
   plus shared `bg/glow/floorLine/shadow/dust/caps/glyphField` helpers. Chapters stay thin:
   windows (`s0`, `span`, `rise`) + `stage`/`kit` helpers around `art.*`.
+- **Matte/no-neon detailed art layer (#27 `enkripsi-end-to-end/art.js`)** — the current best
+  copy source when the owner asks for more detailed main objects ("lebih detail, jangan neon"):
+  `chatPhone` (live two-sided thread), `chatBubble`, `sealedLetter` (wax seal), `keyDetail`
+  (ornate key + tag), `padlock`, `cipherCard` (live scramble + reveal boundary), `eyeBan`,
+  `metadataTag`, `shieldPlate`, `serverRack`, `appTile`, `flowPath` (array endpoints + explicit
+  `bow`), `netGrid`, `glyphField`, `chevrons`, plus `hx()` — see the color contract below.
+  All shadows are `rgba(0,0,0,…)` only; no coloured `shadowBlur`, no glowing text.
+- **Color contract**: `script.json` accents are `'r,g,b'` strings (they feed kit stamps/pills),
+  but `K.rgba(h, a)` / gfx `hex()` need `#hex`, and any kit fn that assigns `ctx.fillStyle =
+  color` directly (e.g. `K.toggle`) silently renders nothing/wrong when given `'r,g,b'` — canvas
+  ignores an invalid fillStyle. Art layers take accents through their local `hx()` converter;
+  pass `A.hx(acc)` to raw kit color params. Probes must check the RENDERED color, not just ink.
+- **`stage.row` signature**: `row(K, x, y, w, k, { h, icon, title, sub, color })` — passing an
+  options object as the 2nd argument throws `NumberExpected` deep inside `K.card`, and only at
+  the times that row is visible (module `node --check`s fine). Render EVERY chapter's probe
+  times individually before building sheets (see #27: c6 rows crashed only at t ≥ 130).
+- `stage.pills` renders strings as-is — **write pill text UPPERCASE** (kit does not
+  `toUpperCase()`).
 - **Engine contract**: `createScenes({ ctx, W, H, vo, G, ev, hud, assets })` (one object);
   chapters are factories `export function cN(K)` → `{ draw(t), over(t) }`; `active(t)` picks the
   chapter, `edge()` dissolves in 0.22 s / out 0.16 s (last chapter fades over the final 0.3 s),
@@ -95,13 +118,18 @@ also live in `AGENTS.md` → "Lessons that cost time".
   check against the art beneath it (2 collisions found and fixed this way: receipt vs
   figure, scale coins vs stat cards).
 - Verification loop before dispatch: (1) `node --check` every file, (2) `still.mjs --events`
-  (every `wt` must resolve — throws at init otherwise), (3) contact sheets at each sentence
-  start / beat (`--sheet 3 --scale 0.45 --out /tmp/<fresh>`; fresh dir per viewer rule),
-  (4) objective `getImageData` zone probes — title/art/caption/watermark ink counts at key
-  times (viewer images can be stale/foreign; probes are ground truth), (5) full `--diff`
-  sweep in ~8–10 s ranges, concatenate the per-frame values and apply the real scan rule
-  `d > 6·m + 2.5` in python → must be 0 (#24: worst margin −1.29; #26: 0 violations across
-  4661 frames, max d 6.96 on a chapter dissolve ramp — ramps pass, single-frame jumps don't).
+  (every `wt` must resolve — throws at init otherwise), (3) **per-time crash isolation** — render
+  each probe time to its own file first (`for t in …; still.mjs --t $t`), because a wrong helper
+  call crashes only in the frames that use it; then contact sheets at each sentence start /
+  beat (`--sheet 3 --scale 0.45 --out /tmp/<fresh>`; fresh dir per viewer rule),
+  (4) objective `getImageData` **region scans** (box → any pixel within tol of the expected
+  color; viewer images can be stale/foreign even on a fresh filename — #27: a brand-new sheet
+  read returned the previous sheet, probes are ground truth; compute probe boxes from the real
+  geometry, e.g. `metadataTag` h = `96 + rows·52 + 26`, not from memory), (5) full `--diff`
+  sweep — a single 0–end run exceeds the 900 s bash timeout at ~0.2 s/frame, so run **6
+  chapter-aligned segments in parallel** (`… --diff a,b > f.txt &` ×6, `wait`, ~12 min), then
+  apply the real scan rule `d > 6·m + 2.5` in python over all files → must be 0 (#26: 0/4661,
+  max 6.96; #27: 0/4692, max 6.55 — every top-10 spike is one of the 5 chapter dissolve ramps).
 - CI end-to-end for 4849 frames: **7 m 36 s** with 4 shards (scene check + render + QA +
   scan + upload) — much faster than plates. #26 (4661 frames) ~8 min. Folder on Drive is
   `<slug>` with `<slug>.mp4` + `Paket-Video.txt` (26.5 MB for #24, 23.2 MB for #25).
@@ -150,12 +178,27 @@ also live in `AGENTS.md` → "Lessons that cost time".
   embeds the run id, so a new run never collides.
 - Every git/gh call goes through `studio/tools/net.sh` (≥ 6 s apart, no parallel calls).
 - Docs / skill / memory commits carry `[skip ci]`.
+- **Before every commit, compare `git log -1 --oneline` with `origin/<branch>`** — a sandbox
+  re-clone can leave the local branch on the old base while the remote advanced (#27: local sat
+  on `de67854` with the whole #25/#26 content as uncommitted/untracked leftovers while remote
+  had `b915b1f`+`c2cbcee`; a commit onto the stale base is then rejected non-fast-forward).
+  Recovery that loses nothing: `git fetch origin <branch>` → verify each leftover is byte-identical
+  to the remote (`git diff FETCH_HEAD -- <file>` for tracked mods; `git show FETCH_HEAD:<f> |
+  cmp - <f>` for untracked topic dirs) → `git checkout --` / `rm -rf` the duplicates →
+  `git rebase FETCH_HEAD` → push. Never push before this check.
 
 ## Delivery
 
 - Drive folder `<slug>` holds exactly `<slug>.mp4` + `Paket-Video.txt`. Verify with the Drive
   connector: `search_files name contains '<slug>'`, `list_files` in the folder, check size +
   `md5Checksum`, read the Paket text (Judul / Deskripsi / Hashtag / Tag only).
+- Layout: one folder per slug inside `GOOGLE_DRIVE_FOLDER_ID` (root `12gMQcNPpU7-sENof86B77YXDY0EMPN1G`).
+  Find a slug folder with `list_files` q `name = '<slug>' and mimeType =
+  'application/vnd.google-apps.folder' and trashed = false` (the slug folder id changes per topic —
+  #26 was `1ppGyxI2TSZKUS2dvE7Nc-keiAL7_JgLZ`, #27 is `1hzA6L8Uhh38x95jeQXD40Nv9i5HGzHrk`).
+- #27 final: `enkripsi-end-to-end.mp4` 24,806,093 B md5 `2273dea46e8bf7a30aad17ac2bb7a85e`;
+  `Paket-Video.txt` 2,500 B md5 `fbe5a23a7428d753b8a9464df16d3216`; Paket content read back
+  correct (Judul 66 ch, timestamps 00:00/00:26/00:50/01:14/01:38/02:04 = vo chapter starts).
 
 ## Caption sync
 
