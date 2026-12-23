@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "slug": "cloud-storage",
+    "file": "cloud-storage.mp4",
+    "title": "Apa Itu Cloud Storage Sebenarnya? Bukan di Awan, Tapi di Sini!",
+    "channel": "JavaScript-28",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+6%",
+    "fps": 60,
+    "lead": 0.4,
+    "gap": 0.28,
+    "chapterGap": 0.65,
+    "tail": 1.8
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": [
+        "MASALAHNYA"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "a1",
+          "label": "AWAN?",
+          "text": "Fotomu katanya disimpan di awan."
+        },
+        {
+          "id": "a2",
+          "label": "DI MANA?",
+          "text": "Tapi, awan itu sebenarnya ada di mana?"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": [
+        "BUKAN DI LANGIT"
+      ],
+      "accent": "#4E9CFF",
+      "sentences": [
+        {
+          "id": "b1",
+          "label": "PUSAT DATA",
+          "text": "Jawabannya bukan di langit, melainkan di komputer milik penyedia layanan, di pusat data raksasa."
+        },
+        {
+          "id": "b2",
+          "label": "RAK SERVER",
+          "text": "Di sana berderet rak server berisi banyak sekali hard disk dan SSD."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": [
+        "PERJALANAN FOTO"
+      ],
+      "accent": "#34D1B2",
+      "sentences": [
+        {
+          "id": "c_1",
+          "label": "UNGGAH",
+          "text": "Saat kamu mengunggah foto, data dienkripsi di perjalanan lewat internet."
+        },
+        {
+          "id": "c_2",
+          "label": "DASAR LAUT",
+          "text": "Jika pusat datanya di luar negeri, datamu bisa melintasi kabel di dasar laut."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": [
+        "DIPOTONG, DIKUNCI"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "d1",
+          "label": "POTONGAN",
+          "text": "Di Google, file bahkan dipecah menjadi potongan-potongan kecil."
+        },
+        {
+          "id": "d2",
+          "label": "ENKRIPSI",
+          "text": "Setiap potongan dikunci dengan kunci enkripsi [a e es|AES] [dua ratus lima puluh enam|256] bit sendiri."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": [
+        "DIGANDAKAN"
+      ],
+      "accent": "#34D1B2",
+      "sentences": [
+        {
+          "id": "e1",
+          "label": "SALINAN",
+          "text": "Datamu juga tidak disimpan di satu tempat. [es tiga|S3] Standard milik Amazon menyebarnya ke minimal [tiga|3] zona yang terpisah berkilometer."
+        },
+        {
+          "id": "e2",
+          "label": "CADANGAN",
+          "text": "Jika satu lokasi bermasalah, salinan lain tetap ada."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": [
+        "SEBELAS SEMBILAN"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "f1",
+          "label": "DAYA TAHAN",
+          "text": "Layanan itu dirancang dengan daya tahan data [sebelas|11] angka sembilan."
+        },
+        {
+          "id": "f2",
+          "label": "ARTINYA",
+          "text": "Kalau kamu menyimpan [sepuluh|10] juta file, rata-rata hanya satu yang hilang tiap [sepuluh ribu|10.000] tahun."
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": [
+        "WASPADA"
+      ],
+      "accent": "#F25B40",
+      "sentences": [
+        {
+          "id": "h1",
+          "label": "KATA SANDI",
+          "text": "Tapi tahan rusak bukan berarti aman dari maling. Sandi bocor, filemu bisa dibuka orang lain."
+        },
+        {
+          "id": "h2",
+          "label": "DUA LANGKAH",
+          "text": "Aktifkan verifikasi dua langkah."
+        },
+        {
+          "id": "h3",
+          "label": "CADANGAN",
+          "text": "Dan ingat, sinkronisasi bukan cadangan. File yang kamu hapus bisa ikut terhapus di semua perangkat."
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": [
+        "RINGKASAN"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "g1",
+          "label": "INTINYA",
+          "text": "Jadi, awan itu nyata: gedung, mesin, dan kabel."
+        },
+        {
+          "id": "g2",
+          "label": "FOLLOW",
+          "text": "Ikuti [jawa skrip dua puluh delapan|JavaScript-28] untuk rahasia teknologi lainnya."
+        }
+      ]
+    }
+  ]
+}

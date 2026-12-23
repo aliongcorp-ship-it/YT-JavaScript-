@@ -92,7 +92,7 @@ jobs:
           bash tools/step.sh "Preview" bash -c 'set -euo pipefail
             pip install --disable-pip-version-check -q pillow
             node "topics/$TOPIC/render.mjs" --stills auto --out /tmp/stills
-            python "topics/$TOPIC/publish.py" /tmp/stills'
+            python motion/publish.py /tmp/stills'
 
       # a topic with its own render.mjs is rendered by it; the others use the shared scene engine
       - name: Render, mix and package (self-contained topic)

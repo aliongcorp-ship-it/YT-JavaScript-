@@ -9,38 +9,161 @@
     "fps": 60,
     "lead": 0.4,
     "gap": 0.35,
-    "chapterGap": 0.7,
+    "chapterGap": 0.65,
     "tail": 2.2
   },
   "chapters": [
-    { "id": "c1", "title": ["SINYAL"], "accent": "#F6A431", "sentences": [
-      { "id": "a1", "label": "HOOK", "text": "Kuota habis, sinyal hilang." },
-      { "id": "a2", "label": "HOOK", "text": "Tapi titik biru di peta masih tahu kamu di mana. Kok bisa?" }
-    ]},
-    { "id": "c2", "title": ["SATELIT"], "accent": "#F6A431", "sentences": [
-      { "id": "b1", "label": "GPS", "text": "Jawabannya ada di langit: [ge pe es|GPS,] sistem satelit milik Amerika Serikat." },
-      { "id": "b2", "label": "ORBIT", "text": "Sekitar [tiga puluh satu|31] satelit mengorbit di ketinggian [dua puluh ribu dua ratus|20.200] kilometer." }
-    ]},
-    { "id": "c3", "title": ["PANCARAN"], "accent": "#F6A431", "sentences": [
-      { "id": "c_1", "label": "PESAN", "text": "Tiap satelit terus menyiarkan dua hal: posisinya, dan jam kapan sinyal itu dikirim." },
-      { "id": "c_2", "label": "TERIMA", "text": "[ha pe|HP] kamu hanya mendengarkan. Tidak mengirim apa pun, jadi tidak perlu kuota." }
-    ]},
-    { "id": "c4", "title": ["JARAK"], "accent": "#F6A431", "sentences": [
-      { "id": "d1", "label": "CAHAYA", "text": "Sinyal itu melaju secepat cahaya. Dari lama perjalanannya, [ha pe|HP] menghitung jarak ke satelit." },
-      { "id": "d2", "label": "PRESISI", "text": "Waktunya meleset sepersejuta detik saja, jaraknya salah [tiga ratus|300] meter." }
-    ]},
-    { "id": "c5", "title": ["POSISI"], "accent": "#F6A431", "sentences": [
-      { "id": "e1", "label": "TRILATERASI", "text": "Satelit pertama memberi satu lingkaran. Satelit kedua mempersempit. Satelit ketiga mengunci posisimu." },
-      { "id": "e2", "label": "KOREKSI", "text": "Satelit keempat mengoreksi jam [ha pe|HP,] yang tidak seakurat jam atom." }
-    ]},
-    { "id": "c6", "title": ["KUOTA"], "accent": "#F6A431", "sentences": [
-      { "id": "f1", "label": "PETA", "text": "Lalu kuota buat apa? Untuk memuat gambar peta, dan mempercepat pencarian satelit, namanya [a ge pe es|A-GPS.]" },
-      { "id": "f2", "label": "OFFLINE", "text": "Tanpa internet, posisi pertama bisa butuh beberapa menit." }
-    ]},
-    { "id": "c7", "title": ["KESIMPULAN"], "accent": "#F6A431", "sentences": [
-      { "id": "g1", "label": "TIPS", "text": "Jadi, unduh peta offline sebelum pergi, dan cari tempat terbuka." },
-      { "id": "g2", "label": "INTI", "text": "Yang menuntunmu bukan kuota, tapi jam atom di luar angkasa." },
-      { "id": "g3", "label": "FOLLOW", "text": "Ikuti [jawa skrip dua puluh delapan|JavaScript-28] untuk rahasia teknologi lainnya." }
-    ]}
+    {
+      "id": "c1",
+      "title": [
+        "MASALAHNYA"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "a1",
+          "label": "HOOK",
+          "text": "Kuota habis, sinyal hilang."
+        },
+        {
+          "id": "a2",
+          "label": "HOOK",
+          "text": "Tapi titik biru di peta masih tahu kamu di mana. Kok bisa?"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": [
+        "SATELIT DI LANGIT"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "b1",
+          "label": "GPS",
+          "text": "Jawabannya ada di langit: [ge pe es|GPS,] sistem satelit milik Amerika Serikat."
+        },
+        {
+          "id": "b2",
+          "label": "ORBIT",
+          "text": "Sekitar [tiga puluh satu|31] satelit mengorbit di ketinggian [dua puluh ribu dua ratus|20.200] kilometer."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": [
+        "CARA KERJANYA"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "c_1",
+          "label": "PESAN",
+          "text": "Tiap satelit terus menyiarkan dua hal: posisinya, dan jam kapan sinyal itu dikirim."
+        },
+        {
+          "id": "c_2",
+          "label": "TERIMA",
+          "text": "[ha pe|HP] kamu hanya mendengarkan. Tidak mengirim apa pun, jadi tidak perlu kuota."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": [
+        "WAKTU JADI JARAK"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "d1",
+          "label": "CAHAYA",
+          "text": "Sinyal itu melaju secepat cahaya. Dari lama perjalanannya, [ha pe|HP] menghitung jarak ke satelit."
+        },
+        {
+          "id": "d2",
+          "label": "PRESISI",
+          "text": "Waktunya meleset sepersejuta detik saja, jaraknya salah [tiga ratus|300] meter."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": [
+        "MENGUNCI POSISI"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "e1",
+          "label": "TRILATERASI",
+          "text": "Satelit pertama memberi satu lingkaran. Satelit kedua mempersempit. Satelit ketiga mengunci posisimu."
+        },
+        {
+          "id": "e2",
+          "label": "KOREKSI",
+          "text": "Satelit keempat mengoreksi jam [ha pe|HP,] yang tidak seakurat jam atom."
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": [
+        "FAKTA EINSTEIN"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "r1",
+          "label": "RELATIVITAS",
+          "text": "Fakta mengejutkan: jam di satelit melaju sekitar [tiga puluh delapan|38] mikrodetik lebih cepat setiap hari."
+        },
+        {
+          "id": "r2",
+          "label": "EINSTEIN",
+          "text": "Tanpa koreksi relativitas Einstein, posisimu bisa meleset sekitar [sepuluh|10] kilometer per hari."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": [
+        "PERAN KUOTA"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "f1",
+          "label": "PETA",
+          "text": "Lalu kuota buat apa? Untuk memuat gambar peta, dan mempercepat pencarian satelit, namanya [a ge pe es|A-GPS.]"
+        },
+        {
+          "id": "f2",
+          "label": "OFFLINE",
+          "text": "Tanpa internet, posisi pertama bisa butuh beberapa menit."
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": [
+        "RINGKASAN"
+      ],
+      "accent": "#F6A431",
+      "sentences": [
+        {
+          "id": "g1",
+          "label": "TIPS",
+          "text": "Intinya tiga. [ge pe es|GPS] gratis tanpa kuota, internet hanya membantu, dan peta offline wajib diunduh."
+        },
+        {
+          "id": "g3",
+          "label": "FOLLOW",
+          "text": "Ikuti [jawa skrip dua puluh delapan|JavaScript-28] untuk rahasia teknologi lainnya."
+        }
+      ]
+    }
   ]
 }

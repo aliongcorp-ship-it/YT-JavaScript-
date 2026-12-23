@@ -265,6 +265,21 @@ def sfx(kind, p, rng):
             band += fcoef[i] * high
             out[i] = band
         return out * np.sin(np.pi * t / dur) ** 1.5 * 0.16
+    if kind == "riser":  # air that swells into a chapter change
+        dur = 0.7
+        n = int(dur * SR)
+        t = np.arange(n) / SR
+        air = np.diff(rng.standard_normal(n), prepend=0.0) * 0.6
+        tone = np.sin(2 * np.pi * np.cumsum(220 + 660 * (t / dur) ** 2) / SR)
+        env = (t / dur) ** 3 * np.minimum(1, (dur - t) / 0.02)
+        return (air + 0.35 * tone) * env * 0.10
+    if kind == "impact":  # soft sub hit with a short airy tail
+        n = int(0.8 * SR)
+        t = np.arange(n) / SR
+        x = np.sin(2 * np.pi * np.cumsum(38 + 60 * np.exp(-t / 0.05)) / SR) * np.exp(-t / 0.20)
+        x += np.diff(rng.standard_normal(n), prepend=0.0) * np.exp(-t / 0.10) * 0.08
+        x[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))
+        return x * 0.26
     if kind == "click":
         n = int(0.12 * SR)
         x = np.zeros(n)
@@ -329,7 +344,9 @@ def build_audio(vo: dict, events: list, total: float):
     cache = {}
     ev = list(events)
     for ch in vo["chapters"][1:]:  # chapter wipes
+        ev.append({"type": "riser", "t": round(ch["start"] - 0.7, 3), "gain": 0.7})
         ev.append({"type": "whoosh", "t": round(ch["start"] - 0.3, 3), "gain": 0.9})
+        ev.append({"type": "impact", "t": round(ch["start"] + 0.02, 3), "gain": 0.7})
     for e in ev:
         kind = e["type"]
         p = e.get("p", 0)

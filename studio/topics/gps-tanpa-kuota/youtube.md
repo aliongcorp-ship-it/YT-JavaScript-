@@ -8,6 +8,7 @@ Di video ini:
 • Kenapa GPS tidak memakai kuota internet
 • Cara HP mengubah waktu tempuh sinyal menjadi jarak
 • Trilaterasi dan peran satelit keempat
+• Kenapa teori relativitas Einstein dipakai di setiap satelit GPS
 • Fungsi internet: memuat peta dan A-GPS
 • Tips navigasi saat offline
 
@@ -19,4 +20,4 @@ Kamu pernah tersesat gara-gara sinyal hilang? Ceritakan di komentar! Subscribe J
 #Shorts #GPS #Teknologi #Satelit #TanpaKuota #AGPS #PetaOffline #FaktaTeknologi #JavaScript28
 
 ## Tag
-cara kerja gps, gps tanpa internet, gps tanpa kuota, gps offline, satelit gps, bagaimana gps tahu posisi kita, a-gps, trilaterasi, jam atom, google maps offline, peta offline, navigasi tanpa sinyal, teknologi satelit, fakta teknologi, sains teknologi, smartphone, tips hp, javascript-28, shorts indonesia
+cara kerja gps, gps tanpa internet, gps tanpa kuota, gps offline, satelit gps, bagaimana gps tahu posisi kita, a-gps, trilaterasi, jam atom, google maps offline, peta offline, navigasi tanpa sinyal, teknologi satelit, relativitas einstein, fakta teknologi, sains, smartphone, tips hp, javascript-28, shorts indonesia

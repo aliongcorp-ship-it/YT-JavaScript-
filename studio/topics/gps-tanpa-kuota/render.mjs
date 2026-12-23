@@ -1,536 +1,325 @@
-// Self-contained 2D renderer. Design space 1080x1920, output 1440x2560.
-//   node render.mjs --shard i --shards n   -> studio/out/seg_i.mp4 (+ events.json from shard 0)
-//   node render.mjs --stills t1,t2,... --out dir
-import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
-import { spawn, execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+// GPS tanpa kuota: eight scenes on the JavaScript-28 motion engine.
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as E from '../../motion/engine.mjs';
+import { draw, extrude, polygon } from '../../motion/three.mjs';
+import * as M from '../../motion/models.mjs';
+import * as GL from '../../motion/globe.mjs';
 
-const DIR = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(DIR, '../..');
-const OUT = path.join(ROOT, 'out');
-const VO = JSON.parse(readFileSync(path.join(DIR, 'vo/vo.json'), 'utf8'));
-for (const [fam, pkg, w] of [['J', 'plus-jakarta-sans', [500, 600, 700, 800]], ['M', 'jetbrains-mono', [500, 700, 800]]]) {
-  for (const n of w) {
-    const f = path.join(ROOT, `node_modules/@fontsource/${pkg}/files/${pkg}-latin-${n}-normal.woff2`);
-    if (!GlobalFonts.registerFromPath(f, `${fam}${n}`)) throw new Error('font ' + f);
-  }
-}
+const { C, TAU, alpha, at, rise, pop, rr, card, chip, text, circle, glow, lin, rgba, lerp, clamp, ease, expo, smooth, inOut, inn, out, headline, trace, backdrop, floorGrid, check } = E;
+const K = E.load(path.dirname(fileURLToPath(import.meta.url)));
+const { st, wt, en } = K;
+const G = () => E.g;
+const id = (n) => Math.round(n).toLocaleString('id-ID');
 
-const W = 1440, H = 2560, S = W / 1080, FPS = VO.fps, TOTAL = VO.total;
-const canvas = createCanvas(W, H);
-const g = canvas.getContext('2d');
-const AMB = '#F6A431', CREAM = '#EFE9DF', MUTE = '#9A948C', RED = '#F0553A', TEAL = '#37C2A4', BLUE = '#4C9BFF';
-
-// ---------------------------------------------------------------- timing
-const SENT = {};
-for (const c of VO.chapters) for (const s of c.sentences) SENT[s.id] = s;
-const st = (id) => SENT[id].start, en = (id) => SENT[id].end;
-const wt = (id, word, nth = 0) => {
-  const hit = SENT[id].units.filter((u) => u.show.toLowerCase().replace(/[^a-z0-9-]/g, '') === word.toLowerCase());
-  if (!hit[nth]) throw new Error(`word ${word} not in ${id}`);
-  return hit[nth].s;
-};
-
-// ---------------------------------------------------------------- helpers
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
-const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-const inn = (t, t0, d = 0.5) => ease((t - t0) / d);
-const out = (t, t1, d = 0.3) => 1 - smooth((t - t1) / d);
-const lerp = (a, b, k) => a + (b - a) * k;
-const TAU = Math.PI * 2;
-let seed = 7;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const STARS = Array.from({ length: 170 }, () => [rnd() * 1080, rnd() * 1920, 0.6 + rnd() * 1.8, rnd() * TAU]);
-
-function alpha(a, fn) { if (a <= 0.004) return; g.save(); g.globalAlpha *= clamp(a); fn(); g.restore(); }
-function at(x, y, s, rot, fn) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); fn(); g.restore(); }
-// entrance: fade + rise
-function rise(t, t0, fn, dy = 34, d = 0.55) { const k = inn(t, t0, d); alpha(k, () => { g.translate(0, (1 - k) * dy); fn(k); }); }
-function rr(x, y, w, h, r, fill, stroke, lw = 2) {
-  g.beginPath(); g.roundRect(x, y, w, h, r);
-  if (fill) { g.fillStyle = fill; g.fill(); }
-  if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); }
-}
-function shadow(c, b, y = 0) { g.shadowColor = c; g.shadowBlur = b * S; g.shadowOffsetY = y * S; }
-function card(x, y, w, h, r = 22, fill = 'rgba(14,17,24,0.92)', stroke = 'rgba(255,255,255,0.10)') {
-  g.save(); shadow('rgba(0,0,0,0.55)', 36, 16); rr(x, y, w, h, r, fill); g.restore();
-  rr(x, y, w, h, r, null, stroke, 1.5);
-}
-function text(str, x, y, size, color = CREAM, { w = 700, f = 'J', al = 'center', ls = 0, glow = 0 } = {}) {
-  g.save();
-  g.font = `${size}px ${f}${w}`; g.fillStyle = color; g.textAlign = al; g.textBaseline = 'alphabetic';
-  g.letterSpacing = `${ls}px`;
-  if (glow) shadow(color, glow);
-  g.fillText(str, x + (al === 'center' ? ls / 2 : 0), y);
-  g.restore();
-}
-function tw(str, size, w = 700, f = 'J', ls = 0) { g.save(); g.font = `${size}px ${f}${w}`; g.letterSpacing = `${ls}px`; const m = g.measureText(str).width; g.restore(); return m; }
-function chip(str, x, y, color = AMB, size = 27) {
-  const w = tw(str, size, 700, 'J', 3) + 66;
-  card(x - w / 2, y - size, w, size * 2, 10);
-  g.fillStyle = color; g.beginPath(); g.arc(x - w / 2 + 26, y, 7, 0, TAU); g.fill();
-  text(str, x + 14, y + size * 0.36, size, CREAM, { ls: 3 });
-}
-function eyebrow(str, y, color = AMB) {
-  const w = tw(str, 27, 700, 'J', 7) / 2;
-  text(str, 540, y, 27, color, { ls: 7 });
-  g.strokeStyle = color; g.lineWidth = 2;
-  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(540 + s * (w + 22), y - 9); g.lineTo(540 + s * (w + 70), y - 9); g.stroke(); }
-}
-function circle(x, y, r, fill, stroke, lw = 2) {
-  g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU);
-  if (fill) { g.fillStyle = fill; g.fill(); }
-  if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); }
-}
-function radial(x, y, r, c0, c1 = 'rgba(0,0,0,0)') {
-  const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c0); gr.addColorStop(1, c1);
-  g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
-}
-function vgrad(y0, y1, stops) { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => gr.addColorStop(o, c)); return gr; }
-function sky(top, mid, bottom, glowC, gy = 700) {
-  g.fillStyle = vgrad(0, 1920, [[0, top], [0.5, mid], [1, bottom]]); g.fillRect(0, 0, 1080, 1920);
-  radial(540, gy, 720, glowC);
-}
-function stars(t, a = 1) {
-  for (const [x, y, r, p] of STARS) {
-    g.fillStyle = `rgba(255,236,208,${a * (0.18 + 0.22 * Math.sin(t * 1.3 + p))})`;
-    g.beginPath(); g.arc(x, (y - t * (2 + r * 2) + 1920 * 3) % 1920, r, 0, TAU); g.fill();
-  }
-}
-
-// ---------------------------------------------------------------- objects
-function satellite(x, y, s, rot = 0) {
-  at(x, y, s, rot, () => {
-    g.fillStyle = '#8b8f98'; g.fillRect(-150, -5, 300, 10);
-    for (const side of [-1, 1]) {
-      const px = side < 0 ? -240 : 82;
-      rr(px, -52, 158, 104, 6, '#c9cdd4');
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) {
-        const cx = px + 6 + i * 37.5, cy = -46 + j * 47;
-        const gr = g.createLinearGradient(cx, cy, cx + 34, cy + 44); gr.addColorStop(0, '#3567b8'); gr.addColorStop(1, '#14264f');
-        g.fillStyle = gr; g.fillRect(cx, cy, 34, 44);
-      }
-    }
-    const b = g.createLinearGradient(-60, -70, 60, 70); b.addColorStop(0, '#ffe2a0'); b.addColorStop(0.5, '#d99a35'); b.addColorStop(1, '#8a5a18');
-    rr(-62, -70, 124, 140, 16, b);
-    g.strokeStyle = 'rgba(80,50,10,0.45)'; g.lineWidth = 2;
-    for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(-62, i * 34); g.lineTo(62, i * 34 + 8); g.stroke(); }
-    rr(-34, -96, 68, 30, 8, '#cfd3da'); g.fillStyle = '#9aa0aa'; g.fillRect(-4, -128, 8, 34); circle(0, -132, 9, RED);
-    g.fillStyle = '#9aa0aa'; g.fillRect(-6, 68, 12, 26);
-    g.beginPath(); g.ellipse(0, 100, 56, 20, 0, 0, TAU); g.fillStyle = '#e8eaee'; g.fill();
-    g.beginPath(); g.ellipse(0, 104, 40, 12, 0, 0, TAU); g.fillStyle = '#b9bec8'; g.fill();
-    circle(0, 126, 8, AMB);
+function mountains(t) {
+  const g = G();
+  [['#171A33', '#0C0E1C', 1000, 110, 0.9, 5], ['#10132A', '#080A15', 1130, 80, 2.3, 10], ['#0A0C19', '#05060C', 1260, 70, 4.1, 18]].forEach(([c0, c1, y, a, p, v]) => {
+    g.fillStyle = lin(0, y - a, 0, y + 260, [c0, c1]); g.beginPath(); g.moveTo(-60, 1920);
+    for (let x = -60; x <= 1140; x += 15) { const u = x + t * v; g.lineTo(x, y - a * Math.abs(Math.sin(u / 210 + p)) + 26 * Math.sin(u / 57 + p * 3)); }
+    g.lineTo(1140, 1920); g.fill();
   });
 }
-function mapArt(x, y, w, h, r, t, color = true) {
-  g.save(); g.beginPath(); g.roundRect(x, y, w, h, r); g.clip();
-  g.fillStyle = color ? '#14222c' : '#1b1e24'; g.fillRect(x, y, w, h);
-  let k = 12345; const q = () => ((k = (k * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < 46; i++) rr(x + q() * w, y + q() * h, 40 + q() * 90, 30 + q() * 70, 8, color ? (i % 7 === 0 ? '#1d3a30' : '#1b2d39') : '#23272e');
-  if (color) { g.strokeStyle = '#1e4f68'; g.lineWidth = 46; g.beginPath(); g.moveTo(x - 30, y + h * 0.78); g.bezierCurveTo(x + w * 0.3, y + h * 0.62, x + w * 0.6, y + h * 0.95, x + w + 30, y + h * 0.7); g.stroke(); }
-  g.lineCap = 'round';
-  const roads = [[0, 0.22, 1, 0.3, 16], [0, 0.55, 1, 0.45, 26], [0.22, 0, 0.3, 1, 18], [0.72, 0, 0.62, 1, 14], [0, 0.9, 0.8, 0, 10]];
-  for (const [x0, y0, x1, y1, lw] of roads) {
-    g.strokeStyle = color ? '#4a6274' : '#3a3f48'; g.lineWidth = lw; g.beginPath(); g.moveTo(x + x0 * w, y + y0 * h); g.lineTo(x + x1 * w, y + y1 * h); g.stroke();
-  }
-  g.restore();
-}
-function dot(x, y, t, s = 1) {
-  const p = (t * 0.7) % 1;
-  circle(x, y, s * (22 + p * 70), `rgba(76,155,255,${0.30 * (1 - p)})`);
-  circle(x, y, s * 25, '#fff'); circle(x, y, s * 18, BLUE);
-}
-function phone(x, y, w, h, screen) {
-  g.save(); shadow('rgba(0,0,0,0.7)', 60, 26); rr(x, y, w, h, w * 0.12, '#22252d'); g.restore();
-  rr(x, y, w, h, w * 0.12, null, '#565b67', 3);
-  g.save(); g.beginPath(); g.roundRect(x + 14, y + 14, w - 28, h - 28, w * 0.095); g.clip();
-  g.fillStyle = '#0b0e14'; g.fillRect(x, y, w, h); screen(x + 14, y + 14, w - 28, h - 28); g.restore();
-  rr(x + w / 2 - w * 0.13, y + 28, w * 0.26, w * 0.055, 20, '#05060a');
-}
-function pin(x, y, col, label) {
-  circle(x, y, 40, 'rgba(10,12,18,0.95)', col, 4); satellite(x, y - 3, 0.13);
-  text(label, x, y - 56, 26, col, { w: 800, ls: 2 });
-}
-function check(x, y, s, col) { g.strokeStyle = col; g.lineWidth = s * 0.24; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - s / 2, y); g.lineTo(x - s / 8, y + s * 0.38); g.lineTo(x + s / 2, y - s * 0.38); g.stroke(); }
-function stamp(t, t0, str, x, y, size = 62) {
-  const k = inn(t, t0, 0.35);
-  alpha(k, () => at(x, y, 1.25 - 0.25 * k, -0.09, () => {
-    const w = tw(str, size, 800, 'J', 4) + 60;
-    rr(-w / 2, -size * 0.85, w, size * 1.5, 12, 'rgba(24,8,6,0.93)', RED, 6);
-    text(str, 0, size * 0.24, size, RED, { w: 800, ls: 4 });
-  }));
+function noSignal(x, y) {
+  const g = G();
+  for (let i = 0; i < 4; i++) rr(x + i * 17, y - 10 - i * 11, 11, 14 + i * 11, 3, 'rgba(255,255,255,0.18)');
+  g.strokeStyle = C.red; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 6, y - 44); g.lineTo(x + 66, y + 10); g.stroke();
 }
 
-// ---------------------------------------------------------------- scenes
+// 1 — the puzzle
 function s1(t) {
-  sky('#0b0d18', '#171523', '#05060a', 'rgba(150,80,40,0.30)', 620); stars(t);
-  [['#1a1622', 1010, 90, 0.9], ['#120f19', 1130, 70, 2.3], ['#0a090f', 1260, 60, 4.1]].forEach(([c, y, a, p]) => {
-    g.fillStyle = c; g.beginPath(); g.moveTo(0, 1920);
-    for (let x = 0; x <= 1080; x += 20) g.lineTo(x, y + a * Math.sin(x / 190 + p) + 24 * Math.sin(x / 57 + p * 3));
-    g.lineTo(1080, 1920); g.fill();
+  backdrop(t, { top: '#060818', mid: '#1A1838', key: '#B7603A', gy: 640 }); mountains(t);
+  const k = expo(t / 1.3);
+  M.phone(540, lerp(960, 715, k), 470, 880, (w, h) => {
+    M.mapArt(0, 0, w, h, { route: (t - 0.5) / 6 });
+    const u = smooth(t / (en('a2') + 0.6)); M.locator(lerp(w * 0.27, w * 0.5, u), lerp(h * 0.7, h * 0.5, u), t, 0.95);
+    card(22, 92, w - 44, 92, 22); noSignal(54, 160); text('Tidak ada layanan', w / 2 + 34, 150, 30, C.red, { w: 800 });
+    card(22, h - 150, w - 44, 122, 26); text('LOKASI KAMU', w / 2, h - 108, 22, C.mute, { ls: 6 }); text('Posisi ditemukan', w / 2, h - 62, 36, C.cream, { w: 800 }); check(w - 62, h - 90, 24, C.teal, inn(t, st('a2'), 0.6));
+  }, { ry: -0.34 + 0.3 * inOut(t / 6) + Math.sin(t * 0.8) * 0.04, rx: 0.06, rz: Math.sin(t * 0.6) * 0.012 });
+  const badge = (t0, x, y, title, val, frac, label) => pop(t, t0, x, y, () => {
+    card(x - 125, y - 105, 250, 210, 30, { accent: C.red });
+    const g = G(); g.lineWidth = 13; g.lineCap = 'round';
+    g.strokeStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.arc(x, y - 18, 55, 0, TAU); g.stroke();
+    g.strokeStyle = C.red; g.beginPath(); g.arc(x, y - 18, 55, -Math.PI / 2, -Math.PI / 2 + TAU * Math.max(0.001, frac)); g.stroke();
+    text(val, x, y - 7, 30, C.cream, { f: 'M', w: 800 }); text(title, x, y + 82, 24, C.mute, { ls: 4 });
   });
-  rise(t, 0, () => eyebrow('JAUH DARI SINYAL', 205), 16, 0.4);
-  const bob = Math.sin(t * 1.4) * 6;
-  at(0, bob, 1, 0, () => {
-    phone(290, 260, 500, 880, (x, y, w, h) => {
-      mapArt(x, y, w, h, 0, t);
-      const k = smooth(t / (en('a2') + 0.5));
-      const px = lerp(x + 110, x + 330, k), py = lerp(y + h * 0.536, y + h * 0.470, k);
-      dot(px, py, t);
-      rr(x + 24, y + 74, w - 48, 74, 16, 'rgba(12,14,20,0.94)');
-      text('Tidak ada layanan', x + w / 2, y + 122, 30, RED, { w: 700 });
-      rr(x + 24, y + h - 130, w - 48, 100, 18, 'rgba(12,14,20,0.94)');
-      text('LOKASI KAMU', x + w / 2, y + h - 92, 22, MUTE, { ls: 5 });
-      text('Posisi ditemukan', x + w / 2, y + h - 52, 32, CREAM, { w: 800 });
-    });
-  });
-  rise(t, wt('a1', 'kuota'), () => chip('KUOTA 0 MB', 310, 1230, RED, 30));
-  rise(t, wt('a1', 'sinyal'), () => chip('SINYAL HILANG', 750, 1230, RED, 30));
-  stamp(t, wt('a2', 'kok'), 'KOK BISA?', 540, 700, 82);
+  const d = ease((t - wt('a1', 'kuota')) / 1.1);
+  badge(wt('a1', 'kuota') - 0.15, 160, 520, 'KUOTA', (1.2 * (1 - d)).toFixed(1).replace('.', ',') + ' GB', 1 - d);
+  const s = ease((t - wt('a1', 'sinyal')) / 0.9);
+  badge(wt('a1', 'sinyal') - 0.15, 920, 830, 'SINYAL', Math.round(4 * (1 - s)) + ' bar', 1 - s);
+  pop(t, wt('a2', 'kok') - 0.1, 540, 1235, () => { card(260, 1180, 560, 112, 56, { accent: C.amb }); text('KOK BISA TAHU?', 540, 1256, 54, C.gold, { w: 800, ls: 3, glow: 16 }); });
 }
 
-function earth(cx, cy, r, t) {
-  radial(cx, cy, r * 1.7, 'rgba(80,150,255,0.35)');
-  const gr = g.createRadialGradient(cx - r * 0.45, cy - r * 0.45, r * 0.1, cx, cy, r);
-  gr.addColorStop(0, '#3f88c5'); gr.addColorStop(0.65, '#1b4a7a'); gr.addColorStop(1, '#0a1c36');
-  circle(cx, cy, r, gr);
-  g.save(); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.clip();
-  g.fillStyle = 'rgba(92,150,100,0.85)';
-  const lands = [[0, -60, 90, 60], [90, 10, 60, 100], [230, -90, 110, 55], [300, 80, 70, 70], [420, -10, 100, 80], [520, 110, 80, 40], [140, 150, 50, 35]];
-  for (const [lx, ly, a, b] of lands) {
-    const x = ((lx + t * 18) % 640) - 320;
-    for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(cx + x + Math.cos(i * 2.1) * a * 0.5, cy + ly + Math.sin(i * 1.7) * b * 0.55, a * 0.45, b * 0.42, i, 0, TAU); g.fill(); }
-  }
-  const sh = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r); sh.addColorStop(0.4, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,10,0.7)');
-  g.fillStyle = sh; g.fillRect(cx - r, cy - r, r * 2, r * 2); g.restore();
-}
-function orbits(cx, cy, t, front, a) {
+// 2 — constellation
+function sats(t, cx, cy, R, view, front, a) {
   for (let i = 0; i < 6; i++) {
-    const rot = (i / 6) * Math.PI + 0.12;
-    g.save(); g.translate(cx, cy); g.rotate(rot);
-    g.strokeStyle = `rgba(246,164,49,${0.30 * a})`; g.lineWidth = 2;
-    g.beginPath(); g.ellipse(0, 0, 362, 112, 0, front ? 0 : Math.PI, front ? Math.PI : TAU); g.stroke();
+    const raan = i * 60 + 12;
+    GL.orbit(cx, cy, R, view, raan, 55, front, a);
     for (let j = 0; j < 2; j++) {
-      const an = (t * 0.35 + i * 1.3 + j * Math.PI) % TAU;
-      if ((an < Math.PI) === front) { const x = Math.cos(an) * 362, y = Math.sin(an) * 112; alpha(a, () => satellite(x, y, front ? 0.17 : 0.13, -rot)); }
+      const v = GL.orbitPoint(raan, 55, t * 0.3 + i * 1.1 + j * Math.PI, view);
+      if ((v[2] < 0) === front) alpha(a * (front ? 1 : 0.6), () => M.satellite(cx + v[0] * R, cy + v[1] * R, (0.115 - v[2] * 0.028), t * 0.4 + i, 0.5));
     }
-    g.restore();
   }
 }
-function s2(t) {
-  sky('#06070d', '#0c1020', '#05060a', 'rgba(60,90,170,0.22)', 830); stars(t, 1.3);
-  const a = inn(t, st('b1') - 0.4, 0.9);
-  orbits(540, 825, t, false, a); earth(540, 825, 210 * (0.9 + 0.1 * a), t); orbits(540, 825, t, true, a);
-  rise(t, wt('b1', 'gps') - 0.15, () => {
-    g.save(); g.font = '210px J800'; g.textAlign = 'center'; g.fillStyle = vgrad(170, 330, [[0.2, CREAM], [1, AMB]]); shadow('rgba(246,164,49,0.5)', 30); g.fillText('GPS', 540, 330); g.restore();
-    g.fillStyle = AMB; g.fillRect(350, 358, 380, 4);
-    text('GLOBAL POSITIONING SYSTEM', 540, 408, 28, CREAM, { ls: 6 });
+function s2(t, lt) {
+  backdrop(t, { top: '#03040B', mid: '#0A1030', key: C.blue, fill: C.violet, gy: 820, stars: 1.4 });
+  const a = inn(t, st('b1') - 0.4, 1), view = { lon0: 40 + lt * 9.5, tilt: -14 };
+  const R = 238 * (0.55 + 0.45 * expo(lt / 1.6)), cy = 835;
+  sats(t, 540, cy, R, view, false, a); GL.globe(540, cy, R, view); sats(t, 540, cy, R, view, true, a);
+  headline(t, wt('b1', 'gps') - 0.2, 'GPS', 540, 400, 190);
+  rise(t, wt('b1', 'sistem') - 0.1, () => text('GLOBAL POSITIONING SYSTEM', 540, 452, 28, C.cream, { ls: 7 }), 20);
+  const stat = (x, val, label, frac, t0) => pop(t, t0 - 0.2, x + 225, 1300, () => {
+    card(x, 1228, 450, 148, 30, { accent: C.amb });
+    const k = ease((t - t0) / 1.2);
+    text(val(k), x + 225, 1312, 72, C.gold, { w: 800, f: 'M', glow: 14 });
+    text(label, x + 225, 1352, 23, C.mute, { ls: 5 });
+    rr(x + 40, 1372, 370 * frac * k, 5, 3, C.amb);
   });
-  const stat = (x, big, small, t0) => rise(t, t0, () => {
-    card(x, 1225, 440, 150);
-    const k = ease((t - t0) / 0.9);
-    text(big(k), x + 220, 1312, 78, AMB, { w: 800, f: 'M', glow: 14 });
-    text(small, x + 220, 1353, 25, MUTE, { ls: 5 });
-  });
-  stat(80, (k) => '±' + Math.round(31 * k), 'SATELIT AKTIF', wt('b2', '31') - 0.2);
-  stat(560, (k) => Math.round(20200 * k).toLocaleString('id-ID'), 'KM DI ATAS BUMI', wt('b2', '20200') - 0.2);
+  stat(75, (k) => '±' + Math.round(31 * k), 'SATELIT AKTIF', 1, wt('b2', '31'));
+  stat(555, (k) => id(20200 * k), 'KM DI ATAS BUMI', 1, wt('b2', '20200'));
 }
 
-function s3(t) {
-  sky('#0a0a18', '#1a1430', '#08070d', 'rgba(130,80,160,0.22)', 700); stars(t);
-  const fy = Math.sin(t * 1.2) * 8;
-  for (let i = 0; i < 6; i++) {
-    const p = (t * 0.45 + i / 6) % 1, r = 80 + p * 760;
-    g.strokeStyle = `rgba(246,164,49,${0.45 * (1 - p)})`; g.lineWidth = 4;
-    g.beginPath(); g.arc(540, 420, r, Math.PI * 0.28, Math.PI * 0.72); g.stroke();
-  }
-  eyebrow('SIARAN DARI ORBIT', 205);
-  rise(t, st('c_1') - 0.3, () => satellite(540, 390 + fy, 1.25), -40);
-  rise(t, wt('c_1', 'dua') - 0.3, () => {
-    card(150, 600, 780, 250);
-    text('PESAN SATELIT #07', 195, 655, 24, AMB, { al: 'left', ls: 5, w: 800 });
-    g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(195, 678, 690, 2);
-    rise(t, wt('c_1', 'posisinya') - 0.15, () => { text('POSISI', 195, 740, 30, MUTE, { al: 'left', ls: 4 }); text('X  Y  Z  orbit', 885, 740, 34, CREAM, { f: 'M', w: 700, al: 'right' }); }, 14);
-    rise(t, wt('c_1', 'jam') - 0.15, () => { text('JAM KIRIM', 195, 812, 30, MUTE, { al: 'left', ls: 4 }); text('07:15:' + (42 + (t % 10) / 1000).toFixed(6).padStart(9, '0').replace('.', ','), 885, 812, 34, AMB, { f: 'M', w: 700, al: 'right' }); }, 14);
+// 3 — broadcast
+function s3(t, lt) {
+  const g = G();
+  backdrop(t, { top: '#08061A', mid: '#22133C', key: C.violet, fill: C.amb, gy: 600, stars: 1.1 });
+  floorGrid(t, 1010, C.violet, 0.22);
+  const sy = 420 + Math.sin(t * 1.1) * 10;
+  // signal cone with expanding fronts
+  g.fillStyle = lin(0, sy + 120, 0, 1100, ['rgba(246,164,49,0.22)', 'rgba(246,164,49,0)']); g.beginPath(); g.moveTo(520, sy + 130); g.lineTo(560, sy + 130); g.lineTo(880, 1130); g.lineTo(200, 1130); g.fill();
+  for (let i = 0; i < 7; i++) { const p = (t * 0.5 + i / 7) % 1; g.strokeStyle = `rgba(255,205,120,${0.6 * (1 - p)})`; g.lineWidth = 3 + 3 * (1 - p); g.beginPath(); g.ellipse(540, sy + 140 + p * 850, 24 + p * 320, 7 + p * 78, 0, 0, TAU); g.stroke(); }
+  const k = expo(lt / 1.4);
+  glow(540, sy, 260, 'rgba(255,190,90,0.30)');
+  M.satellite(lerp(1250, 540, k), lerp(150, sy, k), 1.28, 0.55 * Math.sin(t * 0.45) + 0.25, -0.1, -0.3);
+  rise(t, wt('c_1', 'dua') - 0.4, () => {
+    card(90, 640, 900, 270, 30, { accent: C.amb });
+    text('PAKET DATA DARI SATELIT', 135, 695, 24, C.amb, { al: 'left', ls: 5, w: 800 });
+    for (let i = 0; i < 26; i++) text(Math.sin(i * 7.3 + Math.floor(t * 9) * 1.7) > 0 ? '1' : '0', 700 + i * 10, 694, 18, 'rgba(246,164,49,0.45)', { f: 'M', w: 500 });
+    rr(135, 718, 810, 2, 1, 'rgba(255,255,255,0.12)');
+    rise(t, wt('c_1', 'posisinya') - 0.15, () => { text('1  POSISI SATELIT', 135, 782, 32, C.cream, { al: 'left', ls: 3, w: 800 }); text('orbit X · Y · Z', 945, 782, 32, C.teal, { f: 'M', w: 700, al: 'right' }); }, 18);
+    rise(t, wt('c_1', 'jam') - 0.15, () => { text('2  JAM KIRIM', 135, 862, 32, C.cream, { al: 'left', ls: 3, w: 800 }); text('07:15:' + (42 + (t % 10) / 1000).toFixed(6).replace('.', ','), 945, 862, 34, C.gold, { f: 'M', w: 700, al: 'right' }); }, 18);
   });
-  rise(t, st('c_1'), () => {
-    phone(420, 900, 240, 330, (x, y, w, h) => { mapArt(x, y, w, h, 0, t); dot(x + w / 2, y + h / 2 + 10, t, 0.8); });
+  rise(t, st('c_1') + 0.2, () => M.phone(540, 1150, 210, 380, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.55); }, { ry: Math.sin(t * 0.9) * 0.18, rx: 0.08 }), 90);
+  const arrow = (t0, x, title, sub, col, ok) => pop(t, t0, x, 1100, () => {
+    card(x - 145, 1010, 290, 200, 30, { accent: col });
+    const dir = ok ? 1 : -1, ax = x, ay = 1063;
+    trace([[ax, ay - 28 * dir], [ax, ay + 28 * dir]], 1, col, 9); trace([[ax - 18, ay + 10 * dir], [ax, ay + 28 * dir], [ax + 18, ay + 10 * dir]], 1, col, 9);
+    if (!ok) trace([[ax - 40, ay + 34], [ax + 40, ay - 34]], inn(t, t0 + 0.3, 0.3), C.cream, 7);
+    text(title, x, 1150, 36, col, { w: 800, ls: 2 }); text(sub, x, 1186, 23, C.mute, { ls: 3 });
   });
-  rise(t, wt('c_2', 'mendengarkan') - 0.2, () => { chip('HANYA', 230, 1040, TEAL, 30); chip('MENERIMA', 230, 1115, TEAL, 30); });
-  rise(t, wt('c_2', 'tidak') - 0.1, () => { chip('TIDAK', 850, 1040, RED, 30); chip('MENGIRIM', 850, 1115, RED, 30); });
-  rise(t, wt('c_2', 'kuota') - 0.3, () => {
-    card(250, 1265, 580, 96, 18, 'rgba(12,30,28,0.95)', 'rgba(55,194,164,0.5)');
-    text('KUOTA TERPAKAI', 290, 1325, 28, CREAM, { al: 'left', ls: 4 });
-    text('0 KB', 790, 1328, 44, TEAL, { al: 'right', f: 'M', w: 800, glow: 12 });
-  });
+  arrow(wt('c_2', 'mendengarkan') - 0.2, 215, 'MENERIMA', 'hanya mendengar', C.teal, true);
+  arrow(wt('c_2', 'tidak') - 0.1, 865, 'MENGIRIM', 'tidak sama sekali', C.red, false);
+  pop(t, wt('c_2', 'kuota') - 0.4, 540, 1372, () => { card(280, 1335, 520, 76, 38, { accent: C.teal }); text('KUOTA TERPAKAI', 320, 1384, 26, C.cream, { al: 'left', ls: 3 }); text('0 KB', 760, 1386, 40, C.teal, { al: 'right', f: 'M', w: 800, glow: 14 }); });
 }
 
-function s4(t) {
-  sky('#090b14', '#111a2a', '#06070b', 'rgba(70,110,150,0.20)', 700); stars(t, 0.6);
+// 4 — distance from time
+function pitch(x, y, w, h) { const g = G(); rr(x, y, w, h, 6, '#1E6B45'); for (let i = 0; i < 6; i += 2) rr(x + (i * w) / 6, y, w / 6, h, 0, '#237A4F'); g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 2.5; g.strokeRect(x + 6, y + 6, w - 12, h - 12); g.beginPath(); g.moveTo(x + w / 2, y + 6); g.lineTo(x + w / 2, y + h - 6); g.stroke(); circle(x + w / 2, y + h / 2, h * 0.17, null, 'rgba(255,255,255,0.75)', 2.5); g.strokeRect(x + 6, y + h * 0.25, w * 0.13, h * 0.5); g.strokeRect(x + w - 6 - w * 0.13, y + h * 0.25, w * 0.13, h * 0.5); }
+function s4(t, lt) {
+  backdrop(t, { top: '#04101A', mid: '#0C2238', key: C.blue, fill: C.teal, gy: 620 });
+  floorGrid(t, 1060, C.blue, 0.2);
   const sw = wt('d2', 'waktunya') - 0.35;
   alpha(out(t, sw - 0.3), () => {
-    text('WAKTU TEMPUH SINYAL', 90, 210, 26, MUTE, { al: 'left', ls: 5 });
-    text('Waktu jadi jarak', 90, 275, 54, CREAM, { al: 'left', w: 800 });
-    const A = [240, 480], B = [820, 880];
-    g.save(); g.setLineDash([4, 16]); g.lineCap = 'round'; g.strokeStyle = 'rgba(246,164,49,0.7)'; g.lineWidth = 5; g.beginPath(); g.moveTo(A[0] + 70, A[1] + 50); g.lineTo(B[0] - 40, B[1] - 40); g.stroke(); g.restore();
-    const p = (t * 0.8) % 1, px = lerp(A[0] + 70, B[0] - 40, p), py = lerp(A[1] + 50, B[1] - 40, p);
-    radial(px, py, 70, 'rgba(255,200,110,0.9)'); circle(px, py, 11, '#fff3d8');
-    satellite(A[0], A[1], 0.72, 0.6);
-    phone(775, 840, 170, 280, (x, y, w, h) => { mapArt(x, y, w, h, 0, t); dot(x + w / 2, y + h / 2, t, 0.6); });
-    rise(t, wt('d1', 'cahaya') - 0.25, () => { card(560, 450, 440, 150); text('KECEPATAN CAHAYA', 780, 503, 23, MUTE, { ls: 4 }); text('±300.000 km/dtk', 780, 565, 40, AMB, { f: 'M', w: 800 }); });
-    rise(t, wt('d1', 'jarak') - 0.4, () => {
-      card(90, 1180, 900, 160);
-      text('CARA HP MENGHITUNGNYA', 130, 1228, 22, AMB, { al: 'left', ls: 5, w: 800 });
-      text('Jarak = kecepatan cahaya × waktu tempuh', 540, 1300, 38, CREAM, { w: 800 });
+    const A = [250, 430], B = [845, 820], path = Array.from({ length: 41 }, (_, i) => [lerp(A[0] + 90, B[0] - 70, i / 40), lerp(A[1] + 55, B[1] - 60, i / 40)]);
+    trace(path, inn(t, st('d1'), 0.9), rgba(C.amb, 0.55), 4);
+    const p = (t * 0.75) % 1, px = lerp(path[0][0], path[40][0], p), py = lerp(path[0][1], path[40][1], p);
+    for (let i = 0; i < 4; i++) circle(px, py, 16 + i * 17 + ((t * 40) % 17), null, `rgba(255,205,120,${0.45 - i * 0.1})`, 3);
+    glow(px, py, 90, 'rgba(255,200,110,0.9)'); circle(px, py, 12, '#FFF6E0');
+    M.satellite(A[0], A[1], 0.68, 0.6 + Math.sin(t * 0.6) * 0.25, 0.55);
+    M.phone(B[0], B[1], 185, 340, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.5); }, { ry: -0.35 + Math.sin(t) * 0.08 });
+    pop(t, wt('d1', 'cahaya') - 0.3, 760, 450, () => { card(545, 375, 455, 165, 30, { accent: C.amb }); text('KECEPATAN CAHAYA', 772, 428, 23, C.mute, { ls: 5 }); text('300.000 km/dtk', 772, 500, 46, C.gold, { f: 'M', w: 800, glow: 12 }); });
+    rise(t, wt('d1', 'lama') - 0.3, () => {
+      card(75, 1040, 930, 300, 34, { accent: C.blue });
+      text('CONTOH PERHITUNGAN HP', 125, 1098, 23, C.blue, { al: 'left', ls: 5, w: 800 });
+      const col = (x, big, small, color, t0) => rise(t, t0, () => { text(big, x, 1210, 54, color, { f: 'M', w: 800 }); text(small, x, 1262, 24, C.mute, { ls: 3 }); }, 20);
+      col(230, '0,067 s', 'waktu tempuh', C.teal, wt('d1', 'lama'));
+      col(415, '×', '', C.cream, wt('d1', 'lama') + 0.2);
+      col(575, '300.000', 'km per detik', C.gold, wt('d1', 'lama') + 0.35);
+      col(720, '≈', '', C.cream, wt('d1', 'jarak'));
+      col(865, '20.100', 'kilometer', C.cream, wt('d1', 'jarak') + 0.15);
     });
   });
-  alpha(inn(t, sw, 0.4), () => {
-    eyebrow('JAM MELESET SEDIKIT SAJA', 260, RED);
-    text('0,000001', 540, 520, 170, AMB, { f: 'M', w: 800, glow: 28 });
-    text('DETIK  (sepersejuta)', 540, 600, 32, MUTE, { ls: 5 });
-    rise(t, wt('d2', 'jaraknya') - 0.2, () => {
-      card(130, 700, 820, 340, 28, 'rgba(32,13,13,0.95)', 'rgba(240,85,58,0.55)');
-      text('JARAKNYA SALAH', 540, 775, 28, CREAM, { ls: 7 });
-      text(Math.round(300 * ease((t - wt('d2', 'jaraknya')) / 0.9)) + ' m', 540, 945, 170, RED, { w: 800, glow: 24 });
-      const k = ease((t - wt('d2', 'jaraknya')) / 0.9);
-      g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(200, 985, 680, 10); g.fillStyle = RED; g.fillRect(200, 985, 680 * k, 10);
+  alpha(inn(t, sw, 0.3), () => {
+    headline(t, sw, '0,000001', 540, 440, 168, { c0: C.gold, c1: '#D9771B' });
+    rise(t, sw + 0.2, () => text('DETIK  ·  SEPERSEJUTA', 540, 510, 30, C.mute, { ls: 7 }), 20);
+    rise(t, wt('d2', 'jaraknya') - 0.25, () => {
+      card(90, 590, 900, 660, 36, { accent: C.red });
+      text('JARAKNYA SALAH', 540, 668, 28, C.cream, { ls: 8, w: 800 });
+      const k = ease((t - wt('d2', 'jaraknya')) / 1.2);
+      text(Math.round(300 * k) + ' meter', 540, 830, 132, C.red, { w: 800, glow: 26 });
+      for (let i = 0; i < 3; i++) alpha(clamp(k * 3.4 - i), () => pitch(135 + i * 272, 900, 262, 170));
+      trace([[135, 1110], [941, 1110]], k, C.gold, 6); for (const x of [135, 941]) alpha(clamp(k * 3 - (x > 500 ? 2 : 0)), () => rr(x - 3, 1090, 6, 40, 3, C.gold));
+      rise(t, wt('d2', '300'), () => text('≈ 3 lapangan bola berjajar', 540, 1195, 34, C.cream, { w: 700 }), 18);
     });
-    rise(t, wt('d2', '300') + 0.2, () => chip('SEKITAR 3 LAPANGAN BOLA', 540, 1150, RED, 30));
   });
 }
 
-function s5(t) {
-  sky('#08090f', '#10151f', '#06070b', 'rgba(150,100,40,0.18)', 650);
-  const X = 60, Y = 180, Wd = 960, Hd = 960, P = [545, 660];
-  card(X, Y, Wd, Hd, 36, '#0e141c');
-  mapArt(X + 6, Y + 6, Wd - 12, Hd - 12, 32, t, false);
-  g.save(); g.beginPath(); g.roundRect(X + 6, Y + 6, Wd - 12, Hd - 12, 32); g.clip();
-  const sats = [[250, 400, AMB, 'SATELIT 1', wt('e1', 'pertama')], [860, 480, TEAL, 'SATELIT 2', wt('e1', 'kedua')], [430, 1010, BLUE, 'SATELIT 3', wt('e1', 'ketiga')]];
-  for (const [x, y, c, , t0] of sats) {
-    const k = inn(t, t0 - 0.15, 1.1); if (k <= 0) continue;
-    const r = Math.hypot(P[0] - x, P[1] - y) * k;
-    alpha(0.10, () => circle(x, y, r, c));
-    g.save(); shadow(c, 16); circle(x, y, r, null, c, 6); g.restore();
-    g.setLineDash([8, 12]); g.strokeStyle = c; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); const an = Math.atan2(P[1] - y, P[0] - x); g.lineTo(x + Math.cos(an) * r, y + Math.sin(an) * r); g.stroke(); g.setLineDash([]);
+// 5 — trilateration on a tilted 3D map
+function s5(t, lt) {
+  const g = G();
+  backdrop(t, { top: '#05070F', mid: '#101B30', key: C.amb, fill: C.blue, gy: 720 });
+  const yaw = lerp(-0.34, 0.16, inOut(lt / 9)), pitchA = 0.92;
+  const P = (x, z, h = 0) => {
+    const c = Math.cos(yaw), s = Math.sin(yaw), X = x * c - z * s, Z = x * s + z * c;
+    const Y = -h * Math.sin(pitchA) - Z * Math.cos(pitchA), D = Z * Math.sin(pitchA) - h * Math.cos(pitchA), k = 2300 / (2300 + D);
+    return [540 + X * k, 800 + Y * k];
+  };
+  const poly = (pts, fill, stroke, lw = 2) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } };
+  const slab = [P(-500, -520), P(-500, 520), P(500, 520), P(500, -520)];
+  poly(slab.map(([x, y]) => [x, y + 30]), '#070B13');
+  poly(slab, lin(0, 350, 0, 1200, ['#101C2C', '#1B2D44']), rgba(C.blue, 0.55), 3);
+  g.save(); poly(slab, null, null); g.clip();
+  const q = E.seeded(424);
+  for (let i = 0; i < 120; i++) { const x = -500 + q() * 970, z = -520 + q() * 1000, w = 24 + q() * 60, d = 24 + q() * 60, h = 10 + q() * 36; const top = [P(x, z, h), P(x, z + d, h), P(x + w, z + d, h), P(x + w, z, h)]; poly([P(x, z), P(x + w, z), top[3], top[0]], '#17263A'); poly(top, i % 8 ? '#22344C' : '#1E5142'); }
+  for (const [a, b, lw] of [[[-500, -180], [500, -90], 22], [[-500, 150], [500, 200], 12], [[-170, -520], [-110, 520], 16], [[230, -520], [160, 520], 10], [[-500, -450], [380, 520], 8]]) trace([P(...a), P(...b)], 1, '#4A6482', lw, 0);
+  const U = [20, -30];
+  const list = [[-310, 250, C.amb, 'SATELIT 1', wt('e1', 'pertama')], [340, 170, C.teal, 'SATELIT 2', wt('e1', 'kedua')], [-30, -440, C.blue, 'SATELIT 3', wt('e1', 'ketiga')]];
+  for (const [x, z, c, , t0] of list) {
+    const k = inOut((t - t0 + 0.15) / 1.2); if (k <= 0) continue;
+    const r = Math.hypot(U[0] - x, U[1] - z) * k, ring = Array.from({ length: 97 }, (_, i) => P(x + Math.cos((i / 96) * TAU) * r, z + Math.sin((i / 96) * TAU) * r));
+    poly(ring, rgba(c, 0.09)); trace(ring, 1, c, 6, 18);
+    const sw = (t * 0.9 + x) % TAU; trace([P(x, z), P(x + Math.cos(sw) * r, z + Math.sin(sw) * r)], 1, rgba(c, 0.5), 3, 0);
   }
-  for (const [x, y, c, l, t0] of sats) rise(t, t0 - 0.35, () => pin(x, y, c, l), 20);
-  const lock = wt('e1', 'mengunci');
-  alpha(inn(t, lock, 0.4), () => { dot(P[0], P[1], t, 1.15); });
   g.restore();
-  rise(t, lock + 0.15, () => chip('POSISIMU', 730, 700, BLUE, 30), 16);
+  for (const [x, z, c, name, t0] of list) pop(t, t0 - 0.35, ...P(x, z), () => {
+    const base = P(x, z), top = P(x, z, 190);
+    circle(base[0], base[1], 9, c); trace([base, top], 1, rgba(c, 0.8), 3);
+    circle(top[0], top[1], 58, 'rgba(9,12,20,0.92)', c, 4); M.satellite(top[0], top[1], 0.19, t * 0.7, -0.2);
+    text(name, top[0], top[1] - 76, 26, c, { w: 800, ls: 2 });
+  });
+  const lock = wt('e1', 'mengunci');
+  if (t > lock - 0.1) {
+    const [x, y] = P(...U), [hx, hy] = P(U[0], U[1], 120 * expo((t - lock) / 0.6));
+    for (let i = 0; i < 3; i++) { const p = (t * 0.7 + i / 3) % 1; circle(x, y, p * 110, null, `rgba(78,156,255,${1 - p})`, 4); }
+    trace([[x, y], [hx, hy]], 1, C.blue, 5); glow(hx, hy, 90, 'rgba(78,156,255,0.8)'); circle(hx, hy, 27, '#fff'); circle(hx, hy, 19, C.blue);
+    pop(t, lock + 0.15, hx + 130, hy - 10, () => chip('POSISIMU', hx + 140, hy - 8, C.blue, 30));
+  }
+  const fix = wt('e2', 'mengoreksi') + 0.5, ok = t > fix, secs = 42 + (t % 10) / 100;
+  const box = (x, label, val, col, t0) => rise(t, t0, () => { card(x, 1215, 450, 160, 30, { accent: col }); text(label, x + 225, 1268, 24, C.mute, { ls: 5 }); text(val, x + 225, 1340, 48, col, { f: 'M', w: 800 }); }, 60);
   const e = wt('e2', 'satelit') - 0.2;
-  rise(t, e, () => {
-    const fix = wt('e2', 'mengoreksi') + 0.5, ok = t > fix;
-    const jitter = ok ? 0 : Math.sin(t * 23) * 37;
-    const box = (x, label, val, col) => { card(x, 1190, 460, 170); text(label, x + 230, 1245, 25, MUTE, { ls: 5 }); text(val, x + 230, 1320, 48, col, { f: 'M', w: 800 }); };
-    const secs = 42 + (t % 10) / 100;
-    box(60, 'JAM HP', '07:15:' + (secs + (ok ? 0 : 0.37 + jitter / 1000)).toFixed(3).replace('.', ','), ok ? TEAL : RED);
-    box(560, 'JAM ATOM SATELIT', '07:15:' + secs.toFixed(3).replace('.', ','), TEAL);
-    alpha(inn(t, fix, 0.3), () => { circle(540, 1190, 34, '#0e2a25', TEAL, 3); check(540, 1190, 32, TEAL); });
+  box(75, 'JAM HP', '07:15:' + (secs + (ok ? 0 : 0.37 + Math.sin(t * 23) * 0.037)).toFixed(3).replace('.', ','), ok ? C.teal : C.red, e);
+  box(555, 'JAM ATOM SATELIT', '07:15:' + secs.toFixed(3).replace('.', ','), C.teal, e + 0.15);
+  pop(t, fix, 540, 1215, () => { circle(540, 1215, 38, '#0E2A25', C.teal, 3); check(540, 1215, 34, C.teal, inn(t, fix, 0.4)); });
+}
+
+// 6 — relativity (new insight)
+function clockFace(x, y, r, speed, t, col, label) {
+  const g = G();
+  glow(x, y, r * 1.8, rgba(col, 0.2));
+  draw(extrude(polygon(r + 16, 48), 36, '#59627A', { front: '#0D111C', side: '#8791A8', spec: 0.8 }), x, y, { ry: Math.sin(t * 0.8 + x) * 0.14, rx: -0.08 });
+  for (let i = 0; i < 60; i++) { const a = (i / 60) * TAU; trace([[x + Math.cos(a) * r * (i % 5 ? 0.88 : 0.8), y + Math.sin(a) * r * (i % 5 ? 0.88 : 0.8)], [x + Math.cos(a) * r * 0.94, y + Math.sin(a) * r * 0.94]], 1, i % 5 ? 'rgba(255,255,255,0.3)' : col, i % 5 ? 2 : 5, 0); }
+  const sec = t * speed;
+  trace([[x, y], [x + Math.sin(sec / 9) * r * 0.45, y - Math.cos(sec / 9) * r * 0.45]], 1, C.cream, 10, 0);
+  trace([[x, y], [x + Math.sin(sec) * r * 0.74, y - Math.cos(sec) * r * 0.74]], 1, col, 5);
+  circle(x, y, 13, col);
+  text(label, x, y + r + 76, 27, C.cream, { w: 800, ls: 4 });
+}
+function s6(t, lt) {
+  backdrop(t, { top: '#0B0614', mid: '#241338', key: C.violet, fill: C.amb, gy: 560, stars: 1.2 });
+  const sw = st('r2') - 0.35;
+  alpha(out(t, sw - 0.3), () => {
+    pop(t, st('r1') - 0.3, 300, 540, () => clockFace(300, 540, 170, 1.6, t, C.teal, 'JAM DI BUMI'));
+    pop(t, st('r1') - 0.1, 780, 540, () => clockFace(780, 540, 170, 2.5, t, C.amb, 'JAM SATELIT'));
+    headline(t, wt('r1', '38') - 0.2, '+38 µs', 540, 965, 150);
+    rise(t, wt('r1', '38'), () => text('LEBIH CEPAT SETIAP HARI', 540, 1025, 29, C.cream, { ls: 6 }), 20);
+    const bar = (y, label, v, col, t0) => rise(t, t0, () => { text(label, 110, y, 29, C.cream, { al: 'left' }); rr(110, y + 20, 860, 22, 11, 'rgba(255,255,255,0.08)'); rr(110, y + 20, Math.max(22, 860 * (Math.abs(v) / 45) * ease((t - t0) / 1)), 22, 11, col); text((v > 0 ? '+' : '−') + Math.abs(v) + ' µs', 970, y, 32, col, { al: 'right', f: 'M', w: 800 }); });
+    bar(1125, 'Gravitasi lebih lemah', 45, C.amb, wt('r1', 'mikrodetik'));
+    bar(1245, 'Bergerak sangat cepat', -7, C.blue, wt('r1', 'mikrodetik') + 0.35);
+  });
+  alpha(inn(t, sw, 0.35), () => {
+    const u = clamp((t - wt('r2', 'posisimu')) / 2.6), x = lerp(235, 830, inOut(u)), y = lerp(900, 640, inOut(u));
+    rise(t, sw, () => {
+      card(75, 370, 930, 700, 40, { accent: C.violet });
+      const g = G(); g.save(); g.beginPath(); g.roundRect(95, 390, 890, 660, 28); g.clip(); M.mapArt(95, 390, 890, 660, { seed: 777 });
+      trace([[235, 900], [x, y]], 1, C.red, 7); M.locator(235, 900, t, 0.8); glow(x, y, 80, 'rgba(242,91,64,0.8)'); circle(x, y, 26, '#fff'); circle(x, y, 18, C.red); g.restore();
+      chip('POSISI ASLI', 270, 980, C.blue, 25); alpha(u * 3, () => chip('TANPA KOREKSI', x - 30, y - 70, C.red, 25));
+    });
+    rise(t, wt('r2', 'meleset') - 0.2, () => {
+      text((10 * ease((t - wt('r2', 'meleset')) / 1.8)).toFixed(1).replace('.', ',') + ' km', 540, 1240, 150, C.red, { w: 800, glow: 26 });
+      text('MELESET PER HARI, JIKA DIBIARKAN', 540, 1310, 28, C.cream, { ls: 5 });
+    });
   });
 }
 
-function s6(t) {
-  sky('#0b0a10', '#17121c', '#07060a', 'rgba(160,90,40,0.22)', 620); stars(t, 0.5);
+// 7 — what the quota is for
+function s7(t, lt) {
+  const g = G();
+  backdrop(t, { top: '#0A0A12', mid: '#251A28', key: C.amb, fill: C.teal, gy: 600, stars: 0.6 });
+  floorGrid(t, 1080, C.amb, 0.16);
   const sw = wt('f2', 'tanpa') - 0.35;
   alpha(out(t, sw - 0.3), () => {
-    rise(t, st('f1') - 0.2, () => text('KUOTA BUAT APA?', 540, 260, 76, CREAM, { w: 800 }));
-    rise(t, wt('f1', 'memuat') - 0.3, () => {
-      card(90, 330, 900, 450, 30);
-      text('1', 140, 398, 40, AMB, { w: 800 }); text('Memuat gambar peta', 190, 398, 40, CREAM, { al: 'left', w: 800 });
-      mapArt(140, 430, 800, 310, 18, t, false);
-      const n = (t - wt('f1', 'memuat')) * 9;
-      g.save(); g.beginPath(); g.roundRect(140, 430, 800, 310, 18); g.clip();
-      for (let i = 0; i < 16; i++) {
-        const cx = 140 + (i % 8) * 100, cy = 430 + Math.floor(i / 8) * 155;
-        alpha(clamp(n - i), () => { g.save(); g.beginPath(); g.rect(cx, cy, 100, 155); g.clip(); mapArt(140, 430, 800, 310, 0, t, true); g.restore(); });
-      }
+    headline(t, st('f1') - 0.3, 'KUOTA BUAT APA?', 540, 340, 82, { c1: C.cream });
+    rise(t, wt('f1', 'memuat') - 0.35, () => {
+      card(75, 400, 930, 460, 36, { accent: C.teal });
+      circle(140, 465, 32, C.teal); text('1', 140, 478, 36, C.ink, { w: 800 }); text('Memuat gambar peta', 195, 478, 40, C.cream, { al: 'left', w: 800 });
+      g.save(); g.beginPath(); g.roundRect(105, 520, 870, 310, 20); g.clip(); M.mapArt(105, 520, 870, 310, { color: false });
+      const n = (t - wt('f1', 'memuat')) * 11;
+      for (let i = 0; i < 18; i++) { const cx = 105 + (i % 6) * 145, cy = 520 + Math.floor(i / 6) * 104, k = clamp(n - i); if (k > 0) alpha(k, () => { g.save(); g.beginPath(); g.rect(cx, cy, 145, 104); g.clip(); M.mapArt(105, 520, 870, 310); g.restore(); if (k < 1) rr(cx, cy, 145, 104, 0, null, C.teal, 4); }); }
       g.restore();
     });
-    rise(t, wt('f1', 'mempercepat') - 0.3, () => {
-      card(90, 820, 900, 500, 30);
-      text('2', 140, 888, 40, AMB, { w: 800 }); text('Mempercepat cari satelit', 190, 888, 40, CREAM, { al: 'left', w: 800 });
-      // cell tower
-      g.strokeStyle = '#aab0ba'; g.lineWidth = 8; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(190, 1270); g.lineTo(255, 990); g.lineTo(320, 1270); g.moveTo(213, 1170); g.lineTo(297, 1170); g.moveTo(234, 1080); g.lineTo(276, 1080); g.stroke();
-      circle(255, 980, 16, AMB);
-      for (let i = 0; i < 3; i++) { const p = (t * 0.9 + i / 3) % 1; g.strokeStyle = `rgba(246,164,49,${1 - p})`; g.lineWidth = 5; g.beginPath(); g.arc(255, 980, 30 + p * 75, -1.0, 0.6); g.stroke(); }
-      phone(775, 960, 150, 300, (x, y, w, h) => { mapArt(x, y, w, h, 0, t); dot(x + w / 2, y + h / 2, t, 0.5); });
-      for (let i = 0; i < 4; i++) { const p = (t * 0.55 + i / 4) % 1; const x = lerp(360, 740, p); alpha(Math.sin(p * Math.PI), () => satellite(x, 1110, 0.14)); }
-      text('daftar posisi satelit', 550, 1185, 28, MUTE);
-      rise(t, wt('f1', 'a-gps') - 0.1, () => chip('A-GPS', 550, 1050, AMB, 38), 16);
+    rise(t, wt('f1', 'mempercepat') - 0.35, () => {
+      card(75, 890, 930, 480, 36, { accent: C.amb });
+      circle(140, 955, 32, C.amb); text('2', 140, 968, 36, C.ink, { w: 800 }); text('Mempercepat cari satelit', 195, 968, 40, C.cream, { al: 'left', w: 800 });
+      M.tower(250, 1330, 280, t);
+      M.phone(860, 1180, 160, 320, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.45); }, { ry: -0.35 + Math.sin(t) * 0.07 });
+      for (let i = 0; i < 5; i++) { const p = (t * 0.5 + i / 5) % 1, x = lerp(360, 780, p), y = 1170 - Math.sin(p * Math.PI) * 60; alpha(Math.sin(p * Math.PI), () => { glow(x, y, 34, 'rgba(246,164,49,0.6)'); M.satellite(x, y, 0.13, t * 2 + i); }); }
+      text('daftar posisi satelit', 560, 1225, 28, C.mute);
+      pop(t, wt('f1', 'a-gps') - 0.1, 560, 1300, () => chip('A-GPS', 560, 1300, C.amb, 36));
     });
   });
-  alpha(inn(t, sw, 0.4), () => {
-    text('POSISI PERTAMA', 90, 290, 27, MUTE, { al: 'left', ls: 6 });
-    text('Seberapa cepat?', 90, 362, 62, CREAM, { al: 'left', w: 800 });
-    const bar = (y, label, val, frac, col, t0) => rise(t, t0, () => {
-      card(90, y, 900, 250, 28);
-      text(label, 135, y + 70, 34, CREAM, { al: 'left', w: 800 });
-      rr(135, y + 105, 810, 40, 20, 'rgba(255,255,255,0.08)');
-      g.save(); shadow(col, 16); rr(135, y + 105, Math.max(40, 810 * frac * ease((t - t0) / 1.6)), 40, 20, col); g.restore();
-      text(val, 135, y + 205, 34, col, { al: 'left', w: 800 });
+  alpha(inn(t, sw, 0.35), () => {
+    headline(t, sw, 'Seberapa cepat?', 540, 400, 90, { c1: C.cream });
+    rise(t, sw + 0.1, () => text('WAKTU MENEMUKAN POSISI PERTAMA', 540, 462, 26, C.mute, { ls: 5 }), 20);
+    const gauge = (y, label, val, frac, col, t0, dur) => rise(t, t0, () => {
+      card(75, y, 930, 340, 36, { accent: col });
+      const k = ease((t - t0) / dur), cx = 250, cy = y + 170;
+      g.lineWidth = 24; g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.arc(cx, cy, 105, 0, TAU); g.stroke();
+      g.save(); g.strokeStyle = col; g.shadowColor = col; g.shadowBlur = 24; g.beginPath(); g.arc(cx, cy, 105, -Math.PI / 2, -Math.PI / 2 + TAU * frac * k + 0.001); g.stroke(); g.restore();
+      trace([[cx, cy], [cx + Math.sin(TAU * frac * k) * 70, cy - Math.cos(TAU * frac * k) * 70]], 1, C.cream, 8, 0); circle(cx, cy, 11, col);
+      text(label, 410, y + 140, 36, C.cream, { al: 'left', w: 800 }); text(val, 410, y + 215, 46, col, { al: 'left', w: 800 });
     });
-    bar(450, 'Dengan internet (A-GPS)', 'hitungan detik', 0.12, TEAL, sw + 0.15);
-    bar(740, 'Tanpa internet', 'bisa beberapa menit', 1, AMB, wt('f2', 'posisi') - 0.1);
-    rise(t, wt('f2', 'menit'), () => chip('TETAP BISA, HANYA LEBIH LAMA', 540, 1110, AMB, 30));
+    gauge(530, 'Dengan internet (A-GPS)', 'hitungan detik', 0.1, C.teal, sw + 0.15, 0.8);
+    gauge(910, 'Tanpa internet', 'beberapa menit', 0.82, C.amb, wt('f2', 'posisi') - 0.15, 2.4);
   });
 }
 
-function s7(t) {
-  sky('#090910', '#14101c', '#050509', 'rgba(170,95,35,0.20)', 700); stars(t, 0.8);
-  const a = st('g2') - 0.3, b = st('g3') - 0.3;
-  alpha(out(t, a - 0.3), () => {
-    eyebrow('SEBELUM BEPERGIAN', 230);
-    rise(t, wt('g1', 'unduh') - 0.25, () => {
-      card(90, 300, 900, 500, 30);
-      mapArt(130, 340, 820, 270, 20, t, true); dot(540, 475, t);
-      const k = smooth((t - wt('g1', 'unduh')) / 2.2);
-      text('Peta offline', 130, 690, 42, CREAM, { al: 'left', w: 800 });
-      text(Math.round(k * 100) + '%', 950, 690, 42, TEAL, { al: 'right', f: 'M', w: 800 });
-      rr(130, 725, 820, 24, 12, 'rgba(255,255,255,0.08)'); rr(130, 725, Math.max(24, 820 * k), 24, 12, TEAL);
-    });
-    rise(t, wt('g1', 'cari') - 0.25, () => {
-      card(90, 850, 900, 430, 30);
-      g.save(); g.beginPath(); g.roundRect(130, 890, 820, 260, 20); g.clip();
-      g.fillStyle = vgrad(890, 1150, [[0, '#1d3b6b'], [1, '#d98a45']]); g.fillRect(130, 890, 820, 260);
-      g.fillStyle = '#1b1420'; g.beginPath(); g.moveTo(130, 1150); for (let x = 130; x <= 950; x += 20) g.lineTo(x, 1105 + 22 * Math.sin(x / 110)); g.lineTo(950, 1150); g.fill();
-      satellite(300, 960, 0.22, -0.3); satellite(560, 935, 0.22, 0.2); satellite(810, 985, 0.22, -0.1);
-      g.restore();
-      text('Cari langit terbuka', 540, 1225, 42, CREAM, { w: 800 });
-    });
+// 8 — takeaways and call to action
+function s8(t, lt) {
+  backdrop(t, { top: '#07070F', mid: '#1C1430', key: C.amb, fill: C.blue, gy: 640, stars: 1 });
+  floorGrid(t, 1100, C.amb, 0.18);
+  const b = st('g3') - 0.35;
+  alpha(out(t, b - 0.3), () => {
+    headline(t, st('g1') - 0.4, 'INGAT 3 HAL', 540, 380, 100);
+    const row = (i, t0, title, sub, col, icon) => rise(t, t0, () => {
+      const y = 460 + i * 290; card(75, y, 930, 255, 36, { accent: col });
+      icon(215, y + 128); text(title, 350, y + 115, 46, C.cream, { al: 'left', w: 800 }); text(sub, 350, y + 178, 30, C.mute, { al: 'left' });
+      circle(945, y + 50, 26, col); text(String(i + 1), 945, y + 61, 30, C.ink, { w: 800 });
+    }, 70);
+    row(0, wt('g1', 'gps') - 0.2, 'GPS gratis', 'Tidak memakai kuota', C.amb, (x, y) => M.satellite(x, y, 0.3, t * 0.9, -0.3));
+    row(1, wt('g1', 'internet') - 0.2, 'Internet membantu', 'Peta dan A-GPS', C.blue, (x, y) => M.tower(x, y + 78, 130, t, C.blue));
+    row(2, wt('g1', 'peta') - 0.2, 'Unduh peta offline', 'Sebelum bepergian', C.teal, (x, y) => M.phone(x, y, 100, 195, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.35); }, { ry: Math.sin(t) * 0.3 }));
   });
-  alpha(inn(t, a, 0.4) * out(t, b - 0.25), () => {
-    rise(t, a, () => { text('YANG MENUNTUNMU BUKAN', 540, 340, 32, MUTE, { ls: 7 }); text('KUOTA', 540, 500, 150, '#7d7871', { w: 800 }); });
-    const k = inn(t, wt('g2', 'kuota') + 0.25, 0.4);
-    g.fillStyle = RED; alpha(k > 0 ? 1 : 0, () => at(540, 450, 1, -0.03, () => g.fillRect(-270, -7, 540 * k, 14)));
-    rise(t, wt('g2', 'jam') - 0.1, () => {
-      text('TAPI', 540, 640, 34, CREAM, { ls: 12 });
-      text('JAM ATOM', 540, 790, 146, AMB, { w: 800, glow: 30 });
-      text('DI LUAR ANGKASA', 540, 885, 62, CREAM, { w: 800 });
+  if (t > b - 0.1) {
+    const view = { lon0: 90 + t * 12, tilt: -8 }, cy = 660;
+    alpha(inn(t, b, 0.4), () => {
+      sats(t, 540, cy, 190 * (0.7 + 0.3 * expo((t - b) / 1)), view, false, 0.9); GL.globe(540, cy, 190 * (0.7 + 0.3 * expo((t - b) / 1)), view); sats(t, 540, cy, 190 * (0.7 + 0.3 * expo((t - b) / 1)), view, true, 0.9);
     });
-    rise(t, wt('g2', 'angkasa') - 0.2, () => satellite(540, 1110 + Math.sin(t * 1.4) * 10, 1.1, -0.12));
-  });
-  rise(t, b, () => {
-    circle(540, 540, 215, null, 'rgba(255,255,255,0.10)', 2);
-    for (let i = 0; i < 3; i++) { g.strokeStyle = AMB; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.arc(540, 540, 190, t * 0.6 + (i * TAU) / 3, t * 0.6 + (i * TAU) / 3 + 1.1); g.stroke(); }
-    text('GPS', 540, 578, 110, CREAM, { w: 800, glow: 16 });
-    text('TANPA KUOTA, TETAP TAHU ARAH', 540, 860, 36, AMB, { w: 800 });
-    g.fillStyle = 'rgba(255,255,255,0.14)'; g.fillRect(360, 925, 360, 2);
-    rr(268, 988, 18, 18, 3, AMB);
-    text('JavaScript-28', 556, 1018, 62, CREAM, { w: 800, ls: 2 });
-    text('Sumber: GPS.gov · FAA', 540, 1085, 27, MUTE, { ls: 2 });
-  });
-}
-const SCENES = [s1, s2, s3, s4, s5, s6, s7];
-
-// ---------------------------------------------------------------- captions and frame
-const SL = VO.chapters.flatMap((c) => c.sentences);
-function layout(s) {
-  let size = 58;
-  for (;;) {
-    const sp = size * 0.3, lines = [[]];
-    let w = 0;
-    for (const u of s.units) {
-      const uw = tw(u.show, size, 800);
-      if (w && w + sp + uw > 920) { lines.push([]); w = 0; }
-      lines.at(-1).push({ u, w: uw }); w += (w ? sp : 0) + uw;
-    }
-    if (lines.length <= 3 || size <= 44) return { size, sp, lines };
-    size -= 2;
+    headline(t, b + 0.25, 'JavaScript-28', 540, 1140, 110);
+    rise(t, b + 0.5, () => text('ILMU TEKNOLOGI, SINGKAT DAN JELAS', 540, 1205, 29, C.cream, { ls: 5 }), 20);
+    pop(t, b + 0.9, 540, 1290, () => { rr(355, 1250, 370, 84, 42, lin(355, 1250, 725, 1334, [C.gold, C.amb])); text('IKUTI CHANNEL', 540, 1304, 34, '#1B1003', { w: 800, ls: 3 }); });
+    rise(t, b + 1.1, () => text('Sumber: GPS.gov · FAA', 540, 1380, 24, C.mute), 10);
   }
 }
-const LAY = SL.map(layout);
-function captions(t) {
-  SL.forEach((s, i) => {
-    const t0 = s.start - 0.15, t1 = i + 1 < SL.length ? SL[i + 1].start - 0.17 : TOTAL;
-    if (t < t0 || t > t1) return;
-    const a = smooth((t - t0) / 0.18) * smooth((t1 - t) / 0.14);
-    const { size, sp, lines } = LAY[i], lh = size * 1.28;
-    const spoken = s.units.filter((u) => t >= u.s - 0.03);
-    const cur = t <= s.end + 0.15 ? spoken.at(-1) : null;
-    alpha(a, () => lines.forEach((line, li) => {
-      let x = 540 - (line.reduce((q, o) => q + o.w, 0) + sp * (line.length - 1)) / 2;
-      const y = 1545 - ((lines.length - 1) * lh) / 2 + li * lh;
-      for (const { u, w } of line) {
-        const on = u === cur, done = t >= u.s;
-        g.save(); g.font = `${size}px J800`; g.textAlign = 'left';
-        g.fillStyle = on ? AMB : done ? CREAM : 'rgba(239,233,223,0.30)';
-        if (on) shadow('rgba(246,164,49,0.75)', 22); else shadow('rgba(0,0,0,0.8)', 8, 2);
-        g.fillText(u.show, x, y - (on ? 5 : 0)); g.restore();
-        x += w + sp;
-      }
-    }));
-  });
-}
-function chrome(t, ci) {
-  g.fillStyle = vgrad(0, 150, [[0, 'rgba(0,0,0,0.75)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 0, 1080, 150);
-  // channel watermark, top left
-  rr(52, 58, 20, 20, 4, AMB);
-  g.save(); shadow('rgba(0,0,0,0.8)', 10, 2); text('JavaScript-28', 86, 80, 36, CREAM, { al: 'left', w: 800, ls: 3 }); g.restore();
-  text('GPS · SATELIT', 1028, 77, 23, MUTE, { al: 'right', ls: 4 });
-  text(String(ci + 1).padStart(2, '0'), 54, 1843, 25, AMB, { al: 'left', w: 800 });
-  text('—  ' + VO.chapters[ci].title[0], 100, 1843, 25, MUTE, { al: 'left', ls: 4 });
-  for (let i = 0; i < VO.chapters.length; i++) rr(1028 - (VO.chapters.length - i) * 30 + 8, 1832, 22, 5, 2, i === ci ? AMB : 'rgba(255,255,255,0.18)');
-  g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(0, 1909, 1080, 11);
-  g.fillStyle = AMB; g.fillRect(0, 1909, 1080 * clamp(t / TOTAL), 11);
-}
-function frame(t) {
-  g.setTransform(S, 0, 0, S, 0, 0);
-  g.globalAlpha = 1;
-  let ci = 0;
-  VO.chapters.forEach((c, i) => { if (t >= c.start) ci = i; });
-  const c = VO.chapters[ci];
-  g.fillStyle = '#05060a'; g.fillRect(0, 0, 1080, 1920);
-  // dip through dark between chapters
-  const a = (ci ? smooth((t - c.start) / 0.28) : 1) * (ci < VO.chapters.length - 1 ? smooth((c.end - t) / 0.22) : 1);
-  alpha(0.08 + 0.92 * a, () => {
-    const z = 1 + 0.025 * clamp((t - c.start) / (c.end - c.start));
-    g.translate(540, 760); g.scale(z, z); g.translate(-540, -760);
-    SCENES[ci](t);
-  });
-  g.fillStyle = vgrad(1340, 1920, [[0, 'rgba(5,6,10,0)'], [0.2, 'rgba(5,6,10,0.90)'], [1, 'rgba(5,6,10,0.97)']]); g.fillRect(0, 1340, 1080, 580);
-  captions(t); chrome(t, ci);
-  if (t > TOTAL - 0.5) { g.fillStyle = `rgba(0,0,0,${smooth((t - TOTAL + 0.5) / 0.5)})`; g.fillRect(0, 0, 1080, 1920); }
-}
-function events() {
-  const ev = [], add = (type, t, gain = 0.6) => ev.push({ type, t: +t.toFixed(3), gain });
-  add('pop', wt('a1', 'kuota')); add('pop', wt('a1', 'sinyal')); add('thud', wt('a2', 'kok'), 0.8);
-  add('pop', wt('b1', 'gps')); add('tick', wt('b2', '31')); add('tick', wt('b2', '20200'));
-  add('pop', wt('c_1', 'posisinya')); add('pop', wt('c_1', 'jam')); add('ding', wt('c_2', 'kuota'));
-  add('tick', wt('d1', 'cahaya')); add('pop', wt('d1', 'jarak')); add('thud', wt('d2', 'jaraknya'), 0.8);
-  add('pop', wt('e1', 'pertama')); add('pop', wt('e1', 'kedua')); add('pop', wt('e1', 'ketiga')); add('ding', wt('e1', 'mengunci')); add('chime', wt('e2', 'mengoreksi') + 0.5, 0.5);
-  add('pop', wt('f1', 'memuat')); add('pop', wt('f1', 'mempercepat')); add('tick', wt('f2', 'posisi'));
-  add('pop', wt('g1', 'unduh')); add('pop', wt('g1', 'cari')); add('thud', wt('g2', 'jam')); add('chime', st('g3'), 0.6);
-  return ev;
-}
 
-const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; };
-const EVENTS = events(); // also fails fast when a cue word is missing
-if (arg('stills')) {
-  const dir = arg('out', OUT); mkdirSync(dir, { recursive: true });
-  const list = arg('stills') === 'auto'
-    ? SL.flatMap((s) => [s.start + (s.end - s.start) * 0.55, s.end - 0.05])
-    : arg('stills').split(',').map(Number);
-  list.forEach((t, i) => { frame(t); writeFileSync(path.join(dir, `still_${String(i).padStart(2, '0')}_${t.toFixed(2)}.png`), canvas.toBuffer('image/png')); });
-} else {
-  const shard = +arg('shard', 0), shards = +arg('shards', 1);
-  mkdirSync(OUT, { recursive: true });
-  if (shard === 0) writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(EVENTS));
-  let ff = process.env.FFMPEG;
-  if (!ff) { try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); ff = 'ffmpeg'; } catch { ff = execFileSync('python', ['-c', 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())']).toString().trim(); } }
-  const n = Math.round(TOTAL * FPS), from = Math.floor((n * shard) / shards), to = Math.floor((n * (shard + 1)) / shards);
-  const p = spawn(ff, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-',
-    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', path.join(OUT, `seg_${shard}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
-  const done = new Promise((res, rej) => p.on('close', (c) => (c ? rej(new Error('ffmpeg ' + c)) : res())));
-  for (let f = from; f < to; f++) {
-    frame(f / FPS);
-    const buf = Buffer.from(g.getImageData(0, 0, W, H).data.buffer);
-    if (!p.stdin.write(buf)) await new Promise((r) => p.stdin.once('drain', r));
-    if ((f - from) % 300 === 0) console.log(`shard ${shard}: ${f - from}/${to - from}`);
-  }
-  p.stdin.end(); await done;
-}
+await E.run({
+  K, tag: 'GPS · SATELIT', scenes: [s1, s2, s3, s4, s5, s6, s7, s8],
+  events: [
+    ['pop', wt('a1', 'kuota')], ['pop', wt('a1', 'sinyal')], ['thud', wt('a2', 'kok'), 0.8],
+    ['pop', wt('b1', 'gps')], ['tick', wt('b2', '31')], ['tick', wt('b2', '20200')],
+    ['pop', wt('c_1', 'posisinya')], ['pop', wt('c_1', 'jam')], ['ding', wt('c_2', 'kuota')],
+    ['tick', wt('d1', 'cahaya')], ['pop', wt('d1', 'jarak')], ['thud', wt('d2', 'jaraknya'), 0.8],
+    ['pop', wt('e1', 'pertama')], ['pop', wt('e1', 'kedua')], ['pop', wt('e1', 'ketiga')], ['ding', wt('e1', 'mengunci')], ['chime', wt('e2', 'mengoreksi') + 0.5, 0.5],
+    ['pop', wt('r1', '38')], ['thud', wt('r2', 'meleset'), 0.8],
+    ['pop', wt('f1', 'memuat')], ['pop', wt('f1', 'mempercepat')], ['tick', wt('f2', 'posisi')],
+    ['pop', wt('g1', 'gps')], ['pop', wt('g1', 'internet')], ['pop', wt('g1', 'peta')], ['chime', st('g3'), 0.6],
+  ],
+});
