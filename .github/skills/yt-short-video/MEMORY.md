@@ -9,8 +9,8 @@ also live in `AGENTS.md` → "Lessons that cost time".
 
 - Owner asked for top-level motion graphics, detailed hero objects, structured facts, and to persist
   every upgrade in skill and memory. Use `studio/motion/` (see `MOTION-ENGINE.md`).
-- `studio.yml -f preview=true` returns stills in about 2 minutes; full run for ~75 s at 60 fps took
-  about 6 minutes (GPS v1).
+- `studio.yml -f preview=true` returns stills in about 2 minutes; full runs for 75-80 s at 60 fps took
+  8 to 14 minutes including queueing.
 - Two previews on one commit used to share check-run names; names now carry the topic.
 
 ## Timing (edge-tts, `id-ID-ArdiNeural`) — measured
