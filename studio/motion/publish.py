@@ -14,7 +14,7 @@ for k in range(0, len(files), 8):
         if len(s) <= 190000:
             break
     for n in range(0, len(s), 64000):
-        body = {"name": f"preview-sheet{k // 8}-{n // 64000}", "head_sha": os.environ["GITHUB_SHA"], "status": "completed",
+        body = {"name": f"preview-{os.environ.get('TOPIC', 'x').replace('-', '_')}_{k // 8}-{n // 64000}", "head_sha": os.environ["GITHUB_SHA"], "status": "completed",
                 "conclusion": "neutral", "output": {"title": "preview", "summary": "stills", "text": s[n:n + 64000]}}
         subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/check-runs", "--input", "-", "--silent"],
                        input=json.dumps(body), text=True, check=True)
