@@ -132,7 +132,7 @@ function s5(t, lt) {
 // 6 — eleven nines
 function s6(t, lt) {
   backdrop(t, { top: '#0C0906', mid: '#2A1D0E', key: C.amb, fill: C.violet, gy: 620, stars: 1 });
-  const g = G(), sw = st('f2') - 0.35;
+  const g = G(), sw = st('f2') - 0.1;
   alpha(out(t, sw - 0.1, 0.25), () => {
     headline(t, st('f1') - 0.3, '99,999999999%', 540, 700, 108, { c0: C.gold, c1: '#D9771B' });
     rise(t, st('f1'), () => text('DAYA TAHAN DATA (RANCANGAN)', 540, 775, 30, C.cream, { ls: 5 }), 20);
@@ -163,7 +163,7 @@ function s7(t, lt) {
     headline(t, st('h1') - 0.3, 'AWAS MALING', 540, 400, 108, { c1: C.red });
     pop(t, wt('h1', 'sandi') - 0.3, 540, 780, () => {
       card(130, 540, 820, 500, 40, { accent: C.red }); circle(540, 650, 62, '#2B3142'); text('@', 540, 674, 66, C.mute, { w: 800 });
-      rr(200, 750, 680, 100, 24, '#0C0F17', 'rgba(255,255,255,0.18)', 2); const n = Math.floor(clamp((t - wt('h1', 'sandi')) / 1) * 10); text('●'.repeat(n), 540, 812, 36, C.cream, { ls: 14 });
+      rr(200, 750, 680, 100, 24, '#0C0F17', 'rgba(255,255,255,0.18)', 2); const n = Math.floor(clamp((t - wt('h1', 'sandi')) / 1) * 10); for (let i = 0; i < n; i++) circle(540 + (i - 4.5) * 46, 800, 13, C.cream);
       const open = t > wt('h1', 'dibuka') - 0.2; rr(200, 880, 680, 105, 52, open ? C.red : '#2B3142'); text(open ? 'DIBUKA ORANG LAIN' : 'Masuk', 540, 946, 38, '#fff', { w: 800, ls: 2 });
     });
     rise(t, wt('h1', 'bocor') - 0.1, () => chip('SANDI BOCOR', 540, 1200, C.red, 36), 30);

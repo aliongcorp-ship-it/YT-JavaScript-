@@ -99,7 +99,7 @@ function s3(t, lt) {
     rise(t, wt('c_1', 'posisinya') - 0.15, () => { text('1  POSISI SATELIT', 135, 782, 32, C.cream, { al: 'left', ls: 3, w: 800 }); text('orbit X · Y · Z', 945, 782, 32, C.teal, { f: 'M', w: 700, al: 'right' }); }, 18);
     rise(t, wt('c_1', 'jam') - 0.15, () => { text('2  JAM KIRIM', 135, 862, 32, C.cream, { al: 'left', ls: 3, w: 800 }); text('07:15:' + (42 + (t % 10) / 1000).toFixed(6).replace('.', ','), 945, 862, 34, C.gold, { f: 'M', w: 700, al: 'right' }); }, 18);
   });
-  rise(t, st('c_1') + 0.2, () => M.phone(540, 1080, 210, 380, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.55); }, { ry: Math.sin(t * 0.9) * 0.18, rx: 0.08 }), 90);
+  rise(t, st('c_1') + 0.2, () => M.phone(540, 1105, 190, 340, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.55); }, { ry: Math.sin(t * 0.9) * 0.18, rx: 0.08 }), 90);
   const arrow = (t0, x, title, sub, col, ok) => pop(t, t0, x, 1060, () => {
     card(x - 145, 970, 290, 200, 30, { accent: col });
     const dir = ok ? 1 : -1, ax = x, ay = 1023;
@@ -109,7 +109,7 @@ function s3(t, lt) {
   });
   arrow(wt('c_2', 'mendengarkan') - 0.2, 215, 'MENERIMA', 'hanya mendengar', C.teal, true);
   arrow(wt('c_2', 'tidak') - 0.1, 865, 'MENGIRIM', 'tidak sama sekali', C.red, false);
-  pop(t, wt('c_2', 'kuota') - 0.4, 540, 1310, () => { card(280, 1272, 520, 76, 38, { accent: C.teal }); text('KUOTA TERPAKAI', 320, 1321, 26, C.cream, { al: 'left', ls: 3 }); text('0 KB', 760, 1323, 40, C.teal, { al: 'right', f: 'M', w: 800, glow: 14 }); });
+  pop(t, wt('c_2', 'kuota') - 0.4, 540, 1340, () => { card(280, 1302, 520, 76, 38, { accent: C.teal }); text('KUOTA TERPAKAI', 320, 1351, 26, C.cream, { al: 'left', ls: 3 }); text('0 KB', 760, 1353, 40, C.teal, { al: 'right', f: 'M', w: 800, glow: 14 }); });
 }
 
 // 4 — distance from time
