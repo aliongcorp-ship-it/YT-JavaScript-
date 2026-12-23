@@ -18,7 +18,7 @@
       { "id": "a2", "label": "HOOK", "text": "Tapi titik biru di peta masih tahu kamu di mana. Kok bisa?" }
     ]},
     { "id": "c2", "title": ["SATELIT"], "accent": "#F6A431", "sentences": [
-      { "id": "b1", "label": "GPS", "text": "Jawabannya ada di langit: [ge pe es|GPS], sistem satelit milik Amerika Serikat." },
+      { "id": "b1", "label": "GPS", "text": "Jawabannya ada di langit: [ge pe es|GPS,] sistem satelit milik Amerika Serikat." },
       { "id": "b2", "label": "ORBIT", "text": "Sekitar [tiga puluh satu|31] satelit mengorbit di ketinggian [dua puluh ribu dua ratus|20.200] kilometer." }
     ]},
     { "id": "c3", "title": ["PANCARAN"], "accent": "#F6A431", "sentences": [
@@ -31,10 +31,10 @@
     ]},
     { "id": "c5", "title": ["POSISI"], "accent": "#F6A431", "sentences": [
       { "id": "e1", "label": "TRILATERASI", "text": "Satelit pertama memberi satu lingkaran. Satelit kedua mempersempit. Satelit ketiga mengunci posisimu." },
-      { "id": "e2", "label": "KOREKSI", "text": "Satelit keempat mengoreksi jam [ha pe|HP], yang tidak seakurat jam atom." }
+      { "id": "e2", "label": "KOREKSI", "text": "Satelit keempat mengoreksi jam [ha pe|HP,] yang tidak seakurat jam atom." }
     ]},
     { "id": "c6", "title": ["KUOTA"], "accent": "#F6A431", "sentences": [
-      { "id": "f1", "label": "PETA", "text": "Lalu kuota buat apa? Untuk memuat gambar peta, dan mempercepat pencarian satelit, namanya [a ge pe es|A-GPS]." },
+      { "id": "f1", "label": "PETA", "text": "Lalu kuota buat apa? Untuk memuat gambar peta, dan mempercepat pencarian satelit, namanya [a ge pe es|A-GPS.]" },
       { "id": "f2", "label": "OFFLINE", "text": "Tanpa internet, posisi pertama bisa butuh beberapa menit." }
     ]},
     { "id": "c7", "title": ["KESIMPULAN"], "accent": "#F6A431", "sentences": [

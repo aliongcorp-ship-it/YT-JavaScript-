@@ -212,10 +212,10 @@ function orbits(cx, cy, t, front, a) {
     const rot = (i / 6) * Math.PI + 0.12;
     g.save(); g.translate(cx, cy); g.rotate(rot);
     g.strokeStyle = `rgba(246,164,49,${0.30 * a})`; g.lineWidth = 2;
-    g.beginPath(); g.ellipse(0, 0, 420, 125, 0, front ? 0 : Math.PI, front ? Math.PI : TAU); g.stroke();
+    g.beginPath(); g.ellipse(0, 0, 362, 112, 0, front ? 0 : Math.PI, front ? Math.PI : TAU); g.stroke();
     for (let j = 0; j < 2; j++) {
       const an = (t * 0.35 + i * 1.3 + j * Math.PI) % TAU;
-      if ((an < Math.PI) === front) { const x = Math.cos(an) * 420, y = Math.sin(an) * 125; alpha(a, () => satellite(x, y, front ? 0.17 : 0.13, -rot)); }
+      if ((an < Math.PI) === front) { const x = Math.cos(an) * 362, y = Math.sin(an) * 112; alpha(a, () => satellite(x, y, front ? 0.17 : 0.13, -rot)); }
     }
     g.restore();
   }
@@ -223,7 +223,7 @@ function orbits(cx, cy, t, front, a) {
 function s2(t) {
   sky('#06070d', '#0c1020', '#05060a', 'rgba(60,90,170,0.22)', 830); stars(t, 1.3);
   const a = inn(t, st('b1') - 0.4, 0.9);
-  orbits(540, 830, t, false, a); earth(540, 830, 230 * (0.9 + 0.1 * a), t); orbits(540, 830, t, true, a);
+  orbits(540, 825, t, false, a); earth(540, 825, 210 * (0.9 + 0.1 * a), t); orbits(540, 825, t, true, a);
   rise(t, wt('b1', 'gps') - 0.15, () => {
     g.save(); g.font = '210px J800'; g.textAlign = 'center'; g.fillStyle = vgrad(170, 330, [[0.2, CREAM], [1, AMB]]); shadow('rgba(246,164,49,0.5)', 30); g.fillText('GPS', 540, 330); g.restore();
     g.fillStyle = AMB; g.fillRect(350, 358, 380, 4);
