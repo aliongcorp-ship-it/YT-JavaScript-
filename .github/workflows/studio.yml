@@ -16,9 +16,15 @@ on:
         required: false
         default: '4'
         type: string
+      preview:
+        description: Only send preview stills (self-contained topics with render.mjs)
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
+  checks: write
 
 concurrency:
   group: studio-${{ inputs.topic }}
@@ -73,9 +79,37 @@ jobs:
         run: bash studio/tools/step.sh "Drive preflight" python studio/pipeline/drive_upload.py --check
 
       - name: Build the voice-over
-        run: bash studio/tools/step.sh "Voice-over" python studio/pipeline/vo.py --topic "$TOPIC" --require 150 179
+        run: |
+          min=150; [ -f "studio/topics/$TOPIC/render.mjs" ] && min=45
+          bash studio/tools/step.sh "Voice-over" python studio/pipeline/vo.py --topic "$TOPIC" --require "$min" 179
+
+      - name: Preview stills
+        if: inputs.preview
+        working-directory: studio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tools/step.sh "Preview" bash -c 'set -euo pipefail
+            pip install --disable-pip-version-check -q pillow
+            node "topics/$TOPIC/render.mjs" --stills auto --out /tmp/stills
+            python "topics/$TOPIC/publish.py" /tmp/stills'
+
+      # a topic with its own render.mjs is rendered by it; the others use the shared scene engine
+      - name: Render, mix and package (self-contained topic)
+        if: ${{ !inputs.preview && hashFiles(format('studio/topics/{0}/render.mjs', inputs.topic)) != '' }}
+        working-directory: studio
+        run: |
+          bash tools/step.sh "Build" bash -c 'set -euo pipefail
+            rm -rf out && mkdir -p out
+            pids=()
+            for i in $(seq 0 $((SHARDS - 1))); do node "topics/$TOPIC/render.mjs" --shard "$i" --shards "$SHARDS" & pids+=($!); done
+            for p in "${pids[@]}"; do wait "$p"; done
+            python pipeline/assemble.py --topic "$TOPIC" --mode full
+            python pipeline/package.py --topic "$TOPIC"
+          '
 
       - name: Check the scene code
+        if: ${{ !inputs.preview && hashFiles(format('studio/topics/{0}/render.mjs', inputs.topic)) == '' }}
         working-directory: studio
         run: |
           bash tools/step.sh "Scene check" bash -c '
@@ -86,10 +120,12 @@ jobs:
           '
 
       - name: Render, mix, check and package
+        if: ${{ !inputs.preview && hashFiles(format('studio/topics/{0}/render.mjs', inputs.topic)) == '' }}
         working-directory: studio
         run: bash tools/step.sh "Build" python pipeline/build.py --topic "$TOPIC" --shards "$SHARDS"
 
       - name: Upload to Google Drive
+        if: ${{ !inputs.preview }}
         working-directory: studio
         env:
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
@@ -100,12 +136,12 @@ jobs:
         run: bash tools/step.sh "Drive upload" python pipeline/drive_upload.py --topic "$TOPIC"
 
       - name: Write the result summary
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && !inputs.preview }}
         working-directory: studio
         run: python pipeline/summary.py --topic "$TOPIC" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Delete the media files
-        if: success()
+        if: success() && !inputs.preview
         working-directory: studio
         run: |
           set -euo pipefail
