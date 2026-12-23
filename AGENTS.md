@@ -1,5 +1,8 @@
 # AGENTS.md — JavaScript-28
 
+> Reference-style Shorts use the shared engine in `studio/motion/`; read
+> `.github/skills/yt-short-video/MOTION-ENGINE.md` before making a new video.
+
 Channel **JavaScript-28** (YouTube Shorts, Indonesian). This repository is educational video-production
 automation software: it renders vertical explainer videos entirely from code — script → voice-over →
 code-drawn scenes → MP4 → Google Drive. It does no scraping, no spam and no social automation, and it

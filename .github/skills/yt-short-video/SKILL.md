@@ -6,6 +6,9 @@ license: MIT
 
 # JavaScript-28 Short: end-to-end
 
+**Reference-style motion-graphics Short (topic has its own `render.mjs`): follow `MOTION-ENGINE.md` in this
+folder first.** It replaces sections 2 and 3 below for those topics.
+
 **Read `MEMORY.md` (same folder) before starting** — it holds the verified timing calibration,
 the frame-jump scan rule and fix pattern, Raster/pro3d API facts, workflow gotchas and the
 stand-in `vo.json` recipe. Update it whenever a run costs time.

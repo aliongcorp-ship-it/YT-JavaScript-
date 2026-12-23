@@ -5,6 +5,14 @@ video #24, dolar-berapa-rupiah, 17 December 2026 — first full-2D build).
 Read before starting a topic; keep it current after every run that cost time. Gotcha-style lessons
 also live in `AGENTS.md` → "Lessons that cost time".
 
+## Motion engine (23 December 2026)
+
+- Owner asked for top-level motion graphics, detailed hero objects, structured facts, and to persist
+  every upgrade in skill and memory. Use `studio/motion/` (see `MOTION-ENGINE.md`).
+- `studio.yml -f preview=true` returns stills in about 2 minutes; full run for ~75 s at 60 fps took
+  about 6 minutes (GPS v1).
+- Two previews on one commit used to share check-run names; names now carry the topic.
+
 ## Timing (edge-tts, `id-ID-ArdiNeural`) — measured
 
 - Speech: **0.335 s/word at `+4%`**, **0.349 s/word at `+0%`** (333 words → 111.7 s / 116.1 s).
