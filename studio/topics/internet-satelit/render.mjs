@@ -280,7 +280,7 @@ function s7(t) {
     const a = pos(x1), b = pos(x2), done = t >= switchAt;
     link([610, 975], [(done ? b : a)[0], (done ? b : a)[1] + 50], 1, t, done ? C.teal : C.amb);
     satellite(a[0], a[1], 0.55, (x1 - 540) / 1800); satellite(b[0], b[1], 0.55, (x2 - 540) / 1800);
-    pop(t, wt('g1', 'menit'), 830, 1010, () => { panel(700, 940, 300, 150, { accent: C.amb }); text('2–7 menit', 850, 1022, 46, C.cream, { f: 'M', w: 800 }); note('satu kali lintasan', 850, 1062, 26); });
+    pop(t, wt('g1', 'menit'), 830, 1010, () => { panel(700, 940, 300, 150, { accent: C.amb }); text('beberapa menit', 850, 1020, 34, C.cream, { f: 'M', w: 800 }); note('satu kali lintasan', 850, 1062, 26); });
     pop(t, switchAt, 540, 470, () => tag('PINDAH SATELIT', 540, 480, { solid: true, color: C.teal, size: 36 }));
   });
   if (t > st('g3') - 0.3) alpha(inn(t, st('g3') - 0.3), () => {
