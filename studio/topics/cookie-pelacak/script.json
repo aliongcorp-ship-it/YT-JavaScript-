@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "slug": "cookie-pelacak",
+    "title": "Kenapa Iklan Tahu Kamu Baru Bicara soal Sepatu?",
+    "channel": "JavaScript-28",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 30,
+    "lead": 0.8,
+    "gap": 1.25,
+    "chapterGap": 3.0,
+    "tail": 11.0,
+    "file": "cookie-pelacak.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["Baru bicara sepatu,", "iklan muncul di mana-mana"],
+      "accent": "#5b9cf5",
+      "sentences": [
+        { "id": "c1s1", "label": "LIMA MENIT", "text": "Baru lima menit kamu bicara soal sepatu, iklan sepatu langsung bermunculan di mana-mana." },
+        { "id": "c1s2", "label": "BUKAN KEBETULAN", "text": "Itu bukan kebetulan, dan bukan pula aplikasimu diam-diam mendengarkan lewat mikrofon." },
+        { "id": "c1s3", "label": "NAMA: COOKIE", "text": "Situs yang kamu buka setiap hari meninggalkan jejak kecil bernama cookie." },
+        { "id": "c1s4", "label": "DIJUAL PENGIKLAN", "text": "Jejak kecil itu dikumpulkan, disambung, lalu dijual ke perusahaan pengiklan." },
+        { "id": "c1s5", "label": "KITA BONGKAR", "text": "Hari ini kita bongkar cara kerja pelacakannya, langkah demi langkah." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["Cookie adalah file kecil", "di dalam browser-mu"],
+      "accent": "#e0a458",
+      "sentences": [
+        { "id": "c2s1", "label": "FILE KECIL", "text": "Cookie adalah file kecil yang disimpan browser langsung di dalam perangkatmu." },
+        { "id": "c2s2", "label": "TIKET MASUK", "text": "Bayangkan ini seperti tiket masuk: situs memberi tanda, kamu bawa pulang." },
+        { "id": "c2s3", "label": "ISINYA", "text": "Di dalamnya tersimpan nama, nilai, domain, dan waktu kedaluwarsanya." },
+        { "id": "c2s4", "label": "TETAP LOGIN", "text": "Isinya membuatmu tetap login, dan mengingat pilihan bahasa serta keranjangmu." },
+        { "id": "c2s5", "label": "PIHAK KETIGA", "text": "Ada cookie milik situs sendiri, dan ada cookie milik pihak ketiga." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["Situs yang berbeda", "meninggalkan satu jejak"],
+      "accent": "#43b07a",
+      "sentences": [
+        { "id": "c3s1", "label": "SITUS A", "text": "Situs A menaruh cookie di browser-mu setiap kali kamu berkunjung ke sana." },
+        { "id": "c3s2", "label": "TAG YANG SAMA", "text": "Situs B dan C memakai tag iklan dari jaringan yang sama." },
+        { "id": "c3s3", "label": "JEJAK TERSAMBUNG", "text": "Tag kecil itu membaca cookie yang sama, sehingga jejakmu jadi tersambung." },
+        { "id": "c3s4", "label": "RIBUAN SITUS", "text": "Akibatnya satu jaringan iklan melihat kamu di ribuan situs berbeda." },
+        { "id": "c3s5", "label": "RIWAYAT NYAMBUNG", "text": "Dari sekadar kunjungan kecil, lahir riwayat yang tersambung terus menerus." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["Dari jejak lahir profil,", "dilelang dalam sekejap"],
+      "accent": "#d97757",
+      "sentences": [
+        { "id": "c4s1", "label": "PROFIL DIRIMU", "text": "Dari kumpulan jejak itu, perlahan dibangunlah profil tentang dirimu." },
+        { "id": "c4s2", "label": "MINAT & LOKASI", "text": "Minat, lokasi perkiraan, sampai kebiasaan belanja semuanya ikut tercatat." },
+        { "id": "c4s3", "label": "LELANG SEKEJAP", "text": "Setiap kali halaman terbuka, slot iklan dilelang dalam sekejap." },
+        { "id": "c4s4", "label": "PEMENANG TAMPIL", "text": "Penawar tertinggi dengan profil cocok berhak tampil tepat di layarmu." },
+        { "id": "c4s5", "label": "KHUSUS UNTUKMU", "text": "Itulah kenapa iklan terasa seperti dibuat khusus hanya untukmu." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["Kamu berhak berhenti", "dilacak dari sekarang"],
+      "accent": "#8f7fd6",
+      "sentences": [
+        { "id": "c5s1", "label": "SIDIK JARI", "text": "Cookie bukan satu-satunya cara melacak, ada juga sidik jari perangkat." },
+        { "id": "c5s2", "label": "MODE PRIVAT", "text": "Mode privat hanya membersihkan jejakmu begitu jendela browser ditutup." },
+        { "id": "c5s3", "label": "HAPUS & BLOKIR", "text": "Kamu bisa menghapus cookie dan memblokir pelacak langsung dari browser." },
+        { "id": "c5s4", "label": "WAJIB MINTA IZIN", "text": "Banyak negara kini mewajibkan situs meminta izin sebelum mulai melacak." },
+        { "id": "c5s5", "label": "KAMU PUTUSKAN", "text": "Banner izin itu ada karena kamu selalu punya hak untuk memilih." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["Sekarang kamu tahu", "kenapa iklan tepat sasaran"],
+      "accent": "#4da6b0",
+      "sentences": [
+        { "id": "c6s1", "label": "INGATAN SITUS", "text": "Jadi, cookie adalah ingatan situs tentang setiap kunjunganmu." },
+        { "id": "c6s2", "label": "PROFIL DIJUAL", "text": "Pelacak menyambung ingatan itu menjadi profil mini yang lalu dijual." },
+        { "id": "c6s3", "label": "TEPAT SASARAN", "text": "Sekarang kamu tahu kenapa iklan selalu terasa tepat sasaran." },
+        { "id": "c6s4", "label": "BAGIKAN KE TEMAN", "text": "Kalau video ini menambah wawasanmu, bagikan ke teman yang penasaran." },
+        { "id": "c6s5", "label": "SAMPAI KETEMU LAGI", "text": "Ikuti JavaScript-28 untuk penjelasan teknologi lugas berikutnya." }
+      ]
+    }
+  ]
+}
