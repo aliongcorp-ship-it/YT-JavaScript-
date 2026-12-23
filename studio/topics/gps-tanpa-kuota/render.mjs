@@ -34,7 +34,7 @@ function s1(t) {
     M.mapArt(0, 0, w, h, { route: (t - 0.5) / 6 });
     const u = smooth(t / (en('a2') + 0.6)); M.locator(lerp(w * 0.27, w * 0.5, u), lerp(h * 0.7, h * 0.5, u), t, 0.95);
     card(22, 92, w - 44, 92, 22); noSignal(54, 160); text('Tidak ada layanan', w / 2 + 34, 150, 30, C.red, { w: 800 });
-    card(22, h - 150, w - 44, 122, 26); text('LOKASI KAMU', w / 2, h - 108, 22, C.mute, { ls: 6 }); text('Posisi ditemukan', w / 2, h - 62, 36, C.cream, { w: 800 }); check(w - 62, h - 90, 24, C.teal, inn(t, st('a2'), 0.6));
+    card(22, h - 150, w - 44, 122, 26); text('LOKASI KAMU', w / 2, h - 108, 22, C.mute, { ls: 6 }); text('Posisi ditemukan', w / 2 - 22, h - 62, 34, C.cream, { w: 800 }); check(w - 56, h - 96, 24, C.teal, inn(t, st('a2'), 0.6));
   }, { ry: -0.34 + 0.3 * inOut(t / 6) + Math.sin(t * 0.8) * 0.04, rx: 0.06, rz: Math.sin(t * 0.6) * 0.012 });
   const badge = (t0, x, y, title, val, frac, label) => pop(t, t0, x, y, () => {
     card(x - 125, y - 105, 250, 210, 30, { accent: C.red });
@@ -99,17 +99,17 @@ function s3(t, lt) {
     rise(t, wt('c_1', 'posisinya') - 0.15, () => { text('1  POSISI SATELIT', 135, 782, 32, C.cream, { al: 'left', ls: 3, w: 800 }); text('orbit X · Y · Z', 945, 782, 32, C.teal, { f: 'M', w: 700, al: 'right' }); }, 18);
     rise(t, wt('c_1', 'jam') - 0.15, () => { text('2  JAM KIRIM', 135, 862, 32, C.cream, { al: 'left', ls: 3, w: 800 }); text('07:15:' + (42 + (t % 10) / 1000).toFixed(6).replace('.', ','), 945, 862, 34, C.gold, { f: 'M', w: 700, al: 'right' }); }, 18);
   });
-  rise(t, st('c_1') + 0.2, () => M.phone(540, 1150, 210, 380, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.55); }, { ry: Math.sin(t * 0.9) * 0.18, rx: 0.08 }), 90);
-  const arrow = (t0, x, title, sub, col, ok) => pop(t, t0, x, 1100, () => {
-    card(x - 145, 1010, 290, 200, 30, { accent: col });
-    const dir = ok ? 1 : -1, ax = x, ay = 1063;
+  rise(t, st('c_1') + 0.2, () => M.phone(540, 1080, 210, 380, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.55); }, { ry: Math.sin(t * 0.9) * 0.18, rx: 0.08 }), 90);
+  const arrow = (t0, x, title, sub, col, ok) => pop(t, t0, x, 1060, () => {
+    card(x - 145, 970, 290, 200, 30, { accent: col });
+    const dir = ok ? 1 : -1, ax = x, ay = 1023;
     trace([[ax, ay - 28 * dir], [ax, ay + 28 * dir]], 1, col, 9); trace([[ax - 18, ay + 10 * dir], [ax, ay + 28 * dir], [ax + 18, ay + 10 * dir]], 1, col, 9);
     if (!ok) trace([[ax - 40, ay + 34], [ax + 40, ay - 34]], inn(t, t0 + 0.3, 0.3), C.cream, 7);
-    text(title, x, 1150, 36, col, { w: 800, ls: 2 }); text(sub, x, 1186, 23, C.mute, { ls: 3 });
+    text(title, x, 1110, 36, col, { w: 800, ls: 2 }); text(sub, x, 1146, 23, C.mute, { ls: 3 });
   });
   arrow(wt('c_2', 'mendengarkan') - 0.2, 215, 'MENERIMA', 'hanya mendengar', C.teal, true);
   arrow(wt('c_2', 'tidak') - 0.1, 865, 'MENGIRIM', 'tidak sama sekali', C.red, false);
-  pop(t, wt('c_2', 'kuota') - 0.4, 540, 1372, () => { card(280, 1335, 520, 76, 38, { accent: C.teal }); text('KUOTA TERPAKAI', 320, 1384, 26, C.cream, { al: 'left', ls: 3 }); text('0 KB', 760, 1386, 40, C.teal, { al: 'right', f: 'M', w: 800, glow: 14 }); });
+  pop(t, wt('c_2', 'kuota') - 0.4, 540, 1310, () => { card(280, 1272, 520, 76, 38, { accent: C.teal }); text('KUOTA TERPAKAI', 320, 1321, 26, C.cream, { al: 'left', ls: 3 }); text('0 KB', 760, 1323, 40, C.teal, { al: 'right', f: 'M', w: 800, glow: 14 }); });
 }
 
 // 4 — distance from time
@@ -117,8 +117,8 @@ function pitch(x, y, w, h) { const g = G(); rr(x, y, w, h, 6, '#1E6B45'); for (l
 function s4(t, lt) {
   backdrop(t, { top: '#04101A', mid: '#0C2238', key: C.blue, fill: C.teal, gy: 620 });
   floorGrid(t, 1060, C.blue, 0.2);
-  const sw = wt('d2', 'waktunya') - 0.35;
-  alpha(out(t, sw - 0.3), () => {
+  const sw = st('d2') - 0.1;
+  alpha(out(t, sw - 0.1, 0.25), () => {
     const A = [250, 430], B = [845, 820], path = Array.from({ length: 41 }, (_, i) => [lerp(A[0] + 90, B[0] - 70, i / 40), lerp(A[1] + 55, B[1] - 60, i / 40)]);
     trace(path, inn(t, st('d1'), 0.9), rgba(C.amb, 0.55), 4);
     const p = (t * 0.75) % 1, px = lerp(path[0][0], path[40][0], p), py = lerp(path[0][1], path[40][1], p);
@@ -134,21 +134,21 @@ function s4(t, lt) {
       col(230, '0,067 s', 'waktu tempuh', C.teal, wt('d1', 'lama'));
       col(415, '×', '', C.cream, wt('d1', 'lama') + 0.2);
       col(575, '300.000', 'km per detik', C.gold, wt('d1', 'lama') + 0.35);
-      col(720, '≈', '', C.cream, wt('d1', 'jarak'));
+      col(720, '=', '', C.cream, wt('d1', 'jarak'));
       col(865, '20.100', 'kilometer', C.cream, wt('d1', 'jarak') + 0.15);
     });
   });
   alpha(inn(t, sw, 0.3), () => {
     headline(t, sw, '0,000001', 540, 440, 168, { c0: C.gold, c1: '#D9771B' });
     rise(t, sw + 0.2, () => text('DETIK  ·  SEPERSEJUTA', 540, 510, 30, C.mute, { ls: 7 }), 20);
-    rise(t, wt('d2', 'jaraknya') - 0.25, () => {
+    rise(t, st('d2') + 0.5, () => {
       card(90, 590, 900, 660, 36, { accent: C.red });
       text('JARAKNYA SALAH', 540, 668, 28, C.cream, { ls: 8, w: 800 });
       const k = ease((t - wt('d2', 'jaraknya')) / 1.2);
       text(Math.round(300 * k) + ' meter', 540, 830, 132, C.red, { w: 800, glow: 26 });
       for (let i = 0; i < 3; i++) alpha(clamp(k * 3.4 - i), () => pitch(135 + i * 272, 900, 262, 170));
       trace([[135, 1110], [941, 1110]], k, C.gold, 6); for (const x of [135, 941]) alpha(clamp(k * 3 - (x > 500 ? 2 : 0)), () => rr(x - 3, 1090, 6, 40, 3, C.gold));
-      rise(t, wt('d2', '300'), () => text('≈ 3 lapangan bola berjajar', 540, 1195, 34, C.cream, { w: 700 }), 18);
+      rise(t, wt('d2', '300'), () => text('Sekitar 3 lapangan bola berjajar', 540, 1195, 34, C.cream, { w: 700 }), 18);
     });
   });
 }
@@ -172,7 +172,7 @@ function s5(t, lt) {
   for (let i = 0; i < 120; i++) { const x = -500 + q() * 970, z = -520 + q() * 1000, w = 24 + q() * 60, d = 24 + q() * 60, h = 10 + q() * 36; const top = [P(x, z, h), P(x, z + d, h), P(x + w, z + d, h), P(x + w, z, h)]; poly([P(x, z), P(x + w, z), top[3], top[0]], '#17263A'); poly(top, i % 8 ? '#22344C' : '#1E5142'); }
   for (const [a, b, lw] of [[[-500, -180], [500, -90], 22], [[-500, 150], [500, 200], 12], [[-170, -520], [-110, 520], 16], [[230, -520], [160, 520], 10], [[-500, -450], [380, 520], 8]]) trace([P(...a), P(...b)], 1, '#4A6482', lw, 0);
   const U = [20, -30];
-  const list = [[-310, 250, C.amb, 'SATELIT 1', wt('e1', 'pertama')], [340, 170, C.teal, 'SATELIT 2', wt('e1', 'kedua')], [-30, -440, C.blue, 'SATELIT 3', wt('e1', 'ketiga')]];
+  const list = [[-310, 250, C.amb, 'SATELIT 1', wt('e1', 'pertama')], [340, 170, C.teal, 'SATELIT 2', wt('e1', 'kedua')], [210, -440, C.blue, 'SATELIT 3', wt('e1', 'ketiga')]];
   for (const [x, z, c, , t0] of list) {
     const k = inOut((t - t0 + 0.15) / 1.2); if (k <= 0) continue;
     const r = Math.hypot(U[0] - x, U[1] - z) * k, ring = Array.from({ length: 97 }, (_, i) => P(x + Math.cos((i / 96) * TAU) * r, z + Math.sin((i / 96) * TAU) * r));
@@ -215,8 +215,8 @@ function clockFace(x, y, r, speed, t, col, label) {
 }
 function s6(t, lt) {
   backdrop(t, { top: '#0B0614', mid: '#241338', key: C.violet, fill: C.amb, gy: 560, stars: 1.2 });
-  const sw = st('r2') - 0.35;
-  alpha(out(t, sw - 0.3), () => {
+  const sw = st('r2') - 0.1;
+  alpha(out(t, sw - 0.1, 0.25), () => {
     pop(t, st('r1') - 0.3, 300, 540, () => clockFace(300, 540, 170, 1.6, t, C.teal, 'JAM DI BUMI'));
     pop(t, st('r1') - 0.1, 780, 540, () => clockFace(780, 540, 170, 2.5, t, C.amb, 'JAM SATELIT'));
     headline(t, wt('r1', '38') - 0.2, '+38 µs', 540, 965, 150);
@@ -245,8 +245,8 @@ function s7(t, lt) {
   const g = G();
   backdrop(t, { top: '#0A0A12', mid: '#251A28', key: C.amb, fill: C.teal, gy: 600, stars: 0.6 });
   floorGrid(t, 1080, C.amb, 0.16);
-  const sw = wt('f2', 'tanpa') - 0.35;
-  alpha(out(t, sw - 0.3), () => {
+  const sw = st('f2') - 0.1;
+  alpha(out(t, sw - 0.1, 0.25), () => {
     headline(t, st('f1') - 0.3, 'KUOTA BUAT APA?', 540, 340, 82, { c1: C.cream });
     rise(t, wt('f1', 'memuat') - 0.35, () => {
       card(75, 400, 930, 460, 36, { accent: C.teal });
@@ -257,13 +257,13 @@ function s7(t, lt) {
       g.restore();
     });
     rise(t, wt('f1', 'mempercepat') - 0.35, () => {
-      card(75, 890, 930, 480, 36, { accent: C.amb });
+      card(75, 890, 930, 440, 36, { accent: C.amb });
       circle(140, 955, 32, C.amb); text('2', 140, 968, 36, C.ink, { w: 800 }); text('Mempercepat cari satelit', 195, 968, 40, C.cream, { al: 'left', w: 800 });
-      M.tower(250, 1330, 280, t);
+      M.tower(250, 1300, 260, t);
       M.phone(860, 1180, 160, 320, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.45); }, { ry: -0.35 + Math.sin(t) * 0.07 });
       for (let i = 0; i < 5; i++) { const p = (t * 0.5 + i / 5) % 1, x = lerp(360, 780, p), y = 1170 - Math.sin(p * Math.PI) * 60; alpha(Math.sin(p * Math.PI), () => { glow(x, y, 34, 'rgba(246,164,49,0.6)'); M.satellite(x, y, 0.13, t * 2 + i); }); }
       text('daftar posisi satelit', 560, 1225, 28, C.mute);
-      pop(t, wt('f1', 'a-gps') - 0.1, 560, 1300, () => chip('A-GPS', 560, 1300, C.amb, 36));
+      pop(t, wt('f1', 'a-gps') - 0.1, 560, 1278, () => chip('A-GPS', 560, 1278, C.amb, 36));
     });
   });
   alpha(inn(t, sw, 0.35), () => {
@@ -286,17 +286,17 @@ function s7(t, lt) {
 function s8(t, lt) {
   backdrop(t, { top: '#07070F', mid: '#1C1430', key: C.amb, fill: C.blue, gy: 640, stars: 1 });
   floorGrid(t, 1100, C.amb, 0.18);
-  const b = st('g3') - 0.35;
-  alpha(out(t, b - 0.3), () => {
+  const b = st('g3') + 0.6;
+  alpha(out(t, b - 0.1, 0.25), () => {
     headline(t, st('g1') - 0.4, 'INGAT 3 HAL', 540, 380, 100);
     const row = (i, t0, title, sub, col, icon) => rise(t, t0, () => {
       const y = 460 + i * 290; card(75, y, 930, 255, 36, { accent: col });
       icon(215, y + 128); text(title, 350, y + 115, 46, C.cream, { al: 'left', w: 800 }); text(sub, 350, y + 178, 30, C.mute, { al: 'left' });
       circle(945, y + 50, 26, col); text(String(i + 1), 945, y + 61, 30, C.ink, { w: 800 });
     }, 70);
-    row(0, wt('g1', 'gps') - 0.2, 'GPS gratis', 'Tidak memakai kuota', C.amb, (x, y) => M.satellite(x, y, 0.3, t * 0.9, -0.3));
-    row(1, wt('g1', 'internet') - 0.2, 'Internet membantu', 'Peta dan A-GPS', C.blue, (x, y) => M.tower(x, y + 78, 130, t, C.blue));
-    row(2, wt('g1', 'peta') - 0.2, 'Unduh peta offline', 'Sebelum bepergian', C.teal, (x, y) => M.phone(x, y, 100, 195, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.35); }, { ry: Math.sin(t) * 0.3 }));
+    row(0, st('g1') + 0.1, 'GPS gratis', 'Tidak memakai kuota', C.amb, (x, y) => M.satellite(x, y, 0.3, t * 0.9, -0.3));
+    row(1, st('g1') + 0.5, 'Internet membantu', 'Peta dan A-GPS', C.blue, (x, y) => M.tower(x, y + 78, 130, t, C.blue));
+    row(2, st('g1') + 0.9, 'Unduh peta offline', 'Sebelum bepergian', C.teal, (x, y) => M.phone(x, y, 100, 195, (w, h) => { M.mapArt(0, 0, w, h); M.locator(w / 2, h / 2, t, 0.35); }, { ry: Math.sin(t) * 0.3 }));
   });
   if (t > b - 0.1) {
     const view = { lon0: 90 + t * 12, tilt: -8 }, cy = 660;
