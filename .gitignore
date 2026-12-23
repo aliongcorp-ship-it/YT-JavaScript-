@@ -33,3 +33,6 @@ __pycache__/
 studio/topics/*/vo/
 
 .DS_Store
+
+# downloaded by studio/tools/fetch_assets.sh
+studio/assets/

@@ -78,9 +78,16 @@ jobs:
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
         run: bash studio/tools/step.sh "Drive preflight" python studio/pipeline/drive_upload.py --check
 
+      - name: Fetch the pinned imagery and sound effects
+        run: |
+          if grep -q '"sfx": *"recorded"' "studio/topics/$TOPIC/script.json"; then
+            bash studio/tools/step.sh "Assets" bash studio/tools/fetch_assets.sh
+          fi
+
       - name: Build the voice-over
         run: |
           min=150; [ -f "studio/topics/$TOPIC/render.mjs" ] && min=45
+          grep -q '"sfx": *"recorded"' "studio/topics/$TOPIC/script.json" && min=151
           bash studio/tools/step.sh "Voice-over" python studio/pipeline/vo.py --topic "$TOPIC" --require "$min" 179
 
       - name: Preview stills

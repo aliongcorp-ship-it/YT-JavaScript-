@@ -319,7 +319,22 @@ def decode(path: Path) -> np.ndarray:
     return np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64)
 
 
-def build_audio(vo: dict, events: list, total: float):
+# recorded CC0 effects (tools/fetch_assets.sh); peak level per sound so that none jumps out of the mix
+RECORDED = {"swish1": 0.20, "swish2": 0.22, "swish3": 0.22, "swish4": 0.22, "pop": 0.20, "popin": 0.20, "click": 0.17, "tick": 0.12,
+            "bell": 0.18, "glass": 0.14, "thump": 0.30, "card1": 0.24, "card2": 0.24, "paper": 0.18, "shutter": 0.20, "drop": 0.18}
+
+
+def recorded(kind: str) -> np.ndarray:
+    hit = sorted((ROOT / "assets" / "sfx").glob(f"{kind}.*"))
+    if not hit:
+        raise SystemExit(f"assets/sfx/{kind} is missing: run tools/fetch_assets.sh")
+    x = decode(hit[0])
+    k = min(len(x), int(0.02 * SR))
+    x[-k:] *= np.linspace(1, 0, k)
+    return x / (float(np.abs(x).max()) or 1.0) * RECORDED[kind]
+
+
+def build_audio(vo: dict, events: list, total: float, meta: dict):
     n = int(round(total * SR))
     x = decode(ROOT / "topics" / vo["topic"] / "vo" / "vo.mp3")
     off = int(vo.get("mp3_offset", 0))
@@ -337,13 +352,17 @@ def build_audio(vo: dict, events: list, total: float):
     music = make_music(total)[:n]
     speech = np.clip(envelope(x) / 0.08, 0, 1)
     duck = 1.0 - 0.68 * speech
-    music_bus = music * duck[:, None] * 0.8
+    music_bus = music * duck[:, None] * 0.8 * float(meta.get("music", 1.0))
 
     rng = np.random.default_rng(7)
     sbus = np.zeros((n, 2))
     cache = {}
     ev = list(events)
-    for ch in vo["chapters"][1:]:  # chapter wipes
+    tape = meta.get("sfx") == "recorded"
+    for i, ch in enumerate(vo["chapters"][1:]):  # chapter wipes
+        if tape:  # one quiet recorded swish per page change, nothing else
+            ev.append({"type": f"swish{i % 4 + 1}", "t": round(ch["start"] - 0.05, 3), "gain": 0.9})
+            continue
         ev.append({"type": "riser", "t": round(ch["start"] - 0.7, 3), "gain": 0.7})
         ev.append({"type": "whoosh", "t": round(ch["start"] - 0.3, 3), "gain": 0.9})
         ev.append({"type": "impact", "t": round(ch["start"] + 0.02, 3), "gain": 0.7})
@@ -352,7 +371,7 @@ def build_audio(vo: dict, events: list, total: float):
         p = e.get("p", 0)
         key = (kind, p if kind == "keypop" else 0)
         if key not in cache:
-            cache[key] = sfx(kind, p, rng)
+            cache[key] = recorded(kind) if tape else sfx(kind, p, rng)
         add(sbus, e["t"], cache[key] * e.get("gain", 1.0))
 
     # keep stacked effects in check, then leave headroom for the limiter in loudnorm()
@@ -457,7 +476,7 @@ def main():
         return
 
     if args.audio_only:
-        mix, report = build_audio(vo, events, total)
+        mix, report = build_audio(vo, events, total, meta)
         norm, loud = loudnorm(mix)
         report.update({"integrated_lufs": loud["I"], "true_peak_dbtp": loud["TP"], "lra_lu": loud["LRA"]})
         (FINAL / "audio_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
@@ -470,7 +489,7 @@ def main():
         sys.exit(f"expected segments, found {len(segs)}")
     lst = OUT / "list.txt"
     lst.write_text("".join(f"file '{s}'\n" for s in segs), encoding="utf-8")
-    mix, report = build_audio(vo, events, total)
+    mix, report = build_audio(vo, events, total, meta)
     norm, loud = loudnorm(mix)
     report.update({"integrated_lufs": loud["I"], "true_peak_dbtp": loud["TP"], "lra_lu": loud["LRA"]})
     (FINAL / "audio_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")

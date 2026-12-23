@@ -1,0 +1,324 @@
+{
+ "meta": {
+  "slug": "internet-satelit",
+  "file": "internet-satelit.mp4",
+  "title": "Bagaimana Internet Bisa Turun dari Langit? Cara Kerja Starlink",
+  "channel": "JavaScript-28",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "fps": 60,
+  "lead": 0.4,
+  "gap": 0.28,
+  "chapterGap": 0.7,
+  "tail": 1.8,
+  "sfx": "recorded",
+  "music": 0.6
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "PERTANYAANNYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "a1",
+     "label": "PERTANYAANNYA",
+     "text": "Di atas kepalamu sekarang, ada ribuan mesin yang bisa mengirim internet."
+    },
+    {
+     "id": "a2",
+     "label": "PERTANYAANNYA",
+     "text": "Mereka melaju sekitar [dua puluh tujuh ribu|27.000] kilometer per jam."
+    },
+    {
+     "id": "a3",
+     "label": "PERTANYAANNYA",
+     "text": "Lalu, bagaimana sinyalnya bisa sampai ke sebuah rumah di tengah desa?"
+    },
+    {
+     "id": "a4",
+     "label": "PERTANYAANNYA",
+     "text": "Ayo kita ikuti perjalanannya, dari ponselmu sampai ke luar angkasa."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "MASALAHNYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "b1",
+     "label": "MASALAHNYA",
+     "text": "Internet biasanya datang lewat kabel serat optik dan menara seluler."
+    },
+    {
+     "id": "b2",
+     "label": "MASALAHNYA",
+     "text": "Di kota, itu mudah."
+    },
+    {
+     "id": "b3",
+     "label": "MASALAHNYA",
+     "text": "Tapi di pulau kecil, pegunungan, atau tengah laut, menarik kabel bisa sangat mahal dan sulit."
+    },
+    {
+     "id": "b4",
+     "label": "MASALAHNYA",
+     "text": "Di sinilah satelit masuk. Pemancarnya dipindahkan ke langit."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "CARA LAMA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "c1",
+     "label": "CARA LAMA",
+     "text": "Satelit internet model lama ditempatkan di orbit geostasioner, sekitar [tiga puluh enam ribu|36.000] kilometer di atas khatulistiwa."
+    },
+    {
+     "id": "c2",
+     "label": "CARA LAMA",
+     "text": "Dari Bumi, ia tampak diam di satu titik, jadi antena cukup diarahkan sekali."
+    },
+    {
+     "id": "c3",
+     "label": "CARA LAMA",
+     "text": "Masalahnya, jaraknya jauh sekali."
+    },
+    {
+     "id": "c4",
+     "label": "CARA LAMA",
+     "text": "Permintaanmu harus naik lalu turun, dan balasannya juga naik lalu turun."
+    },
+    {
+     "id": "c5",
+     "label": "CARA LAMA",
+     "text": "Hasilnya, ada jeda sekitar setengah detik atau lebih, yang terasa saat panggilan video atau main gim."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "ORBIT RENDAH"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "d1",
+     "label": "ORBIT RENDAH",
+     "text": "Solusinya, dekatkan satelitnya."
+    },
+    {
+     "id": "d2",
+     "label": "ORBIT RENDAH",
+     "text": "Starlink terbang hanya sekitar lima ratus kilometer di atas Bumi, kira-kira [tujuh puluh|70] kali lebih dekat."
+    },
+    {
+     "id": "d3",
+     "label": "ORBIT RENDAH",
+     "text": "Jedanya pun turun, umumnya sekitar [dua puluh lima|25] sampai [lima puluh|50] milidetik."
+    },
+    {
+     "id": "d4",
+     "label": "ORBIT RENDAH",
+     "text": "Tapi ada harga yang harus dibayar. Satu satelit hanya melihat sebagian kecil Bumi, dan cepat sekali lewat."
+    },
+    {
+     "id": "d5",
+     "label": "ORBIT RENDAH",
+     "text": "Karena itu jumlahnya harus sangat banyak. Per Desember [dua ribu dua puluh enam|2026], lebih dari [sebelas ribu|11.000] satelit Starlink ada di orbit."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "ANTENA PINTAR"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "e1",
+     "label": "ANTENA PINTAR",
+     "text": "Di rumah, pengguna memasang sebuah antena datar."
+    },
+    {
+     "id": "e2",
+     "label": "ANTENA PINTAR",
+     "text": "Ia tidak perlu berputar mengejar satelit."
+    },
+    {
+     "id": "e3",
+     "label": "ANTENA PINTAR",
+     "text": "Di dalamnya ada banyak sekali elemen antena kecil."
+    },
+    {
+     "id": "e4",
+     "label": "ANTENA PINTAR",
+     "text": "Dengan mengatur waktu sinyal tiap elemen, arah pancarannya bisa dibelokkan secara elektronik."
+    },
+    {
+     "id": "e5",
+     "label": "ANTENA PINTAR",
+     "text": "Teknik ini disebut phased array, dan arahnya bisa berganti jauh lebih cepat daripada kedipan mata."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "PERJALANANNYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "f1",
+     "label": "PERJALANANNYA",
+     "text": "Misalnya, kamu memutar sebuah video."
+    },
+    {
+     "id": "f2",
+     "label": "PERJALANANNYA",
+     "text": "Permintaanmu pergi lewat Wi-Fi ke router, lalu ke antena."
+    },
+    {
+     "id": "f3",
+     "label": "PERJALANANNYA",
+     "text": "Antena mengirimnya ke satelit dengan gelombang radio."
+    },
+    {
+     "id": "f4",
+     "label": "PERJALANANNYA",
+     "text": "Satelit meneruskannya ke stasiun bumi, yang tersambung ke serat optik dan internet."
+    },
+    {
+     "id": "f5",
+     "label": "PERJALANANNYA",
+     "text": "Data videonya lalu kembali lewat jalur sebaliknya, hanya dalam sekejap."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": [
+    "SERAH TERIMA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "g1",
+     "label": "SERAH TERIMA",
+     "text": "Karena terus bergerak, satu satelit hanya terlihat beberapa menit."
+    },
+    {
+     "id": "g2",
+     "label": "SERAH TERIMA",
+     "text": "Sebelum ia hilang di cakrawala, koneksimu sudah dipindahkan ke satelit berikutnya."
+    },
+    {
+     "id": "g3",
+     "label": "SERAH TERIMA",
+     "text": "Dan kalau stasiun bumi terlalu jauh, misalnya di tengah samudra, sebagian satelit bisa saling mengoper data lewat laser."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": [
+    "KELEMAHANNYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "h1",
+     "label": "KELEMAHANNYA",
+     "text": "Hujan lebat bisa melemahkan sinyalnya, hal yang penting di negara tropis seperti Indonesia."
+    },
+    {
+     "id": "h2",
+     "label": "KELEMAHANNYA",
+     "text": "Pohon dan gedung juga bisa menghalangi pandangan antena ke langit."
+    },
+    {
+     "id": "h3",
+     "label": "KELEMAHANNYA",
+     "text": "Kapasitasnya dibagi bersama pengguna lain di wilayah yang sama."
+    },
+    {
+     "id": "h4",
+     "label": "KELEMAHANNYA",
+     "text": "Dan harga perangkat serta langganannya belum murah bagi banyak orang."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "title": [
+    "SAMPAH LANGIT?"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "i1",
+     "label": "SAMPAH LANGIT?",
+     "text": "Ribuan satelit juga menimbulkan pertanyaan baru."
+    },
+    {
+     "id": "i2",
+     "label": "SAMPAH LANGIT?",
+     "text": "Para astronom mengeluhkan garis terang yang merusak foto langit malam."
+    },
+    {
+     "id": "i3",
+     "label": "SAMPAH LANGIT?",
+     "text": "Saat masa pakainya habis, satelit diturunkan agar terbakar di atmosfer."
+    },
+    {
+     "id": "i4",
+     "label": "SAMPAH LANGIT?",
+     "text": "Meski begitu, risiko tabrakan dan dampaknya pada atmosfer masih terus diteliti."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": [
+    "INTINYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "j1",
+     "label": "INTINYA",
+     "text": "Jadi, internet satelit bukan sihir."
+    },
+    {
+     "id": "j2",
+     "label": "INTINYA",
+     "text": "Ia adalah radio, ribuan satelit yang bergantian, dan kabel di darat yang bekerja bersama."
+    },
+    {
+     "id": "j3",
+     "label": "INTINYA",
+     "text": "Menurutmu, apakah satelit suatu hari akan menggantikan kabel? Tulis di komentar!"
+    },
+    {
+     "id": "j4",
+     "label": "INTINYA",
+     "text": "Subscribe JavaScript-28 untuk penjelasan teknologi berikutnya."
+    }
+   ]
+  }
+ ]
+}
