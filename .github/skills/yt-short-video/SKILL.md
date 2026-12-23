@@ -59,7 +59,11 @@ rich code-built illustrations that cross-dissolve at chapter edges (owner direct
 tech-object `art.js` library and the pro-motion patterns; `enkripsi-end-to-end` — video #27 —
 is the matte/no-neon detailed-art layer to copy when the owner asks for richer main objects
 (heroes: chatPhone, sealedLetter, keyDetail, padlock, cipherCard, eyeBan, metadataTag,
-shieldPlate — all soft black shadows only). Both 3D modes: 2x2 supersampling,
+shieldPlate — all soft black shadows only); `cookie-pelacak` — video #28 — is the reference for
+**purposeful motion graphics** (owner directive: "perbaiki visual motion graphics, jangan seperti
+buatan AI"): every animation explains the narration — the ticket deals its rows as the sentence
+names them, the auction bars race once and settle, the crumb trail erases along its own path,
+the jar empties cookie by cookie; never decorative float/pulse fluff. Both 3D modes: 2x2 supersampling,
 soft shadows, AO, depth of field. The Node canvas backend draws every frame; no browser.
 
 - `models.js` (hero objects), `set.js` (environment, lights, zones), `stage.js` (prop and plate
@@ -79,7 +83,9 @@ soft shadows, AO, depth of field. The Node canvas backend draws every frame; no 
   HUD, so anything in the bottom scrim (y 1330–1500) belongs there. `scenes.js` exposes
   `camera(t)` and, for a plate topic, `warm()` (build every plate).
 - Timing: `s0(id)` for a sentence and `K.wt(id, word, nth)` for the moment a word is spoken; `wt`
-  throws when the word is not in that sentence. The timings come from `vo.json` at run time, so the
+  throws when the word is not in that sentence. `K.prog(t, t0, t1)` takes the **absolute end
+  time** (`rise` wraps it as `prog(t, t0, t0 + d)`) — never a duration, or the value clamps to 0
+  and the element never appears (video #28). The timings come from `vo.json` at run time, so the
   code is written against the sentence ids and caption words of `script.json`.
 - Sound: `ev('pop' | 'keypop' | 'tick' | 'ding' | 'thud' | 'error' | 'chime' | 'whoosh' | 'click', t)`.
 - Look: muted props, one soft key light with a rim light, low bloom and grain, no neon, no glowing
@@ -96,7 +102,10 @@ soft shadows, AO, depth of field. The Node canvas backend draws every frame; no 
 - The agent checks layout with preview stills (`npm ci`, then `node tools/still.mjs <slug> --t 1,5,9
   --out /tmp/stills`; it needs `vo/vo.json`) and runs `node --check` on every file; render every
   planned probe time individually first — a bad helper call crashes only in the frames that use
-  it, so `node --check` alone never proves a chapter. Accent colors: `script.json` holds
+  it, so `node --check` alone never proves a chapter. Zone probes must use hue relationships
+  (`b > r + 70` for blue accents, `r > g + 45` for warm) instead of absolute thresholds —
+  alpha-blended text lands at ~128–140 grey — and a probe that returns 0 needs a wide-region
+  bbox scan before you suspect the render (details in `AGENTS.md`). Accent colors: `script.json` holds
   `'r,g,b'` strings for stamps/pills, but `K.rgba` and raw `fillStyle` params need `#hex` —
   convert with the art layer's `hx()` (details in `MEMORY.md`). The runner's scene
   check and smoke test (every 45th frame) report the first runtime error as an annotation on the run.

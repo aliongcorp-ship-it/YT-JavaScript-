@@ -379,7 +379,43 @@ run only on the GitHub Actions runner:
   over 4692 frames) and prints nothing until the loop ends. Run ~6 chapter-aligned `--diff a,b`
   segments as parallel background jobs into files, `wait`, then apply `d > 6·mean(±8) + 2.5` in
   python over the concatenated values (video #27: 0 violations; every top-10 spike was a chapter
-  dissolve ramp of 6.0–6.55, which passes because its neighbours ramp with it).
+  dissolve ramp of 6.0–6.55, which passes because its neighbours ramp with it). But write
+  `mkdir -p D` as its own statement first: `mkdir -p D && a > D/f1 & b > D/f2 &` backgrounds the
+  whole `mkdir && a` chain by shell precedence, so b… open their redirects before D exists
+  (video #28: 5 of 6 diff segments died with "No such file or directory").
+- `K.prog(t, t0, t1)` takes the **absolute end time** as its 3rd argument (`rise = (t,t0,d) =>
+  outExpo(prog(t, t0, t0 + d))`), never a duration. Passing a duration makes `(t−t0)/(dur−t0)`
+  negative → clamped to 0 → the element silently never appears while every gate, `node --check`
+  and `--events` still passes (video #28: ticket rows, profile rows and the trail sweep were all
+  dead until the probes caught them). When something with `k = 1` is missing, print the computed
+  `prog` arguments before suspecting the art helper; use `prog(t, t0, t0 + dur)`.
+- Objective probes must test what the pixels actually are: text drawn at 0.5–0.55 alpha over a
+  dark panel blends to ~128–140 grey (fails `r > 195`), and fixed-hue fills fail absolute ranges
+  (accent `#5b9cf5` has r = 91, g = 156 — fails both `r < 90` and `g < 110`). Prefer hue
+  relationships (`b > r + 70`, `r > g + 45`) and calibrate the min count. When a probe returns 0
+  for something a sheet appears to show, scan a WIDE region and print the bbox first — the box
+  geometry derived from source math is usually off, not the render (video #28: the auction box
+  started 60 px below the bars; the "trail still present at t = 140" sheet reading was simply
+  wrong — the probe said 0 amber px).
+- Single-line copy inside a card must be width-checked against `cardW − textStartX − 2×pad`:
+  shorten the sentence first, then drop the font (video #28: a 57-char consent-banner body at
+  `w*0.036` touched the right border; 44 chars at `w*0.032` leaves a 70 px margin). Verify with a
+  right-edge band probe (≤ 40 ink px) — a text-touching-border defect is invisible in a 0.42-scale
+  sheet. Same class of fix for an ad card: headline on its own line, CTA left + short sub right on
+  one shared baseline (stacking sub under the headline collided with a bottom-anchored CTA).
+- Kit `stamp` drew its rim with `shadowColor = accent; shadowBlur = 26` — a colored glow around
+  a prop, i.e. neon-adjacent. The rim now uses a black depth shadow (`rgba(0,0,0,0.6)`, blur 18,
+  offsetY 4) and keeps only the stroke colored (video #28). Audit any copied `kit.js` for this
+  pattern when the owner restates "jangan neon".
+- When local HEAD sits at the branch BASE while origin has advanced and all content lives only in
+  the working tree (sandbox re-provision), recover WITHOUT touching file contents:
+  `git fetch origin <branch>` then `git reset FETCH_HEAD` (mixed reset keeps the worktree) —
+  `git status` immediately shows only the true deltas; add/commit/push from there (video #28:
+  recovered `de67854`-based checkout holding #27 content + #28 work against origin `f99d7ac`).
+- To debug "why did this word-driven element miss time t", replicate `mkstandin.py`'s unit math
+  in a throwaway python one-liner (per-unit `0.335 × words(say)`, spread proportionally inside the
+  sentence) and print every unit's start — the `wt` anchor alone hides sentence spans (video #28:
+  `sasaran` landed at 138.10, four seconds off the hand estimate).
 
 ## Repository size
 

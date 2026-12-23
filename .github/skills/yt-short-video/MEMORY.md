@@ -16,10 +16,14 @@ also live in `AGENTS.md` → "Lessons that cost time".
   rate `+0%` → **158.4 s** (band 150–179 s; aim ≈158 for margin on both sides).
 - `vo.py --require 150 179` fails the run **before** rendering. Fix `meta` only —
   `rate / lead / gap / chapterGap / tail` — never re-draft a final script to fix timing.
-- Stand-in `vo/vo.json` for local stills (the sandbox cannot run edge-tts): per-sentence
-  duration = 0.349 × unit count, timeline mirroring vo.py (`t = lead`; chapter start =
-  `(prev_end + t + chapterGap)/2`; `t += chapterGap`; between sentences `t += gap`;
-  `total = ceil((t + tail) × fps)/fps`). `vo/` is gitignored, never committed.
+- Stand-in `vo/vo.json` for local stills (the sandbox cannot run edge-tts): use the committed
+  `studio/mkstandin.py` (`python3 mkstandin.py <slug>` from `studio/` — mirrors vo.py: per-unit
+  duration = 0.335 × `words(say)` at +4%, chapter start = `(prev_end + t + chapterGap)/2`,
+  `gap` between sentences, `total = ceil((t + tail) × fps)/fps`). `vo/` is gitignored, never
+  committed. Re-run it after ANY script.json edit and keep ≥ 4 s margin over 150.
+- #28 (`cookie-pelacak`) knob set: lead 0.8, gap 1.25, chapterGap 3.0, tail 11.0 → stand-in
+  **157.67 s / 4730 frames**. Sentence spans printed by the builder (e.g. c6s3 135.42–138.44,
+  `sasaran` at 138.10) are the ground truth for beat anchors — hand estimates were 4 s off.
 - Chapter windows shift whenever meta changes — never hardcode times. Everything derives from
   `vo.json` at run time via `s0(id)` and `K.wt(id, word)`.
 - Formula re-verified on #24: 345 say-words at `+4%` with the same knobs (lead 0.8, gap 0.95,
@@ -75,11 +79,19 @@ also live in `AGENTS.md` → "Lessons that cost time".
   `metadataTag`, `shieldPlate`, `serverRack`, `appTile`, `flowPath` (array endpoints + explicit
   `bow`), `netGrid`, `glyphField`, `chevrons`, plus `hx()` — see the color contract below.
   All shadows are `rgba(0,0,0,…)` only; no coloured `shadowBlur`, no glowing text.
-- **Color contract**: `script.json` accents are `'r,g,b'` strings (they feed kit stamps/pills),
-  but `K.rgba(h, a)` / gfx `hex()` need `#hex`, and any kit fn that assigns `ctx.fillStyle =
-  color` directly (e.g. `K.toggle`) silently renders nothing/wrong when given `'r,g,b'` — canvas
-  ignores an invalid fillStyle. Art layers take accents through their local `hx()` converter;
-  pass `A.hx(acc)` to raw kit color params. Probes must check the RENDERED color, not just ink.
+- **Purposeful-motion layer (#28 `cookie-pelacak`, owner: "jangan seperti buatan AI")** — copy
+  when the owner wants motion that EXPLAINS: `cookieJar` (cookie count via fractional
+  `o.cookies`, empties sentence-by-sentence), `ticketStub` (rows deal with `shown` = count ×
+  outExpo), `profileCard`, `auctionBoard` (bids race `p` once, winner badge at the spoken word),
+  `consentBanner`, `fingerPrint`, `trailCrumbs` (dashes build, erase left→right via `o.gone`),
+  `browserWin`+`adCard`+`flowPath`. Anti-slop rules: elements travel their real path, count/rank
+  animation is restrained and one-shot, no decorative float/pulse loops. Kit `stamp` rim glow
+  replaced with black depth shadow (colored stroke kept).
+- **Color contract**: `script.json` accents are `#hex` strings (verified #27/#28: `#5b9cf5`);
+  kit stamps/pills/strokes and `K.rgba` all take that hex directly. The old `'r,g,b'` form is
+  obsolete. Any kit fn that assigns `ctx.fillStyle = color` directly (e.g. `K.toggle`) silently
+  renders nothing/wrong on an invalid value — canvas ignores an invalid fillStyle — so probes
+  must check the RENDERED color, not just ink.
 - **`stage.row` signature**: `row(K, x, y, w, k, { h, icon, title, sub, color })` — passing an
   options object as the 2nd argument throws `NumberExpected` deep inside `K.card`, and only at
   the times that row is visible (module `node --check`s fine). Render EVERY chapter's probe
@@ -185,7 +197,13 @@ also live in `AGENTS.md` → "Lessons that cost time".
   Recovery that loses nothing: `git fetch origin <branch>` → verify each leftover is byte-identical
   to the remote (`git diff FETCH_HEAD -- <file>` for tracked mods; `git show FETCH_HEAD:<f> |
   cmp - <f>` for untracked topic dirs) → `git checkout --` / `rm -rf` the duplicates →
-  `git rebase FETCH_HEAD` → push. Never push before this check.
+  `git rebase FETCH_HEAD` → push. Never push before this check. Fast variant when the local
+  branch has NO commits past the base (HEAD at base, origin ahead, content only in the
+  worktree): `git fetch origin <branch>` then `git reset FETCH_HEAD` (mixed — keeps files);
+  `git status` then shows only true deltas (video #28 recovered from `de67854` vs `f99d7ac`).
+- Shell precedence trap: `mkdir -p D && a > D/f1 & b > D/f2 &` backgrounds `mkdir && a` as one
+  job, so b… open redirects before D exists (video #28 lost 5/6 diff segments). `mkdir -p D`
+  first as its own statement, then launch the jobs.
 
 ## Delivery
 
@@ -199,6 +217,11 @@ also live in `AGENTS.md` → "Lessons that cost time".
 - #27 final: `enkripsi-end-to-end.mp4` 24,806,093 B md5 `2273dea46e8bf7a30aad17ac2bb7a85e`;
   `Paket-Video.txt` 2,500 B md5 `fbe5a23a7428d753b8a9464df16d3216`; Paket content read back
   correct (Judul 66 ch, timestamps 00:00/00:26/00:50/01:14/01:38/02:04 = vo chapter starts).
+- #28 final: run `51253928866` all 4 jobs green (4730 frames, 157.67 s); slug folder
+  `1XYssbCxtNj-3IHrQClIR4rTYzx9yJgjN`; `cookie-pelacak.mp4` 26,324,007 B md5
+  `d923353fd32b372b1d53a8bed58d958b`; `Paket-Video.txt` 2,485 B md5
+  `3927ef8bc754691bf0a75fa791afba87`; Paket read back = youtube.md (Judul 47 ch, timestamps
+  00:00/00:25/00:51/01:17/01:40/02:05 = chapter starts).
 
 ## Caption sync
 
