@@ -1,0 +1,337 @@
+{
+ "meta": {
+  "slug": "cara-kerja-sidik-jari",
+  "file": "cara-kerja-sidik-jari.mp4",
+  "title": "Bagaimana HP Mengenali Sidik Jarimu?",
+  "channel": "JavaScript-28",
+  "voice": "en-US-BrianMultilingualNeural",
+  "convert": {
+   "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
+  },
+  "rate": "+16%",
+  "fps": 60,
+  "lead": 0.4,
+  "gap": 0.2,
+  "chapterGap": 0.55,
+  "tail": 1.6,
+  "sfx": "recorded",
+  "music": 0.55
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "LAYAR TERKUNCI"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "a1",
+     "label": "LAYAR TERKUNCI",
+     "text": "Satu sentuhan, dan HP yang terkunci langsung terbuka."
+    },
+    {
+     "id": "a2",
+     "label": "LAYAR TERKUNCI",
+     "text": "Semua itu terjadi dalam waktu kurang dari satu detik."
+    },
+    {
+     "id": "a3",
+     "label": "LAYAR TERKUNCI",
+     "text": "Jari temanmu dicoba berkali-kali, tetapi tetap ditolak."
+    },
+    {
+     "id": "a4",
+     "label": "LAYAR TERKUNCI",
+     "text": "Bagaimana HP bisa tahu itu jarimu?"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "UKIRAN DI JARI"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "b1",
+     "label": "UKIRAN DI JARI",
+     "text": "Lihat ujung jarimu dari dekat."
+    },
+    {
+     "id": "b2",
+     "label": "UKIRAN DI JARI",
+     "text": "Ada garis yang menonjol, dan ada celah di antaranya."
+    },
+    {
+     "id": "b3",
+     "label": "UKIRAN DI JARI",
+     "text": "Pola ini terbentuk sejak kamu masih di dalam kandungan."
+    },
+    {
+     "id": "b4",
+     "label": "UKIRAN DI JARI",
+     "text": "Bahkan saudara kembar identik punya pola yang berbeda."
+    },
+    {
+     "id": "b5",
+     "label": "UKIRAN DI JARI",
+     "text": "Setiap jari di tanganmu pun polanya tidak sama."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "TITIK CIRI"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "c1",
+     "label": "TITIK CIRI",
+     "text": "Tetapi HP tidak perlu menghafal seluruh gambarnya."
+    },
+    {
+     "id": "c2",
+     "label": "TITIK CIRI",
+     "text": "Ia mencari titik ciri yang khas."
+    },
+    {
+     "id": "c3",
+     "label": "TITIK CIRI",
+     "text": "Misalnya, tempat sebuah garis tiba-tiba berhenti."
+    },
+    {
+     "id": "c4",
+     "label": "TITIK CIRI",
+     "text": "Atau tempat satu garis bercabang menjadi dua."
+    },
+    {
+     "id": "c5",
+     "label": "TITIK CIRI",
+     "text": "Posisi dan arah titik-titik itu membentuk semacam peta."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "SENSOR LISTRIK"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "d1",
+     "label": "SENSOR LISTRIK",
+     "text": "Lalu bagaimana sensor melihat garis sekecil itu?"
+    },
+    {
+     "id": "d2",
+     "label": "SENSOR LISTRIK",
+     "text": "Sensor kapasitif memakai ribuan penampung listrik yang sangat kecil."
+    },
+    {
+     "id": "d3",
+     "label": "SENSOR LISTRIK",
+     "text": "Garis yang menonjol menyentuh permukaan sensor, celahnya tidak."
+    },
+    {
+     "id": "d4",
+     "label": "SENSOR LISTRIK",
+     "text": "Perbedaan muatan listrik itu menjadi gambar sidik jarimu."
+    },
+    {
+     "id": "d5",
+     "label": "SENSOR LISTRIK",
+     "text": "Jadi tidak ada kamera di sini, hanya listrik."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "DI BAWAH LAYAR"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "e1",
+     "label": "DI BAWAH LAYAR",
+     "text": "Kalau sensornya ada di bawah layar, caranya bisa berbeda."
+    },
+    {
+     "id": "e2",
+     "label": "DI BAWAH LAYAR",
+     "text": "Sensor optik menyalakan layar, lalu memotret pantulan jarimu."
+    },
+    {
+     "id": "e3",
+     "label": "DI BAWAH LAYAR",
+     "text": "Sensor ultrasonik mengirim gelombang suara yang tidak bisa kamu dengar."
+    },
+    {
+     "id": "e4",
+     "label": "DI BAWAH LAYAR",
+     "text": "Pantulan suaranya membentuk peta tiga dimensi."
+    },
+    {
+     "id": "e5",
+     "label": "DI BAWAH LAYAR",
+     "text": "Cara ini biasanya lebih tahan saat jari sedikit lembap."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "BRANKAS RAHASIA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "f1",
+     "label": "BRANKAS RAHASIA",
+     "text": "Saat pertama mendaftar, kamu diminta menempelkan jari berulang kali."
+    },
+    {
+     "id": "f2",
+     "label": "BRANKAS RAHASIA",
+     "text": "HP lalu mengubah titik ciri menjadi data angka yang disebut templat."
+    },
+    {
+     "id": "f3",
+     "label": "BRANKAS RAHASIA",
+     "text": "Templat ini dikunci di ruang aman khusus di dalam chip."
+    },
+    {
+     "id": "f4",
+     "label": "BRANKAS RAHASIA",
+     "text": "Aplikasi tidak menerima sidik jarimu."
+    },
+    {
+     "id": "f5",
+     "label": "BRANKAS RAHASIA",
+     "text": "Aplikasi hanya diberi tahu, cocok atau tidak."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": [
+    "MENCOCOKKAN"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "g1",
+     "label": "MENCOCOKKAN",
+     "text": "Setiap kali kamu menyentuh sensor, peta baru dibandingkan dengan templat."
+    },
+    {
+     "id": "g2",
+     "label": "MENCOCOKKAN",
+     "text": "Tidak harus sama persis, asalkan cukup mirip."
+    },
+    {
+     "id": "g3",
+     "label": "MENCOCOKKAN",
+     "text": "Menurut Apple, peluang jari orang lain membuka Touch ID kurang dari [satu banding lima puluh ribu.|1:50.000.]"
+    },
+    {
+     "id": "g4",
+     "label": "MENCOCOKKAN",
+     "text": "Dan setelah beberapa kali gagal, HP akan meminta PIN."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": [
+    "JARI BASAH"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "h1",
+     "label": "JARI BASAH",
+     "text": "Lalu kenapa jari basah sering ditolak?"
+    },
+    {
+     "id": "h2",
+     "label": "JARI BASAH",
+     "text": "Air mengisi celah, sehingga garisnya sulit dibedakan."
+    },
+    {
+     "id": "h3",
+     "label": "JARI BASAH",
+     "text": "Keringkan jari, bersihkan sensor, lalu coba lagi."
+    },
+    {
+     "id": "h4",
+     "label": "JARI BASAH",
+     "text": "Kamu juga bisa mendaftarkan jari yang sama sekali lagi."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "title": [
+    "JEJAK SEJARAH"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "i1",
+     "label": "JEJAK SEJARAH",
+     "text": "Manusia sudah lama mempelajari pola ini."
+    },
+    {
+     "id": "i2",
+     "label": "JEJAK SEJARAH",
+     "text": "Pada [seribu delapan ratus delapan puluh,|1880,] Henry Faulds menulis bahwa sidik jari bisa membantu mengenali pelaku kejahatan."
+    },
+    {
+     "id": "i4",
+     "label": "JEJAK SEJARAH",
+     "text": "Lalu pada [seribu delapan ratus sembilan puluh dua,|1892,] Francis Galton menerbitkan buku yang mengelompokkan polanya."
+    },
+    {
+     "id": "i3",
+     "label": "JEJAK SEJARAH",
+     "text": "Sekarang pola yang sama menjadi kunci di sakumu."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": [
+    "INTINYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "j1",
+     "label": "INTINYA",
+     "text": "Tetap pasang PIN yang kuat."
+    },
+    {
+     "id": "j2",
+     "label": "INTINYA",
+     "text": "PIN bisa diganti, sedangkan sidik jarimu tidak."
+    },
+    {
+     "id": "j3",
+     "label": "INTINYA",
+     "text": "Kamu pakai jari yang mana untuk membuka HP? Tulis di komentar!"
+    },
+    {
+     "id": "j4",
+     "label": "INTINYA",
+     "text": "Ikuti [JavaScript dua puluh delapan|JavaScript-28] untuk penjelasan teknologi berikutnya."
+    }
+   ]
+  }
+ ]
+}
