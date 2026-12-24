@@ -173,3 +173,10 @@ also live in `AGENTS.md` → "Lessons that cost time".
 - Motion standard for new shorts: `studio/motion/pro.mjs` (spring entrances, virtual camera, kinetic text, callouts, layered depth, detailed objects: phone, SD card, SIM, PCB, cloud). Reference: `studio/topics/ke-mana-file-yang-dihapus/render.mjs`. Check contact sheets for overlaps and a dense still run for runtime errors before pushing.
 - Owner standing rule: after every improvement, update these skill and memory files and push them.
 - The voice runners (16 GB) run out of memory without extra swap (the `voice` job adds 16 GB). ASR slips seen: "rak", "HP modern" at a sentence edge; reword rather than accept.
+
+## 2026-12-24: lessons from `apk-undangan-penipuan` (170.25 s, delivered)
+- Put punctuation inside spoken-spelling brackets: `[a pe ka.|APK.]`. `[a pe ka|APK].` shows "APK ." with a stray space in captions.
+- `Heard <id>` annotations compare against the spoken spelling, so sentences with `[say|show]` score low even when correct. Read the heard text; the `Narration | lowest word match` line is the gate.
+- A voice shard can die ("runner lost communication"): `gh run rerun <id> --failed` keeps the other shards and the Drive sentence cache.
+- Drive preflight can fail with HTTP 409 when deleting its probe: rerun failed jobs, then trash `.studio-preflight-<run>` with the Drive connector.
+- Keep the camera zoom at 1.08 or less when a phone or title sits near the top, otherwise they overlap. Check that chips do not cover numbers or labels.
