@@ -8,12 +8,12 @@
   "convert": {
    "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
   },
-  "rate": "+4%",
+  "rate": "+18%",
   "fps": 60,
   "lead": 0.4,
-  "gap": 0.28,
-  "chapterGap": 0.7,
-  "tail": 1.8,
+  "gap": 0.2,
+  "chapterGap": 0.55,
+  "tail": 1.6,
   "sfx": "recorded",
   "music": 0.55
  },
@@ -28,12 +28,12 @@
     {
      "id": "a1",
      "label": "KABIN BISING",
-     "text": "Di dalam pesawat, mesin menderu tanpa henti di telingamu."
+     "text": "Di dalam pesawat, mesin menderu di telingamu."
     },
     {
      "id": "a2",
      "label": "KABIN BISING",
-     "text": "Lalu kamu menekan satu tombol di headphone, dan deru itu seakan menghilang."
+     "text": "Lalu kamu menekan satu tombol, dan deru itu seakan menghilang."
     },
     {
      "id": "a3",
@@ -57,7 +57,7 @@
     {
      "id": "b1",
      "label": "APA ITU SUARA",
-     "text": "Untuk menjawabnya, kita harus tahu dulu apa itu suara."
+     "text": "Untuk menjawabnya, kita harus kenal dulu suara."
     },
     {
      "id": "b2",
@@ -67,7 +67,7 @@
     {
      "id": "b3",
      "label": "APA ITU SUARA",
-     "text": "Molekul udara berdesakan, lalu merenggang, berulang kali dengan cepat."
+     "text": "Molekul udara berdesakan, lalu merenggang, dengan cepat."
     },
     {
      "id": "b4",
@@ -91,12 +91,12 @@
     {
      "id": "c2",
      "label": "LAWAN GELOMBANG",
-     "text": "Bagaimana kalau kita membuat gelombang kedua yang arahnya persis berlawanan?"
+     "text": "Bagaimana kalau kita membuat gelombang kedua yang persis berlawanan?"
     },
     {
      "id": "c3",
      "label": "LAWAN GELOMBANG",
-     "text": "Saat yang satu naik, yang lain turun dengan kekuatan yang sama."
+     "text": "Saat yang satu naik, yang lain turun sama kuat."
     },
     {
      "id": "c4",
@@ -125,7 +125,7 @@
     {
      "id": "d2",
      "label": "ISI HEADPHONE",
-     "text": "Di bagian luar headphone, ada mikrofon kecil yang mendengarkan kebisingan."
+     "text": "Di luar headphone, mikrofon kecil mendengarkan kebisingan."
     },
     {
      "id": "d3",
@@ -140,7 +140,7 @@
     {
      "id": "d5",
      "label": "ISI HEADPHONE",
-     "text": "Sebagian headphone juga punya mikrofon di dalam, untuk memeriksa sisa bising yang lolos."
+     "text": "Sebagian juga punya mikrofon di dalam, untuk memeriksa bising yang lolos."
     }
    ]
   },
@@ -159,12 +159,12 @@
     {
      "id": "e2",
      "label": "BALAPAN WAKTU",
-     "text": "Di udara, suara melaju sekitar [tiga ratus empat puluh tiga|343] meter setiap detik."
+     "text": "Suara melaju sekitar [tiga ratus empat puluh tiga|343] meter setiap detik."
     },
     {
      "id": "e3",
      "label": "BALAPAN WAKTU",
-     "text": "Jarak dari mikrofon ke telingamu hanya beberapa sentimeter."
+     "text": "Jarak mikrofon ke telingamu hanya beberapa sentimeter."
     },
     {
      "id": "e4",
@@ -174,7 +174,7 @@
     {
      "id": "e5",
      "label": "BALAPAN WAKTU",
-     "text": "Kalau terlambat, gelombang tandingan tidak lagi pas, dan suara malah bisa bertambah keras."
+     "text": "Kalau terlambat, gelombangnya tidak pas, dan suara malah bisa bertambah keras."
     }
    ]
   },
@@ -193,7 +193,7 @@
     {
      "id": "f2",
      "label": "MUDAH DAN SULIT",
-     "text": "Deru mesin, dengung pendingin ruangan, dan gemuruh bus bernada rendah serta teratur."
+     "text": "Deru mesin, dengung pendingin, dan gemuruh bus bernada rendah serta teratur."
     },
     {
      "id": "f3",
@@ -208,7 +208,7 @@
     {
      "id": "f5",
      "label": "MUDAH DAN SULIT",
-     "text": "Untuk suara tinggi, bantalan yang menutup rapat telingalah yang banyak bekerja."
+     "text": "Untuk suara tinggi, bantalan rapat yang lebih banyak bekerja."
     }
    ]
   },
@@ -227,22 +227,22 @@
     {
      "id": "g2",
      "label": "SEJARAHNYA",
-     "text": "Pada tahun [seribu sembilan ratus tiga puluh enam,|1936,] fisikawan Jerman, Paul Lueg, sudah mendapat paten untuk meredam suara dengan suara."
+     "text": "Tahun [seribu sembilan ratus tiga puluh enam,|1936,] Paul Lueg sudah mematenkan cara meredam suara dengan suara."
     },
     {
      "id": "g3",
      "label": "SEJARAHNYA",
-     "text": "Pada tahun [seribu sembilan ratus lima puluhan,|1950-an,] Lawrence Fogel mengembangkannya untuk kokpit pesawat."
+     "text": "Pada [seribu sembilan ratus lima puluhan,|1950-an,] Lawrence Fogel mengembangkannya untuk kokpit pesawat."
     },
     {
      "id": "g4",
      "label": "SEJARAHNYA",
-     "text": "Lalu pada [seribu sembilan ratus tujuh puluh delapan,|1978,] Amar Bose kesal dengan bisingnya penerbangan, dan mulai merancang versinya."
+     "text": "Pada [seribu sembilan ratus tujuh puluh delapan,|1978,] Amar Bose kesal dengan bising penerbangan, lalu merancang versinya."
     },
     {
      "id": "g5",
      "label": "SEJARAHNYA",
-     "text": "Sekitar dua puluh dua tahun kemudian, headphone seperti itu dijual untuk penumpang biasa."
+     "text": "Sekitar dua puluh dua tahun kemudian, headphone seperti itu dijual ke penumpang."
     }
    ]
   },
@@ -256,22 +256,22 @@
     {
      "id": "h1",
      "label": "RASA DI TELINGA",
-     "text": "Sebagian orang merasa telinganya seperti tertekan saat fitur ini menyala."
+     "text": "Sebagian orang merasa telinganya tertekan saat fitur ini menyala."
     },
     {
      "id": "h2",
      "label": "RASA DI TELINGA",
-     "text": "Rasanya mirip ketika pesawat naik, dan pada sebagian orang membuat tidak nyaman."
+     "text": "Rasanya mirip saat pesawat naik, dan bisa membuat tidak nyaman."
     },
     {
      "id": "h3",
      "label": "RASA DI TELINGA",
-     "text": "Kalau itu terjadi, turunkan tingkat peredaman, atau beri telingamu istirahat."
+     "text": "Kalau begitu, turunkan peredamannya, atau beri telingamu istirahat."
     },
     {
      "id": "h4",
      "label": "RASA DI TELINGA",
-     "text": "Ada juga mode transparan, yang justru meneruskan suara sekitar ke telingamu."
+     "text": "Ada juga mode transparan, yang meneruskan suara sekitar ke telingamu."
     }
    ]
   },
@@ -285,12 +285,12 @@
     {
      "id": "i1",
      "label": "PAKAI DENGAN AMAN",
-     "text": "Peredam bising bisa membantu pendengaranmu, karena kamu tidak perlu menaikkan volume terlalu tinggi."
+     "text": "Peredam bising juga membantu pendengaran, karena volume tidak perlu terlalu tinggi."
     },
     {
      "id": "i2",
      "label": "PAKAI DENGAN AMAN",
-     "text": "Organisasi Kesehatan Dunia menyarankan orang dewasa mendengar maksimal [delapan puluh|80] desibel selama [empat puluh|40] jam seminggu."
+     "text": "Organisasi Kesehatan Dunia menyarankan orang dewasa maksimal [delapan puluh|80] desibel selama [empat puluh|40] jam seminggu."
     },
     {
      "id": "i3",
@@ -300,7 +300,7 @@
     {
      "id": "i4",
      "label": "PAKAI DENGAN AMAN",
-     "text": "Dan saat berjalan atau menyeberang, pastikan kamu masih bisa mendengar kendaraan."
+     "text": "Dan saat menyeberang, pastikan kamu masih bisa mendengar kendaraan."
     }
    ]
   },
@@ -314,7 +314,7 @@
     {
      "id": "j1",
      "label": "INTINYA",
-     "text": "Jadi, sunyi di headphone bukan karena suaranya ditahan saja."
+     "text": "Jadi, sunyi itu bukan cuma karena suaranya ditahan."
     },
     {
      "id": "j2",
