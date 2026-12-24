@@ -67,7 +67,7 @@
     {
      "id": "b2",
      "label": "DAFTAR ISI",
-     "text": "Setiap file adalah buku yang disimpan di rak."
+     "text": "Setiap file adalah buku yang tersimpan di dalam rak buku."
     },
     {
      "id": "b3",
@@ -150,7 +150,7 @@
     {
      "id": "d5",
      "label": "TEMPAT SAMPAH",
-     "text": "Setelah lewat, file dihapus secara permanen."
+     "text": "Lewat dari itu, file tersebut dihapus permanen."
     }
    ]
   },
@@ -271,7 +271,7 @@
     {
      "id": "h1",
      "label": "KUNCI RAHASIA",
-     "text": "[ha pe|HP] modern umumnya mengacak semua isi memorinya."
+     "text": "Ponsel masa kini umumnya mengacak semua isi memorinya."
     },
     {
      "id": "h2",

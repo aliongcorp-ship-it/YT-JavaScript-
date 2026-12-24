@@ -172,3 +172,4 @@ also live in `AGENTS.md` → "Lessons that cost time".
 - Prompt audio stays in Drive (`contoh-suara`); the repository is public.
 - Motion standard for new shorts: `studio/motion/pro.mjs` (spring entrances, virtual camera, kinetic text, callouts, layered depth, detailed objects: phone, SD card, SIM, PCB, cloud). Reference: `studio/topics/ke-mana-file-yang-dihapus/render.mjs`. Check contact sheets for overlaps and a dense still run for runtime errors before pushing.
 - Owner standing rule: after every improvement, update these skill and memory files and push them.
+- The voice runners (16 GB) run out of memory without extra swap (the `voice` job adds 16 GB). ASR slips seen: "rak", "HP modern" at a sentence edge; reword rather than accept.
