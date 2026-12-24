@@ -1,0 +1,357 @@
+{
+ "meta": {
+  "slug": "apk-undangan-penipuan",
+  "file": "apk-undangan-penipuan.mp4",
+  "title": "Undangan APK: Satu Ketukan yang Bisa Menguras Rekening",
+  "channel": "JavaScript-28",
+  "voice": "voxcpm",
+  "rate": "+0%",
+  "fps": 60,
+  "lead": 0.4,
+  "gap": 0.18,
+  "chapterGap": 0.5,
+  "tail": 1.6,
+  "sfx": "recorded",
+  "music": 0.3,
+  "clone": {
+   "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "UNDANGAN?"
+   ],
+   "accent": "#E9728A",
+   "sentences": [
+    {
+     "id": "a1",
+     "label": "UNDANGAN?",
+     "text": "Sebuah undangan pernikahan masuk ke [wats ep|WhatsApp] kamu."
+    },
+    {
+     "id": "a2",
+     "label": "UNDANGAN?",
+     "text": "Pengirimnya nomor yang tidak kamu kenal."
+    },
+    {
+     "id": "a3",
+     "label": "UNDANGAN?",
+     "text": "Pesannya sopan, kami harap kehadirannya."
+    },
+    {
+     "id": "a4",
+     "label": "UNDANGAN?",
+     "text": "Tetapi satu ketukan bisa membuka jalan ke rekeningmu."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "BUKAN UNDANGAN"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "b1",
+     "label": "BUKAN UNDANGAN",
+     "text": "Coba lihat ujung nama filenya, tertulis [a pe ka.|APK.]"
+    },
+    {
+     "id": "b2",
+     "label": "BUKAN UNDANGAN",
+     "text": "[a pe ka|APK] bukan foto, dan bukan dokumen."
+    },
+    {
+     "id": "b3",
+     "label": "BUKAN UNDANGAN",
+     "text": "[a pe ka|APK] adalah file untuk memasang aplikasi di Android."
+    },
+    {
+     "id": "b4",
+     "label": "BUKAN UNDANGAN",
+     "text": "Jadi, yang kamu terima sebenarnya sebuah aplikasi asing."
+    },
+    {
+     "id": "b5",
+     "label": "BUKAN UNDANGAN",
+     "text": "Kalau dibuka dan dipasang, aplikasi itu masuk ke hapemu."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "MINTA IZIN"
+   ],
+   "accent": "#5AA9E6",
+   "sentences": [
+    {
+     "id": "c1",
+     "label": "MINTA IZIN",
+     "text": "Android biasanya memberi peringatan sebelum memasang."
+    },
+    {
+     "id": "c2",
+     "label": "MINTA IZIN",
+     "text": "Penipu berharap kamu menekan tombol lanjut terus."
+    },
+    {
+     "id": "c3",
+     "label": "MINTA IZIN",
+     "text": "Lalu aplikasinya meminta izin membaca dan mengirim [es em es.|SMS.]"
+    },
+    {
+     "id": "c4",
+     "label": "MINTA IZIN",
+     "text": "Undangan sungguhan tidak pernah membutuhkan izin itu."
+    },
+    {
+     "id": "c5",
+     "label": "MINTA IZIN",
+     "text": "Untuk meyakinkanmu, layar undangan cantik tetap ditampilkan."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "KODE RAHASIA"
+   ],
+   "accent": "#B07CD6",
+   "sentences": [
+    {
+     "id": "d1",
+     "label": "KODE RAHASIA",
+     "text": "Kenapa [es em es|SMS] begitu diincar?"
+    },
+    {
+     "id": "d2",
+     "label": "KODE RAHASIA",
+     "text": "Karena banyak kode [o te pe|OTP] dikirim lewat [es em es.|SMS.]"
+    },
+    {
+     "id": "d3",
+     "label": "KODE RAHASIA",
+     "text": "[o te pe|OTP] adalah kunci sekali pakai untuk masuk ke akunmu."
+    },
+    {
+     "id": "d4",
+     "label": "KODE RAHASIA",
+     "text": "Aplikasi jahat bisa meneruskan pesan itu ke penipu, diam-diam."
+    },
+    {
+     "id": "d5",
+     "label": "KODE RAHASIA",
+     "text": "Dengan kode itu, mereka mencoba mengambil alih akun [wats ep|WhatsApp] atau bank."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "KENDALI LAYAR"
+   ],
+   "accent": "#E5604C",
+   "sentences": [
+    {
+     "id": "e1",
+     "label": "KENDALI LAYAR",
+     "text": "Sebagian malware meminta sesuatu yang lebih berbahaya."
+    },
+    {
+     "id": "e2",
+     "label": "KENDALI LAYAR",
+     "text": "Namanya izin aksesibilitas."
+    },
+    {
+     "id": "e3",
+     "label": "KENDALI LAYAR",
+     "text": "Fitur ini dibuat untuk membantu pengguna dengan keterbatasan."
+    },
+    {
+     "id": "e4",
+     "label": "KENDALI LAYAR",
+     "text": "Di tangan penjahat, ia bisa membaca layar dan menekan tombol."
+    },
+    {
+     "id": "e5",
+     "label": "KENDALI LAYAR",
+     "text": "Jangan berikan izin ini kepada aplikasi yang tidak kamu percaya."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "GANTI BAJU"
+   ],
+   "accent": "#2E9E6B",
+   "sentences": [
+    {
+     "id": "f1",
+     "label": "GANTI BAJU",
+     "text": "Bajunya tidak selalu undangan."
+    },
+    {
+     "id": "f2",
+     "label": "GANTI BAJU",
+     "text": "Bisa berupa foto paket dari kurir."
+    },
+    {
+     "id": "f3",
+     "label": "GANTI BAJU",
+     "text": "Bisa juga surat tilang atau tagihan pajak."
+    },
+    {
+     "id": "f4",
+     "label": "GANTI BAJU",
+     "text": "Polanya sama, kamu dibuat penasaran atau panik."
+    },
+    {
+     "id": "f5",
+     "label": "GANTI BAJU",
+     "text": "Kalau yang dikirim adalah file aplikasi, berhenti di situ."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": [
+    "PERISAI"
+   ],
+   "accent": "#3C8DD9",
+   "sentences": [
+    {
+     "id": "g1",
+     "label": "PERISAI",
+     "text": "Ada tiga perisai sederhana."
+    },
+    {
+     "id": "g2",
+     "label": "PERISAI",
+     "text": "Pertama, pasang aplikasi hanya dari toko resmi."
+    },
+    {
+     "id": "g3",
+     "label": "PERISAI",
+     "text": "Kedua, matikan izin pemasangan dari sumber tidak dikenal."
+    },
+    {
+     "id": "g4",
+     "label": "PERISAI",
+     "text": "Ketiga, biarkan [plei protek|Play Protect] tetap menyala."
+    },
+    {
+     "id": "g5",
+     "label": "PERISAI",
+     "text": "Periksa juga aplikasi apa saja yang boleh membaca [es em es.|SMS.]"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": [
+    "DARURAT"
+   ],
+   "accent": "#D1493B",
+   "sentences": [
+    {
+     "id": "h1",
+     "label": "DARURAT",
+     "text": "Bagaimana kalau sudah terlanjur dipasang?"
+    },
+    {
+     "id": "h2",
+     "label": "DARURAT",
+     "text": "Segera matikan data seluler dan wifi."
+    },
+    {
+     "id": "h3",
+     "label": "DARURAT",
+     "text": "Hubungi bank lewat nomor resmi, minta akses diblokir."
+    },
+    {
+     "id": "h4",
+     "label": "DARURAT",
+     "text": "Gunakan perangkat lain untuk mengganti kata sandi dan pin."
+    },
+    {
+     "id": "h5",
+     "label": "DARURAT",
+     "text": "Hapus aplikasinya, atau kembalikan hape ke pengaturan pabrik."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "title": [
+    "CEPAT LAPOR"
+   ],
+   "accent": "#E9B949",
+   "sentences": [
+    {
+     "id": "i1",
+     "label": "CEPAT LAPOR",
+     "text": "Di sini, waktu sangat menentukan."
+    },
+    {
+     "id": "i2",
+     "label": "CEPAT LAPOR",
+     "text": "Uang curian bisa berpindah dalam hitungan menit."
+    },
+    {
+     "id": "i3",
+     "label": "CEPAT LAPOR",
+     "text": "Menurut [o je ka,|OJK,] banyak korban baru melapor setelah dua belas jam."
+    },
+    {
+     "id": "i4",
+     "label": "CEPAT LAPOR",
+     "text": "Laporkan ke Indonesia [enti skem senter.|Anti-Scam Centre.]"
+    },
+    {
+     "id": "i5",
+     "label": "CEPAT LAPOR",
+     "text": "Alamatnya ada di layar, atau hubungi kontak [satu lima tujuh.|157.]"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": [
+    "INGAT"
+   ],
+   "accent": "#E9728A",
+   "sentences": [
+    {
+     "id": "j1",
+     "label": "INGAT",
+     "text": "Jadi, undangan asli tidak perlu dipasang."
+    },
+    {
+     "id": "j2",
+     "label": "INGAT",
+     "text": "Cek ujung nama file sebelum mengetuk."
+    },
+    {
+     "id": "j3",
+     "label": "INGAT",
+     "text": "Kirim video ini ke keluarga yang sering menerima file."
+    },
+    {
+     "id": "j4",
+     "label": "INGAT",
+     "text": "Pernah dikirimi file seperti ini? Ceritakan di komentar."
+    },
+    {
+     "id": "j5",
+     "label": "INGAT",
+     "text": "Ikuti JavaScript 28 untuk penjelasan teknologi berikutnya."
+    }
+   ]
+  }
+ ]
+}
