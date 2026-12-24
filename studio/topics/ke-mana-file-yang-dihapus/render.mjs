@@ -101,7 +101,7 @@ function shelves() {
 }
 function s2(t) {
   layer('library', library, { blur: 7, t, depth: 0.6 });
-  camera(t, [[st('b1') - 0.5, 540, 760, 1.18], [st('b1') + 0.6, 540, 830, 1.0], [st('b3') - 0.1, 540, 1000, 1.06], [st('b5') - 0.2, 540, 790, 1.14], [en('b5') + 0.5, 540, 830, 1.0]], () => {
+  camera(t, [[st('b1') - 0.5, 540, 760, 1.18], [st('b1') + 0.6, 540, 830, 1.0], [st('b3') - 0.1, 540, 830, 1.0], [st('b5') - 0.2, 540, 790, 1.14], [en('b5') + 0.5, 540, 830, 1.0]], () => {
     g().drawImage(P.cached('shelves', shelves), -120, -120);
     // our book, pulled forward
     const pull = spring(t - wt('b2', 'buku')), y = 855 - 182 - pull * 14;
@@ -286,7 +286,7 @@ function desk6() {
 function s6(t) {
   layer('desk6', desk6, { blur: 12, t, depth: 0.7 });
   const ink = '#2A1C16';
-  camera(t, [[st('f1') - 0.5, 540, 900, 1.12], [st('f1') + 0.6, 540, 860, 1.0], [st('f2') - 0.1, 540, 700, 1.08], [st('f3') - 0.1, 540, 860, 1.08], [st('f4') - 0.1, 540, 1040, 1.08], [st('f5') - 0.1, 540, 850, 1.0]], () => {
+  camera(t, [[st('f1') - 0.5, 540, 900, 1.12], [st('f1') + 0.6, 540, 860, 1.0], [st('f2') - 0.1, 540, 700, 1.08], [st('f3') - 0.1, 540, 860, 1.08], [st('f4') - 0.1, 540, 860, 1.0], [st('f5') - 0.1, 540, 850, 1.0]], () => {
     enter(t, st('f1') - 0.3, 540, 900, () => {
       card(100, 480, 880, 880, '#9B6B43', 36); card(136, 540, 808, 784, '#FFFBF2', 18);
       rr(390, 446, 300, 92, 20, '#A7AFC0'); rr(430, 424, 220, 50, 25, '#8E97AD'); circle(540, 450, 14, '#525A6C'); rr(410, 466, 260, 14, 7, 'rgba(255,255,255,0.4)');
@@ -393,11 +393,11 @@ function s9(t) {
     const cur = ids.reduce((a, [id], i) => (t >= st(id) - 0.15 ? i : a), -1);
     enter(t, st('i1') - 0.3, 540, 830, () => phone(320, 485, 440, 690, (x, y, w, h) => {
       const mid = x + w / 2;
-      if (cur < 0) { scenery(1, x + 28, y + 110, w - 56, 330, 22); text('HP bekas', mid, y + 520, 52, C.ink, { w: 800 }); card(x + 80, y + 560, w - 160, 92, '#2E9E6B', 46); text('DIJUAL', mid, y + 621, 42, '#FFFFFF', { w: 800, ls: 4 }); return; }
+      if (cur < 0) { scenery(1, x + 28, y + 110, w - 56, 330, 22); text('HP bekas', mid, y + 495, 52, C.ink, { w: 800 }); card(x + 80, y + 525, w - 160, 92, '#2E9E6B', 46); text('DIJUAL', mid, y + 586, 42, '#FFFFFF', { w: 800, ls: 4 }); return; }
       const [id, word] = ids[cur], k = t - wt(id, word);
       if (cur === 0) { cloud(mid, y + 210, 0.9, '#6C9FD8'); for (let i = 0; i < 6; i++) { const q = clamp(k * 1.4 - i * 0.14); const sx = x + 46 + (i % 3) * 112, sy = y + 450 + Math.floor(i / 3) * 100; if (q < 1) scenery(i, lerp(sx, mid - 40, inOut(q)), lerp(sy, y + 190, inOut(q)), lerp(96, 40, q), lerp(84, 36, q), 10); } if (k > 1.1) { circle(mid, y + 500, 70, '#2E9E6B'); check(mid, y + 504, 70, '#FFFFFF', (k - 1.1) * 3); } }
-      if (cur === 1) { text('Akun', mid, y + 150, 44, C.ink, { w: 800 }); const out = inOut((k - 0.35) / 0.5); alpha(1 - out, () => { circle(mid + out * 260, y + 300, 96, '#8CC7EA'); circle(mid + out * 260, y + 272, 34, '#2C2135'); rr(mid - 56 + out * 260, y + 312, 112, 60, 30, '#2C2135'); text('Google / Apple', mid + out * 260, y + 460, 38, C.ink, { w: 800 }); }); card(x + 70, y + 520, w - 140, 100, out > 0.9 ? '#2E9E6B' : '#D1493B', 50); text(out > 0.9 ? 'sudah keluar' : 'Keluar', mid, y + 585, 40, '#FFFFFF', { w: 800 }); tap(t, wt(id, word) + 0.3, mid + 60, y + 570, '#FFD36B'); }
-      if (cur === 2) { rr(x + 60, y + 150, w - 120, 110, 24, '#D9D4C8'); rr(x + 90, y + 190, w - 180, 30, 15, '#8A8578'); const out = out3(k / 0.7); enter(t, st(id), mid - 90, y + 430, () => sdCard(mid - 90, lerp(y + 230, y + 440, out), 1.05, -0.12 * out)); enter(t, wt(id, 'sim') - 0.4, mid + 90, y + 430, () => simCard(mid + 90, lerp(y + 230, y + 440, out3((t - wt(id, 'sim') + 0.4) / 0.6)), 1.05, 0.12)); text('cabut dulu', mid, y + 620, 40, C.ink, { w: 800 }); }
+      if (cur === 1) { text('Akun', mid, y + 150, 44, C.ink, { w: 800 }); const out = inOut((k - 0.35) / 0.5); alpha(1 - out, () => { circle(mid + out * 260, y + 300, 96, '#8CC7EA'); circle(mid + out * 260, y + 272, 34, '#2C2135'); rr(mid - 56 + out * 260, y + 312, 112, 60, 30, '#2C2135'); text('Google / Apple', mid + out * 260, y + 460, 38, C.ink, { w: 800 }); }); card(x + 70, y + 495, w - 140, 100, out > 0.9 ? '#2E9E6B' : '#D1493B', 50); text(out > 0.9 ? 'sudah keluar' : 'Keluar', mid, y + 560, 40, '#FFFFFF', { w: 800 }); tap(t, wt(id, word) + 0.3, mid + 60, y + 545, '#FFD36B'); }
+      if (cur === 2) { rr(x + 60, y + 150, w - 120, 110, 24, '#D9D4C8'); rr(x + 90, y + 190, w - 180, 30, 15, '#8A8578'); const out = out3(k / 0.7); enter(t, st(id), mid - 90, y + 430, () => sdCard(mid - 90, lerp(y + 230, y + 440, out), 1.05, -0.12 * out)); enter(t, wt(id, 'sim') - 0.4, mid + 90, y + 430, () => simCard(mid + 90, lerp(y + 230, y + 440, out3((t - wt(id, 'sim') + 0.4) / 0.6)), 1.05, 0.12)); text('cabut dulu', mid, y + 585, 40, C.ink, { w: 800 }); }
       if (cur === 3) { const go = k > 0.35; g().fillStyle = go ? '#10151D' : '#F4F1EA'; g().fillRect(x, y + 75, w, h - 120); if (!go) { text('Reset pabrik', mid, y + 220, 46, C.ink, { w: 800 }); text('Semua data dihapus', mid, y + 290, 30, '#6A6F7A', { w: 700 }); card(x + 60, y + 460, w - 120, 110, '#D1493B', 55); text('Hapus semua data', mid, y + 529, 34, '#FFFFFF', { w: 800 }); tap(t, wt(id, word) + 0.2, mid + 70, y + 520, '#FFD36B'); } else { move(mid, y + 320, 1, (t * 2.6) % TAU, () => { for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU; circle(Math.cos(a) * 70, Math.sin(a) * 70, 6 + i * 0.9, `rgba(244,241,234,${0.25 + i * 0.075})`); } }); text('menghapus...', mid, y + 480, 36, '#F4F1EA', { w: 800 }); } }
     }), { from: [0, 160] });
   });
