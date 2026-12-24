@@ -1,0 +1,337 @@
+{
+ "meta": {
+  "slug": "cara-kerja-noise-cancelling",
+  "file": "cara-kerja-noise-cancelling.mp4",
+  "title": "Bagaimana Headphone Bisa Membuat Suara Bising Hilang?",
+  "channel": "JavaScript-28",
+  "voice": "en-US-BrianMultilingualNeural",
+  "convert": {
+   "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
+  },
+  "rate": "+4%",
+  "fps": 60,
+  "lead": 0.4,
+  "gap": 0.28,
+  "chapterGap": 0.7,
+  "tail": 1.8,
+  "sfx": "recorded",
+  "music": 0.55
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "KABIN BISING"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "a1",
+     "label": "KABIN BISING",
+     "text": "Di dalam pesawat, mesin menderu tanpa henti di telingamu."
+    },
+    {
+     "id": "a2",
+     "label": "KABIN BISING",
+     "text": "Lalu kamu menekan satu tombol di headphone, dan deru itu seakan menghilang."
+    },
+    {
+     "id": "a3",
+     "label": "KABIN BISING",
+     "text": "Padahal headphone tidak bisa mematikan mesin pesawat."
+    },
+    {
+     "id": "a4",
+     "label": "KABIN BISING",
+     "text": "Jadi, ke mana perginya semua suara bising itu?"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "APA ITU SUARA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "b1",
+     "label": "APA ITU SUARA",
+     "text": "Untuk menjawabnya, kita harus tahu dulu apa itu suara."
+    },
+    {
+     "id": "b2",
+     "label": "APA ITU SUARA",
+     "text": "Suara adalah getaran tekanan yang merambat lewat udara."
+    },
+    {
+     "id": "b3",
+     "label": "APA ITU SUARA",
+     "text": "Molekul udara berdesakan, lalu merenggang, berulang kali dengan cepat."
+    },
+    {
+     "id": "b4",
+     "label": "APA ITU SUARA",
+     "text": "Gendang telingamu ikut bergetar, dan otak menerjemahkannya sebagai bunyi."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "LAWAN GELOMBANG"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "c1",
+     "label": "LAWAN GELOMBANG",
+     "text": "Sekarang bayangkan getaran itu sebagai gelombang yang naik turun."
+    },
+    {
+     "id": "c2",
+     "label": "LAWAN GELOMBANG",
+     "text": "Bagaimana kalau kita membuat gelombang kedua yang arahnya persis berlawanan?"
+    },
+    {
+     "id": "c3",
+     "label": "LAWAN GELOMBANG",
+     "text": "Saat yang satu naik, yang lain turun dengan kekuatan yang sama."
+    },
+    {
+     "id": "c4",
+     "label": "LAWAN GELOMBANG",
+     "text": "Keduanya saling meniadakan, dan yang tersisa hampir rata."
+    },
+    {
+     "id": "c5",
+     "label": "LAWAN GELOMBANG",
+     "text": "Cara ini disebut interferensi destruktif."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "ISI HEADPHONE"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "d1",
+     "label": "ISI HEADPHONE",
+     "text": "Itulah inti dari [noise cancelling,] atau peredam bising aktif."
+    },
+    {
+     "id": "d2",
+     "label": "ISI HEADPHONE",
+     "text": "Di bagian luar headphone, ada mikrofon kecil yang mendengarkan kebisingan."
+    },
+    {
+     "id": "d3",
+     "label": "ISI HEADPHONE",
+     "text": "Sebuah chip lalu menghitung gelombang tandingannya."
+    },
+    {
+     "id": "d4",
+     "label": "ISI HEADPHONE",
+     "text": "Speaker di dalam memutar gelombang itu bersama musikmu."
+    },
+    {
+     "id": "d5",
+     "label": "ISI HEADPHONE",
+     "text": "Sebagian headphone juga punya mikrofon di dalam, untuk memeriksa sisa bising yang lolos."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "BALAPAN WAKTU"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "e1",
+     "label": "BALAPAN WAKTU",
+     "text": "Tantangan terbesarnya adalah waktu."
+    },
+    {
+     "id": "e2",
+     "label": "BALAPAN WAKTU",
+     "text": "Di udara, suara melaju sekitar [tiga ratus empat puluh tiga|343] meter setiap detik."
+    },
+    {
+     "id": "e3",
+     "label": "BALAPAN WAKTU",
+     "text": "Jarak dari mikrofon ke telingamu hanya beberapa sentimeter."
+    },
+    {
+     "id": "e4",
+     "label": "BALAPAN WAKTU",
+     "text": "Artinya, chip hanya punya waktu sepersekian milidetik untuk menghitung."
+    },
+    {
+     "id": "e5",
+     "label": "BALAPAN WAKTU",
+     "text": "Kalau terlambat, gelombang tandingan tidak lagi pas, dan suara malah bisa bertambah keras."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "MUDAH DAN SULIT"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "f1",
+     "label": "MUDAH DAN SULIT",
+     "text": "Karena itu, tidak semua suara sama mudahnya diredam."
+    },
+    {
+     "id": "f2",
+     "label": "MUDAH DAN SULIT",
+     "text": "Deru mesin, dengung pendingin ruangan, dan gemuruh bus bernada rendah serta teratur."
+    },
+    {
+     "id": "f3",
+     "label": "MUDAH DAN SULIT",
+     "text": "Gelombangnya panjang, sehingga lebih mudah ditandingi."
+    },
+    {
+     "id": "f4",
+     "label": "MUDAH DAN SULIT",
+     "text": "Suara orang mengobrol, tangisan bayi, atau klakson lebih sulit."
+    },
+    {
+     "id": "f5",
+     "label": "MUDAH DAN SULIT",
+     "text": "Untuk suara tinggi, bantalan yang menutup rapat telingalah yang banyak bekerja."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": [
+    "SEJARAHNYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "g1",
+     "label": "SEJARAHNYA",
+     "text": "Idenya ternyata sudah tua."
+    },
+    {
+     "id": "g2",
+     "label": "SEJARAHNYA",
+     "text": "Pada tahun [seribu sembilan ratus tiga puluh enam,|1936,] fisikawan Jerman, Paul Lueg, sudah mendapat paten untuk meredam suara dengan suara."
+    },
+    {
+     "id": "g3",
+     "label": "SEJARAHNYA",
+     "text": "Pada tahun [seribu sembilan ratus lima puluhan,|1950-an,] Lawrence Fogel mengembangkannya untuk kokpit pesawat."
+    },
+    {
+     "id": "g4",
+     "label": "SEJARAHNYA",
+     "text": "Lalu pada [seribu sembilan ratus tujuh puluh delapan,|1978,] Amar Bose kesal dengan bisingnya penerbangan, dan mulai merancang versinya."
+    },
+    {
+     "id": "g5",
+     "label": "SEJARAHNYA",
+     "text": "Sekitar dua puluh dua tahun kemudian, headphone seperti itu dijual untuk penumpang biasa."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": [
+    "RASA DI TELINGA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "h1",
+     "label": "RASA DI TELINGA",
+     "text": "Sebagian orang merasa telinganya seperti tertekan saat fitur ini menyala."
+    },
+    {
+     "id": "h2",
+     "label": "RASA DI TELINGA",
+     "text": "Rasanya mirip ketika pesawat naik, dan pada sebagian orang membuat tidak nyaman."
+    },
+    {
+     "id": "h3",
+     "label": "RASA DI TELINGA",
+     "text": "Kalau itu terjadi, turunkan tingkat peredaman, atau beri telingamu istirahat."
+    },
+    {
+     "id": "h4",
+     "label": "RASA DI TELINGA",
+     "text": "Ada juga mode transparan, yang justru meneruskan suara sekitar ke telingamu."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "title": [
+    "PAKAI DENGAN AMAN"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "i1",
+     "label": "PAKAI DENGAN AMAN",
+     "text": "Peredam bising bisa membantu pendengaranmu, karena kamu tidak perlu menaikkan volume terlalu tinggi."
+    },
+    {
+     "id": "i2",
+     "label": "PAKAI DENGAN AMAN",
+     "text": "Organisasi Kesehatan Dunia menyarankan orang dewasa mendengar maksimal [delapan puluh|80] desibel selama [empat puluh|40] jam seminggu."
+    },
+    {
+     "id": "i3",
+     "label": "PAKAI DENGAN AMAN",
+     "text": "Tetapi volume musik yang terlalu keras tetap berbahaya."
+    },
+    {
+     "id": "i4",
+     "label": "PAKAI DENGAN AMAN",
+     "text": "Dan saat berjalan atau menyeberang, pastikan kamu masih bisa mendengar kendaraan."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": [
+    "INTINYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "j1",
+     "label": "INTINYA",
+     "text": "Jadi, sunyi di headphone bukan karena suaranya ditahan saja."
+    },
+    {
+     "id": "j2",
+     "label": "INTINYA",
+     "text": "Kebisingan itu dilawan dengan suara lain yang berkebalikan."
+    },
+    {
+     "id": "j3",
+     "label": "INTINYA",
+     "text": "Kamu paling ingin meredam suara apa? Tulis di kolom komentar!"
+    },
+    {
+     "id": "j4",
+     "label": "INTINYA",
+     "text": "Ikuti terus [JavaScript dua puluh delapan|JavaScript-28] untuk penjelasan teknologi berikutnya."
+    }
+   ]
+  }
+ ]
+}

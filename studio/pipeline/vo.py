@@ -208,6 +208,7 @@ def main():
         "gap": gap,
         "chapter_gap": ch_gap,
         "tail": tail,
+        **({"convert": meta["convert"]} if meta.get("convert") else {}),
         "say": [[s["id"], s["say"]] for ch in chapters for s in ch["sentences"]],
     }
     h = hashlib.sha256(json.dumps(key, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -231,8 +232,8 @@ def main():
             encoding="utf-8",
         )
 
-    def load_clip(s, p, bounds):
-        x = decode(p)
+    def load_clip(s, p, bounds, x=None):
+        x = decode(p) if x is None else x
         y, off = trim(x)
         dur = len(y) / SR
         b2 = [(max(0.0, a - off), min(dur, max(a - off, b - off)), t) for a, b, t in bounds]
@@ -285,12 +286,18 @@ def main():
                         raise RuntimeError(f"edge-tts failed for {s['id']}: {e!r}; gTTS fallback failed: {e2!r}") from e
                 side.write_text(json.dumps(bounds))
             engines.append(eng)
-            return load_clip(s, p, bounds)
+            return s, p, bounds
 
     async def run_all():
         return await asyncio.gather(*[one(s) for ch in chapters for s in ch["sentences"]])
 
-    clips = asyncio.run(run_all())
+    raw = asyncio.run(run_all())
+    converted = [None] * len(raw)
+    if meta.get("convert"):
+        import voice_convert
+
+        converted = voice_convert.convert([p for _, p, _ in raw], meta["convert"]["ref"], FFMPEG, SR)
+    clips = [load_clip(s, p, b, x) for (s, p, b), x in zip(raw, converted)]
     engine = "edge-tts" if "edge-tts" in engines or "cache" in engines else "gTTS"
 
     words = sum(len(words_of(s["say"])) for ch in chapters for s in ch["sentences"])

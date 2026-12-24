@@ -157,3 +157,9 @@ also live in `AGENTS.md` → "Lessons that cost time".
 ## 2026-12-23: visuals follow the topic (owner request)
 - The owner asked that visuals not stay the same: each chapter must look like what is being said, so viewers do not get bored.
 - `studio/topics/cara-kerja-qris/render.mjs` is the reference: one world per chapter (stall, blueprint, poster, table top, receipt, route map, burst, evidence board, real map, notebook), own palette, and per-chapter `themes` (header ink and transition).
+
+## 2026-12-24: voice-over like the owner's reference video (owner request and choice)
+- The owner wants the narrator of the Drive video "CPI - Naysi" (id in `meta.convert.ref`), produced by the pipeline and not with chat voice tools.
+- Chosen by the owner from samples: `en-US-BrianMultilingualNeural` plus tone-colour conversion (`studio/pipeline/voice_convert.py`). Use `"voice"` and `"convert"` exactly as in `studio/topics/cara-kerja-noise-cancelling/script.json`.
+- The preview run also runs speech recognition over the narration (`studio/tools/vo_check.py`); read its annotations before the full run.
+- The voice print lives in Drive folder `contoh-suara`; never commit it or the reference audio (public repository).

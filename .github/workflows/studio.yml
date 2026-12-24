@@ -47,7 +47,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.11'
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -84,7 +84,24 @@ jobs:
             bash studio/tools/step.sh "Assets" bash studio/tools/fetch_assets.sh
           fi
 
+      # topics with meta.convert move the TTS narration to the timbre of the owner's reference video
+      - name: Install the voice conversion
+        run: |
+          if grep -q '"convert"' "studio/topics/$TOPIC/script.json"; then
+            bash studio/tools/step.sh "Voice conversion setup" bash -c 'set -euo pipefail
+              pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+              pip install -q demucs==4.0.1 "huggingface_hub<0.26" "numpy<2" librosa==0.10.2 soundfile inflect unidecode eng_to_ipa pypinyin jieba cn2an wavmark faster-whisper==1.0.3
+              git clone -q https://github.com/myshell-ai/OpenVoice.git /tmp/OpenVoice
+              git -C /tmp/OpenVoice checkout -q 74a1d147b17a8c3092dd5430504bd83ef6c7eb23'
+          fi
+
       - name: Build the voice-over
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
         run: |
           min=150; [ -f "studio/topics/$TOPIC/render.mjs" ] && min=45
           grep -q '"sfx": *"recorded"' "studio/topics/$TOPIC/script.json" && min=151
@@ -97,6 +114,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if grep -q '"convert"' "topics/$TOPIC/script.json"; then python tools/vo_check.py "$TOPIC" || echo "::warning title=Speech check::did not run"; fi
           bash tools/step.sh "Preview" bash -c 'set -euo pipefail
             pip install --disable-pip-version-check -q pillow
             node "topics/$TOPIC/render.mjs" --stills auto --out /tmp/stills
