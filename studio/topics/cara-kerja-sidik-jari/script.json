@@ -208,7 +208,7 @@
     {
      "id": "f4",
      "label": "BRANKAS RAHASIA",
-     "text": "Aplikasi tidak menerima sidik jarimu."
+     "text": "Jadi, aplikasi tidak pernah melihat sidik jarimu."
     },
     {
      "id": "f5",
@@ -319,7 +319,7 @@
     {
      "id": "j2",
      "label": "INTINYA",
-     "text": "PIN bisa diganti, sedangkan sidik jarimu tidak."
+     "text": "PIN bisa diganti, tetapi sidik jari tidak bisa."
     },
     {
      "id": "j3",
