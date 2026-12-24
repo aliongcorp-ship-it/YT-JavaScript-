@@ -16,7 +16,7 @@ rows = []
 for ch in vo["chapters"]:
     for s in ch["sentences"]:
         clip = audio[int(max(0, s["start"] - 0.1) * 16000): int((s["end"] + 0.15) * 16000)]
-        lang, prob, _ = model.detect_language(clip)
+        lang = model.transcribe(clip)[1].language  # the segments are lazy, so this only detects the language
         heard = " ".join(x.text for x in model.transcribe(clip, language="id", beam_size=3)[0]).strip()
         said = " ".join(u["say"] for u in s["units"])
         rows.append((difflib.SequenceMatcher(None, norm(said), norm(heard)).ratio(), s["id"], lang, heard))

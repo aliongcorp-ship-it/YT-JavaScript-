@@ -114,7 +114,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if grep -q '"convert"' "topics/$TOPIC/script.json"; then python tools/vo_check.py "$TOPIC" || echo "::warning title=Speech check::did not run"; fi
+          if grep -q '"convert"' "topics/$TOPIC/script.json"; then bash tools/step.sh "Speech recognition" python tools/vo_check.py "$TOPIC" || echo "::warning title=Speech check::did not run"; fi
           bash tools/step.sh "Preview" bash -c 'set -euo pipefail
             pip install --disable-pip-version-check -q pillow
             node "topics/$TOPIC/render.mjs" --stills auto --out /tmp/stills
