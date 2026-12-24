@@ -1,0 +1,40 @@
+name: voice-match
+
+# One-off analysis, started by pushing this file or the script: which voice matches the narrator of
+# an owner-supplied Drive video. Numbers only in the public log; audio samples go to Drive.
+on:
+  push:
+    branches: ['arena/3655b755-yt-javascript']
+    paths: ['.github/workflows/voice-match.yml', 'studio/tools/voice_match.py']
+
+permissions:
+  contents: read
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs==4.0.1 speechbrain==1.0.2 'huggingface_hub<0.26' 'numpy<2' 'librosa==0.10.2' soundfile edge-tts==7.4.2 google-auth google-api-python-client inflect unidecode eng_to_ipa pypinyin jieba cn2an 'wavmark'
+          git clone -q https://github.com/myshell-ai/OpenVoice.git /tmp/OpenVoice
+      - name: Compare the voices
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: |
+          set -o pipefail
+          python studio/tools/voice_match.py 1BnhFxc_VoviNabTF-cuechrwziJXiZud 2>&1 | tee /tmp/vm.log || { echo "::error title=Voice match failed::$(grep -E 'Error|error' /tmp/vm.log | tail -5 | tr '\n' ' ' | cut -c1-900)"; exit 1; }
