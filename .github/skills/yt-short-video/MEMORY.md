@@ -153,3 +153,7 @@ also live in `AGENTS.md` → "Lessons that cost time".
 - Sound effects: real recordings only (no synthesized effects). Keep the caption look unchanged.
 - Implementation: `studio/motion/{editorial,earth,flat}.mjs`, `studio/tools/fetch_assets.sh`, `"sfx": "recorded"` in
   script.json. Reference topic: `studio/topics/internet-satelit/`. Full run took about 12.5 minutes.
+
+## 2026-12-23: visuals follow the topic (owner request)
+- The owner asked that visuals not stay the same: each chapter must look like what is being said, so viewers do not get bored.
+- `studio/topics/cara-kerja-qris/render.mjs` is the reference: one world per chapter (stall, blueprint, poster, table top, receipt, route map, burst, evidence board, real map, notebook), own palette, and per-chapter `themes` (header ink and transition).

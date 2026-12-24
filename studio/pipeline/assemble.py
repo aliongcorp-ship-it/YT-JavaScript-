@@ -321,7 +321,7 @@ def decode(path: Path) -> np.ndarray:
 
 # recorded CC0 effects (tools/fetch_assets.sh); peak level per sound so that none jumps out of the mix
 RECORDED = {"swish1": 0.20, "swish2": 0.22, "swish3": 0.22, "swish4": 0.22, "pop": 0.20, "popin": 0.20, "click": 0.17, "tick": 0.12,
-            "bell": 0.18, "glass": 0.14, "thump": 0.30, "card1": 0.24, "card2": 0.24, "paper": 0.18, "shutter": 0.20, "drop": 0.18}
+            "bell": 0.18, "glass": 0.14, "thump": 0.30, "card1": 0.24, "card2": 0.24, "paper": 0.18, "shutter": 0.20, "drop": 0.18, "coin": 0.16, "cloth": 0.18, "flip": 0.18}
 
 
 def recorded(kind: str) -> np.ndarray:

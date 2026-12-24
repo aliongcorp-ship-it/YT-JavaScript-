@@ -35,4 +35,7 @@ put card2 "$b/card-place-2.wav"
 put paper "$b/page-turn.wav"
 put shutter "$b/camera-shutter.wav"
 put drop "$b/water-drop.wav"
+put coin "$b/coin-drop.wav"
+put cloth "$b/cloth-2.wav"
+put flip "$b/book-flip.wav"
 ls assets/earth assets/sfx

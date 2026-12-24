@@ -1,0 +1,344 @@
+{
+ "meta": {
+  "slug": "cara-kerja-qris",
+  "file": "cara-kerja-qris.mp4",
+  "title": "Apa yang Terjadi Saat Kamu Scan QRIS?",
+  "channel": "JavaScript-28",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "fps": 60,
+  "lead": 0.4,
+  "gap": 0.28,
+  "chapterGap": 0.7,
+  "tail": 1.8,
+  "sfx": "recorded",
+  "music": 0.55
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "SEKALI SCAN"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "a1",
+     "label": "SEKALI SCAN",
+     "text": "Di warung, kamu mengarahkan kamera ke sebuah kotak hitam putih."
+    },
+    {
+     "id": "a2",
+     "label": "SEKALI SCAN",
+     "text": "Bip! Dalam hitungan detik, uangmu sudah berpindah."
+    },
+    {
+     "id": "a3",
+     "label": "SEKALI SCAN",
+     "text": "Padahal kotak itu tidak menyimpan uang sama sekali."
+    },
+    {
+     "id": "a4",
+     "label": "SEKALI SCAN",
+     "text": "Lalu, apa sebenarnya yang terjadi saat kamu scan [kris|QRIS]?"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "LAHIR DI PABRIK"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "b1",
+     "label": "LAHIR DI PABRIK",
+     "text": "Ceritanya dimulai di Jepang, tahun [seribu sembilan ratus sembilan puluh empat,|1994,]"
+    },
+    {
+     "id": "b2",
+     "label": "LAHIR DI PABRIK",
+     "text": "saat industri mobil butuh kode yang lebih pintar daripada barcode garis."
+    },
+    {
+     "id": "b3",
+     "label": "LAHIR DI PABRIK",
+     "text": "Barcode biasa hanya dibaca ke satu arah, dan isinya sangat sedikit."
+    },
+    {
+     "id": "b4",
+     "label": "LAHIR DI PABRIK",
+     "text": "Masahiro Hara dan timnya di Denso lalu membuat kode dua dimensi."
+    },
+    {
+     "id": "b5",
+     "label": "LAHIR DI PABRIK",
+     "text": "Namanya [kyu ar,|QR,] singkatan dari quick response, alias respons cepat."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "ANATOMI KODE"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "c1",
+     "label": "ANATOMI KODE",
+     "text": "Coba perhatikan tiga kotak besar di sudutnya."
+    },
+    {
+     "id": "c2",
+     "label": "ANATOMI KODE",
+     "text": "Itu penanda posisi, supaya kamera tahu arah kode, walaupun ponselmu miring."
+    },
+    {
+     "id": "c3",
+     "label": "ANATOMI KODE",
+     "text": "Kotak-kotak kecil sisanya menyimpan data, hitam dan putih, seperti satu dan nol."
+    },
+    {
+     "id": "c4",
+     "label": "ANATOMI KODE",
+     "text": "Di sela-selanya, ada pola pengatur jarak dan informasi format."
+    },
+    {
+     "id": "c5",
+     "label": "ANATOMI KODE",
+     "text": "Karena dua dimensi, datanya tersusun ke samping dan ke bawah."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "TETAP TERBACA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "d1",
+     "label": "TETAP TERBACA",
+     "text": "Bagaimana kalau kodenya kena noda atau sobek sedikit?"
+    },
+    {
+     "id": "d2",
+     "label": "TETAP TERBACA",
+     "text": "[Kyu ar|QR] punya cadangan data, memakai metode bernama Reed Solomon."
+    },
+    {
+     "id": "d3",
+     "label": "TETAP TERBACA",
+     "text": "Pada tingkat tertinggi, sekitar [tiga puluh persen|30%] data bisa dipulihkan."
+    },
+    {
+     "id": "d4",
+     "label": "TETAP TERBACA",
+     "text": "Jadi noda kopi kecil belum tentu membuatnya gagal."
+    },
+    {
+     "id": "d5",
+     "label": "TETAP TERBACA",
+     "text": "Tapi kalau sudut penandanya rusak, kamera bisa kesulitan menemukannya."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "ISI PESANNYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "e1",
+     "label": "ISI PESANNYA",
+     "text": "Lalu apa isi kode [kris?|QRIS?] Pada dasarnya, sebuah teks."
+    },
+    {
+     "id": "e2",
+     "label": "ISI PESANNYA",
+     "text": "Di dalamnya ada nama toko, kota, dan nomor identitas pedagang."
+    },
+    {
+     "id": "e3",
+     "label": "ISI PESANNYA",
+     "text": "Ada juga kode negara, mata uang, dan angka pemeriksa kesalahan."
+    },
+    {
+     "id": "e4",
+     "label": "ISI PESANNYA",
+     "text": "Pada kode dinamis, nominal belanjamu sudah ikut tertulis."
+    },
+    {
+     "id": "e5",
+     "label": "ISI PESANNYA",
+     "text": "Pada kode statis, seperti stiker di warung, kamu mengetik nominalnya sendiri."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "PERJALANAN UANG"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "f1",
+     "label": "PERJALANAN UANG",
+     "text": "Setelah kamu menekan bayar dan memasukkan PIN, perjalanan dimulai."
+    },
+    {
+     "id": "f2",
+     "label": "PERJALANAN UANG",
+     "text": "Permintaanmu masuk ke bank atau dompet digital milikmu."
+    },
+    {
+     "id": "f3",
+     "label": "PERJALANAN UANG",
+     "text": "Saldo diperiksa, lalu transaksinya diteruskan lewat lembaga switching."
+    },
+    {
+     "id": "f4",
+     "label": "PERJALANAN UANG",
+     "text": "Dari sana, pesan sampai ke penyedia pembayaran milik penjual."
+    },
+    {
+     "id": "f5",
+     "label": "PERJALANAN UANG",
+     "text": "Penjual menerima notifikasi, dan bukti bayar muncul di layarmu."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": [
+    "SATU KODE"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "g1",
+     "label": "SATU KODE",
+     "text": "Dulu, satu meja kasir bisa penuh dengan kode dari banyak aplikasi."
+    },
+    {
+     "id": "g2",
+     "label": "SATU KODE",
+     "text": "Tahun [dua ribu sembilan belas,|2019,] Bank Indonesia dan asosiasi industri meluncurkan [kris.|QRIS.]"
+    },
+    {
+     "id": "g3",
+     "label": "SATU KODE",
+     "text": "Satu standar, satu stiker, bisa dibayar dari berbagai bank dan dompet digital."
+    },
+    {
+     "id": "g4",
+     "label": "SATU KODE",
+     "text": "Per November [dua ribu dua puluh enam,|2026,] penggunanya sekitar [tujuh puluh tiga|73] juta,"
+    },
+    {
+     "id": "g5",
+     "label": "SATU KODE",
+     "text": "dengan sekitar [lima puluh tiga|53] juta pedagang."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": [
+    "WASPADA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "h1",
+     "label": "WASPADA",
+     "text": "Tapi ada celah yang bisa dimanfaatkan penipu."
+    },
+    {
+     "id": "h2",
+     "label": "WASPADA",
+     "text": "Tahun [dua ribu dua puluh tiga,|2023,] seorang pria menempel stiker [kris|QRIS] miliknya di kotak amal masjid di Jakarta."
+    },
+    {
+     "id": "h3",
+     "label": "WASPADA",
+     "text": "Sistemnya tidak dibobol. Yang diganti hanyalah stikernya."
+    },
+    {
+     "id": "h4",
+     "label": "WASPADA",
+     "text": "Karena itu, selalu cek nama penerima di layar sebelum membayar."
+    },
+    {
+     "id": "h5",
+     "label": "WASPADA",
+     "text": "Penjual juga harus cek notifikasi asli, jangan hanya percaya tangkapan layar."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "title": [
+    "KE LUAR NEGERI"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "i1",
+     "label": "KE LUAR NEGERI",
+     "text": "Sekarang [kris|QRIS] bahkan bisa dipakai di luar negeri,"
+    },
+    {
+     "id": "i2",
+     "label": "KE LUAR NEGERI",
+     "text": "antara lain Thailand, Malaysia, Singapura, Jepang, Korea Selatan, dan Tiongkok."
+    },
+    {
+     "id": "i3",
+     "label": "KE LUAR NEGERI",
+     "text": "Kamu tetap membayar dari aplikasi Indonesia, dan kursnya dihitung otomatis."
+    },
+    {
+     "id": "i4",
+     "label": "KE LUAR NEGERI",
+     "text": "Tapi pastikan dulu aplikasimu sudah mendukung negara tujuan."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": [
+    "INTINYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "j1",
+     "label": "INTINYA",
+     "text": "Jadi, kode hitam putih itu hanyalah alamat tujuan uangmu."
+    },
+    {
+     "id": "j2",
+     "label": "INTINYA",
+     "text": "Uangnya sendiri bergerak lewat sistem pembayaran di belakang layar."
+    },
+    {
+     "id": "j3",
+     "label": "INTINYA",
+     "text": "Kamu paling sering bayar pakai [kris|QRIS] untuk beli apa? Tulis di komentar!"
+    },
+    {
+     "id": "j4",
+     "label": "INTINYA",
+     "text": "Subscribe JavaScript-28 untuk penjelasan teknologi berikutnya."
+    }
+   ]
+  }
+ ]
+}

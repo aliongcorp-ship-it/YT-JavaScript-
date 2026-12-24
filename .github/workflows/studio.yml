@@ -89,6 +89,7 @@ jobs:
           min=150; [ -f "studio/topics/$TOPIC/render.mjs" ] && min=45
           grep -q '"sfx": *"recorded"' "studio/topics/$TOPIC/script.json" && min=151
           bash studio/tools/step.sh "Voice-over" python studio/pipeline/vo.py --topic "$TOPIC" --require "$min" 179
+          python -c "import json,os;t=os.environ['TOPIC'];print('::notice title=Duration::%.2f s' % json.load(open(f'studio/topics/{t}/vo/vo.json'))['total'])"
 
       - name: Preview stills
         if: inputs.preview

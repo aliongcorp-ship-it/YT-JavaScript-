@@ -176,7 +176,8 @@ function layout(s) {
   }
 }
 
-export function run({ K, scenes, label, events }) {
+// themes (optional, one per chapter): { light: page is bright, so the header uses ink; cut: how the chapter enters }
+export function run({ K, scenes, label, events, themes = [] }) {
   const VO = K.vo, FPS = VO.fps, TOTAL = VO.total, CH = VO.chapters;
   if (scenes.length !== CH.length) throw new Error(`${scenes.length} scenes for ${CH.length} chapters`);
   const SL = CH.flatMap((c) => c.sentences), LAY = SL.map(layout);
@@ -218,15 +219,16 @@ export function run({ K, scenes, label, events }) {
   }
 
   function chrome(t, ci) {
-    g.fillStyle = lin(0, 0, 0, 230, ['rgba(9,13,20,0.82)', 'rgba(9,13,20,0)']); g.fillRect(0, 0, 1080, 230);
+    const light = themes[ci]?.light, main_ = light ? C.ink : C.cream, sub = light ? '#4A5160' : C.mute;
+    if (!light) { g.fillStyle = lin(0, 0, 0, 230, ['rgba(9,13,20,0.82)', 'rgba(9,13,20,0)']); g.fillRect(0, 0, 1080, 230); }
     rr(48, 56, 48, 48, 11, C.amb);
     text('</>', 72, 88, 22, C.ink, { f: 'M', w: 800 });
-    text('JavaScript-28', 112, 93, 36, C.cream, { al: 'left', w: 800, ls: 1 });
-    text(label, 1030, 90, 23, C.mute, { al: 'right', ls: 4, w: 700 });
+    text('JavaScript-28', 112, 93, 36, main_, { al: 'left', w: 800, ls: 1 });
+    text(label, 1030, 90, 23, sub, { al: 'right', ls: 4, w: 700 });
     const c = CH[ci], k = expo((t - c.start) / 0.6);
     alpha(clamp((t - c.start) / 0.3) * (ci < CH.length - 1 ? smooth((c.end - t) / 0.2) : 1), () => {
       rr(48, 140, 6, 40 * k, 3, C.amb);
-      text(c.title[0], 70 - (1 - k) * 24, 171, 32, C.cream, { al: 'left', w: 800, ls: 4 });
+      text(c.title[0], 70 - (1 - k) * 24, 171, 32, main_, { al: 'left', w: 800, ls: 4 });
     });
   }
 
@@ -245,12 +247,24 @@ export function run({ K, scenes, label, events }) {
     const c = CH[ci], D = 0.42, k = ci ? clamp((t - c.start) / D) : 1;
     g = mainG; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
     if (k < 1) {
-      // editorial push: the outgoing page slides left and darkens, the new page slides over it
-      const e = inOut(k);
-      g.save(); g.translate(-260 * e, 0); world(Math.max(CH[ci - 1].start, c.start - 0.001), ci - 1); g.restore();
+      const e = inOut(k), cut = themes[ci]?.cut ?? 'push';
+      const prev = () => world(Math.max(CH[ci - 1].start, c.start - 0.001), ci - 1);
+      const next = () => { g = layerG; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); world(t, ci); g = mainG; };
+      next();
+      g.save();
+      if (cut === 'push') g.translate(-260 * e, 0);
+      else if (cut === 'up') g.translate(0, -260 * e);
+      else if (cut === 'zoom') { g.translate(540, 800); g.scale(1 + 0.5 * e, 1 + 0.5 * e); g.translate(-540, -800); }
+      prev(); g.restore();
       g.fillStyle = `rgba(5,8,14,${0.6 * e})`; g.fillRect(0, 0, 1080, 1920);
-      g = layerG; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); world(t, ci); g = mainG;
-      g.save(); shadow('rgba(0,0,0,0.55)', 50); g.drawImage(layer, 1080 * (1 - e), 0); g.restore();
+      g.save(); shadow('rgba(0,0,0,0.55)', 50);
+      if (cut === 'push') g.drawImage(layer, 1080 * (1 - e), 0);
+      else if (cut === 'up') g.drawImage(layer, 0, 1920 * (1 - e));
+      else if (cut === 'down') g.drawImage(layer, 0, -1920 * (1 - e));
+      else if (cut === 'iris') { g.shadowColor = 'transparent'; g.beginPath(); g.arc(540, 820, 1400 * e, 0, TAU); g.clip(); g.drawImage(layer, 0, 0); }
+      else if (cut === 'wipe') { g.shadowColor = 'transparent'; const x = -500 + 2100 * e; g.beginPath(); g.moveTo(-100, -100); g.lineTo(x + 300, -100); g.lineTo(x - 300, 2020); g.lineTo(-100, 2020); g.closePath(); g.save(); g.clip(); g.drawImage(layer, 0, 0); g.restore(); trace([[x + 300, -100], [x - 300, 2020]], 1, C.amb, 16); }
+      else { g.globalAlpha = e; g.translate(540, 800); const z = 0.82 + 0.18 * e; g.scale(z, z); g.translate(-540, -800); g.drawImage(layer, 0, 0); }
+      g.restore();
     } else world(t, ci);
     g.fillStyle = lin(0, 1370, 0, 1920, [[0, 'rgba(9,13,20,0)'], [0.16, 'rgba(9,13,20,0.93)'], [1, 'rgba(9,13,20,0.98)']]); g.fillRect(0, 1370, 1080, 550);
     captions(t); chrome(t, ci);
