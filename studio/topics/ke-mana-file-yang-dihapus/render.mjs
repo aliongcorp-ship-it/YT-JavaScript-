@@ -213,7 +213,7 @@ function s9(t) {
   const ink = '#123B36';
   anton('SEBELUM DIJUAL', 540, 385, 108, ink);
   card(100, 450, 880, 900, '#FFFFFF', 30); rr(420, 425, 240, 60, 18, '#8A93A8');
-  [['cadangkan data', 'i2', 'cadangkan'], ['keluar dari akun', 'i3', 'keluar'], ['cabut memori & SIM', 'i4', 'cabut'], ['reset pabrik', 'i5', 'reset']].forEach(([label, id, w], i) => {
+  [['cadangkan data', 'i2', 'cadangkan'], ['keluar dari akun', 'i3', 'keluar'], ['cabut memori & SIM', 'i4', 'cabut'], ['reset pabrik', 'i5', 'pengaturan']].forEach(([label, id, w], i) => {
     const y = 600 + i * 195, on = t > st(id) - 0.1;
     rr(150, y - 60, 120, 120, 24, on ? '#2E9E6B' : '#E3E8E6'); if (on) check(210, y + 2, 70, '#FFFFFF', (t - wt(id, w)) * 3); else anton(String(i + 1), 210, y + 20, 56, '#8A93A8');
     alpha(on ? 1 : 0.35, () => text(label, 320, y + 18, 52, ink, { al: 'left', w: 800 }));
@@ -250,7 +250,7 @@ const events = [
   ['popin', wt('f1', 'panik') - 0.3], ['click', st('f2')], ['click', st('f3')], ['click', st('f4')], ['bell', wt('f5', 'cepat')],
   ['swish2', st('g2'), 0.6], ['swish1', st('g3'), 0.6], ['swish2', st('g4'), 0.6], ['thump', wt('g5', 'menghapus')],
   ['tick', wt('h1', 'mengacak')], ['popin', wt('h2', 'enkripsi') - 0.1], ['bell', wt('h3', 'kunci'), 0.6], ['glass', wt('h4', 'dimusnahkan')], ['pop', wt('h5', 'acak') - 0.4],
-  ['paper', st('i1') - 0.2], ['tick', wt('i2', 'cadangkan')], ['tick', wt('i3', 'keluar')], ['tick', wt('i4', 'cabut')], ['shutter', wt('i5', 'reset')],
+  ['paper', st('i1') - 0.2], ['tick', wt('i2', 'cadangkan')], ['tick', wt('i3', 'keluar')], ['tick', wt('i4', 'cabut')], ['shutter', wt('i5', 'pengaturan')],
   ['flip', st('j1') - 0.4], ['swish1', wt('j2', 'menunggu'), 0.6], ['popin', wt('j3', 'komentar')], ['bell', st('j4')],
 ];
 
