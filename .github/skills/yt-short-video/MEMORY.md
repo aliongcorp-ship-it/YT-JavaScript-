@@ -145,3 +145,11 @@ also live in `AGENTS.md` → "Lessons that cost time".
   `vo/` and `out/` survive only if still present), then `npm ci` in `studio/`.
 - No audio, no video, no image generation in the sandbox: VO is built only by the runner,
   every visual is drawn with code, and the pipeline never writes WAV.
+
+## 2026-12-23: flat editorial style (owner request, supersedes the 3D/glow look for new shorts)
+- Duration above 2:30 and at most 2:59. 1080x1920 at 60 fps only.
+- No duration bar, chapter counter or other progress indicator.
+- Earth: photographic, textured, flat 2D (never 3D). Motion graphics: simple, professional, no neon.
+- Sound effects: real recordings only (no synthesized effects). Keep the caption look unchanged.
+- Implementation: `studio/motion/{editorial,earth,flat}.mjs`, `studio/tools/fetch_assets.sh`, `"sfx": "recorded"` in
+  script.json. Reference topic: `studio/topics/internet-satelit/`. Full run took about 12.5 minutes.

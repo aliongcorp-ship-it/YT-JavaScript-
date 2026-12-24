@@ -1,5 +1,7 @@
 # Motion engine (`studio/motion/`): the default for reference-style Shorts
 
+> New shorts use the flat editorial engine instead (see the 2026-12-23 section in MEMORY.md). This guide covers the older cloud-storage and gps-tanpa-kuota shorts.
+
 Built 23 December 2026 after the owner asked for professional motion-graphics quality in the style of
 the reference video (dark cinematic navy, amber accent, word-by-word captions, numbered chapters,
 watermark JavaScript-28 top left). Verified examples: `topics/gps-tanpa-kuota`, `topics/cloud-storage`.
