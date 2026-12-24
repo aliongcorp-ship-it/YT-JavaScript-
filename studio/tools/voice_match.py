@@ -98,12 +98,13 @@ from openvoice.api import ToneColorConverter  # noqa: E402
 
 cfg = hf_hub_download("myshell-ai/OpenVoiceV2", "converter/config.json")
 ck = hf_hub_download("myshell-ai/OpenVoiceV2", "converter/checkpoint.pth")
-conv = ToneColorConverter(cfg, device="cpu", enable_watermark=False)
+conv = ToneColorConverter(cfg, device="cpu")
+conv.watermark_model = None
 conv.load_ckpt(ck)
 ff("-i", W / "ref16.wav", "-ar", "22050", W / "ref22.wav")
 tgt_se = conv.extract_se([str(W / "ref22.wav")])
 bases = []
-for v in ["id-ID-ArdiNeural", "id-ID-GadisNeural"] + [r[1] for r in rows if not r[1].startswith("id-ID")][:2]:
+for v in ["id-ID-ArdiNeural", rows[0][1]]:
     ff("-i", W / f"{v}.mp3", "-ar", "22050", "-ac", "1", W / "base.wav")
     out = W / f"conv-{v}.wav"
     conv.convert(str(W / "base.wav"), conv.extract_se([str(W / "base.wav")]), tgt_se, output_path=str(out), tau=0.3)
