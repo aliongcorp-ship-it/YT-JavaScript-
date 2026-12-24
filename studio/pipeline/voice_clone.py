@@ -5,6 +5,7 @@ prompt. The prompt stays in the owner's Drive folder `contoh-suara`, never in th
 """
 import difflib
 import glob
+import hashlib
 import json
 import os
 import re
@@ -187,3 +188,102 @@ class Asr:
     def score(self, path, said: str):
         heard = " ".join(x.text for x in self.m.transcribe(str(path), language="id", beam_size=2, condition_on_previous_text=False)[0]).strip()
         return difflib.SequenceMatcher(None, norm(said), norm(heard), autojunk=False).ratio(), heard
+
+
+# ---------------------------------------------------------------- production: cached, checked sentences
+VERSION = "v1"
+CACHE = "cache-voxcpm"
+# (mode, seed): the first take that passes the word check wins, otherwise the best one is kept
+TAKES = [("ultimate", 11), ("ultimate", 23), ("clone", 11), ("ultimate", 47), ("clone", 23), ("ultimate", 71)]
+
+
+def clip_key(ref_id: str, say_text: str) -> str:
+    return hashlib.sha1(f"{VERSION}|{ref_id}|{say_text}".encode()).hexdigest()[:24]
+
+
+class Aligner:
+    """Word times by CTC forced alignment (torchaudio MMS_FA): exact caption sync."""
+
+    def __init__(self):
+        import torchaudio
+
+        b = torchaudio.pipelines.MMS_FA
+        self.model, self.tok, self.ali = b.get_model(), b.get_tokenizer(), b.get_aligner()
+
+    def __call__(self, y, sr, text):
+        import torch
+        import torchaudio
+
+        words = re.findall(r"[0-9a-zA-ZÀ-ÿ]+", text.lower())
+        clean = [re.sub(r"[^a-z]", "", w) or "a" for w in words]
+        x = torchaudio.functional.resample(torch.from_numpy(y)[None], sr, 16000)
+        with torch.inference_mode():
+            em, _ = self.model(x)
+            spans = self.ali(em[0], self.tok(clean))
+        step = x.shape[1] / em.shape[1] / 16000
+        return [(round(sp[0].start * step, 3), round(sp[-1].end * step, 3), w) for sp, w in zip(spans, words)]
+
+
+def synth_missing(items: list, ref_id: str, work: Path) -> None:
+    """items = [{'id', 'say', 'show'}]. Creates <key>.flac + <key>.json in Drive for sentences not cached yet."""
+    import soundfile as sf
+
+    drive, fid = drive_dir(CACHE)
+    have = drive_list(drive, fid)
+    todo = [it for it in items if clip_key(ref_id, it["say"]) + ".json" not in have]
+    print(f"voice: {len(items) - len(todo)} cached, {len(todo)} to synthesise", flush=True)
+    if not todo:
+        return
+    ref = reference(ref_id, work)
+    model, asr, align = load_model(), Asr(), Aligner()
+    weak = []
+    for it in todo:
+        key = clip_key(ref_id, it["say"])
+        nwords = len(re.findall(r"[0-9a-zA-ZÀ-ÿ]+", it["say"]))
+        best = None
+        for take, (mode, seed) in enumerate(TAKES):
+            y, sr = say(model, ref, it["say"], mode=mode, seed=seed)
+            tmp = work / f"{key}-take.flac"
+            sf.write(tmp, y, sr)
+            score, heard = asr.score(tmp, it["say"])
+            score = max(score, difflib.SequenceMatcher(None, norm(it["show"]), norm(heard), autojunk=False).ratio())
+            voiced = np.nonzero(np.abs(y) > 0.02)[0]
+            secs = (voiced[-1] - voiced[0]) / sr if len(voiced) else 0.0
+            pace = nwords / max(secs, 0.1)
+            ok_pace = nwords < 4 or 1.5 <= pace <= 4.2  # outside: rambling, cut off or a long stall
+            rank = score - (0 if ok_pace else 0.3)
+            print(f"voice: {it['id']} take {take + 1} {mode}/{seed} match {score:.2f} pace {pace:.1f} :: {heard}", flush=True)
+            if best is None or rank > best[0]:
+                best = (rank, score, y, sr, heard, take + 1)
+            if score >= 0.97 and ok_pace:
+                break
+        _, score, y, sr, heard, takes = best
+        if score < 0.93:
+            weak.append(f"{it['id']} {score:.2f}: {heard}")
+        out, side = work / f"{key}.flac", work / f"{key}.json"
+        sf.write(out, y, sr)
+        side.write_text(json.dumps({"id": it["id"], "say": it["say"], "match": round(score, 3), "takes": takes, "heard": heard,
+                                    "words": align(y, sr, it["say"])}, ensure_ascii=False))
+        drive_put(CACHE, [out, side])  # the json goes last: its presence marks a finished clip
+        print(f"::notice title=Voice {it['id']}::match {score:.2f} after {takes} take(s): {heard[:160]}", flush=True)
+    for w in weak:
+        print(f"::warning title=Voice check::{w[:200]}", flush=True)
+
+
+def fetch(items: list, ref_id: str, work: Path) -> list:
+    """[(flac path, word bounds)] for every item, from the Drive cache."""
+    work.mkdir(parents=True, exist_ok=True)
+    drive, fid = drive_dir(CACHE)
+    have = drive_list(drive, fid)
+    missing = [it["id"] for it in items if clip_key(ref_id, it["say"]) + ".json" not in have]
+    if missing:
+        sys.exit(f"voice: clips missing in the cache (voice jobs did not finish): {', '.join(missing)}")
+    out = []
+    for it in items:
+        key = clip_key(ref_id, it["say"])
+        flac, side = work / f"{key}.flac", work / f"{key}.json"
+        drive_get(drive, have[flac.name], flac)
+        drive_get(drive, have[side.name], side)
+        meta = json.loads(side.read_text())
+        out.append((flac, [tuple(w) for w in meta["words"]], meta["match"]))
+    return out

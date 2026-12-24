@@ -31,7 +31,68 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # topics with meta.voice "voxcpm": native-accent clone of the reference narrator. CPU synthesis is
+  # about 30x real time, so the sentences are spread over parallel runners and cached in Drive.
+  voice-prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      clone: ${{ steps.kind.outputs.clone }}
+    env:
+      TOPIC: ${{ inputs.topic }}
+      GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+      GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: kind
+        run: |
+          [[ "$TOPIC" =~ ^[a-z0-9-]+$ ]] || exit 1
+          if grep -q '"voice": *"voxcpm"' "studio/topics/$TOPIC/script.json"; then echo "clone=true" >> "$GITHUB_OUTPUT"; else echo "clone=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.kind.outputs.clone == 'true'
+        with:
+          python-version: '3.11'
+      - name: Prepare the Drive cache
+        if: steps.kind.outputs.clone == 'true'
+        run: |
+          pip install -q numpy google-auth google-api-python-client
+          bash studio/tools/step.sh "Voice cache" python studio/pipeline/voice_job.py --prepare
+
+  voice:
+    needs: voice-prepare
+    if: needs.voice-prepare.outputs.clone == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      TOPIC: ${{ inputs.topic }}
+      GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+      GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the voice clone
+        run: bash studio/tools/step.sh "Voice clone setup" bash studio/tools/voice_setup.sh
+      - name: Synthesise and check the sentences
+        run: bash studio/tools/step.sh "Voice shard ${{ matrix.shard }}" python studio/pipeline/voice_job.py --topic "$TOPIC" --shard ${{ matrix.shard }} --shards 6
+
   produce:
+    needs: [voice-prepare, voice]
+    if: ${{ !cancelled() && needs.voice-prepare.result == 'success' && (needs.voice.result == 'success' || needs.voice.result == 'skipped') }}
     name: voice-over, render, package, upload
     runs-on: ubuntu-latest
     timeout-minutes: 340
@@ -95,6 +156,10 @@ jobs:
               git -C /tmp/OpenVoice checkout -q 74a1d147b17a8c3092dd5430504bd83ef6c7eb23'
           fi
 
+      - name: Install the speech check
+        if: needs.voice-prepare.outputs.clone == 'true'
+        run: pip install -q faster-whisper==1.1.1
+
       - name: Build the voice-over
         env:
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
@@ -114,7 +179,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if grep -q '"convert"' "topics/$TOPIC/script.json"; then bash tools/step.sh "Speech recognition" python tools/vo_check.py "$TOPIC" || echo "::warning title=Speech check::did not run"; fi
+          if grep -qE '"(convert|clone)"' "topics/$TOPIC/script.json"; then bash tools/step.sh "Speech recognition" python tools/vo_check.py "$TOPIC" || echo "::warning title=Speech check::did not run"; fi
           bash tools/step.sh "Preview" bash -c 'set -euo pipefail
             pip install --disable-pip-version-check -q pillow
             node "topics/$TOPIC/render.mjs" --stills auto --out /tmp/stills

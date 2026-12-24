@@ -21,6 +21,8 @@ export const W = 1080, H = 1920, TAU = Math.PI * 2;
 const main = createCanvas(W, H), mainG = main.getContext('2d');
 const layer = createCanvas(W, H), layerG = layer.getContext('2d');
 export let g = mainG;
+/** Run `fn` with all drawing helpers pointed at another 2D context (cached layers). */
+export function withContext(ctx, fn) { const prev = g; g = ctx; try { fn(); } finally { g = prev; } }
 
 export const C = {
   bg: '#111722', bg2: '#0C111A', panel: '#1A2333', panel2: '#222D40', line: 'rgba(242,237,228,0.14)',
@@ -253,6 +255,17 @@ export function run({ K, scenes, label, events, themes = [] }) {
       const prev = () => world(Math.max(CH[ci - 1].start, c.start - 0.001), ci - 1);
       const next = () => { g = layerG; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); world(t, ci); g = mainG; };
       next();
+      if (cut === 'blinds') { // three slats with accent edges, staggered like an editor's panel wipe
+        prev();
+        for (let i = 0; i < 3; i++) {
+          const q = expo(clamp(k * 1.5 - i * 0.22)), x = i * 360, y = (i % 2 ? -1 : 1) * 1920 * (1 - q);
+          g.save(); g.beginPath(); g.rect(x, y, 361, 1920); g.clip(); g.drawImage(layer, 0, 0); g.restore();
+          if (q < 0.995) { rr(x, i % 2 ? y + 1920 - 8 : y - 8, 360, 16, 0, C.amb); }
+        }
+      } else if (cut === 'swipe') { // whip pan with directional smear
+        const dx = -1080 * e, smear = Math.sin(Math.PI * k) * 150;
+        for (let j = 0; j < 6; j++) { g.save(); g.globalAlpha = 1 / (j + 1); const o = (j / 5 - 0.5) * smear; g.translate(dx + o, 0); prev(); g.restore(); g.save(); g.globalAlpha = 1 / (j + 1); g.drawImage(layer, dx + 1080 + o, 0); g.restore(); }
+      } else {
       g.save();
       if (cut === 'push') g.translate(-260 * e, 0);
       else if (cut === 'up') g.translate(0, -260 * e);
@@ -267,6 +280,7 @@ export function run({ K, scenes, label, events, themes = [] }) {
       else if (cut === 'wipe') { g.shadowColor = 'transparent'; const x = -500 + 2100 * e; g.beginPath(); g.moveTo(-100, -100); g.lineTo(x + 300, -100); g.lineTo(x - 300, 2020); g.lineTo(-100, 2020); g.closePath(); g.save(); g.clip(); g.drawImage(layer, 0, 0); g.restore(); trace([[x + 300, -100], [x - 300, 2020]], 1, C.amb, 16); }
       else { g.globalAlpha = e; g.translate(540, 800); const z = 0.82 + 0.18 * e; g.scale(z, z); g.translate(-540, -800); g.drawImage(layer, 0, 0); }
       g.restore();
+      }
     } else world(t, ci);
     g.fillStyle = lin(0, 1370, 0, 1920, [[0, 'rgba(9,13,20,0)'], [0.16, 'rgba(9,13,20,0.93)'], [1, 'rgba(9,13,20,0.98)']]); g.fillRect(0, 1370, 1080, 550);
     captions(t); chrome(t, ci);

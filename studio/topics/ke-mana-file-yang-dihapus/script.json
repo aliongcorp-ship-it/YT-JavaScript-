@@ -4,18 +4,18 @@
   "file": "ke-mana-file-yang-dihapus.mp4",
   "title": "Ke Mana Perginya File yang Sudah Kamu Hapus?",
   "channel": "JavaScript-28",
-  "voice": "en-US-BrianMultilingualNeural",
-  "convert": {
-   "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
-  },
-  "rate": "+16%",
+  "voice": "voxcpm",
+  "rate": "+0%",
   "fps": 60,
   "lead": 0.4,
-  "gap": 0.2,
-  "chapterGap": 0.55,
+  "gap": 0.18,
+  "chapterGap": 0.5,
   "tail": 1.6,
   "sfx": "recorded",
-  "music": 0.55
+  "music": 0.3,
+  "clone": {
+   "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
+  }
  },
  "chapters": [
   {
@@ -164,12 +164,12 @@
     {
      "id": "e1",
      "label": "CHIP MODERN",
-     "text": "Di laptop dengan SSD dan di HP, ceritanya sedikit berbeda."
+     "text": "Di laptop dengan [es es de|SSD] dan di [ha pe,|HP,] ceritanya sedikit berbeda."
     },
     {
      "id": "e2",
      "label": "CHIP MODERN",
-     "text": "Ada perintah bernama TRIM."
+     "text": "Ada perintah bernama [trim.|TRIM.]"
     },
     {
      "id": "e3",
@@ -189,7 +189,7 @@
     {
      "id": "e6",
      "label": "CHIP MODERN",
-     "text": "Jadi, jangan terlalu berharap pada aplikasi pemulih di HP."
+     "text": "Jadi, jangan terlalu berharap pada aplikasi pemulih di [ha pe.|HP.]"
     }
    ]
   },
@@ -213,7 +213,7 @@
     {
      "id": "f3",
      "label": "TERHAPUS TIDAK SENGAJA",
-     "text": "Kedua, cek cadangan di awan."
+     "text": "Kedua, cek cadangan di cloud."
     },
     {
      "id": "f4",
@@ -252,7 +252,7 @@
     {
      "id": "g4",
      "label": "SALINAN LAIN",
-     "text": "Atau sudah tersimpan di HP orang lain."
+     "text": "Atau sudah tersimpan di [ha pe|HP] orang lain."
     },
     {
      "id": "g5",
@@ -271,7 +271,7 @@
     {
      "id": "h1",
      "label": "KUNCI RAHASIA",
-     "text": "HP modern umumnya mengacak semua isi memorinya."
+     "text": "[ha pe|HP] modern umumnya mengacak semua isi memorinya."
     },
     {
      "id": "h2",
@@ -286,7 +286,7 @@
     {
      "id": "h4",
      "label": "KUNCI RAHASIA",
-     "text": "Saat HP direset ke pengaturan pabrik, kunci itu dimusnahkan."
+     "text": "Saat [ha pe|HP] direset ke pengaturan pabrik, kunci itu dimusnahkan."
     },
     {
      "id": "h5",
@@ -310,7 +310,7 @@
     {
      "id": "i1",
      "label": "SEBELUM DIJUAL",
-     "text": "Jadi, sebelum menjual HP, lakukan langkah ini."
+     "text": "Jadi, sebelum menjual [ha pe,|HP,] lakukan langkah ini."
     },
     {
      "id": "i2",
@@ -325,12 +325,12 @@
     {
      "id": "i4",
      "label": "SEBELUM DIJUAL",
-     "text": "Cabut kartu memori dan kartu SIM."
+     "text": "Cabut kartu memori dan kartu [sim.|SIM.]"
     },
     {
      "id": "i5",
      "label": "SEBELUM DIJUAL",
-     "text": "Terakhir, kembalikan HP ke pengaturan pabrik."
+     "text": "Terakhir, kembalikan [ha pe|HP] ke pengaturan pabrik."
     }
    ]
   },

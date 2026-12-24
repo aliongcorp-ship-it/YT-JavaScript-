@@ -53,6 +53,15 @@ def decode(path: Path) -> np.ndarray:
     return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0
 
 
+def master(path: Path, tempo: float = 1.0) -> np.ndarray:
+    """Clarity chain for the cloned voice: rumble cut, a little presence, gentle levelling, tempo."""
+    af = "highpass=f=70,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1.1:g=2.5,acompressor=threshold=-20dB:ratio=2.2:attack=10:release=160:makeup=2"
+    if abs(tempo - 1.0) > 0.002:
+        af += f",atempo={tempo:.4f}"
+    r = subprocess.run([FFMPEG, "-loglevel", "error", "-i", str(path), "-af", af, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
 def encode_mp3(x: np.ndarray, path: Path, bitrate: str = "128k") -> None:
     p = subprocess.Popen(
         [FFMPEG, "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
@@ -209,6 +218,7 @@ def main():
         "chapter_gap": ch_gap,
         "tail": tail,
         **({"convert": meta["convert"]} if meta.get("convert") else {}),
+        **({"clone": meta["clone"]} if meta.get("clone") else {}),
         "say": [[s["id"], s["say"]] for ch in chapters for s in ch["sentences"]],
     }
     h = hashlib.sha256(json.dumps(key, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -291,14 +301,31 @@ def main():
     async def run_all():
         return await asyncio.gather(*[one(s) for ch in chapters for s in ch["sentences"]])
 
-    raw = asyncio.run(run_all())
-    converted = [None] * len(raw)
-    if meta.get("convert"):
-        import voice_convert
+    if meta["voice"] == "voxcpm":
+        # native-accent clone of the reference narrator, synthesised and word-checked by the voice jobs
+        import voice_clone
 
-        converted = voice_convert.convert([p for _, p, _ in raw], meta["convert"]["ref"], FFMPEG, SR)
-    clips = [load_clip(s, p, b, x) for (s, p, b), x in zip(raw, converted)]
-    engine = "edge-tts" if "edge-tts" in engines or "cache" in engines else "gTTS"
+        sents = [s for ch in chapters for s in ch["sentences"]]
+        items = [{"id": s["id"], "say": s["say"]} for s in sents]
+        got = voice_clone.fetch(items, meta["clone"]["ref"], ROOT / "build" / "voxcpm")
+        pauses = lead + tail + gap * (len(sents) - len(chapters)) + ch_gap * (len(chapters) - 1)
+        speech = sum(len(trim(decode(p))[0]) / SR for p, _, _ in got)
+        # keep the video inside its window: a gentle, pitch-preserving tempo change
+        natural = pauses + speech
+        lo, hi = float(meta.get("minTotal", 154)), float(meta.get("maxTotal", 174))
+        tempo = min(1.14, speech / max(1.0, hi - pauses)) if natural > hi else (max(0.93, speech / (lo - pauses)) if natural < lo else 1.0)
+        print(f"::notice title=Narration::natural {natural:.1f} s, tempo x{tempo:.3f}, lowest word match {min(m for _, _, m in got):.2f}", flush=True)
+        clips = [load_clip(s, p, [(a / tempo, b / tempo, w) for a, b, w in bounds], master(p, tempo)) for s, (p, bounds, _) in zip(sents, got)]
+        engine = "voxcpm"
+    else:
+        raw = asyncio.run(run_all())
+        converted = [None] * len(raw)
+        if meta.get("convert"):
+            import voice_convert
+
+            converted = voice_convert.convert([p for _, p, _ in raw], meta["convert"]["ref"], FFMPEG, SR)
+        clips = [load_clip(s, p, b, x) for (s, p, b), x in zip(raw, converted)]
+        engine = "edge-tts" if "edge-tts" in engines or "cache" in engines else "gTTS"
 
     words = sum(len(words_of(s["say"])) for ch in chapters for s in ch["sentences"])
 
