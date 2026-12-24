@@ -59,7 +59,7 @@ jobs:
       - name: Prepare the Drive cache
         if: steps.kind.outputs.clone == 'true'
         run: |
-          pip install -q numpy google-auth google-api-python-client
+          pip install -q numpy google-auth google-api-python-client imageio-ffmpeg
           bash studio/tools/step.sh "Voice cache" python studio/pipeline/voice_job.py --prepare
 
   voice:
