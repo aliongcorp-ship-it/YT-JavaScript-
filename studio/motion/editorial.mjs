@@ -87,6 +87,8 @@ export function tag(str, x, y, { color = C.amb, size = 28, solid = false } = {})
   text(str, x + (solid ? 0 : 3), y + size * 0.36, size, solid ? C.ink : C.cream, { ls: 2, w: 700 });
 }
 export function check(x, y, s, col, k = 1) {
+  if (k <= 0) return;
+  k = Math.min(k, 1);
   g.save(); g.strokeStyle = col; g.lineWidth = s * 0.2; g.lineCap = 'round'; g.lineJoin = 'round'; const L = s * 1.6;
   g.setLineDash([L * k + 0.01, L]); g.beginPath(); g.moveTo(x - s / 2, y); g.lineTo(x - s / 8, y + s * 0.38); g.lineTo(x + s / 2, y - s * 0.38); g.stroke(); g.restore();
 }
