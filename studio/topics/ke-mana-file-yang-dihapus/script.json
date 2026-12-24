@@ -1,0 +1,367 @@
+{
+ "meta": {
+  "slug": "ke-mana-file-yang-dihapus",
+  "file": "ke-mana-file-yang-dihapus.mp4",
+  "title": "Ke Mana Perginya File yang Sudah Kamu Hapus?",
+  "channel": "JavaScript-28",
+  "voice": "en-US-BrianMultilingualNeural",
+  "convert": {
+   "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
+  },
+  "rate": "+16%",
+  "fps": 60,
+  "lead": 0.4,
+  "gap": 0.2,
+  "chapterGap": 0.55,
+  "tail": 1.6,
+  "sfx": "recorded",
+  "music": 0.55
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": [
+    "SUDAH DIHAPUS?"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "a1",
+     "label": "SUDAH DIHAPUS?",
+     "text": "Kamu menghapus sebuah foto, lalu fotonya lenyap."
+    },
+    {
+     "id": "a2",
+     "label": "SUDAH DIHAPUS?",
+     "text": "Kamu juga sudah mengosongkan tempat sampah."
+    },
+    {
+     "id": "a3",
+     "label": "SUDAH DIHAPUS?",
+     "text": "Tetapi foto itu belum tentu benar-benar hilang."
+    },
+    {
+     "id": "a4",
+     "label": "SUDAH DIHAPUS?",
+     "text": "Lalu, sebenarnya ke mana perginya?"
+    },
+    {
+     "id": "a5",
+     "label": "SUDAH DIHAPUS?",
+     "text": "Jawabannya ada pada cara memori mencatat file."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": [
+    "DAFTAR ISI"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "b1",
+     "label": "DAFTAR ISI",
+     "text": "Bayangkan memori sebagai sebuah perpustakaan yang sangat besar."
+    },
+    {
+     "id": "b2",
+     "label": "DAFTAR ISI",
+     "text": "Setiap file adalah buku yang disimpan di rak."
+    },
+    {
+     "id": "b3",
+     "label": "DAFTAR ISI",
+     "text": "Sistem punya daftar yang mencatat letak setiap buku."
+    },
+    {
+     "id": "b4",
+     "label": "DAFTAR ISI",
+     "text": "Saat kamu menghapus file, sering kali yang dicoret hanya catatannya."
+    },
+    {
+     "id": "b5",
+     "label": "DAFTAR ISI",
+     "text": "Bukunya sendiri masih ada di rak."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": [
+    "RUANG KOSONG"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "c1",
+     "label": "RUANG KOSONG",
+     "text": "Sistem lalu menganggap tempat itu kosong."
+    },
+    {
+     "id": "c2",
+     "label": "RUANG KOSONG",
+     "text": "Kosong di sini artinya boleh ditimpa."
+    },
+    {
+     "id": "c3",
+     "label": "RUANG KOSONG",
+     "text": "Saat kamu menyimpan video baru, datanya bisa menempati ruang tersebut."
+    },
+    {
+     "id": "c4",
+     "label": "RUANG KOSONG",
+     "text": "Kalau sudah tertimpa, data lamanya sangat sulit dikembalikan."
+    },
+    {
+     "id": "c5",
+     "label": "RUANG KOSONG",
+     "text": "Itu juga sebabnya menghapus file besar bisa terasa sangat cepat."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": [
+    "TEMPAT SAMPAH"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "d1",
+     "label": "TEMPAT SAMPAH",
+     "text": "Sebelum itu, biasanya ada satu lapisan pengaman."
+    },
+    {
+     "id": "d2",
+     "label": "TEMPAT SAMPAH",
+     "text": "File masuk dulu ke tempat sampah."
+    },
+    {
+     "id": "d3",
+     "label": "TEMPAT SAMPAH",
+     "text": "Di Google Foto, Google Drive, dan foto iPhone, masanya sekitar [tiga puluh|30] hari."
+    },
+    {
+     "id": "d4",
+     "label": "TEMPAT SAMPAH",
+     "text": "Selama itu, kamu masih bisa memulihkannya dengan sekali ketuk."
+    },
+    {
+     "id": "d5",
+     "label": "TEMPAT SAMPAH",
+     "text": "Setelah lewat, file dihapus secara permanen."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": [
+    "CHIP MODERN"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "e1",
+     "label": "CHIP MODERN",
+     "text": "Di laptop dengan SSD dan di HP, ceritanya sedikit berbeda."
+    },
+    {
+     "id": "e2",
+     "label": "CHIP MODERN",
+     "text": "Ada perintah bernama TRIM."
+    },
+    {
+     "id": "e3",
+     "label": "CHIP MODERN",
+     "text": "Perintah ini memberi tahu chip, bagian mana yang sudah tidak dipakai."
+    },
+    {
+     "id": "e4",
+     "label": "CHIP MODERN",
+     "text": "Chip kemudian bisa membersihkannya sendiri di belakang layar."
+    },
+    {
+     "id": "e5",
+     "label": "CHIP MODERN",
+     "text": "Akibatnya, peluang memulihkan file bisa cepat sekali mengecil."
+    },
+    {
+     "id": "e6",
+     "label": "CHIP MODERN",
+     "text": "Jadi, jangan terlalu berharap pada aplikasi pemulih di HP."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": [
+    "TERHAPUS TIDAK SENGAJA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "f1",
+     "label": "TERHAPUS TIDAK SENGAJA",
+     "text": "Kalau file penting terhapus tidak sengaja, jangan panik."
+    },
+    {
+     "id": "f2",
+     "label": "TERHAPUS TIDAK SENGAJA",
+     "text": "Pertama, cek tempat sampah."
+    },
+    {
+     "id": "f3",
+     "label": "TERHAPUS TIDAK SENGAJA",
+     "text": "Kedua, cek cadangan di awan."
+    },
+    {
+     "id": "f4",
+     "label": "TERHAPUS TIDAK SENGAJA",
+     "text": "Ketiga, jangan menyimpan apa pun dulu, supaya datanya tidak tertimpa."
+    },
+    {
+     "id": "f5",
+     "label": "TERHAPUS TIDAK SENGAJA",
+     "text": "Semakin cepat bertindak, semakin besar peluangnya."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": [
+    "SALINAN LAIN"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "g1",
+     "label": "SALINAN LAIN",
+     "text": "Ingat juga, satu foto bisa punya banyak salinan."
+    },
+    {
+     "id": "g2",
+     "label": "SALINAN LAIN",
+     "text": "Mungkin ada di cadangan otomatis."
+    },
+    {
+     "id": "g3",
+     "label": "SALINAN LAIN",
+     "text": "Mungkin ada di aplikasi obrolan."
+    },
+    {
+     "id": "g4",
+     "label": "SALINAN LAIN",
+     "text": "Atau sudah tersimpan di HP orang lain."
+    },
+    {
+     "id": "g5",
+     "label": "SALINAN LAIN",
+     "text": "Menghapus di satu tempat tidak selalu menghapus semuanya."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": [
+    "KUNCI RAHASIA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "h1",
+     "label": "KUNCI RAHASIA",
+     "text": "HP modern umumnya mengacak semua isi memorinya."
+    },
+    {
+     "id": "h2",
+     "label": "KUNCI RAHASIA",
+     "text": "Cara ini disebut enkripsi."
+    },
+    {
+     "id": "h3",
+     "label": "KUNCI RAHASIA",
+     "text": "Untuk membacanya, dibutuhkan kunci rahasia."
+    },
+    {
+     "id": "h4",
+     "label": "KUNCI RAHASIA",
+     "text": "Saat HP direset ke pengaturan pabrik, kunci itu dimusnahkan."
+    },
+    {
+     "id": "h5",
+     "label": "KUNCI RAHASIA",
+     "text": "Tanpa kunci, sisa datanya hanya terlihat seperti huruf acak."
+    },
+    {
+     "id": "h6",
+     "label": "KUNCI RAHASIA",
+     "text": "Karena itu, reset pabrik jauh lebih kuat daripada menghapus satu per satu."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "title": [
+    "SEBELUM DIJUAL"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "i1",
+     "label": "SEBELUM DIJUAL",
+     "text": "Jadi, sebelum menjual HP, lakukan langkah ini."
+    },
+    {
+     "id": "i2",
+     "label": "SEBELUM DIJUAL",
+     "text": "Cadangkan data yang masih kamu perlukan."
+    },
+    {
+     "id": "i3",
+     "label": "SEBELUM DIJUAL",
+     "text": "Keluar dari akun Google atau Apple."
+    },
+    {
+     "id": "i4",
+     "label": "SEBELUM DIJUAL",
+     "text": "Cabut kartu memori dan kartu SIM."
+    },
+    {
+     "id": "i5",
+     "label": "SEBELUM DIJUAL",
+     "text": "Terakhir, lakukan reset pabrik."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": [
+    "INTINYA"
+   ],
+   "accent": "#F2A33A",
+   "sentences": [
+    {
+     "id": "j1",
+     "label": "INTINYA",
+     "text": "Jadi, menghapus belum tentu memusnahkan."
+    },
+    {
+     "id": "j2",
+     "label": "INTINYA",
+     "text": "Sering kali, data itu hanya menunggu untuk ditimpa."
+    },
+    {
+     "id": "j3",
+     "label": "INTINYA",
+     "text": "Pernah menyesal menghapus sesuatu? Ceritakan di komentar!"
+    },
+    {
+     "id": "j4",
+     "label": "INTINYA",
+     "text": "Ikuti [JavaScript dua puluh delapan|JavaScript-28] untuk penjelasan teknologi berikutnya."
+    }
+   ]
+  }
+ ]
+}
