@@ -151,3 +151,6 @@ Commit the topic sources (no media, no voice-over) and record anything that cost
 and `MEMORY.md` (same folder) — MEMORY.md holds the durable production facts: timing calibration,
 the scan rule and fix pattern, Raster/pro3d API behaviour, workflow gotchas, the stand-in `vo.json`
 recipe. Read MEMORY.md before starting a topic; update it whenever a run produces a new verified fact.
+
+## Current voice and motion standard (24 December 2026)
+Overrides older voice and visual notes: use the VoxCPM2 native-accent clone and `studio/motion/pro.mjs`; see the 2026-12-24 section in MEMORY.md. After each production, record improvements here and in MEMORY.md and push.

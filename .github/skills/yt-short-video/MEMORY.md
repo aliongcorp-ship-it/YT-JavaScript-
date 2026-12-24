@@ -163,3 +163,12 @@ also live in `AGENTS.md` → "Lessons that cost time".
 - Chosen by the owner from samples: `en-US-BrianMultilingualNeural` plus tone-colour conversion (`studio/pipeline/voice_convert.py`). Use `"voice"` and `"convert"` exactly as in `studio/topics/cara-kerja-noise-cancelling/script.json`.
 - The preview run also runs speech recognition over the narration (`studio/tools/vo_check.py`); read its annotations before the full run.
 - The voice print lives in Drive folder `contoh-suara`; never commit it or the reference audio (public repository).
+
+## 2026-12-24: native-accent voice clone and pro motion (owner request, supersedes the Brian + conversion voice)
+- The owner rejected Brian + tone conversion: unclear, words mispronounced, not an Indonesian accent. Do not use it for new videos.
+- New shorts: `meta.voice: "voxcpm"`, `meta.clone.ref: "1BnhFxc_VoviNabTF-cuechrwziJXiZud"`, no `convert`. VoxCPM2 clones the reference narrator natively in Indonesian (`studio/pipeline/voice_clone.py`, `voice_job.py`, jobs `voice-prepare` and `voice` in `studio.yml`).
+- CPU synthesis is about 30x real time: 6 parallel shards; accepted sentences are cached in Drive `cache-voxcpm`, so a re-run is cheap. Each sentence is checked by speech recognition and retried (up to 6 takes).
+- Write hard words with spoken spellings `[say|show]`: `[es es de|SSD]`, `[ha pe|HP]`, "cloud". Read the "Voice <id>" and "Narration" annotations before the full run.
+- Prompt audio stays in Drive (`contoh-suara`); the repository is public.
+- Motion standard for new shorts: `studio/motion/pro.mjs` (spring entrances, virtual camera, kinetic text, callouts, layered depth, detailed objects: phone, SD card, SIM, PCB, cloud). Reference: `studio/topics/ke-mana-file-yang-dihapus/render.mjs`. Check contact sheets for overlaps and a dense still run for runtime errors before pushing.
+- Owner standing rule: after every improvement, update these skill and memory files and push them.

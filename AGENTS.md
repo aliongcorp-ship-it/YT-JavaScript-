@@ -52,7 +52,9 @@ stores no media. The whole production runs on a GitHub Actions runner.
 - 1080×1920, full frame, no white bars. 30 fps by default, 60 fps when the request asks for it
   (`meta.fps: 60`). Duration more than 2:30 and at most 2:59 (`qa.py` enforces 150–179 s).
 - Audio deliverables are MP3 (voice-over) and AAC inside the MP4. **The pipeline never writes a WAV file.**
-- Voice: male, Indonesian, `id-ID-ArdiNeural` (edge-tts), rate `+4%`; speech at least 12 dB above music.
+- Voice (24 December 2026): native Indonesian clone of the owner's reference narrator (`meta.voice: "voxcpm"`, see
+  `.github/skills/yt-short-video/MEMORY.md`); clear, every word checked; speech at least 12 dB above music.
+- After every improvement, update the skill and memory files and push them (owner's standing rule).
 - No generated or downloaded images. Every visual is drawn with code (Canvas 2D and the software 3D
   rasteriser in `pro3d.js`); textures are procedural.
 - One timing source: captions, animation and sound effects are driven by `vo.json`.
