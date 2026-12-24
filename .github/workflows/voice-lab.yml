@@ -1,0 +1,33 @@
+name: voice-lab
+
+# Voice experiments on the runner (samples go to the owner's Drive, never to the repository).
+# Runs when the lab script changes on a working branch.
+on:
+  push:
+    branches: ['arena/**']
+    paths: ['studio/voicelab/**']
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+      GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: bash studio/tools/step.sh "Voice clone setup" bash studio/tools/voice_setup.sh
+      - name: Lab
+        run: bash studio/tools/step.sh "Voice lab" python studio/voicelab/lab.py
