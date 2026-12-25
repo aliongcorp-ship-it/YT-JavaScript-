@@ -12,18 +12,11 @@ import voice_clone as vc  # noqa: E402
 
 W = Path("/tmp/lab"); W.mkdir(parents=True, exist_ok=True)
 REF = "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
-# Pronunciation candidates are spoken text, not script bracket markup.
 TESTS = [
-    "Atau sudah tersimpan di ha pe, orang lain.",
-    "Atau sudah tersimpan di ha, pe orang lain.",
-    "Atau sudah tersimpan di ha-pe orang lain.",
-    "Atau sudah tersimpan di ha, pe, i orang lain.",
-    "Jadi, sebelum menjual ha pe, lakukan langkah ini.",
-    "Jadi, sebelum menjual ha-pe, lakukan langkah ini.",
-    "Jadi, sebelum menjual ha, pe, lakukan langkah ini.",
-    "Jadi, sebelum menjual ha, pe, i, lakukan langkah ini.",
-    "ke-luar dari akun gu gul atau Apple.",
-    "ke, lu, ar dari akun gu gul atau Apple.",
+    "Kamu menghapus sebuah foto, lalu fotonya lenyap. Tetapi foto itu belum tentu benar-benar hilang.",
+    "Terakhir, kembalikan ha pe ke pengaturan pabrik.",
+    "Di Google Foto, Google Drive, dan foto iPhone, masanya sekitar tiga puluh hari.",
+    "Di laptop dengan es es de, ada perintah bernama trim.",
 ]
 
 
@@ -45,8 +38,8 @@ def main():
     enc = VoiceEncoder("cpu")
     target = enc.embed_utterance(preprocess_wav(str(ref["voice_wav"])))
     rows = []
-    for mode in ("ultimate",):
-        for i, text in enumerate(TESTS):
+    for mode in ("ultimate", "clone"):
+        for i, text in enumerate(TESTS if mode == "ultimate" else TESTS[:2]):
             t = time.time()
             y, sr = vc.say(model, ref, text, mode=mode, seed=11)
             el = time.time() - t

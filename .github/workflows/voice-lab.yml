@@ -27,11 +27,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Add swap for the voice model
-        run: |
-          sudo fallocate -l 16G /mnt/voiceswap && sudo chmod 600 /mnt/voiceswap
-          sudo mkswap /mnt/voiceswap >/dev/null && sudo swapon /mnt/voiceswap
-          free -h
       - name: Install
         run: bash studio/tools/step.sh "Voice clone setup" bash studio/tools/voice_setup.sh
       - name: Lab
