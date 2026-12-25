@@ -12,6 +12,7 @@ import voice_clone as vc  # noqa: E402
 
 W = Path("/tmp/lab"); W.mkdir(parents=True, exist_ok=True)
 REF = "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
+# Pronunciation candidates are spoken text, not script bracket markup.
 TESTS = [
     "Atau sudah tersimpan di ha pe, orang lain.",
     "Atau sudah tersimpan di ha, pe orang lain.",
