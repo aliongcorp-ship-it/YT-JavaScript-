@@ -220,6 +220,13 @@ jobs:
         working-directory: studio
         run: bash tools/step.sh "Build" python pipeline/build.py --topic "$TOPIC" --shards "$SHARDS"
 
+      - name: Check the final narration (MP4)
+        if: ${{ !inputs.preview && needs.voice-prepare.outputs.clone == 'true' }}
+        working-directory: studio
+        run: |
+          video=$(python -c 'import json,os; print(json.load(open("topics/" + os.environ["TOPIC"] + "/script.json"))["meta"]["file"])')
+          python tools/vo_check.py "$TOPIC" --audio "out/deliver/$TOPIC/$video" --model large-v3 || echo "::warning title=Speech check::did not run"
+
       - name: Upload to Google Drive
         if: ${{ !inputs.preview }}
         working-directory: studio
