@@ -165,7 +165,7 @@
     {
      "id": "e1",
      "label": "CHIP MODERN",
-     "text": "Di laptop dengan [es, es, de|SSD] dan di [ha, pe|HP,] ceritanya sedikit berbeda."
+     "text": "Di laptop dengan [es es de|SSD] dan di [ha pe,|HP,] ceritanya sedikit berbeda."
     },
     {
      "id": "e2",
@@ -190,7 +190,7 @@
     {
      "id": "e6",
      "label": "CHIP MODERN",
-     "text": "Jadi, jangan terlalu berharap pada aplikasi pemulih di [ha, pe|HP.]"
+     "text": "Jadi, jangan terlalu berharap pada aplikasi pemulih di [ha, pei|HP.]"
     }
    ]
   },
@@ -253,7 +253,7 @@
     {
      "id": "g4",
      "label": "SALINAN LAIN",
-     "text": "Atau sudah tersimpan di [ha, pe|HP] orang lain."
+     "text": "Atau sudah tersimpan di [ha pe|HP] orang lain."
     },
     {
      "id": "g5",
@@ -287,7 +287,7 @@
     {
      "id": "h4",
      "label": "KUNCI RAHASIA",
-     "text": "Saat [ha, pe|HP] direset ke pengaturan pabrik, kunci itu dimusnahkan."
+     "text": "Saat [ha pe|HP] direset ke pengaturan pabrik, kunci itu dimusnahkan."
     },
     {
      "id": "h5",
@@ -331,7 +331,7 @@
     {
      "id": "i5",
      "label": "SEBELUM DIJUAL",
-     "text": "Terakhir, kembalikan [ha, pe|HP] ke pengaturan pabrik."
+     "text": "Terakhir, kembalikan [ha pe|HP] ke pengaturan pabrik."
     }
    ]
   },
