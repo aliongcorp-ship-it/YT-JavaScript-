@@ -58,17 +58,17 @@
     {
      "id": "b1",
      "label": "BUKAN UNDANGAN",
-     "text": "Coba lihat ujung nama filenya, tertulis [e pe ka.|APK.]"
+     "text": "Coba lihat ujung nama filenya, tertulis [e, pe, ka.|APK.]"
     },
     {
      "id": "b2",
      "label": "BUKAN UNDANGAN",
-     "text": "[e pe ka|APK] bukan foto, dan bukan dokumen."
+     "text": "[e, pe, ka|APK] bukan foto, dan bukan dokumen."
     },
     {
      "id": "b3",
      "label": "BUKAN UNDANGAN",
-     "text": "[e pe ka|APK] adalah file untuk memasang aplikasi di Android."
+     "text": "[e, pe, ka|APK] adalah file untuk memasang aplikasi di Android."
     },
     {
      "id": "b4",
@@ -267,7 +267,7 @@
     {
      "id": "h2",
      "label": "DARURAT",
-     "text": "Segera matikan data seluler dan [wi fi|wifi]."
+     "text": "Segera matikan data seluler dan [wi fi|wifi.]"
     },
     {
      "id": "h3",
