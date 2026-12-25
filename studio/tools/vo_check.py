@@ -60,24 +60,41 @@ print(f"::notice title=Speech check::{len(rows)} sentences from {source} using {
 report_data = {"source": source, "model": args.model, "total": vo["total"],
                "average": round(avg, 3), "flagged": len(bad), "rows": rows}
 if args.report_annotation:
-    # GitHub keeps only the first few annotations from a step; keep the complete report in one.
-    print("::notice title=Audio review::" + json.dumps(report_data, ensure_ascii=False, separators=(",", ":")))
-for r in sorted(rows, key=lambda r: r["score"])[:12]:
-    print(f"::notice title=Heard {r['id']} ({r['score']:.2f}, {r['lang']})::{r['heard'][:200]}")
+    # A check-run annotation is capped at 4096 characters.  Split the complete report into
+    # valid JSON chunks, and do not spend the step's annotation quota on duplicate summaries.
+    metadata = {k: v for k, v in report_data.items() if k != "rows"}
+    chunks, current = [], []
+    for row in rows:
+        candidate = current + [row]
+        payload = {**metadata, "rows": candidate}
+        if current and len(json.dumps(payload, ensure_ascii=False, separators=(",", ":"))) > 2400:
+            chunks.append(current)
+            current = [row]
+        else:
+            current = candidate
+    if current:
+        chunks.append(current)
+    for number, chunk in enumerate(chunks, 1):
+        payload = {**metadata, "part": number, "parts": len(chunks), "rows": chunk}
+        encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        print(f"::notice title=Audio review {number}/{len(chunks)}::{encoded}")
+else:
+    for r in sorted(rows, key=lambda r: r["score"])[:12]:
+        print(f"::notice title=Heard {r['id']} ({r['score']:.2f}, {r['lang']})::{r['heard'][:200]}")
 
-# Always show the requested terminology, even when its sentence was not among the lowest scores.
-terms = {
-    "APK": r"\bAPK\b", "HP": r"\bHP\b", "WhatsApp": r"\bWhatsApp\b", "OTP": r"\bOTP\b",
-    "OJK": r"\bOJK\b", "TRIM": r"\bTRIM\b", "SIM": r"\b(?:SIM|S\.?\s*I\.?\s*M\.?)\b",
-    "iPhone": r"\biPhone\b", "Wi-Fi": r"\b(?:Wi-Fi|wifi)\b",
-}
-seen = set()
-for r in rows:
-    for term, pattern in terms.items():
-        if re.search(pattern, r["shown"], re.I) and r["id"] not in seen:
-            seen.add(r["id"])
-            print(f"::notice title=Term {term} / {r['id']}::{r['shown']} => {r['heard']} "
-                  f"(match {r['score']:.2f}, {r['lang']})")
+    # Always show the requested terminology, even when its sentence was not among the lowest scores.
+    terms = {
+        "APK": r"\bAPK\b", "HP": r"\bHP\b", "WhatsApp": r"\bWhatsApp\b", "OTP": r"\bOTP\b",
+        "OJK": r"\bOJK\b", "TRIM": r"\bTRIM\b", "SIM": r"\b(?:SIM|S\.?\s*I\.?\s*M\.?)\b",
+        "iPhone": r"\biPhone\b", "Wi-Fi": r"\b(?:Wi-Fi|wifi)\b",
+    }
+    seen = set()
+    for r in rows:
+        for term, pattern in terms.items():
+            if re.search(pattern, r["shown"], re.I) and r["id"] not in seen:
+                seen.add(r["id"])
+                print(f"::notice title=Term {term} / {r['id']}::{r['shown']} => {r['heard']} "
+                      f"(match {r['score']:.2f}, {r['lang']})")
 report = t.parents[1] / "out" / "audio-check" / f"{args.topic}.json"
 report.parent.mkdir(parents=True, exist_ok=True)
 report.write_text(json.dumps(report_data, ensure_ascii=False, indent=1), encoding="utf-8")
