@@ -253,7 +253,7 @@
     {
      "id": "g4",
      "label": "SALINAN LAIN",
-     "text": "Atau sudah tersimpan di [ha pe|HP] orang lain."
+     "text": "Atau sudah tersimpan di [ha, pei|HP] orang lain."
     },
     {
      "id": "g5",
@@ -311,7 +311,7 @@
     {
      "id": "i1",
      "label": "SEBELUM DIJUAL",
-     "text": "Jadi, sebelum menjual [ha, pe|HP,] lakukan langkah ini."
+     "text": "Jadi, sebelum menjual [ha, pei|HP,] lakukan langkah ini."
     },
     {
      "id": "i2",
@@ -321,7 +321,7 @@
     {
      "id": "i3",
      "label": "SEBELUM DIJUAL",
-     "text": "Keluar dari akun [gu gul|Google] atau Apple."
+     "text": "[ke, luar|Keluar] dari akun [gu gul|Google] atau Apple."
     },
     {
      "id": "i4",
