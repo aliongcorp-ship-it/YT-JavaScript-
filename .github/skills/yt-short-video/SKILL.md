@@ -155,3 +155,4 @@ recipe. Read MEMORY.md before starting a topic; update it whenever a run produce
 ## Current voice and motion standard (24 December 2026)
 Overrides older voice and visual notes: use the VoxCPM2 native-accent clone and `studio/motion/pro.mjs`; see the 2026-12-24 section in MEMORY.md. After each production, record improvements here and in MEMORY.md and push.
 - Spoken spellings keep punctuation inside the brackets (`[es em es.|SMS.]`). Recovery from a lost voice runner or a Drive preflight 409: `gh run rerun <id> --failed` (see MEMORY.md).
+- For a requested slower narration, set `meta.tempo` below 1 (for example `0.95`) and shorten the pause settings as needed. Unlike `meta.rate`, this value changes the VoxCPM cache key and survives automatic duration adjustment. Keep the final duration inside 150–179 seconds and inspect the ASR heard text as well as its score.

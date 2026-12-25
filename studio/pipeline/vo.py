@@ -213,6 +213,7 @@ def main():
     key = {
         "voice": meta["voice"],
         "rate": meta["rate"],
+        **({"tempo": float(meta["tempo"])} if meta.get("tempo") is not None else {}),
         "lead": lead,
         "gap": gap,
         "chapter_gap": ch_gap,
@@ -310,10 +311,17 @@ def main():
         got = voice_clone.fetch(items, meta["clone"]["ref"], ROOT / "build" / "voxcpm")
         pauses = lead + tail + gap * (len(sents) - len(chapters)) + ch_gap * (len(chapters) - 1)
         speech = sum(len(trim(decode(p))[0]) / SR for p, _, _ in got)
-        # keep the video inside its window: a gentle, pitch-preserving tempo change
+        # Keep the video inside its window by default. A topic can instead request an explicit
+        # tempo (below 1 slows the narrator, above 1 speeds it up) and adjust the pauses to fit.
         natural = pauses + speech
-        lo, hi = float(meta.get("minTotal", 154)), float(meta.get("maxTotal", 174))
-        tempo = min(1.14, speech / max(1.0, hi - pauses)) if natural > hi else (max(0.93, speech / (lo - pauses)) if natural < lo else 1.0)
+        requested = meta.get("tempo")
+        if requested is None:
+            lo, hi = float(meta.get("minTotal", 154)), float(meta.get("maxTotal", 174))
+            tempo = min(1.14, speech / max(1.0, hi - pauses)) if natural > hi else (max(0.93, speech / (lo - pauses)) if natural < lo else 1.0)
+        else:
+            tempo = float(requested)
+            if not 0.5 <= tempo <= 1.5:
+                raise ValueError(f"meta.tempo must be between 0.5 and 1.5, got {tempo}")
         print(f"::notice title=Narration::natural {natural:.1f} s, tempo x{tempo:.3f}, lowest word match {min(m for _, _, m in got):.2f}", flush=True)
         clips = [load_clip(s, p, [(a / tempo, b / tempo, w) for a, b, w in bounds], master(p, tempo)) for s, (p, bounds, _) in zip(sents, got)]
         engine = "voxcpm"

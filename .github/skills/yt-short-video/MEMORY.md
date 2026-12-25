@@ -180,3 +180,8 @@ also live in `AGENTS.md` → "Lessons that cost time".
 - A voice shard can die ("runner lost communication"): `gh run rerun <id> --failed` keeps the other shards and the Drive sentence cache.
 - Drive preflight can fail with HTTP 409 when deleting its probe: rerun failed jobs, then trash `.studio-preflight-<run>` with the Drive connector.
 - Keep the camera zoom at 1.08 or less when a phone or title sits near the top, otherwise they overlap. Check that chips do not cover numbers or labels.
+
+## 2026-12-24: slower VO and pronunciation review (owner request)
+- The owner asked for the APK and deleted-files shorts to be slower and for words such as WhatsApp to be pronounced correctly. Use `meta.tempo` for VoxCPM: `0.95` means about 5% slower, `0.96` about 4% slower. It is included in the VO hash, so changing it rebuilds the narration rather than reusing the old audio.
+- Explicit tempo does not disable the duration check. Adjust `lead`, `gap`, `chapterGap`, and `tail` together; the runner still rejects a total outside 150–179 seconds. The two revised topics use tempo `0.95` (APK) and `0.96` (deleted files), with shorter pauses to leave room for the slower speech.
+- Separate difficult letter sequences with commas in the spoken form when the model merges them: `[o, te, pe|OTP]`, `[o, je, ka|OJK,]`, `[ha, pe|HP]`. Keep the display form after `|` unchanged. ASR can normalize a wrong pronunciation to the expected word, so read the heard text and ask the owner to listen rather than trusting a high score alone.

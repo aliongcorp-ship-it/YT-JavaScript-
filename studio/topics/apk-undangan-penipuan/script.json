@@ -7,15 +7,16 @@
   "voice": "voxcpm",
   "rate": "+0%",
   "fps": 60,
-  "lead": 0.4,
-  "gap": 0.18,
-  "chapterGap": 0.5,
-  "tail": 1.6,
+  "lead": 0.3,
+  "gap": 0.1,
+  "chapterGap": 0.35,
+  "tail": 1.4,
   "sfx": "recorded",
   "music": 0.3,
   "clone": {
    "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
-  }
+  },
+  "tempo": 0.95
  },
  "chapters": [
   {
@@ -28,7 +29,7 @@
     {
      "id": "a1",
      "label": "UNDANGAN?",
-     "text": "Sebuah undangan pernikahan masuk ke [wats ep|WhatsApp] kamu."
+     "text": "Sebuah undangan pernikahan masuk ke [wotsap|WhatsApp] kamu."
     },
     {
      "id": "a2",
@@ -57,17 +58,17 @@
     {
      "id": "b1",
      "label": "BUKAN UNDANGAN",
-     "text": "Coba lihat ujung nama filenya, tertulis [a pe ka.|APK.]"
+     "text": "Coba lihat ujung nama filenya, tertulis [e pe ka.|APK.]"
     },
     {
      "id": "b2",
      "label": "BUKAN UNDANGAN",
-     "text": "[a pe ka|APK] bukan foto, dan bukan dokumen."
+     "text": "[e pe ka|APK] bukan foto, dan bukan dokumen."
     },
     {
      "id": "b3",
      "label": "BUKAN UNDANGAN",
-     "text": "[a pe ka|APK] adalah file untuk memasang aplikasi di Android."
+     "text": "[e pe ka|APK] adalah file untuk memasang aplikasi di Android."
     },
     {
      "id": "b4",
@@ -130,12 +131,12 @@
     {
      "id": "d2",
      "label": "KODE RAHASIA",
-     "text": "Karena banyak kode [o te pe|OTP] dikirim lewat [es em es.|SMS.]"
+     "text": "Karena banyak kode [o, te, pe|OTP] dikirim lewat [es em es.|SMS.]"
     },
     {
      "id": "d3",
      "label": "KODE RAHASIA",
-     "text": "[o te pe|OTP] adalah kunci sekali pakai untuk masuk ke akunmu."
+     "text": "[o, te, pe|OTP] adalah kunci sekali pakai untuk masuk ke akunmu."
     },
     {
      "id": "d4",
@@ -145,7 +146,7 @@
     {
      "id": "d5",
      "label": "KODE RAHASIA",
-     "text": "Dengan kode itu, mereka mencoba mengambil alih akun [wats ep|WhatsApp] atau bank."
+     "text": "Dengan kode itu, mereka mencoba mengambil alih akun [wotsap|WhatsApp] atau bank."
     }
    ]
   },
@@ -266,7 +267,7 @@
     {
      "id": "h2",
      "label": "DARURAT",
-     "text": "Segera matikan data seluler dan wifi."
+     "text": "Segera matikan data seluler dan [wi fi|wifi]."
     },
     {
      "id": "h3",
@@ -305,12 +306,12 @@
     {
      "id": "i3",
      "label": "CEPAT LAPOR",
-     "text": "Menurut [o je ka,|OJK,] banyak korban baru melapor setelah dua belas jam."
+     "text": "Menurut [o, je, ka|OJK,] banyak korban baru melapor setelah dua belas jam."
     },
     {
      "id": "i4",
      "label": "CEPAT LAPOR",
-     "text": "Laporkan ke Indonesia [enti skem senter.|Anti-Scam Centre.]"
+     "text": "Laporkan ke Indonesia [anti skem senter.|Anti-Scam Centre.]"
     },
     {
      "id": "i5",
@@ -349,7 +350,7 @@
     {
      "id": "j5",
      "label": "INGAT",
-     "text": "Ikuti JavaScript 28 untuk penjelasan teknologi berikutnya."
+     "text": "Ikuti [jawa skrip dua puluh delapan|JavaScript-28] untuk penjelasan teknologi berikutnya."
     }
    ]
   }
