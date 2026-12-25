@@ -21,6 +21,11 @@ on:
         required: false
         default: false
         type: boolean
+      check_drive:
+        description: Check the existing Drive MP4 without rendering or uploading
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -179,7 +184,7 @@ jobs:
           python -c "import json,os;t=os.environ['TOPIC'];print('::notice title=Duration::%.2f s' % json.load(open(f'studio/topics/{t}/vo/vo.json'))['total'])"
 
       - name: Preview stills
-        if: inputs.preview
+        if: ${{ inputs.preview && !inputs.check_drive }}
         working-directory: studio
         env:
           GH_TOKEN: ${{ github.token }}
@@ -192,7 +197,7 @@ jobs:
 
       # a topic with its own render.mjs is rendered by it; the others use the shared scene engine
       - name: Render, mix and package (self-contained topic)
-        if: ${{ !inputs.preview && hashFiles(format('studio/topics/{0}/render.mjs', inputs.topic)) != '' }}
+        if: ${{ !inputs.preview && !inputs.check_drive && hashFiles(format('studio/topics/{0}/render.mjs', inputs.topic)) != '' }}
         working-directory: studio
         run: |
           bash tools/step.sh "Build" bash -c 'set -euo pipefail
@@ -205,7 +210,7 @@ jobs:
           '
 
       - name: Check the scene code
-        if: ${{ !inputs.preview && hashFiles(format('studio/topics/{0}/render.mjs', inputs.topic)) == '' }}
+        if: ${{ !inputs.preview && !inputs.check_drive && hashFiles(format('studio/topics/{0}/render.mjs', inputs.topic)) == '' }}
         working-directory: studio
         run: |
           bash tools/step.sh "Scene check" bash -c '
@@ -216,19 +221,33 @@ jobs:
           '
 
       - name: Render, mix, check and package
-        if: ${{ !inputs.preview && hashFiles(format('studio/topics/{0}/render.mjs', inputs.topic)) == '' }}
+        if: ${{ !inputs.preview && !inputs.check_drive && hashFiles(format('studio/topics/{0}/render.mjs', inputs.topic)) == '' }}
         working-directory: studio
         run: bash tools/step.sh "Build" python pipeline/build.py --topic "$TOPIC" --shards "$SHARDS"
 
+      - name: Download and check the delivered MP4
+        if: ${{ inputs.check_drive }}
+        working-directory: studio
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: |
+          video=$(python -c 'import json,os; print(json.load(open("topics/" + os.environ["TOPIC"] + "/script.json"))["meta"]["file"])')
+          python tools/check_drive.py "$TOPIC"
+          python tools/vo_check.py "$TOPIC" --audio "out/deliver/$TOPIC/$video" --model large-v3 --report-annotation
+
       - name: Check the final narration (MP4)
-        if: ${{ !inputs.preview && needs.voice-prepare.outputs.clone == 'true' }}
+        if: ${{ !inputs.preview && !inputs.check_drive && needs.voice-prepare.outputs.clone == 'true' }}
         working-directory: studio
         run: |
           video=$(python -c 'import json,os; print(json.load(open("topics/" + os.environ["TOPIC"] + "/script.json"))["meta"]["file"])')
-          python tools/vo_check.py "$TOPIC" --audio "out/deliver/$TOPIC/$video" --model large-v3 || echo "::warning title=Speech check::did not run"
+          python tools/vo_check.py "$TOPIC" --audio "out/deliver/$TOPIC/$video" --model large-v3 --report-annotation || echo "::warning title=Speech check::did not run"
 
       - name: Upload to Google Drive
-        if: ${{ !inputs.preview }}
+        if: ${{ !inputs.preview && !inputs.check_drive }}
         working-directory: studio
         env:
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
@@ -239,12 +258,12 @@ jobs:
         run: bash tools/step.sh "Drive upload" python pipeline/drive_upload.py --topic "$TOPIC"
 
       - name: Write the result summary
-        if: ${{ !cancelled() && !inputs.preview }}
+        if: ${{ !cancelled() && !inputs.preview && !inputs.check_drive }}
         working-directory: studio
         run: python pipeline/summary.py --topic "$TOPIC" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Delete the media files
-        if: success() && !inputs.preview
+        if: success() && !inputs.preview && !inputs.check_drive
         working-directory: studio
         run: |
           set -euo pipefail

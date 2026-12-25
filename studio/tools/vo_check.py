@@ -22,6 +22,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("topic")
 ap.add_argument("--audio", help="rendered MP4 (or another audio file) to check instead of vo/vo.mp3")
 ap.add_argument("--model", default="small", help="faster-whisper model name (default: small)")
+ap.add_argument("--report-annotation", action="store_true", help="put the complete per-sentence report in one annotation")
 args = ap.parse_args()
 
 t = Path(__file__).resolve().parents[1] / "topics" / args.topic
@@ -56,6 +57,11 @@ bad = [r for r in rows if r["score"] < 0.7 or (r["lang"] not in ("id", "ms") and
 source = str(audio_path)
 print(f"::notice title=Speech check::{len(rows)} sentences from {source} using {args.model}; "
       f"average word match {avg:.2f}, flagged {len(bad)}")
+report_data = {"source": source, "model": args.model, "total": vo["total"],
+               "average": round(avg, 3), "flagged": len(bad), "rows": rows}
+if args.report_annotation:
+    # GitHub keeps only the first few annotations from a step; keep the complete report in one.
+    print("::notice title=Audio review::" + json.dumps(report_data, ensure_ascii=False, separators=(",", ":")))
 for r in sorted(rows, key=lambda r: r["score"])[:12]:
     print(f"::notice title=Heard {r['id']} ({r['score']:.2f}, {r['lang']})::{r['heard'][:200]}")
 
@@ -74,7 +80,5 @@ for r in rows:
                   f"(match {r['score']:.2f}, {r['lang']})")
 report = t.parents[1] / "out" / "audio-check" / f"{args.topic}.json"
 report.parent.mkdir(parents=True, exist_ok=True)
-report.write_text(json.dumps({"source": source, "model": args.model, "total": vo["total"],
-                              "average": round(avg, 3), "flagged": len(bad), "rows": rows},
-                             ensure_ascii=False, indent=1), encoding="utf-8")
+report.write_text(json.dumps(report_data, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"::notice title=Audio report::{report.relative_to(t.parents[1])}")
