@@ -1,5 +1,8 @@
-# Kandidat topik berikutnya — riset 23 Desember 2026
+# Riset lanjutan: blue screen di PC sendiri
 
+Dokumen ini meninjau ulang daftar kandidat dari riset 24 Desember 2026 setelah Short APK selesai;
+blue screen dipilih sebagai tindak lanjut, bukan sebagai topik yang sama dengan insiden CrowdStrike.
+Tanggal pada nama berkas lama tidak dipertahankan karena tidak cocok dengan urutan riset tersebut.
 Skor 1–5 adalah penilaian editorial, bukan data analitik atau volume pencarian. A = outlier/pola viral,
 B = masalah yang sering dialami, C = niat pencarian evergreen, D = pembicaraan terkini.
 
