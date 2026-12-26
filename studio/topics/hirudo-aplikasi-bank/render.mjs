@@ -252,7 +252,7 @@ function s5(t) {
 function s6(t) {
   background('#251D35', '#100C19', t, C.amb);
   scene(t, 5, () => {
-  heading(t, st('f1') - 0.2, 'AMANKAN HPMU', C.cream,  70);
+  heading(t, st('f1') - 0.2, 'AMANKAN HP', C.cream,  70);
   const rows = [
     ['f1', 'SUMBER RESMI', 'Google Play Store atau kanal tepercaya', C.blue],
     ['f2', 'HINDARI APK TIDAK DIKENAL', 'jangan dari tautan mencurigakan', C.red],
