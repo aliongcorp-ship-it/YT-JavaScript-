@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "slug": "hirudo-aplikasi-bank",
+    "file": "hirudo-aplikasi-bank.mp4",
+    "title": "Aplikasi Belanja Normal Bisa Jadi Malware? Kenali Hirudo",
+    "channel": "JavaScript-28",
+    "voice": "voxcpm",
+    "clone": { "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud" },
+    "tempo": 1.0,
+    "rate": "+0%",
+    "fps": 60,
+    "lead": 0.6,
+    "gap": 0.45,
+    "chapterGap": 0.9,
+    "tail": 3.0,
+    "sfx": "recorded",
+    "music": 0.3
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["APLIKASI NORMAL?", "AWAS DI BALIKNYA"],
+      "accent": "#6C9FD8",
+      "sentences": [
+        { "id": "a1", "label": "HOOK", "text": "Aplikasi belanja yang terlihat normal bisa membawa malware yang menargetkan aplikasi bankmu." },
+        { "id": "a2", "label": "LAPORAN", "text": "ThreatFabric memublikasikan laporan tentang malware Android bernama Hirudo pada 14 Oktober 2026." },
+        { "id": "a3", "label": "RAT", "text": "Malware ini dapat mengendalikan perangkat secara jarak jauh." },
+        { "id": "a4", "label": "SASARAN", "text": "Ancaman ini juga ditemukan menargetkan aplikasi keuangan di beberapa negara, termasuk Indonesia." },
+        { "id": "a5", "label": "MODUS", "text": "Yang menarik, serangannya tidak hanya menampilkan layar palsu di atas aplikasi bank." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["DUA APLIKASI", "DROPPER DAN PAYLOAD"],
+      "accent": "#F2A33A",
+      "sentences": [
+        { "id": "b1", "label": "UMPAN", "text": "Aplikasi umpan bisa tampil sebagai belanja, video pendek, atau hiburan lainnya." },
+        { "id": "b2", "label": "DROPPER", "text": "Aplikasi pertama ini disebut dropper, sedangkan malware utamanya disebut payload." },
+        { "id": "b3", "label": "TERPISAH", "text": "Keduanya dipasang sebagai dua aplikasi yang terpisah." },
+        { "id": "b4", "label": "UPDATE PALSU", "text": "Saat payload belum tersedia, dropper dapat menampilkan pemberitahuan pembaruan palsu." },
+        { "id": "b5", "label": "PEMASANGAN", "text": "Pemberitahuan itu mengarahkan pengguna untuk memasang paket aplikasi tambahan." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["IZIN SENSITIF", "LAYAR PALSU"],
+      "accent": "#B07CD6",
+      "sentences": [
+        { "id": "c1", "label": "IZIN", "text": "Payload kemudian meminta izin yang sangat sensitif, termasuk [Accessibility.|Accessibility.]" },
+        { "id": "c2", "label": "AKSES", "text": "Izin ini dapat membaca isi layar dan berinteraksi dengan aplikasi lain." },
+        { "id": "c3", "label": "JANGAN BERI", "text": "Karena itu, jangan memberi aksesibilitas kepada aplikasi yang tidak membutuhkannya." },
+        { "id": "c4", "label": "BAYARAN PALSU", "text": "Hirudo juga dapat menampilkan halaman pembayaran palsu di atas aplikasi belanja." },
+        { "id": "c5", "label": "PIN DICURI", "text": "Jika kamu memasukkan PIN, halaman palsu itu dapat mencuri datanya dan menampilkan hasil pembayaran yang tidak nyata." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["APLIKASI BANK", "DIGANTI"],
+      "accent": "#DF6350",
+      "sentences": [
+        { "id": "d1", "label": "DELAPAN APLIKASI", "text": "ThreatFabric menemukan pengganti berbahaya untuk delapan aplikasi bank di Indonesia dari tujuh bank." },
+        { "id": "d2", "label": "BUKAN DELAPAN BANK", "text": "Angka delapan merujuk pada aplikasi, bukan bukti delapan bank telah dibobol." },
+        { "id": "d3", "label": "PENGGANTIAN", "text": "Hirudo mendeteksi aplikasi bank, lalu mencoba mengganti aplikasi asli dengan salinan yang sudah dimodifikasi." },
+        { "id": "d4", "label": "NAMA MIRIP", "text": "Salinan palsu memakai nama paket dan nomor versi yang sama agar terlihat mirip." },
+        { "id": "d5", "label": "BISA DIHENTIKAN", "text": "Pengguna masih dapat menghentikan proses ini dengan menolak penghapusan atau pemasangan aplikasi pengganti." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["KEAMANAN", "DIUBAH DARI DALAM"],
+      "accent": "#6DB8A8",
+      "sentences": [
+        { "id": "e1", "label": "DARI DALAM", "text": "Setelah terpasang, salinan palsu dapat memanipulasi pemeriksaan keamanan dari dalam aplikasi bank." },
+        { "id": "e2", "label": "PEMERIKSAAN", "text": "Pemeriksaan yang dapat diubah meliputi tanda tangan digital, [Accessibility,|Accessibility,] dan [Play Integrity.|Play Integrity.]" },
+        { "id": "e3", "label": "DATA CURIAN", "text": "Malware juga dapat mencuri kata sandi login, PIN transaksi, dan pesan [SMS.|SMS.]" },
+        { "id": "e4", "label": "KAMERA", "text": "Selain itu, pelaku dapat melihat layar dan mengakses kamera sesuai izin yang diperoleh." },
+        { "id": "e5", "label": "PENCEGAHAN", "text": "Karena itu, pencegahan sejak pemasangan aplikasi jauh lebih aman daripada menyesal sesudahnya." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["AMANKAN HP", "SEBELUM DIPAKAI"],
+      "accent": "#F2A33A",
+      "sentences": [
+        { "id": "f1", "label": "SUMBER RESMI", "text": "Unduh aplikasi hanya dari Google Play Store atau kanal resmi yang tepercaya." },
+        { "id": "f2", "label": "HINDARI APK", "text": "Hindari memasang file [APK|APK] dari tautan yang tidak dikenal." },
+        { "id": "f3", "label": "PLAY PROTECT", "text": "Aktifkan dan pindaikan perangkat dengan [Google Play Protect,|Google Play Protect,] serta perbarui sistem Android." },
+        { "id": "f4", "label": "HUBUNGI BANK", "text": "Jika ada transaksi mencurigakan, hubungi bank melalui kontak resminya." },
+        { "id": "f5", "label": "IKUTI", "text": "Ikuti [JavaScript-28|JavaScript-28] untuk penjelasan teknologi selanjutnya." }
+      ]
+    }
+  ]
+}
