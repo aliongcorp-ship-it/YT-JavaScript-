@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "slug": "blue-screen-pc-sendiri",
+    "file": "blue-screen-pc-sendiri.mp4",
+    "title": "Blue Screen di PC Sendiri? Ini Cara Mengatasinya",
+    "channel": "JavaScript-28",
+    "voice": "voxcpm",
+    "clone": { "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud" },
+    "tempo": 1.0,
+    "rate": "+0%",
+    "fps": 60,
+    "lead": 0.6,
+    "gap": 0.45,
+    "chapterGap": 0.9,
+    "tail": 3.0,
+    "sfx": "recorded",
+    "music": 0.3
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["BACA KODENYA", "PETUNJUK"],
+      "accent": "#6C9FD8",
+      "sentences": [
+        { "id": "a1", "label": "HOOK", "text": "[PC|PC] kamu tiba-tiba layar biru? Jangan langsung install ulang sekarang." },
+        { "id": "a2", "label": "CATAT", "text": "Sebelum panik, catat kode berhenti yang muncul di layar lengkap dengan modulnya." },
+        { "id": "a3", "label": "PETUNJUK", "text": "Kode berhenti adalah petunjuk, bukan vonis, sehingga kamu bisa menentukan langkah berikutnya." },
+        { "id": "a4", "label": "PERUBAHAN", "text": "Ingat perubahan terakhir: update driver, update [Windows,|Windows,] atau perangkat baru sebelum restart." },
+        { "id": "a5", "label": "PETUNJUK", "text": "Perubahan ini membantu kamu menemukan sumber masalah dengan lebih cepat tanpa menebak." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["CEK PERANGKAT", "PERUBAHAN"],
+      "accent": "#6DB8A8",
+      "sentences": [
+        { "id": "b1", "label": "CABUT", "text": "Cabut dulu perangkat baru, lalu nyalakan [PC|PC] kembali sebelum melanjutkan pemeriksaan." },
+        { "id": "b2", "label": "PERANGKAT", "text": "Perangkat yang baru dipasang bisa menjadi sumber masalah jika driver tidak cocok." },
+        { "id": "b3", "label": "DEVICE", "text": "Di Device Manager, periksa tanda seru pada daftar perangkat yang mungkin menandakan masalah." },
+        { "id": "b4", "label": "DRIVER", "text": "Periksa juga driver yang baru saja diperbarui atau diganti." },
+        { "id": "b5", "label": "HATI-HATI", "text": "Jangan mencopot driver tanpa memahami fungsinya terlebih dahulu agar perangkat tetap berfungsi." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["SAFE MODE", "DIAGNOSIS"],
+      "accent": "#6C9FD8",
+      "sentences": [
+        { "id": "c1", "label": "RECOVERY", "text": "Jika error masih berulang, masuk Safe Mode melalui menu Recovery [Windows.|Windows.]" },
+        { "id": "c2", "label": "MENU", "text": "Di [Windows,|Windows,] buka Troubleshoot, Advanced options, lalu Startup Settings dengan hati-hati." },
+        { "id": "c3", "label": "DASAR", "text": "Pilih Safe Mode untuk menjalankan driver dan layanan dasar saja." },
+        { "id": "c4", "label": "FOKUS", "text": "Kalau [PC|PC] stabil di Safe Mode, fokuslah pada driver atau aplikasi pihak ketiga sehingga kamu tahu arah pemeriksaan." },
+        { "id": "c5", "label": "BATASAN", "text": "Safe Mode membantu diagnosis, bukan jaminan semua masalah selesai tanpa pemeriksaan lanjut." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["PERIKSA SISTEM", "PEMULIHAN"],
+      "accent": "#F2A33A",
+      "sentences": [
+        { "id": "d1", "label": "RUANG", "text": "Periksa ruang penyimpanan dan sisakan ruang kosong yang cukup agar [Windows|Windows] dapat berjalan." },
+        { "id": "d2", "label": "UPDATE", "text": "Pasang pembaruan [Windows|Windows] terbaru yang sesuai dengan perangkat secara resmi." },
+        { "id": "d3", "label": "RESTORE", "text": "Jika ada titik pemulihan, gunakan System Restore ke kondisi sebelum masalah muncul." },
+        { "id": "d4", "label": "PILIH", "text": "Pilih titik pemulihan yang memang kamu kenali dan masih masuk akal." },
+        { "id": "d5", "label": "CADANGAN", "text": "Jangan memilih pemulihan tanpa membuat cadangan data terlebih dahulu agar datamu tetap terlindungi." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["AMANKAN DATA", "LANGKAH BERIKUTNYA"],
+      "accent": "#DF6350",
+      "sentences": [
+        { "id": "e1", "label": "CADANGAN", "text": "Jangan reset [Windows|Windows] atau hapus data sebelum cadangan dibuat dengan benar." },
+        { "id": "e2", "label": "MEDIA", "text": "Simpan cadangan di media yang aman, dapat dibuka, dan mudah diakses." },
+        { "id": "e3", "label": "CATAT", "text": "Jika error tetap sama, catat kode berhenti dan nama modulnya." },
+        { "id": "e4", "label": "TEKNISI", "text": "Bawa hasil catatan itu ke teknisi tepercaya untuk pemeriksaan lanjutan." },
+        { "id": "e5", "label": "URUTAN", "text": "Urutan aman: catat kode, cek perubahan, lalu coba Safe Mode secara berurutan." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["TULIS KODENYA", "IKUTI"],
+      "accent": "#F2A33A",
+      "sentences": [
+        { "id": "f1", "label": "BITLOCKER", "text": "Simpan juga kunci pemulihan [BitLocker|BitLocker] di tempat yang aman dan mudah ditemukan." },
+        { "id": "f2", "label": "KOMENTAR", "text": "Pernah blue screen? Tulis kode berhenti yang muncul di komentar." },
+        { "id": "f3", "label": "IKUTI", "text": "Ikuti [JavaScript-28|JavaScript-28] untuk tips teknologi berikutnya." },
+        { "id": "f4", "label": "TERIMA KASIH", "text": "Terima kasih sudah menonton sampai selesai." },
+        { "id": "f5", "label": "JUMPA", "text": "Sampai jumpa di video teknologi berikutnya." }
+      ]
+    }
+  ]
+}
