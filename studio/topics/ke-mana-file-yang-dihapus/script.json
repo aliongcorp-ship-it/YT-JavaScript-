@@ -16,7 +16,7 @@
   "clone": {
    "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
   },
-  "tempo": 0.96
+  "tempo": 1.0
  },
  "chapters": [
   {
@@ -141,7 +141,7 @@
     {
      "id": "d3",
      "label": "TEMPAT SAMPAH",
-     "text": "Di [gu gul|Google] Foto, [gu gul|Google] Drive, dan foto [ai fon|iPhone,] masanya sekitar [tiga puluh|30] hari."
+     "text": "Di [Google|Google] Foto, [Google|Google] Drive, dan foto [iPhone,|iPhone,] masanya sekitar [30|30] hari."
     },
     {
      "id": "d4",
@@ -165,12 +165,12 @@
     {
      "id": "e1",
      "label": "CHIP MODERN",
-     "text": "Di laptop dengan [es es de|SSD] dan di [ha pe,|HP,] ceritanya sedikit berbeda."
+     "text": "Di laptop dengan [SSD|SSD] dan di [HP,|HP,] ceritanya sedikit berbeda."
     },
     {
      "id": "e2",
      "label": "CHIP MODERN",
-     "text": "Ada perintah bernama [ti, ar, ai, em|TRIM.]"
+     "text": "Ada perintah bernama [TRIM.|TRIM.]"
     },
     {
      "id": "e3",
@@ -190,7 +190,7 @@
     {
      "id": "e6",
      "label": "CHIP MODERN",
-     "text": "Jadi, jangan terlalu berharap pada aplikasi pemulih di [ha, pei|HP.]"
+     "text": "Jadi, jangan terlalu berharap pada aplikasi pemulih di [HP.|HP.]"
     }
    ]
   },
@@ -253,7 +253,7 @@
     {
      "id": "g4",
      "label": "SALINAN LAIN",
-     "text": "Atau sudah tersimpan di [ha, pe|HP] orang lain."
+     "text": "Atau sudah tersimpan di [HP|HP] orang lain."
     },
     {
      "id": "g5",
@@ -287,7 +287,7 @@
     {
      "id": "h4",
      "label": "KUNCI RAHASIA",
-     "text": "Saat [ha pe|HP] direset ke pengaturan pabrik, kunci itu dimusnahkan."
+     "text": "Saat [HP|HP] direset ke pengaturan pabrik, kunci itu dimusnahkan."
     },
     {
      "id": "h5",
@@ -311,7 +311,7 @@
     {
      "id": "i1",
      "label": "SEBELUM DIJUAL",
-     "text": "Jadi, sebelum menjual [ha, pe,|HP,] lakukan langkah ini."
+     "text": "Jadi, sebelum menjual [HP,|HP,] lakukan langkah ini."
     },
     {
      "id": "i2",
@@ -321,17 +321,17 @@
     {
      "id": "i3",
      "label": "SEBELUM DIJUAL",
-     "text": "[ke, lu, ar|Keluar] dari akun [gu gul|Google] atau Apple."
+     "text": "[Keluar|Keluar] dari akun [Google|Google] atau Apple."
     },
     {
      "id": "i4",
      "label": "SEBELUM DIJUAL",
-     "text": "Cabut kartu memori dan kartu [es, ai, em|SIM.]"
+     "text": "Cabut kartu memori dan kartu [SIM.|SIM.]"
     },
     {
      "id": "i5",
      "label": "SEBELUM DIJUAL",
-     "text": "Terakhir, kembalikan [ha pe|HP] ke pengaturan pabrik."
+     "text": "Terakhir, kembalikan [HP|HP] ke pengaturan pabrik."
     }
    ]
   },
@@ -360,7 +360,7 @@
     {
      "id": "j4",
      "label": "INTINYA",
-     "text": "Ikuti [jawa skrip dua puluh delapan|JavaScript-28] untuk penjelasan teknologi berikutnya."
+     "text": "Ikuti [JavaScript-28|JavaScript-28] untuk penjelasan teknologi berikutnya."
     }
    ]
   }

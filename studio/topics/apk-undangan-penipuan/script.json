@@ -16,7 +16,7 @@
   "clone": {
    "ref": "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
   },
-  "tempo": 0.95
+  "tempo": 1.0
  },
  "chapters": [
   {
@@ -29,7 +29,7 @@
     {
      "id": "a1",
      "label": "UNDANGAN?",
-     "text": "Sebuah undangan pernikahan masuk ke [wotsap|WhatsApp] kamu."
+     "text": "Sebuah undangan pernikahan masuk ke [WhatsApp|WhatsApp] kamu."
     },
     {
      "id": "a2",
@@ -58,17 +58,17 @@
     {
      "id": "b1",
      "label": "BUKAN UNDANGAN",
-     "text": "Coba lihat ujung nama filenya, tertulis [e, pe, ka.|APK.]"
+     "text": "Coba lihat ujung nama filenya, tertulis [APK.|APK.]"
     },
     {
      "id": "b2",
      "label": "BUKAN UNDANGAN",
-     "text": "[e, pe, ka|APK] bukan foto, dan bukan dokumen."
+     "text": "[APK|APK] bukan foto, dan bukan dokumen."
     },
     {
      "id": "b3",
      "label": "BUKAN UNDANGAN",
-     "text": "[e, pe, ka|APK] adalah file untuk memasang aplikasi di Android."
+     "text": "[APK|APK] adalah file untuk memasang aplikasi di Android."
     },
     {
      "id": "b4",
@@ -102,7 +102,7 @@
     {
      "id": "c3",
      "label": "MINTA IZIN",
-     "text": "Lalu aplikasinya meminta izin membaca dan mengirim [es em es.|SMS.]"
+     "text": "Lalu aplikasinya meminta izin membaca dan mengirim [SMS.|SMS.]"
     },
     {
      "id": "c4",
@@ -126,17 +126,17 @@
     {
      "id": "d1",
      "label": "KODE RAHASIA",
-     "text": "Kenapa [es em es|SMS] begitu diincar?"
+     "text": "Kenapa [SMS|SMS] begitu diincar?"
     },
     {
      "id": "d2",
      "label": "KODE RAHASIA",
-     "text": "Karena banyak kode [o, te, pe|OTP] dikirim lewat [es em es.|SMS.]"
+     "text": "Karena banyak kode [OTP|OTP] dikirim lewat [SMS.|SMS.]"
     },
     {
      "id": "d3",
      "label": "KODE RAHASIA",
-     "text": "[o, te, pe|OTP] adalah kunci sekali pakai untuk masuk ke akunmu."
+     "text": "[OTP|OTP] adalah kunci sekali pakai untuk masuk ke akunmu."
     },
     {
      "id": "d4",
@@ -146,7 +146,7 @@
     {
      "id": "d5",
      "label": "KODE RAHASIA",
-     "text": "Dengan kode itu, mereka mencoba mengambil alih akun [wotsap|WhatsApp] atau bank."
+     "text": "Dengan kode itu, mereka mencoba mengambil alih akun [WhatsApp|WhatsApp] atau bank."
     }
    ]
   },
@@ -243,12 +243,12 @@
     {
      "id": "g4",
      "label": "PERISAI",
-     "text": "Ketiga, biarkan [plei protek|Play Protect] tetap menyala."
+     "text": "Ketiga, biarkan [Play Protect|Play Protect] tetap menyala."
     },
     {
      "id": "g5",
      "label": "PERISAI",
-     "text": "Periksa juga aplikasi apa saja yang boleh membaca [es em es.|SMS.]"
+     "text": "Periksa juga aplikasi apa saja yang boleh membaca [SMS.|SMS.]"
     }
    ]
   },
@@ -267,7 +267,7 @@
     {
      "id": "h2",
      "label": "DARURAT",
-     "text": "Segera matikan data seluler dan [wi fi|wifi.]"
+     "text": "Segera matikan data seluler dan [wifi.|wifi.]"
     },
     {
      "id": "h3",
@@ -306,17 +306,17 @@
     {
      "id": "i3",
      "label": "CEPAT LAPOR",
-     "text": "Menurut [o je ka,|OJK,] banyak korban baru melapor setelah dua belas jam."
+     "text": "Menurut [OJK,|OJK,] banyak korban baru melapor setelah dua belas jam."
     },
     {
      "id": "i4",
      "label": "CEPAT LAPOR",
-     "text": "Laporkan ke Indonesia [anti skem senter.|Anti-Scam Centre.]"
+     "text": "Laporkan ke Indonesia [Anti-Scam Centre.|Anti-Scam Centre.]"
     },
     {
      "id": "i5",
      "label": "CEPAT LAPOR",
-     "text": "Alamatnya ada di layar, atau hubungi kontak [satu lima tujuh.|157.]"
+     "text": "Alamatnya ada di layar, atau hubungi kontak [157.|157.]"
     }
    ]
   },
@@ -350,7 +350,7 @@
     {
      "id": "j5",
      "label": "INGAT",
-     "text": "Ikuti [jawa skrip dua puluh delapan|JavaScript 28] untuk penjelasan teknologi berikutnya."
+     "text": "Ikuti [JavaScript 28|JavaScript 28] untuk penjelasan teknologi berikutnya."
     }
    ]
   }
