@@ -200,3 +200,19 @@ also live in `AGENTS.md` → "Lessons that cost time".
 - Current Drive artifacts (the files were replaced in their existing folders): deleted-files folder `1DQNuy99Q4VHqCreT1eu1E-J1NiuOC0Ex`, MP4 `18KpdqsLtmixypvurD9rFE5mD7qKXqIJU` (**36,281,714 bytes**, MD5 `5a61e0159a81b5e3c657c8e33280d4b0`), package `1S6BFysSIUV7FUiyDa6VP6UTjZZ9FSRDS` (**1,334 bytes**, MD5 `11931c448a6579cee012a81b2585b626`). APK folder `1ck2o52ozK-ppoweGVo1RPWIYtZcA5LG6`, MP4 `1YE8ng_Q2yv7rpsIeyV63xWY2IoUERneK` (**28,959,249 bytes**, MD5 `5b2b8f1f705eaadde197d9129fbfd499`), package `1FFtAX7xODf8Ynh7UflegqRbp62bRT8-k` (**1,351 bytes**, MD5 `f9e3ceb8e30f3aa303a1be9ae85db2a8`). Each folder contains exactly the MP4 and `Paket-Video.txt`; both package texts were read and contain Judul, Deskripsi, Hashtag, and Tag. Package bytes are unchanged because this correction only changed narration, but the packages were uploaded again with the new videos.
 - The deleted-files preview run `51876589636` lost runner communication on voice shards 3 and 5. `gh run rerun 51876589636 --failed` retained the successful shards and Drive sentence cache, then completed. This is the recovery pattern to use; do not treat the first failed run as a script error.
 - ASR heard text remains a listening aid, not proof that a human approved the narration. In particular, deleted-files `d3` was transcribed as “Google Photo” rather than “Google Foto”, and APK `h5` uses the ordinary word “hape” while ASR transcribed “HP”; do not “fix” either by restoring a phonetic spelling. The final human listening review should use the delivered Drive MP4 links before owner acceptance.
+
+## Self-contained editorial dissolve QA (Hirudo topic)
+- A topic-local `render.mjs` using `editorial.mjs` can crossfade two different layouts even when each
+  individual scene looks correct at its sentence end. Check frames at `chapter.start + 0.05/0.12/0.21/0.41`
+  as well as the ordinary still sweep.
+- Fade scene content out before the outgoing chapter ends and in after the incoming chapter starts.
+  A small, identical neutral bridge mark (the Hirudo renderer uses a JS circle) can prevent an empty
+  frame during the short dissolve; remove it before the main illustration enters. Do not let old and
+  new headings, phones, cards, or captions occupy the same space.
+- Punctuation belongs inside identity brackets (`[SMS.|SMS.]`, `[Google Play Protect,|Google Play Protect,]`).
+  A bracket followed by an outside comma/period creates a separate caption unit and a visible space.
+- Local layout QA for `hirudo-aplikasi-bank` covered 30 sentence-end stills, 86 additional frames, and
+  exact chapter boundaries. These stills are layout evidence only; the runner's real VoxCPM timeline,
+  finished-MP4 `qa.py`/`scan.mjs`, rendered MP4 ASR, and Drive verification remain the acceptance gates.
+  The self-contained workflow now runs the finished-MP4 QA before packaging and upload; the chat sandbox
+  never downloads or opens the video.

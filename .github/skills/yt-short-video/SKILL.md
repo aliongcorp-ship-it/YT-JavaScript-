@@ -87,6 +87,14 @@ field. The Node canvas backend draws every frame; no browser.
 - The agent checks layout with preview stills (`npm ci`, then `node tools/still.mjs <slug> --t 1,5,9
   --out /tmp/stills`; it needs `vo/vo.json`) and runs `node --check` on every file; the runner's scene
   check and smoke test (every 45th frame) report the first runtime error as an annotation on the run.
+- For a self-contained `render.mjs` using `editorial.mjs`, also inspect exact chapter-boundary frames,
+  not only sentence-end stills. If outgoing and incoming layouts would collide during a film dissolve,
+  fade scene content out/in independently and use a neutral bridge mark so the frame is not empty.
+- A self-contained production must run `pipeline/qa.py --mode full` and `tools/scan.mjs` on the finished
+  MP4 before packaging/uploading. Preview stills and ASR alone are not finished-video visual QA; the
+  runner performs these checks without exposing media to the chat sandbox.
+- Keep punctuation inside identity `[say|show]` brackets (for example `[SMS.|SMS.]`). Punctuation left
+  outside a bracket becomes a separate caption unit and produces a visible space before the mark.
 
 ## 4. Package text
 

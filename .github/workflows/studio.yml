@@ -206,6 +206,10 @@ jobs:
             for i in $(seq 0 $((SHARDS - 1))); do node "topics/$TOPIC/render.mjs" --shard "$i" --shards "$SHARDS" & pids+=($!); done
             for p in "${pids[@]}"; do wait "$p"; done
             python pipeline/assemble.py --topic "$TOPIC" --mode full
+            python pipeline/qa.py --topic "$TOPIC" --mode full
+            video=$(python -c "import json,os; print(json.load(open(\"topics/\" + os.environ[\"TOPIC\"] + \"/script.json\"))[\"meta\"][\"file\"])")
+            FFMPEG="$(python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")" \
+              node tools/scan.mjs "out/final/$video" --shards "$((SHARDS * 4))"
             python pipeline/package.py --topic "$TOPIC"
           '
 
