@@ -193,7 +193,19 @@ export function run({ K, scenes, label, events, themes = [], transitionOverlay =
       const a = smooth((t - t0) / 0.18) * smooth((t1 - t) / 0.14);
       const { size, sp, lines } = LAY[i], lh = size * 1.32;
       const spoken = s.units.filter((u) => t >= u.s - 0.03);
-      const cur = t <= s.end + 0.15 ? spoken.at(-1) : null;
+      const curIdx = spoken.length ? s.units.indexOf(spoken.at(-1)) : -1;
+      // Highlight transitions must never pop in one frame: word colour, the
+      // underline bar and the glow all crossfade over ~0.1-0.22 s, including
+      // when the highlighted word moves to the next caption line.
+      const GOLD = [255, 210, 122, 1], CREAM = [241, 236, 227, 1], DIM = [241, 236, 227, 0.3];
+      const mixa = (c1, c2, k) => c1.map((v, j) => lerp(v, c2[j], k));
+      const css = (c) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${c[3].toFixed(3)})`;
+      const amtOf = (idx) => {
+        const u = s.units[idx];
+        if (!u) return 0;
+        const nxt = s.units[idx + 1];
+        return smooth((t - u.s) / 0.12) * (nxt ? 1 - smooth((t - nxt.s) / 0.12) : 1);
+      };
       const pos = new Map();
       lines.forEach((line, li) => {
         let x = 540 - (line.reduce((q, o) => q + o.w, 0) + sp * (line.length - 1)) / 2;
@@ -202,22 +214,35 @@ export function run({ K, scenes, label, events, themes = [], transitionOverlay =
       });
       alpha(a, () => {
         g.translate(0, (1 - expo((t - t0) / 0.45)) * 26);
-        if (cur) {
-          // the highlight bar glides from the previous word to the current one
-          const prev = spoken.at(-2), p = pos.get(cur), q = prev ? pos.get(prev) : p, k = expo((t - cur.s) / 0.22);
-          const from = q.y === p.y ? q : p;
-          rr(lerp(from.x, p.x, k) - 2, p.y + size * 0.2, lerp(from.w, p.w, k) + 4, 7, 4, C.amb);
-          const gx = lerp(from.x, p.x, k) + p.w / 2, gy = p.y + size * 0.22, r = p.w * 0.7;
-          const gr = g.createRadialGradient(gx, gy, 0, gx, gy, r); gr.addColorStop(0, 'rgba(246,164,49,0.22)'); gr.addColorStop(1, 'rgba(246,164,49,0)');
-          g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(gx - r, gy - r, r * 2, r * 2); g.restore();
+        if (curIdx >= 0) {
+          const curU = s.units[curIdx], p = pos.get(curU);
+          const prevU = curIdx > 0 ? s.units[curIdx - 1] : null, q = prevU ? pos.get(prevU) : null;
+          const glow = (o) => {
+            const gx = o.x + o.w / 2, gy = o.y + size * 0.22, r = o.w * 0.7;
+            const gr = g.createRadialGradient(gx, gy, 0, gx, gy, r);
+            gr.addColorStop(0, 'rgba(246,164,49,0.22)'); gr.addColorStop(1, 'rgba(246,164,49,0)');
+            g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(gx - r, gy - r, r * 2, r * 2); g.restore();
+          };
+          if (q && q.y === p.y) {
+            // Same line: glide with a smoothstep (expo jumped ~40% of the glide in its first frame).
+            const k = smooth((t - curU.s) / 0.22);
+            rr(lerp(q.x, p.x, k) - 2, p.y + size * 0.2, lerp(q.w, p.w, k) + 4, 7, 4, C.amb);
+            alpha(1 - k, () => glow(q));
+            alpha(k, () => glow(p));
+          } else {
+            // Line change (or first word): crossfade bar and glow, never teleport.
+            if (q) alpha(amtOf(curIdx - 1), () => { rr(q.x - 2, q.y + size * 0.2, q.w + 4, 7, 4, C.amb); glow(q); });
+            alpha(amtOf(curIdx), () => { rr(p.x - 2, p.y + size * 0.2, p.w + 4, 7, 4, C.amb); glow(p); });
+          }
         }
-        for (const [u, { x, y }] of pos) {
-          const on = u === cur, done = t >= u.s;
+        s.units.forEach((u, idx) => {
+          const { x, y } = pos.get(u), amt = amtOf(idx);
+          const base = smooth((t - u.s) / 0.1);
           g.save(); g.font = `${size}px J800`; g.textAlign = 'left';
-          g.fillStyle = on ? C.gold : done ? '#F1ECE3' : 'rgba(241,236,227,0.30)';
-          if (on) shadow('rgba(246,164,49,0.8)', 32); else shadow('rgba(0,0,0,0.85)', 13, 4);
-          g.fillText(u.show, x, y - (on ? 4 : 0)); g.restore();
-        }
+          g.fillStyle = css(mixa(mixa(DIM, CREAM, base), GOLD, amt));
+          shadow(css(mixa([0, 0, 0, 0.85], [246, 164, 49, 0.8], amt)), lerp(13, 32, amt), lerp(4, 0, amt));
+          g.fillText(u.show, x, y - 4 * amt); g.restore();
+        });
       });
     });
   }
