@@ -225,3 +225,16 @@ also live in `AGENTS.md` → "Lessons that cost time".
   `stateSwap`s sequential with no overlap (c4 max 3.60 at the midpoint switch). 632-still coarse
   sweep and 79-tile contact sheets clean. Local evidence only — finished-MP4 runner QA still pending
   owner approval to commit/push/produce.
+- Caption-highlight pops fail `scan.mjs` spikes in static scenes: when the highlighted word changed
+  caption line, the underline bar/glow teleported and word colour swapped in one frame. Fixed in
+  `editorial.mjs` `captions()` (commit `381b5cd`): word colour/shadow/offset ease over 0.12 s,
+  line-change bar+glow crossfade, same-line glide uses smoothstep not expo. Verify with the scan
+  rule itself (`d > 6*mean(±8f) + 2.5`) on consecutive 60 fps stills — per-window medians miss it.
+  Run `52128069971` failed on exactly this; local PNG reproduction found the 3 spikes in ch6 captions.
+- Hirudo delivered 2026-12-27: run `52135208859` on `381b5cd` success (finished-MP4 QA incl. scan and
+  silence gates pass; ASR large-v3 average 0.976, flagged 0; duration 169.27 s). Drive folder
+  `1JvTGNncek9EWSGT5fGNIHeJy9p34--2p` contains exactly `hirudo-aplikasi-bank.mp4`
+  (`1F0Z_X4mH5CI7MELqsKRJH9QSYyH6NQ1b`, 43,096,601 bytes) and `Paket-Video.txt`
+  (`1qsJTHma1dy24ZrVv_ebpCNPjMfkpF2QJ`, 1,751 bytes; Judul/Deskripsi/Hashtag/Tag verified by read-back).
+  Note: an older same-name folder from 2026-12-26 (`1Rxl6nMAvxVsB2MbYKF5hKLgJoHewWDGC`, MP4 47,832,965
+  bytes) still exists in Drive — cleanup is the owner's call.
