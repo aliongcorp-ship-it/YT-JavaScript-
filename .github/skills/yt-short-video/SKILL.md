@@ -93,6 +93,8 @@ field. The Node canvas backend draws every frame; no browser.
 - A self-contained production must run `pipeline/qa.py --mode full` and `tools/scan.mjs` on the finished
   MP4 before packaging/uploading. Preview stills and ASR alone are not finished-video visual QA; the
   runner performs these checks without exposing media to the chat sandbox.
+- Keep music fades shorter than the QA silence window (0.5 s). A longer fade-to-zero can be reported as
+  an unintended silent gap; `qa.py` prints the silence timestamps so the audio fix is evidence-based.
 - Keep punctuation inside identity `[say|show]` brackets (for example `[SMS.|SMS.]`). Punctuation left
   outside a bracket becomes a separate caption unit and produces a visible space before the mark.
 

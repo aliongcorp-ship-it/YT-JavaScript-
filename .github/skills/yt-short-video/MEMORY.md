@@ -215,4 +215,13 @@ also live in `AGENTS.md` → "Lessons that cost time".
   exact chapter boundaries. These stills are layout evidence only; the runner's real VoxCPM timeline,
   finished-MP4 `qa.py`/`scan.mjs`, rendered MP4 ASR, and Drive verification remain the acceptance gates.
   The self-contained workflow now runs the finished-MP4 QA before packaging and upload; the chat sandbox
-  never downloads or opens the video.
+  never downloads or opens the video. Music fades must stay below the 0.5 s silence-QA window;
+  `qa.py` now prints `silencedetect` timestamps when a fade or gap needs correction.
+- 2026-12-23 bridge v4 local QA (stand-in VO): offscreen opaque plate (pre 0.48 s, full at
+  start−0.24 s, hold 0.42 s, post 0.30 s); bridge heading fades in over the first 0.08 s of the
+  opaque window, incoming layout over the remaining 0.16 s; outgoing chapter chrome label ends its
+  fade at plate-full (`chromeOut` 0.24/0.24, opt-in, default unchanged for other topics). 60 fps diff
+  per boundary window: spikes = 0 at all five boundaries (max 4.50 at 48.75); all seven internal
+  `stateSwap`s sequential with no overlap (c4 max 3.60 at the midpoint switch). 632-still coarse
+  sweep and 79-tile contact sheets clean. Local evidence only — finished-MP4 runner QA still pending
+  owner approval to commit/push/produce.

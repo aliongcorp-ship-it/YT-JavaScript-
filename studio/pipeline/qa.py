@@ -133,6 +133,9 @@ def main():
         check("loudness", abs(I + 14.0) <= 0.6, f"I {I} LUFS, LRA {LRA} LU")
         check("true peak", TP <= -1.0, f"{TP} dBTP")
         r = subprocess.run([FFMPEG, "-hide_banner", "-nostats", "-i", mp4, "-af", "silencedetect=noise=-50dB:d=0.5", "-f", "null", "-"], capture_output=True, text=True)
+        for line in r.stderr.splitlines():
+            if "silence_" in line:
+                print(line, flush=True)
         sil = len(re.findall(r"silence_start", r.stderr))
         check("no long silence", sil == 0, f"{sil} silences >= 0.5s at -50 dB")
         rep = json.loads((FINAL / "audio_report.json").read_text(encoding="utf-8"))

@@ -148,7 +148,7 @@ export function photo(x, y, s = 1, rot = 0, kind = 0) {
   });
 }
 /** Modern phone with side keys, status bar and camera island. `screen(x, y, w, h)` draws the app. */
-export function phone(x, y, w, h, screen, { bg = '#F4F1EA', dark = false } = {}) {
+export function phone(x, y, w, h, screen, { bg = '#F4F1EA', dark = false, compactStatus = false } = {}) {
   const g = G(), R = w * 0.13;
   rr(x - 9, y + h * 0.2, 12, h * 0.075, 5, '#2A2F3A'); rr(x - 9, y + h * 0.3, 12, h * 0.11, 5, '#2A2F3A'); rr(x + w - 3, y + h * 0.26, 12, h * 0.13, 5, '#2A2F3A');
   g.save(); shadow('rgba(0,0,0,0.5)', 60, 30); rr(x, y, w, h, R, '#8D93A1'); g.restore();
@@ -158,10 +158,20 @@ export function phone(x, y, w, h, screen, { bg = '#F4F1EA', dark = false } = {})
   g.fillStyle = bg; g.fillRect(sx, sy, sw, sh);
   screen(sx, sy, sw, sh);
   const ink = dark ? '#F4F1EA' : '#171B24';
-  text('09.41', sx + 46, sy + 46, 27, ink, { al: 'left', w: 800 });
-  for (let i = 0; i < 4; i++) rr(sx + sw - 150 + i * 11, sy + 44 - i * 5, 7, 8 + i * 5, 2, ink);
-  rr(sx + sw - 92, sy + 27, 48, 22, 6, null, ink, 3); rr(sx + sw - 87, sy + 31, 32, 14, 3, ink); rr(sx + sw - 42, sy + 33, 4, 10, 2, ink);
-  rr(sx + sw / 2 - 62, sy + 18, 124, 38, 19, '#05060A'); circle(sx + sw / 2 + 38, sy + 37, 8, '#1B2740');
+  if (compactStatus) {
+    // Narrow phones need a clear left/right status layout; the notch stays centered.
+    text('09.41', sx + 24, sy + 37, 20, ink, { al: 'left', w: 800 });
+    const iw = Math.min(86, sw * 0.32), ih = 30;
+    rr(sx + sw / 2 - iw / 2, sy + 14, iw, ih, ih / 2, '#05060A');
+    circle(sx + sw / 2 + iw * 0.30, sy + 29, 6, '#1B2740');
+    rr(sx + sw - 62, sy + 25, 42, 18, 5, null, ink, 2);
+    rr(sx + sw - 58, sy + 29, 28, 10, 2, ink); rr(sx + sw - 18, sy + 31, 3, 6, 1, ink);
+  } else {
+    text('09.41', sx + 46, sy + 46, 27, ink, { al: 'left', w: 800 });
+    for (let i = 0; i < 4; i++) rr(sx + sw - 150 + i * 11, sy + 44 - i * 5, 7, 8 + i * 5, 2, ink);
+    rr(sx + sw - 92, sy + 27, 48, 22, 6, null, ink, 3); rr(sx + sw - 87, sy + 31, 32, 14, 3, ink); rr(sx + sw - 42, sy + 33, 4, 10, 2, ink);
+    rr(sx + sw / 2 - 62, sy + 18, 124, 38, 19, '#05060A'); circle(sx + sw / 2 + 38, sy + 37, 8, '#1B2740');
+  }
   rr(sx + sw / 2 - 90, sy + sh - 20, 180, 8, 4, ink);
   poly([[sx, sy], [sx + sw * 0.34, sy], [sx, sy + sh * 0.42]], 'rgba(255,255,255,0.05)');
   g.restore();

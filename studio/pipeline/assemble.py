@@ -167,8 +167,10 @@ def make_music(total):
     buf[d:, :] += 0.36 * arp[:-d, ::-1]
     buf[2 * d :, :] += 0.14 * arp[: -2 * d, :]
     buf[3 * d :, :] += 0.05 * arp[: -3 * d, ::-1]
-    fi = int(0.5 * SR)
-    fo = int(2.6 * SR)
+    # Keep the fade regions shorter than qa.py's 0.5 s silence window. A long
+    # fade-to-zero at either edge is interpreted as an unintended silent gap.
+    fi = int(0.1 * SR)
+    fo = int(0.4 * SR)
     buf[:fi] *= np.linspace(0, 1, fi)[:, None]
     buf[end - fo : end] *= np.linspace(1, 0, fo)[:, None] ** 1.3
     buf[end:] = 0
