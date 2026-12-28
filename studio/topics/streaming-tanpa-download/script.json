@@ -7,9 +7,9 @@
     "rate": "+4%",
     "fps": 60,
     "lead": 0.8,
-    "gap": 1.0,
-    "chapterGap": 3.0,
-    "tail": 8.0,
+    "gap": 0.65,
+    "chapterGap": 2.3,
+    "tail": 4.0,
     "file": "streaming-tanpa-download.mp4"
   },
   "chapters": [
