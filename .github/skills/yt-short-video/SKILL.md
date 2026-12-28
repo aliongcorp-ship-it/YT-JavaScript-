@@ -38,8 +38,11 @@ least one source before it goes on screen.
 `studio/topics/<slug>/script.json`: six chapters, 25–35 sentences, about 300–350 spoken words, the
 surprise in the first sentence. `meta.fps` is 30 by default (60 on request). `[spoken|display]` for
 numbers (`[delapan koma lima|8,5]`), `^` for a superscript. One short uppercase `label` per sentence;
-`title` is two lines; `accent` is a hex colour. Speech is about 0.35 s per word (measured on
-video #23: 0.335 s at `+4%`, 0.349 s at `+0%`); fine-tune the total with
+`title` is two lines; `accent` is a hex colour. Speech is about 0.35 s per word for prose
+(measured on video #23: 0.335 s at `+4%`, 0.349 s at `+0%`), but **technical text with numbers
+and English tokens measures ~0.38 s/word** (video #25: 354 words → 134.73 s of speech at `+4%`) —
+budget a jargon-heavy topic at 0.38 or `vo.py --require` fails the run before rendering.
+Fine-tune the total with
 `meta.lead / gap / chapterGap / tail / rate` — never by re-drafting a final script — and keep
 the total inside 2:30–2:59 (aim ≈158 s for margin).
 
@@ -74,6 +77,14 @@ field. The Node canvas backend draws every frame; no browser.
   text. Chapter change = film dissolve of the picture (no wipe, no shutter, no flash). Text only fades.
 - Geometry: nothing intersects or overlaps; text sits in clear space or on its own card; every prop and
   label stays inside the frame; the title area (y < 300) and the caption area (y > 1380) stay calm.
+- **Balance every `ctx.save()` with a `ctx.restore()` inside a drawing helper.** An extra restore
+  closes the outer alpha save early, so every element after the first draws at full alpha and the
+  whole group vanishes in one frame when its fade ends — the exact one-frame jump `scan.mjs`
+  fails on. Count saves vs restores per function before dispatch.
+- A full-2D topic keeps one file per art family: `art.js` (hero objects), `art2.js` (instruments
+  such as the frame grid, the region map, the quality ladder), `art3.js` (small shared primitives
+  such as the segment queue, the latency ruler and the two-bitrate comparison). Chapters stay a
+  list of `s0`/`span`/`rise` windows plus calls into those files.
 - Layout check for a live-3D topic: `node tools/check3d.mjs <slug>` lists the props that pass through
   each other, the props cut by an edge of the picture and the props that cover each other in the
   picture. Fix what it lists and confirm with a still; an object that enters or leaves the picture
@@ -122,7 +133,8 @@ re-dispatch) → voice-over (`vo.py --require 150 179`) → scene check
 (`node --check`, `still.mjs --events`) → smoke test → plates → render shards → assemble → QA → scan →
 package → upload with verification (size and `md5Checksum`) → job summary → deletion of every media
 file. A run takes about 10 minutes for a plate topic (#22: 9 min and #23: 8 min, both with 4 shards),
-about 8 minutes for a full-2D topic (#24: 7 m 36 s with 4 shards) and about 2 hours for a live-3D
+about 8–13 minutes for a full-2D topic (#24: 7 m 36 s for 4,849 frames; #25: ~13 min for 10,077
+frames, both with 4 shards — the render dominates) and about 2 hours for a live-3D
 topic (16 shards, 2 h 2 min of it in the render step). More than 4
 shards have not been shown to be faster.
 
@@ -141,6 +153,12 @@ The API returns no job summary for a successful run (`gh api <check-run-url> --j
 null), so read the steps. A failed step writes its reason into an annotation:
 `tools/net.sh gh api <check-run-url>/annotations --jq '.[] | {path, message}'`. Then verify the two
 files in the Drive folder with the Google Drive connector. The owner reviews the picture in Drive.
+
+A `scan.mjs` failure names the exact frame (`frame 6332  t 105.533s  diff 2.78  neighbours 0.01`).
+To debug a runner-only timing bug, rebuild the stand-in `vo/vo.json` with the **real** chapter and
+sentence boundaries — print them once as an `::error` annotation from `build.py`, then delete the
+debug block — and distribute the units evenly inside each sentence. The chapter edges then match
+the runner, so the pop reproduces locally at the same frame (`node tools/still.mjs <slug> --diff a,b`).
 
 ## 7. Remember
 
