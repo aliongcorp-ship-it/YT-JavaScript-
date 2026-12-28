@@ -178,7 +178,7 @@ export function createHud({ ctx, W, H, vo }) {
   function paintCaption(c, t, fade, lift) {
     const k = prog(t, c.show, c.show + 0.16);
     // the outgoing chunk dissolves over its last 0.14 s instead of disappearing in one frame
-    const out = c.out === undefined ? 1 : 1 - prog(t, c.out, c.out + 0.14);
+    const out = c.out == null ? 1 : 1 - prog(t, c.out, c.out + 0.14);
     const sp = 15;
     const n = c.words.length;
     ctx.save();
