@@ -192,9 +192,22 @@ export function dust(K, t, n = 16, seed = 1, y0 = 360, y1 = 1300) {
 /** One line of tracked caps in a given font family. */
 export function caps(K, str, x, y, size, color, o = {}) {
   const { ctx } = K;
+  const maxW = o.maxW ?? 1004;
+  const ls0 = o.ls ?? size * 0.14;
   ctx.save();
-  ctx.font = K.fontOf(o.weight || 700, size, o.family || K.SANS);
-  ctx.letterSpacing = `${o.ls ?? size * 0.14}px`;
+  // shrink the font until the string (plus its letter spacing) fits maxW:
+  // long captions centred at x=540 used to run off the right edge of the frame
+  let fs = size;
+  let ls = ls0;
+  for (;;) {
+    ctx.font = K.fontOf(o.weight || 700, fs, o.family || K.SANS);
+    ls = (ls0 * fs) / size;
+    const wEst = ctx.measureText(str).width + ls * Math.max(0, str.length - 1);
+    if (wEst <= maxW || fs <= 10) break;
+    fs -= 1;
+  }
+  ctx.font = K.fontOf(o.weight || 700, fs, o.family || K.SANS);
+  ctx.letterSpacing = `${ls}px`;
   ctx.fillStyle = color;
   ctx.textAlign = o.align || 'left';
   ctx.textBaseline = o.baseline || 'alphabetic';
@@ -368,7 +381,7 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
       }
       ctx.stroke();
     }
-    if (r > 200) {
+    if (r > 340) {
       K.mono(cur.name, ccx, ccy + cr * 0.95, Math.max(12, r * 0.045), 'rgba(200,226,250,0.65)', { align: 'center', ls: 1 });
     }
   }
@@ -464,7 +477,7 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
       ctx.beginPath();
       ctx.arc(ex2, ey2, Math.max(2.4, r * 0.013), 0, K.TAU);
       ctx.fill();
-      if (r > 210) {
+      if (r > 340) {
         K.mono(eq.name, ex2, ey2 + r * 0.075, Math.max(12, r * 0.04), 'rgba(240,246,252,0.65)', { align: 'center', ls: 1 });
       }
     }
@@ -1828,7 +1841,7 @@ export function errorChart(K, x, y, w, h, k, color, o = {}) {
 }
 
 /** A tuning dial: a ruled track with a needle parked at frac (0..1). */
-export function freqDial(K, x, y, w, k, color, o = {}) {
+export function freqDial(K, x, y, w, k, t, color, o = {}) {
   if (k <= 0.002) return;
   const { ctx, clamp, rr, lerp } = K;
   const frac = o.frac ?? 0.5;
@@ -1896,11 +1909,13 @@ export function dataPacket(K, x, y, w, k, t, color, o = {}) {
     K.mono(lab, x + 28, ry + 24, 20, 'rgba(200,214,232,0.75)', { ls: 2 });
     const bw = 26;
     const bh = 16;
-    const n = Math.floor((w - 220) / (bw + 7));
+    const labW = K.measure(lab, 700, 20, K.MONO, 2);
+    const bitsX = x + Math.max(208, 28 + labW + 24);
+    const n = Math.max(0, Math.floor((x + w - bitsX - 22 + (bw + 7)) / (bw + 7)));
     for (let i = 0; i < n; i++) {
       const seed = Math.sin(ri * 12.9 + i * 78.2 + (o.bits || 0) * 3.7) * 43758.5;
       const on = (seed - Math.floor(seed)) > (o.duty ?? 0.5);
-      rr(ctx, x + 208 + i * (bw + 7), ry + 10, bw, bh, 4);
+      rr(ctx, bitsX + i * (bw + 7), ry + 10, bw, bh, 4);
       ctx.fillStyle = on ? K.rgba(color, 0.85) : 'rgba(220,232,245,0.14)';
       ctx.fill();
     }
@@ -2303,7 +2318,7 @@ export function signalJourney(K, x, y, w, h, k, t, color) {
   ctx.globalAlpha *= clamp(k);
   // vertical zones
   const zones = [
-    ['RUANG HAMBA', 0.0, 0.34, 'rgba(220,232,245,0.03)'],
+    ['RUANG HAMPA', 0.0, 0.34, 'rgba(220,232,245,0.03)'],
     ['IONOSFER', 0.34, 0.55, 'rgba(124,198,254,0.13)'],
     ['TROPOSFER', 0.55, 0.74, 'rgba(124,198,254,0.07)'],
     ['PERMUKAAN', 0.74, 1.0, 'rgba(96,140,96,0.16)'],
@@ -2377,8 +2392,8 @@ export function signalJourney(K, x, y, w, h, k, t, color) {
     ctx.arc(px, py, 5.5, 0, K.TAU);
     ctx.fill();
   }
-  // satellite at the top of the stack
-  satellite(K, bx, y - h * 0.02, Math.max(70, w * 0.3), 0, 1, t, { phase: 2 });
+  // satellite at the top of the stack (sized to stay inside the frame)
+  satellite(K, bx, y + h * 0.09, Math.max(64, w * 0.17), 0, 1, t, { phase: 2 });
   // receiver marker at the ground
   ctx.fillStyle = '#10151d';
   ctx.beginPath();
@@ -2393,7 +2408,7 @@ export function signalJourney(K, x, y, w, h, k, t, color) {
   ctx.fill();
   // labels on the right rail
   const labY = [0.2, 0.45, 0.65, 0.86];
-  const labs = ['RUANG HAMBA', 'IONOSFER', 'TROPOSFER', 'PERMUKAAN'];
+  const labs = ['RUANG HAMPA', 'IONOSFER', 'TROPOSFER', 'PERMUKAAN'];
   labs.forEach((lab, i) => {
     K.mono(lab, x + w * 0.62, y + labY[i] * h, 21, i === 1 ? color : 'rgba(220,232,245,0.75)', { ls: 2 });
   });
@@ -2659,11 +2674,11 @@ export function trilatStage(K, cx, cy, R, k, t, color, o = {}) {
   ctx.beginPath();
   ctx.arc(cx, cy - R * 2.6, R * 3.05, 0, Math.PI * 2);
   ctx.clip();
-  const lg = ctx.createLinearGradient(cx, cy + R * 0.4, cx, cy + R * 1.3);
-  lg.addColorStop(0, '#5f7f63');
-  lg.addColorStop(1, '#40583f');
+  const lg = ctx.createLinearGradient(cx, cy + R * 0.35, cx, cy + R * 2.2);
+  lg.addColorStop(0, '#3d5a4a');
+  lg.addColorStop(1, '#1d2c33');
   ctx.fillStyle = lg;
-  ctx.fillRect(cx - R * 2, cy + R * 0.45, R * 4, R * 1.2);
+  ctx.fillRect(cx - R * 3.2, cy + R * 0.32, R * 6.4, R * 2.4);
   ctx.restore();
   ctx.strokeStyle = 'rgba(210,228,246,0.6)';
   ctx.lineWidth = 3;
@@ -2890,7 +2905,7 @@ export function relativityBars(K, x, y, w, k, t, color, o = {}) {
     { label: 'NETTO PER HARI', sub: 'yang harus dikoreksi', val: 38, col: color, sign: '' },
   ];
   const bh = 54;
-  const gap = 34;
+  const gap = 56;
   const maxW = w * 0.62;
   ctx.save();
   ctx.globalAlpha *= clamp(k);
@@ -2908,18 +2923,6 @@ export function relativityBars(K, x, y, w, k, t, color, o = {}) {
       rr(ctx, x, ry, bw, bh, 12);
       ctx.fillStyle = K.rgba(r2.col, 0.9);
       ctx.fill();
-    }
-    // metre-scale ticks under the longest bar
-    if (i === 0) {
-      ctx.strokeStyle = 'rgba(220,232,245,0.3)';
-      ctx.lineWidth = 1.6;
-      for (let v = 0; v <= 45; v += 5) {
-        const tx = x + maxW * (v / 45);
-        ctx.beginPath();
-        ctx.moveTo(tx, ry + bh + 6);
-        ctx.lineTo(tx, ry + bh + (v % 15 === 0 ? 20 : 13));
-        ctx.stroke();
-      }
     }
     K.disp(`${r2.sign}${r2.val}`, x + maxW + 26, ry + bh * 0.72, 54, r2.col, { weight: 800 });
     K.mono('MIKRODETIK', x + maxW + 26, ry + bh + 8, 16, 'rgba(220,232,245,0.6)', { ls: 2 });
@@ -3172,7 +3175,7 @@ export function driftScene(K, x, y, w, h, k, t, color, o = {}) {
   const ghostX = trueX + (w * 0.52) * u;
   // error ruler between true and ghost
   if (u > 0.02) {
-    const ry3 = roadY - 58;
+    const ry3 = roadY - 112;
     ctx.strokeStyle = K.rgba('#e4574c', 0.9);
     ctx.lineWidth = 3.5;
     ctx.beginPath();
@@ -3191,10 +3194,12 @@ export function driftScene(K, x, y, w, h, k, t, color, o = {}) {
   // true destination pin
   pin(K, trueX, roadY - 10, Math.max(54, w * 0.11), '#2fbf87', clamp(k));
   K.mono('DESTINASI', trueX, roadY + 52, 18, 'rgba(220,232,245,0.75)', { align: 'center', ls: 2 });
-  // ghost pin sliding away
+  // ghost pin sliding away (label only once it has moved clear of DESTINASI)
   if (u > 0.02) {
     pin(K, ghostX, roadY - 10, Math.max(54, w * 0.11), '#e4574c', clamp(k) * clamp(u * 2));
-    K.mono('POSISI HP', ghostX, roadY + 52, 18, '#e4574c', { align: 'center', ls: 2 });
+    if (ghostX - trueX > 120) {
+      K.mono('POSISI HP', ghostX, roadY + 52, 18, '#e4574c', { align: 'center', ls: 2 });
+    }
   }
   // day progress ticks along the bottom
   ctx.strokeStyle = 'rgba(220,232,245,0.35)';
@@ -3259,12 +3264,12 @@ export function dualFrequency(K, x, y, w, h, k, t, color, o = {}) {
   bentPath(K, sx, sy + 26, x + w * 0.5, y + h * 0.5, rx, ry2, clamp(k), t, '#f2c14e');
   // endpoints
   satellite(K, sx, sy - 6, Math.max(88, w * 0.14), 0.1, clamp(k), t, { phase: 8 });
-  chip(K, SIGNAL_BANDS[0].name, sx + 92, sy - 26, clamp(k), color, { size: 20 });
+  chip(K, SIGNAL_BANDS[0].name, sx + 210, sy - 26, clamp(k), color, { size: 20 });
   if (w > 700) {
-    K.mono(`${SIGNAL_BANDS[0].freqMhz} MHZ`, sx + 92, sy - 2, 16, 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
-    K.mono(`${SIGNAL_BANDS[1].freqMhz} MHZ`, sx + 92, sy + 52, 16, 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
+    K.mono(`${SIGNAL_BANDS[0].freqMhz} MHZ`, sx + 258, sy - 2, 16, 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
+    K.mono(`${SIGNAL_BANDS[1].freqMhz} MHZ`, sx + 258, sy + 52, 16, 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
   }
-  phone(K, rx, ry2 + 36, Math.max(120, w * 0.2), -0.06, clamp(k), t, {
+  phone(K, rx + w * 0.01, ry2 + 36, Math.max(120, w * 0.18), -0.06, clamp(k), t, {
     mode: 'map',
     color: color,
     routeK: 0,
@@ -3273,7 +3278,7 @@ export function dualFrequency(K, x, y, w, h, k, t, color, o = {}) {
     noSignal: false,
     bars: 0,
   });
-  chip(K, SIGNAL_BANDS[1].name, sx + 92, sy + 24, clamp(k), '#f2c14e', { size: 20 });
+  chip(K, SIGNAL_BANDS[1].name, sx + 210, sy + 24, clamp(k), '#f2c14e', { size: 20 });
   // ground line
   ctx.strokeStyle = 'rgba(220,232,245,0.35)';
   ctx.lineWidth = 3;
@@ -3302,21 +3307,21 @@ export function clockCompare(K, x, y, w, k, t, color, o = {}) {
   const wy = y + (o.h ?? 430);
   gravityWell(K, x + 10, wy, w - 20, (o.h ?? 430) * 0.42, clamp(k), color);
   // orbit arc over the top
-  const arcCx = x + w * 0.3;
-  const arcCy = y + (o.h ?? 430) * 0.52;
+  const arcCx = x + w * 0.26;
+  const arcCy = y + (o.h ?? 430) * 0.58;
   ctx.strokeStyle = K.rgba(color, 0.6);
   ctx.lineWidth = 2.5;
   ctx.setLineDash([12, 9]);
   ctx.beginPath();
-  ctx.arc(arcCx, arcCy, w * 0.24, Math.PI * 1.08, Math.PI * 1.92);
+  ctx.arc(arcCx, arcCy, w * 0.19, Math.PI * 1.08, Math.PI * 1.92);
   ctx.stroke();
   ctx.setLineDash([]);
-  const sr = w * 0.17;
-  clockFace(K, arcCx, arcCy - w * 0.24 * 0.92, sr, clamp(k), t, { offset: skew, secColor: color });
-  satellite(K, arcCx + w * 0.24, arcCy - w * 0.24 * 0.55, Math.max(70, w * 0.12), 0.12, clamp(k), t, { phase: 4 });
-  K.mono('JAM DI ORBIT', arcCx, arcCy - w * 0.24 * 0.92 - sr - 22, 20, color, { align: 'center', ls: 2 });
-  chip(K, '+45', arcCx - sr - 56, arcCy - w * 0.24 * 0.92 - 10, clamp(k), '#e4574c', { size: 22 });
-  chip(K, '-7', arcCx + sr + 56, arcCy - w * 0.24 * 0.92 - 10, clamp(k), '#8fa3bd', { size: 22 });
+  const sr = w * 0.145;
+  clockFace(K, arcCx, arcCy - w * 0.19 * 0.92, sr, clamp(k), t, { offset: skew, secColor: color });
+  satellite(K, arcCx + w * 0.22, arcCy - w * 0.1, Math.max(70, w * 0.12), 0.12, clamp(k), t, { phase: 4 });
+  K.mono('JAM DI ORBIT', arcCx, arcCy - w * 0.19 * 0.92 - sr - 22, 20, color, { align: 'center', ls: 2 });
+  chip(K, '+45', arcCx - sr - 56, arcCy - w * 0.19 * 0.92 - 10, clamp(k), '#e4574c', { size: 22 });
+  chip(K, '-7', arcCx + sr + 56, arcCy - w * 0.19 * 0.92 - 10, clamp(k), '#8fa3bd', { size: 22 });
   // ground clock sitting in the well
   const gx = x + w * 0.72;
   const gy = wy - (o.h ?? 430) * 0.3;
@@ -3328,7 +3333,7 @@ export function clockCompare(K, x, y, w, k, t, color, o = {}) {
   ctx.lineWidth = 3;
   ctx.setLineDash([9, 7]);
   ctx.beginPath();
-  ctx.moveTo(arcCx + sr * 0.8, arcCy - w * 0.24 * 0.92 + sr * 0.5);
+  ctx.moveTo(arcCx + sr * 0.8, arcCy - w * 0.19 * 0.92 + sr * 0.5);
   ctx.quadraticCurveTo((arcCx + gx) / 2, arcCy - 40, gx - sr * 0.8, gy - sr * 0.4);
   ctx.stroke();
   ctx.setLineDash([]);
@@ -3518,7 +3523,7 @@ export function broadcastStack(K, x, y, w, h, k, t, color, o = {}) {
   const cxp = x + w / 2;
   ctx.save();
   ctx.globalAlpha *= clamp(k);
-  satellite(K, cxp, y + 78, Math.max(118, w * 0.2), 0.1, clamp(k), t, { phase: 6, label: o.label || 'PRN 12' });
+  satellite(K, cxp, y + 78, Math.max(118, w * 0.2), 0.1, clamp(k), t, { phase: 6 });
   waveArcs(K, cxp, y + 112, Math.PI / 2, clamp(k), t, color, { n: 3, r0: 22, r1: 190, speed: 0.5 });
   const p1y = y + h * 0.42;
   const p2y = y + h * 0.72;
@@ -3810,53 +3815,54 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
     { name: 'ANTENA PATCH', sub: 'penangkap sinyal', col: '#f2c14e' },
     { name: 'BATERAI', sub: 'daya saja', col: '#8fa3bd' },
   ];
-  const lw = w * 0.52;
-  const lh = h * 0.62;
-  const gapX = w * 0.07 * explode;
-  const gapY = h * 0.045 * explode;
-  const baseX = x + w * 0.08;
-  const baseY = y + h * 0.16;
+  // wide, short slabs stacked vertically: every slab keeps its own label row,
+  // so the right-hand rail never collides with a neighbouring layer
+  const lw = w * 0.5;
+  const lh = h * 0.165;
+  const gapY = h * 0.08 * explode;
+  const totalH = layers.length * lh + (layers.length - 1) * gapY;
+  const baseX = x + w * 0.07;
+  const baseY = y + (h - totalH) / 2;
   ctx.save();
   ctx.globalAlpha *= clamp(k);
-  // connector lines through the stack corners
-  ctx.strokeStyle = 'rgba(220,232,245,0.35)';
+  // dashed connectors running through the stack edges
+  ctx.strokeStyle = 'rgba(220,232,245,0.3)';
   ctx.lineWidth = 2;
   ctx.setLineDash([9, 8]);
-  for (const [cX, cY] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+  for (const cX of [0.04, 0.96]) {
     ctx.beginPath();
-    ctx.moveTo(baseX + cX * lw, baseY + cY * lh);
-    ctx.lineTo(baseX + cX * lw + gapX * 3, baseY + cY * lh - gapY * 3);
+    ctx.moveTo(baseX + cX * lw, baseY);
+    ctx.lineTo(baseX + cX * lw, baseY + totalH);
     ctx.stroke();
   }
   ctx.setLineDash([]);
   layers.forEach((layer, i) => {
-    const lx = baseX + gapX * i;
-    const ly = baseY - gapY * i + Math.sin(t * 0.7 + i * 1.4) * 3 * explode;
+    const lx = baseX;
+    const ly = baseY + i * (lh + gapY) + Math.sin(t * 0.7 + i * 1.4) * 2.5 * explode;
     const lk = clamp(k) * clamp((o.u ?? 1) * 4 - i * 0.7 + 0.4);
     if (lk <= 0.002) return;
     ctx.save();
     ctx.globalAlpha *= lk;
-    // slab shadow + body
-    rr(ctx, lx + 4, ly + explode * 10, lw, lh, 16);
+    rr(ctx, lx + 4, ly + 6, lw, lh, 14);
     ctx.fillStyle = 'rgba(0,0,0,0.45)';
     ctx.fill();
-    rr(ctx, lx, ly, lw, lh, 16);
+    rr(ctx, lx, ly, lw, lh, 14);
     const grad = ctx.createLinearGradient(lx, ly, lx + lw, ly + lh);
     grad.addColorStop(0, '#232b36');
     grad.addColorStop(1, '#141a22');
     ctx.fillStyle = grad;
     ctx.fill();
-    ctx.strokeStyle = K.rgba(layer.col, 0.8);
+    ctx.strokeStyle = K.rgba(layer.col, 0.85);
     ctx.lineWidth = 2.5;
     ctx.stroke();
     ctx.save();
-    rr(ctx, lx, ly, lw, lh, 16);
+    rr(ctx, lx, ly, lw, lh, 14);
     ctx.clip();
     if (i === 0) {
       // mini map: streets, route, pin
       ctx.strokeStyle = 'rgba(220,232,245,0.16)';
-      ctx.lineWidth = Math.max(3, lw * 0.018);
-      const st = lw * 0.22;
+      ctx.lineWidth = Math.max(3, lh * 0.06);
+      const st = Math.min(lw * 0.2, lh * 0.85);
       for (let gx = lx + st; gx < lx + lw; gx += st) {
         ctx.beginPath(); ctx.moveTo(gx, ly); ctx.lineTo(gx, ly + lh); ctx.stroke();
       }
@@ -3864,73 +3870,73 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
         ctx.beginPath(); ctx.moveTo(lx, gy); ctx.lineTo(lx + lw, gy); ctx.stroke();
       }
       ctx.strokeStyle = layer.col;
-      ctx.lineWidth = Math.max(4, lw * 0.024);
-      ctx.setLineDash([lw * 0.05, lw * 0.035]);
+      ctx.lineWidth = Math.max(4, lh * 0.07);
+      ctx.setLineDash([lw * 0.035, lw * 0.025]);
       ctx.lineDashOffset = -t * 22;
       ctx.beginPath();
-      ctx.moveTo(lx + lw * 0.15, ly + lh * 0.82);
-      ctx.lineTo(lx + lw * 0.55, ly + lh * 0.82);
-      ctx.lineTo(lx + lw * 0.55, ly + lh * 0.45);
+      ctx.moveTo(lx + lw * 0.1, ly + lh * 0.78);
+      ctx.lineTo(lx + lw * 0.42, ly + lh * 0.78);
+      ctx.lineTo(lx + lw * 0.42, ly + lh * 0.32);
       ctx.stroke();
       ctx.setLineDash([]);
-      pin(K, lx + lw * 0.55, ly + lh * 0.45, lw * 0.24, '#e4574c', 1);
+      pin(K, lx + lw * 0.42, ly + lh * 0.42, lh * 0.55, '#e4574c', 1);
     } else if (i === 1) {
-      // the die, bonding pads and a pulse
-      const dw = lw * 0.44;
-      const dx = lx + lw / 2;
+      // the GNSS die with bonding pads and a travelling pulse
+      const dw = lh * 0.68;
+      const dx = lx + lw * 0.3;
       const dy = ly + lh / 2;
       ctx.fillStyle = '#9aa9bc';
-      for (let p = 0; p < 7; p++) {
-        const py2 = ly + lh * 0.18 + (p / 6) * lh * 0.64;
-        rr(ctx, lx + lw * 0.1, py2 - 3, lw * 0.12, 6, 3);
+      for (let p = 0; p < 3; p++) {
+        const py2 = ly + lh * (0.28 + p * 0.22);
+        rr(ctx, dx - dw * 0.85, py2 - 3, dw * 0.3, 6, 3);
         ctx.fill();
-        rr(ctx, lx + lw * 0.78, py2 - 3, lw * 0.12, 6, 3);
+        rr(ctx, dx + dw * 0.55, py2 - 3, dw * 0.3, 6, 3);
         ctx.fill();
       }
-      rr(ctx, dx - dw / 2, dy - dw / 2, dw, dw, 10);
+      rr(ctx, dx - dw / 2, dy - dw / 2, dw, dw, 8);
       ctx.fillStyle = '#0d141d';
       ctx.fill();
       ctx.strokeStyle = layer.col;
       ctx.lineWidth = 2.5;
       ctx.stroke();
-      ctx.strokeStyle = 'rgba(230,238,248,0.5)';
-      ctx.lineWidth = 1.6;
-      for (let p = 0; p < 8; p++) {
-        const a3 = (p / 8) * Math.PI * 2 + 0.3;
+      ctx.strokeStyle = 'rgba(230,238,248,0.45)';
+      ctx.lineWidth = 1.4;
+      for (let p = 0; p < 6; p++) {
+        const a3 = (p / 6) * Math.PI * 2 + 0.4;
         ctx.beginPath();
-        ctx.moveTo(dx + Math.cos(a3) * dw * 0.42, dy + Math.sin(a3) * dw * 0.42);
-        ctx.quadraticCurveTo(
-          dx + Math.cos(a3) * dw * 0.72,
-          dy + Math.sin(a3) * dw * 0.72 - 8,
-          dx + Math.cos(a3) * lw * 0.38,
-          dy + Math.sin(a3) * lw * 0.38
-        );
+        ctx.moveTo(dx + Math.cos(a3) * dw * 0.45, dy + Math.sin(a3) * dw * 0.45);
+        ctx.lineTo(dx + Math.cos(a3) * dw * 0.8, dy + Math.sin(a3) * dw * 0.8);
         ctx.stroke();
       }
       const pu = ((t * 0.6) % 1 + 1) % 1;
       ctx.fillStyle = layer.col;
       ctx.beginPath();
-      ctx.arc(dx - dw * 0.32 + pu * dw * 0.64, dy, 5, 0, K.TAU);
+      ctx.arc(dx - dw * 0.34 + pu * dw * 0.68, dy, 4.5, 0, K.TAU);
+      ctx.fill();
+      // a tiny readout bar beside the die
+      ctx.fillStyle = 'rgba(47,191,135,0.75)';
+      const bw2 = lw * 0.34 * (0.6 + 0.4 * Math.abs(Math.sin(t * 0.9)));
+      rr(ctx, dx + dw * 0.9, dy - 7, bw2, 14, 7);
       ctx.fill();
     } else if (i === 2) {
-      // patch antenna meander over a ground plane hatch
+      // patch antenna meander over a ground-plane hatch
       ctx.strokeStyle = 'rgba(220,232,245,0.12)';
       ctx.lineWidth = 1.5;
-      for (let gx = lx + 14; gx < lx + lw; gx += 22) {
+      for (let gx = lx + 12; gx < lx + lw; gx += 20) {
         ctx.beginPath();
-        ctx.moveTo(gx, ly + 10);
-        ctx.lineTo(gx, ly + lh - 10);
+        ctx.moveTo(gx, ly + 8);
+        ctx.lineTo(gx, ly + lh - 8);
         ctx.stroke();
       }
       ctx.strokeStyle = layer.col;
-      ctx.lineWidth = Math.max(4, lw * 0.026);
+      ctx.lineWidth = Math.max(4, lh * 0.07);
       ctx.lineCap = 'round';
-      const mw = lw * 0.62;
-      const mh = lh * 0.52;
-      const mx0 = lx + (lw - mw) / 2;
+      const mw = lw * 0.46;
+      const mh = lh * 0.56;
+      const mx0 = lx + lw * 0.2;
       const my0 = ly + (lh - mh) / 2;
+      const rowsM = 3;
       ctx.beginPath();
-      const rowsM = 5;
       for (let r2 = 0; r2 < rowsM; r2++) {
         const yy = my0 + (mh * r2) / (rowsM - 1);
         if (r2 % 2 === 0) {
@@ -3947,31 +3953,30 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
         }
       }
       ctx.stroke();
-      // feed point
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(mx0 + mw / 2, ly + lh * 0.86, 6, 0, K.TAU);
+      ctx.arc(mx0 + mw / 2, ly + lh * 0.84, 5, 0, K.TAU);
       ctx.fill();
     } else {
       // battery cell with charge bar
-      rr(ctx, lx + lw * 0.16, ly + lh * 0.24, lw * 0.68, lh * 0.52, 14);
+      rr(ctx, lx + lw * 0.14, ly + lh * 0.2, lw * 0.5, lh * 0.6, 12);
       ctx.strokeStyle = layer.col;
       ctx.lineWidth = 3;
       ctx.stroke();
       ctx.fillStyle = layer.col;
-      ctx.fillRect(lx + lw * 0.84, ly + lh * 0.38, 10, lh * 0.24);
+      ctx.fillRect(lx + lw * 0.64, ly + lh * 0.38, 9, lh * 0.24);
       const chg = 0.55 + 0.3 * Math.sin(t * 0.8);
-      rr(ctx, lx + lw * 0.21, ly + lh * 0.3, lw * 0.58 * chg, lh * 0.4, 8);
+      rr(ctx, lx + lw * 0.17, ly + lh * 0.27, lw * 0.44 * chg, lh * 0.46, 8);
       ctx.globalAlpha *= 0.85;
       ctx.fill();
       ctx.globalAlpha *= 1 / 0.85;
-      K.mono('LI-ION', lx + lw / 2, ly + lh * 0.86, 18, 'rgba(220,232,245,0.6)', { align: 'center', ls: 2 });
+      K.mono('LI-ION', lx + lw * 0.72, ly + lh * 0.68, 17, 'rgba(220,232,245,0.6)', { ls: 2 });
     }
     ctx.restore();
-    // layer label on the right rail
-    const labX = lx + lw + 26;
-    K.disp(layer.name, labX, ly + lh * 0.42, 30, layer.col, { weight: 800 });
-    K.mono(layer.sub.toUpperCase(), labX, ly + lh * 0.42 + 34, 18, 'rgba(220,232,245,0.65)', { ls: 2 });
+    // layer label on its own row of the right rail
+    const labX = lx + lw + 28;
+    K.disp(layer.name, labX, ly + lh * 0.52, 28, layer.col, { weight: 800 });
+    K.mono(layer.sub.toUpperCase(), labX, ly + lh * 0.52 + 30, 17, 'rgba(220,232,245,0.65)', { ls: 2 });
     ctx.restore();
   });
   ctx.restore();
@@ -4002,7 +4007,7 @@ export function planeLegend(K, x, y, w, k, t, color, o = {}) {
   ctx.lineWidth = 1.5;
   ctx.stroke();
   K.mono('ENAM BIDANG ORBIT', x + 28, y + 42, 20, '#ffffff', { ls: 2 });
-  K.mono('INKLINASI 55 DERAJAT', x + w - 28, y + 42, 18, color, { align: 'right', ls: 2 });
+  K.mono('A - F', x + w - 28, y + 42, 18, color, { align: 'right', ls: 2 });
   PLANES.forEach((pl, i) => {
     const ry = y + 60 + i * rh;
     const ru = clamp(up - i);
@@ -4021,7 +4026,7 @@ export function planeLegend(K, x, y, w, k, t, color, o = {}) {
     const ecx = x + w * 0.42;
     const ecy = ry + 28;
     const erx = w * 0.16;
-    const ery = erx * pl.squash;
+    const ery = Math.min(erx * pl.squash, 30);
     orbitRing(K, ecx, ecy, erx, ery, pl.rot, ru, color, { lw: 2.2 });
     // two satellites frozen on the mini ring
     for (const ph of [0.7, 2.9]) {
@@ -4038,8 +4043,8 @@ export function planeLegend(K, x, y, w, k, t, color, o = {}) {
     ctx.strokeStyle = 'rgba(220,232,245,0.6)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    K.mono(`${pl.count} SATELIT`, x + w * 0.66, ry + 36, 20, 'rgba(220,232,245,0.85)', { ls: 1 });
-    K.mono(`${pl.count * 60} DERAJAT ANTAR SLOT`, x + w - 28, ry + 36, 17, 'rgba(220,232,245,0.5)', { align: 'right', ls: 1 });
+    K.mono(`${pl.count} SATELIT`, x + w - 28, ry + 32, 19, 'rgba(220,232,245,0.88)', { align: 'right', ls: 1 });
+    K.mono(`TIAP ${pl.count * 60} DERAJAT`, x + w - 28, ry + 54, 15, 'rgba(220,232,245,0.5)', { align: 'right', ls: 1 });
     ctx.restore();
   });
   ctx.restore();
@@ -4083,9 +4088,6 @@ export function signalClockScene(K, x, y, w, h, k, t, color, o = {}) {
     ctx.lineTo(tx, trackY + (i % 5 === 0 ? 18 : 10));
     ctx.stroke();
   }
-  K.mono('0 KM', x0, trackY + 44, 18, 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
-  K.mono('20.200 KM', x1, trackY + 44, 18, color, { align: 'center', ls: 1 });
-  K.mono('CAHAYA: 67 MS', (x0 + x1) / 2, trackY + 44, 18, '#ffffff', { align: 'center', ls: 1 });
   // travelling stamp pulse
   const pu = ((t * 0.3) % 1 + 1) % 1;
   const px2 = lerp(x0, x1, pu);
@@ -4110,6 +4112,10 @@ export function signalClockScene(K, x, y, w, h, k, t, color, o = {}) {
     bars: 0,
   });
   chip(K, 'TERIMA: T1', phX, phY - Math.max(118, w * 0.17) * 1.18, clamp(k), '#2fbf87', { size: 20 });
+  // ruler labels on top of everything so no device can bury them
+  K.mono('0 KM', x0, trackY + 44, 18, 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
+  K.mono('20.200 KM', x1, trackY + 44, 18, color, { align: 'center', ls: 1 });
+  K.mono('CAHAYA: 67 MS', (x0 + x1) / 2, trackY + 44, 18, '#ffffff', { align: 'center', ls: 1 });
   // the delta plate
   const pw = w * 0.52;
   const ph = 74;
@@ -4465,6 +4471,13 @@ export function townLabels(K, cx, cy, r, k, t, o = {}) {
   const snT = Math.sin(rotT);
   ctx.save();
   ctx.globalAlpha *= clamp(k);
+  const fsT = Math.max(14, r * 0.05);
+  const offT = Math.max(8, r * 0.03);
+  ctx.font = K.fontOf(700, fsT, K.SANS);
+  ctx.letterSpacing = '2px';
+  // greedy placement in catalogue (priority) order: a name is drawn only if its
+  // box does not hit a name already placed this frame, so clusters stay legible
+  const placed = [];
   for (const town of TOWN_LABELS) {
     const x = cx + (town.x * csT - town.y * snT) * r;
     const y = cy + (town.x * snT + town.y * csT) * r;
@@ -4474,14 +4487,18 @@ export function townLabels(K, cx, cy, r, k, t, o = {}) {
     ctx.arc(x, y, Math.max(2.2, r * 0.012), 0, K.TAU);
     ctx.fill();
     if (r > 200) {
-      ctx.fillStyle = 'rgba(240,246,252,0.8)';
-      ctx.strokeStyle = 'rgba(10,16,22,0.65)';
-      ctx.lineWidth = 3;
-      ctx.font = K.fontOf(700, Math.max(14, r * 0.05), K.SANS);
-      ctx.letterSpacing = '2px';
-      ctx.textAlign = 'left';
-      ctx.strokeText(town.name, x + Math.max(8, r * 0.03), y + 4);
-      ctx.fillText(town.name, x + Math.max(8, r * 0.03), y + 4);
+      const tw = ctx.measureText(town.name).width + 2 * town.name.length;
+      const box = [x + offT - 3, y - fsT * 0.85, x + offT + tw + 3, y + fsT * 0.35];
+      const clash = placed.some(([a, b, c, d]) => box[0] < c && box[2] > a && box[1] < d && box[3] > b);
+      if (!clash) {
+        placed.push(box);
+        ctx.fillStyle = 'rgba(240,246,252,0.8)';
+        ctx.strokeStyle = 'rgba(10,16,22,0.65)';
+        ctx.lineWidth = 3;
+        ctx.textAlign = 'left';
+        ctx.strokeText(town.name, x + offT, y + 4);
+        ctx.fillText(town.name, x + offT, y + 4);
+      }
     }
   }
   ctx.restore();

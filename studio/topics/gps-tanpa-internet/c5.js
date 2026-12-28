@@ -72,7 +72,7 @@ export function c5(K) {
       span(t, s0('c5s2') - 0.1, s0('c5s3') - 0.3, 0.35, 0.5);
     if (kDrift > 0.001) {
       A.driftScene(K, 92, 478, 896, 330, kDrift, t, acc, {
-        u: 0.14 * prog(t, s0('c5s2'), s0('c5s3')),
+        u: 0.2 * prog(t, s0('c5s2'), s0('c5s3')),
       });
       const kDriftChip = rise(t, t300 - 0.15, 0.45) * span(t, t300 - 0.15, s0('c5s3') - 0.3);
       if (kDriftChip > 0.001) {
@@ -140,7 +140,7 @@ export function c5(K) {
           sub: 'DI SUMUR ITU, WAKTU JALAN CEPAT',
           size: 26,
         });
-        A.caps(K, 'LEBIH CEPAT DI ORBIT', 540, 1006, 34, '#ffffff', { align: 'center', weight: 800, k: kWell });
+        A.caps(K, 'LEBIH CEPAT DI ORBIT', 540, 988, 34, '#ffffff', { align: 'center', weight: 800, k: kWell });
       }
     }
 
@@ -151,14 +151,6 @@ export function c5(K) {
       A.relativityBars(K, 120, 512, 840, kBars, t, acc, {
         u: prog(t, t45 - 0.3, t7 + 1.6),
       });
-      const kP45 = rise(t, t45 - 0.1, 0.4) * span(t, t45 - 0.1, t7 + 0.3);
-      if (kP45 > 0.001) {
-        A.chip(K, GAIN_ROWS[0].chip, 812, GAIN_ROWS[0].y, kP45, GAIN_ROWS[0].col, { size: 20 });
-      }
-      const kP7 = rise(t, t7 - 0.1, 0.4) * span(t, t7 - 0.1, s0('c5s5') - 0.3);
-      if (kP7 > 0.001) {
-        A.chip(K, GAIN_ROWS[1].chip, 812, GAIN_ROWS[1].y, kP7, GAIN_ROWS[1].col, { size: 20 });
-      }
     }
     const kFig45 = rise(t, t45 - 0.1, 0.5) * span(t, t45 - 0.1, t38 - 0.25, 0.35, 0.45);
     if (kFig45 > 0.001) {
@@ -211,7 +203,7 @@ export function c5(K) {
         K.mono('PRASETEL 10,22999999543', 860, 848, 19, acc, { align: 'right', ls: 2 });
         A.caps(K, 'DIKOREKSI SEBELUM TERBANG', 540, 990, 34, '#ffffff', { align: 'center', weight: 800, k: kDial });
         K.pulse(540, 660, t, tFreq, acc, { life: 0.8, r0: 30, r1: 150, a: 0.5 });
-        K.leader('SELISIHNYA KECIL', 452, 618, 300, 522, acc, kDial, {
+        K.leader('SELISIHNYA KECIL', 452, 618, 190, 432, acc, kDial, {
           sub: 'TAPI MENENTUKAN 11 KM',
           size: 24,
         });
@@ -223,7 +215,7 @@ export function c5(K) {
     // sentence 2 card
     const kStat2 = rise(t, t300 - 0.05, 0.5) * span(t, t300 - 0.05, tCepat + 0.3);
     if (kStat2 > 0.001) {
-      row(K, 120, 1196, 840, kStat2, {
+      row(K, 120, 1010, 840, kStat2, {
         h: 118,
         icon: 'cross',
         title: '1 MIKRODETIK = 300 METER',
@@ -234,7 +226,7 @@ export function c5(K) {
     // sentence 3 card: gains in orbit
     const kRow3b = rise(t, tCepat - 0.05, 0.5) * span(t, tCepat - 0.05, t45 + 0.4);
     if (kRow3b > 0.001) {
-      row(K, 120, 1196, 840, kRow3b, {
+      row(K, 120, 1012, 840, kRow3b, {
         h: 118,
         icon: 'bolt',
         title: 'JAM ORBIT MENDAHULUI',
@@ -245,7 +237,7 @@ export function c5(K) {
     // sentence 6 row
     const kRow6 = rise(t, tPrasetel - 0.05, 0.5) * span(t, tPrasetel - 0.05, END - 0.6);
     if (kRow6 > 0.001) {
-      row(K, 120, 1196, 840, kRow6, {
+      row(K, 120, 1032, 840, kRow6, {
         h: 118,
         icon: 'wrench',
         title: 'PRASETEL DI BUMI',

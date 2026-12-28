@@ -31,8 +31,8 @@ export function c3(K) {
 
   // the two clock stamps the phone subtracts
   const STAMPS = [
-    { x: 132, y: 1016, title: 'Satelit kirim', val: '12:00:00,000' },
-    { x: 948, y: 1016, title: 'HP terima', val: '+67 MS' },
+    { x: 132, y: 1056, title: 'Satelit kirim', val: '12:00:00,000' },
+    { x: 948, y: 1056, title: 'HP terima', val: '+67 MS' },
   ];
 
   K.ev('whoosh', 0.3, { gain: 0.45 });
@@ -52,7 +52,7 @@ export function c3(K) {
     const kStack = rise(t, s0('c3s1') - 0.05, 0.6) *
       span(t, s0('c3s1') - 0.05, s0('c3s3') - 0.25, 0.35, 0.5);
     if (kStack > 0.001) {
-      A.broadcastStack(K, 92, 458, 896, 500, kStack, t, acc, { label: 'PRN 12' });
+      A.broadcastStack(K, 92, 452, 896, 430, kStack, t, acc, { label: 'PRN 12' });
       const kCodePulse = rise(t, tPosisi + 0.2, 0.45) * span(t, tPosisi + 0.2, s0('c3s3') - 0.25);
       if (kCodePulse > 0.001) {
         K.pulse(540, 536, t, tPosisi, acc, { life: 0.9, r0: 26, r1: 140, a: 0.5 });
@@ -70,7 +70,7 @@ export function c3(K) {
       const { ctx } = K;
       const x0 = 132;
       const x1 = 948;
-      const y0 = 1004;
+      const y0 = 1072;
       ctx.save();
       ctx.globalAlpha *= clamp(kRuler);
       ctx.strokeStyle = 'rgba(220,232,245,0.35)';
@@ -108,10 +108,10 @@ export function c3(K) {
         void rr;
       }
     }
-    K.pulse(540, 1004, t, t299, acc, { life: 0.9, r0: 24, r1: 130, a: 0.5 });
+    K.pulse(540, 1072, t, t299, acc, { life: 0.9, r0: 24, r1: 130, a: 0.5 });
     const kRulCap = rise(t, t299 - 0.2, 0.5) * span(t, t299 - 0.2, tSelisih - 0.3);
     if (kRulCap > 0.001) {
-      A.caps(K, 'CAHAYA MENEMPUH 20.200 KM DALAM 67 MILIDETIK', 540, 1086, 28, '#ffffff', {
+      A.caps(K, 'CAHAYA MENEMPUH 20.200 KM DALAM 67 MILIDETIK', 540, 1152, 28, '#ffffff', {
         align: 'center',
         weight: 800,
         k: kRulCap,
@@ -127,7 +127,7 @@ export function c3(K) {
 
     // ── sentence 3-4: pseudorange scene, beam ruled, sphere growing ──
     const kPseudo = rise(t, s0('c3s3') - 0.15, 0.55) *
-      span(t, s0('c3s3') - 0.15, s0('c3s5') - 0.3, 0.35, 0.5);
+      span(t, s0('c3s3') - 0.15, tJarak + 0.2, 0.35, 0.5);
     if (kPseudo > 0.001) {
       const uBeam = prog(t, tSelisih - 0.1, tJarak + 0.8);
       A.pseudorangeScene(K, 92, 452, 896, 540, kPseudo, t, acc, { u: uBeam, chips: 1 });
@@ -137,6 +137,8 @@ export function c3(K) {
         K.pulse(289, 916, t, tKali, acc, { life: 0.9, r0: 22, r1: 130, a: 0.65 });
         A.chip(K, 'JARAKNYA SAMA KE MANA-MANA', 540, 1000, kRecvPulse, acc, { size: 20 });
       }
+    }
+    {
       const kMul = rise(t, tKali - 0.1, 0.5) * span(t, tKali - 0.1, tPseudo + 0.4);
       if (kMul > 0.001) {
         // the multiplication, drawn as a small equation plate bottom centre
@@ -163,7 +165,6 @@ export function c3(K) {
     const kEph = rise(t, tJarak + 0.1, 0.55) * span(t, tJarak + 0.1, s0('c3s5') - 0.3, 0.35, 0.5);
     if (kEph > 0.001) {
       A.ephemerisPanel(K, 92, 478, 540, kEph, t, acc, { prn: 12 });
-      K.pulse(540, 774, t, tJarak, acc, { life: 0.9, r0: 18, r1: 90, a: 0.5 });
       const kMsg = rise(t, tPseudo - 0.35, 0.55) * span(t, tPseudo - 0.35, s0('c3s5') - 0.3);
       if (kMsg > 0.001) {
         A.messageTimeline(K, 92, 852, 896, kMsg, t, acc, { h: 168 });
@@ -194,16 +195,16 @@ export function c3(K) {
         ry: 604,
         shellK: rise(t, tBola - 0.2, 0.6),
       });
-      A.satellite(K, 838, 548, 150, 0.14, kSurf, t, { phase: 9 });
+      A.satellite(K, 798, 548, 138, 0.14, kSurf, t, { phase: 9 });
       const kBeam5 = rise(t, tTahu - 0.1, 0.5) * span(t, tTahu - 0.1, END - 0.6);
       if (kBeam5 > 0.001) {
-        A.signalBeam(K, 812, 578, 470, 598, kBeam5, t, acc, { bend: -40, lw: 3.5 });
+        A.signalBeam(K, 772, 576, 470, 598, kBeam5, t, acc, { bend: -40, lw: 3.5 });
         A.pin(K, 462, 596, 70, '#e4574c', kBeam5);
         K.pulse(462, 596, t, tBola, '#ffffff', { life: 1.0, r0: 20, r1: 120, a: 0.55 });
       }
       const kSurfChip = rise(t, tBola - 0.15, 0.5) * span(t, tBola - 0.15, END - 0.6);
       if (kSurfChip > 0.001) {
-        K.leader('PERMUKAAN BOLA', 500, 560, 300, 480, acc, kSurfChip, {
+        K.leader('PERMUKAAN BOLA', 500, 560, 238, 468, acc, kSurfChip, {
           sub: 'JARAK SAMA KE SATELIT',
           size: 28,
         });
@@ -223,7 +224,7 @@ export function c3(K) {
 
   function over(t) {
     // sentence 1 side card
-    const kCard1 = rise(t, tPosisi - 0.1, 0.5) * span(t, tPosisi - 0.1, t299 - 0.3);
+    const kCard1 = rise(t, tPosisi - 0.1, 0.5) * span(t, tPosisi - 0.1, t299 - 0.65);
     if (kCard1 > 0.001) {
       row(K, 120, 1192, 840, kCard1, {
         h: 116,
@@ -234,7 +235,7 @@ export function c3(K) {
       });
     }
     // sentence 4 card
-    const kCard4 = rise(t, s0('c3s4') - 0.05, 0.5) * span(t, s0('c3s4') - 0.05, tPseudo - 0.2);
+    const kCard4 = rise(t, s0('c3s4') - 0.05, 0.5) * span(t, s0('c3s4') - 0.05, tPseudo - 0.6);
     if (kCard4 > 0.001) {
       row(K, 120, 1192, 840, kCard4, {
         h: 116,

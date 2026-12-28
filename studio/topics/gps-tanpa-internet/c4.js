@@ -23,8 +23,8 @@ export function c4(K) {
 
   // diagram geometry (must match trilatStage)
   const CX = 548;
-  const CY = 800;
-  const R = 215;
+  const CY = 820;
+  const R = 188;
   const P_REAL = [CX, CY + R * 0.45];
   const P_WRONG = [CX, 2 * (CY - R * 0.3) - P_REAL[1]];
 
@@ -64,10 +64,10 @@ export function c4(K) {
 
     const stage = stageAt(t);
     const kDiag = rise(t, s0('c4s1') - 0.05, 0.6) *
-      span(t, s0('c4s1') - 0.05, s0('c4s4') - 0.4, 0.35, 0.5);
+      span(t, s0('c4s1') - 0.05, tJam - 0.25, 0.35, 0.5);
 
     // ── the four-step strip under the pills ──
-    const kSteps = rise(t, s0('c4s1') + 0.1, 0.5) * span(t, s0('c4s1') + 0.1, END - 0.6);
+    const kSteps = rise(t, s0('c4s1') + 0.1, 0.5) * span(t, s0('c4s1') + 0.1, tJam + 0.05);
     if (kSteps > 0.001) {
       const { ctx } = K;
       const y0 = 478;
@@ -107,26 +107,26 @@ export function c4(K) {
     }
 
     // ── sentence 2: cross-section proof, bottom left ──
-    const kCross = rise(t, s0('c4s2') - 0.1, 0.55) * span(t, s0('c4s2') - 0.1, s0('c4s4') - 0.3, 0.35, 0.5);
+    const kCross = rise(t, s0('c4s2') - 0.1, 0.55) * span(t, s0('c4s2') - 0.1, tJam - 0.2, 0.35, 0.5);
     if (kCross > 0.001) {
-      A.sphereCrossSection(K, 88, 972, 408, 252, kCross, t, acc, {
+      A.sphereCrossSection(K, 88, 940, 408, 252, kCross, t, acc, {
         u: prog(t, s0('c4s2'), tBuang + 1.4),
       });
-      A.chip(K, 'IRISAN 2D DARI BOLA 3D', 292, 952, kCross, acc, { size: 19 });
+      A.chip(K, 'IRISAN 2D DARI BOLA 3D', 292, 918, kCross, acc, { size: 19 });
     }
 
     // ── stage captions, right of the receiver ──
     const capY = 1018;
-    const capX = 778;
+    const capX = 712;
     const kCap1 = rise(t, tLingkaran - 0.05, 0.45) * span(t, tLingkaran - 0.05, tTitik2 - 0.15);
     if (kCap1 > 0.001) {
-      A.caps(K, 'DUA BOLA = SATU LINGKARAN', capX, capY, 30, '#ffffff', { align: 'center', weight: 800, k: kCap1 });
-      A.caps(K, 'tak hingga titik di atasnya', capX, capY + 40, 24, acc, { align: 'center', weight: 700, k: kCap1 });
+      A.caps(K, 'DUA BOLA = SATU LINGKARAN', capX, capY, 27, '#ffffff', { align: 'center', weight: 800, k: kCap1, maxW: 640 });
+      A.caps(K, 'tak hingga titik di atasnya', capX, capY + 38, 22, acc, { align: 'center', weight: 700, k: kCap1 });
     }
     const kCap2 = rise(t, tTitik2 - 0.05, 0.45) * span(t, tTitik2 - 0.05, tBenar - 0.15);
     if (kCap2 > 0.001) {
-      A.caps(K, 'TERSISA DUA TITIK', capX, capY, 30, '#ffffff', { align: 'center', weight: 800, k: kCap2 });
-      A.caps(K, 'satu di angkasa - buang', capX, capY + 40, 24, '#e4574c', { align: 'center', weight: 700, k: kCap2 });
+      A.caps(K, 'TERSISA DUA TITIK', capX, capY, 27, '#ffffff', { align: 'center', weight: 800, k: kCap2, maxW: 640 });
+      A.caps(K, 'satu di angkasa - buang', capX, capY + 38, 22, '#e4574c', { align: 'center', weight: 700, k: kCap2 });
     }
     const kKeepPulse = rise(t, tKeempat3 - 0.15, 0.45) * span(t, tKeempat3 - 0.15, tJam + 0.3);
     if (kKeepPulse > 0.001) {
@@ -134,12 +134,12 @@ export function c4(K) {
     }
     const kCap3 = rise(t, tBenar - 0.05, 0.45) * span(t, tBenar - 0.05, tJam - 0.15);
     if (kCap3 > 0.001) {
-      A.caps(K, 'YANG KEEMPAT MENUTUPNYA', capX, capY, 30, acc, { align: 'center', weight: 800, k: kCap3 });
-      A.caps(K, 'titik langit itu gugur', capX, capY + 40, 24, 'rgba(232,236,242,0.8)', { align: 'center', weight: 700, k: kCap3 });
+      A.caps(K, 'YANG KEEMPAT MENUTUPNYA', capX, capY, 27, acc, { align: 'center', weight: 800, k: kCap3, maxW: 640 });
+      A.caps(K, 'titik langit itu gugur', capX, capY + 38, 22, 'rgba(232,236,242,0.8)', { align: 'center', weight: 700, k: kCap3 });
     }
     const kCap4 = rise(t, tJam - 0.05, 0.45) * span(t, tJam - 0.05, s0('c4s5') - 0.3);
     if (kCap4 > 0.001) {
-      A.caps(K, 'KEEMPAT = UNTUK JAM HP', 292, 1018, 30, '#f2c14e', { align: 'center', weight: 800, k: kCap4 });
+      A.caps(K, 'KEEMPAT = UNTUK JAM HP', 292, 1018, 28, '#f2c14e', { align: 'center', weight: 800, k: kCap4, maxW: 520 });
       A.caps(K, 'bukan untuk posisi', 292, 1058, 24, 'rgba(232,236,242,0.8)', { align: 'center', weight: 700, k: kCap4 });
     }
 
@@ -147,19 +147,15 @@ export function c4(K) {
     K.pulse(P_WRONG[0], P_WRONG[1], t, tBuang, '#e4574c', { life: 0.9, r0: 20, r1: 110, a: 0.6 });
     const kWrong = rise(t, tBuang - 0.15, 0.5) * span(t, tBuang - 0.15, tKeempat3 + 0.4);
     if (kWrong > 0.001) {
-      K.leader('DI ANGKASA', P_WRONG[0] + 18, P_WRONG[1], 792, 592, '#e4574c', kWrong, {
+      K.leader('DI ANGKASA', P_WRONG[0] + 18, P_WRONG[1], 792, 662, '#e4574c', kWrong, {
         sub: 'BUANG SAJA',
         size: 27,
       });
     }
 
-    const kSat4Chip = rise(t, tKeempat3 - 0.1, 0.45) * span(t, tKeempat3 - 0.1, tJam + 0.3);
-    if (kSat4Chip > 0.001) {
-      A.chip(K, 'PRN 31 = SATELIT KE-4', CX - R * 1.05, CY + R * 0.3 + 92, kSat4Chip, '#f2c14e', { size: 19 });
-    }
 
     // ── sentence 4: why the fourth sphere exists — the two clock stamps ──
-    const kPhone4 = rise(t, tJam - 0.1, 0.55) * span(t, tJam - 0.1, s0('c4s5') - 0.3, 0.35, 0.5);
+    const kPhone4 = rise(t, tJam - 0.85, 0.55) * span(t, tJam - 0.85, s0('c4s5') - 0.3, 0.35, 0.5);
     if (kPhone4 > 0.001) {
       A.signalClockScene(K, 92, 472, 896, 438, kPhone4, t, '#f2c14e', {});
       const kStampLead = rise(t, tMurah - 0.1, 0.5) * span(t, tMurah - 0.1, s0('c4s5') - 0.3);

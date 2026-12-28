@@ -21,8 +21,8 @@ export function c2(K) {
   const tCakrawala = wt('c2s5', 'cakrawala');
 
   const DCX = 540;
-  const DCY = 718;
-  const DSCALE = 402;
+  const DCY = 724;
+  const DSCALE = 272;
 
   // altitude ladder rows: label, kilometres, bar share of the GPS altitude, note
   const ALT_ROWS = [
@@ -51,12 +51,12 @@ export function c2(K) {
 
   // the four satellites of the horizon shot, left to right across the sky
   const HORIZON_SATS = [
-    { x: 205, y: 505, s: 92, rot: -0.16, label: 'PRN 03' },
-    { x: 425, y: 438, s: 98, rot: -0.05, label: 'PRN 18' },
-    { x: 655, y: 442, s: 98, rot: 0.07, label: 'PRN 24' },
-    { x: 868, y: 512, s: 92, rot: 0.18, label: 'PRN 29' },
+    { x: 190, y: 560, s: 92, rot: -0.16, label: 'PRN 03' },
+    { x: 410, y: 495, s: 98, rot: -0.05, label: 'PRN 18' },
+    { x: 640, y: 500, s: 98, rot: 0.07, label: 'PRN 24' },
+    { x: 870, y: 565, s: 92, rot: 0.18, label: 'PRN 29' },
   ];
-  const OBSERVER = [462, 596];
+  const OBSERVER = [500, 601];
 
   K.ev('whoosh', 0.3, { gain: 0.45 });
   K.ev('pop', tTiga - 0.05, { gain: 0.5 });
@@ -99,35 +99,35 @@ export function c2(K) {
     // ── the short history under the assembling diagram ──
     const kHist = rise(t, s0('c2s1') + 0.3, 0.5) * span(t, s0('c2s1') + 0.3, tSatelit2 - 0.2);
     if (kHist > 0.001) {
-      A.historyStrip(K, 120, 952, 840, kHist, t, acc, {
+      A.historyStrip(K, 120, 988, 840, kHist, t, acc, {
         u: prog(t, s0('c2s1') + 0.3, tSatelit2),
       });
     }
     // ── the 11:58 period dial, bottom left, on the twice-a-day sentence ──
     const kDial = rise(t, tSehari - 0.6, 0.5) * span(t, tSehari - 0.6, s0('c2s4') - 0.3);
     if (kDial > 0.001) {
-      A.periodDial(K, 88, 958, 384, 202, kDial, t, acc, {});
+      A.periodDial(K, 70, 972, 368, 178, kDial, t, acc, {});
     }
 
     // ── "not two, not three" caps over the assembling diagram ──
     const kCap1 = rise(t, tDua - 0.1, 0.45) * span(t, tDua - 0.1, tSatelit2 - 0.2);
     if (kCap1 > 0.001) {
-      A.caps(K, 'BUKAN DUA.', DCX, 478, 34, '#ffffff', { align: 'center', weight: 800, k: kCap1 });
+      A.caps(K, 'BUKAN DUA.', DCX, 480, 34, '#ffffff', { align: 'center', weight: 800, k: kCap1 });
     }
     const kCap2 = rise(t, tTiga - 0.1, 0.45) * span(t, tTiga - 0.1, tSatelit2 - 0.2);
     if (kCap2 > 0.001) {
-      A.caps(K, 'BUKAN TIGA.', DCX, 478, 34, acc, { align: 'center', weight: 800, k: kCap2 });
+      A.caps(K, 'BUKAN TIGA.', DCX, 480, 34, acc, { align: 'center', weight: 800, k: kCap2 });
     }
 
     const kCamChip = rise(t, tTableOut + 0.1, 0.45) * span(t, tTableOut + 0.1, s0('c2s4') - 0.3);
     if (kCamChip > 0.001) {
-      A.chip(K, 'DI ATAS KITA', 380, 486, kCamChip, acc, { size: 20 });
+      A.chip(K, 'DI ATAS KITA', 292, 454, kCamChip, acc, { size: 20 });
     }
 
     // ── the roster panel counts the fleet on the bidang sentence ──
-    const kTable = rise(t, tTableIn, 0.55) * span(t, tTableIn, tTableOut + 0.35, 0.35, 0.45);
+    const kTable = rise(t, tTableIn, 0.55) * span(t, tTableIn, tTableOut - 0.15, 0.35, 0.45);
     if (kTable > 0.001) {
-      A.constellationTable(K, 88, 462, 904, kTable, t, acc, {
+      A.constellationTable(K, 70, 462, 940, kTable, t, acc, {
         up: 31 * prog(t, tTableIn + 0.2, tTableOut),
         label: '31 SATELIT OPERASIONAL',
       });
@@ -137,19 +137,20 @@ export function c2(K) {
     const kLegend = rise(t, s0('c2s3') - 0.05, 0.55) *
       span(t, s0('c2s3') - 0.05, s0('c2s4') - 0.3, 0.35, 0.5);
     if (kLegend > 0.001) {
-      A.planeLegend(K, 610, 458, 378, kLegend, t, acc, {
+      A.planeLegend(K, 596, 458, 400, kLegend, t, acc, {
         up: 6 * prog(t, t55, tSehari + 1.2),
       });
       A.chip(K, 'BIDANG = LAPANGAN ORBIT', 799, 1012, kLegend, acc, { size: 19 });
       K.pulse(DCX, DCY, t, t55, acc, { life: 1.0, r0: 30, r1: 160, a: 0.55 });
       const kLegCap = rise(t, t55 + 0.4, 0.45) * span(t, t55 + 0.4, s0('c2s4') - 0.3);
       if (kLegCap > 0.001) {
-        A.caps(K, 'ENAM BIDANG, SEMUA MIRING SAMA', 799, 946, 26, '#ffffff', {
+        A.caps(K, 'ENAM BIDANG, SEMUA MIRING SAMA', 799, 962, 24, '#ffffff', {
           align: 'center',
           weight: 800,
           k: kLegCap,
+          maxW: 500,
         });
-        K.mono('A - B - C - D - E - F', 799, 978, 20, acc, { align: 'center', ls: 3 });
+        K.mono('A - B - C - D - E - F', 799, 992, 20, acc, { align: 'center', ls: 3 });
       }
     }
 
@@ -219,10 +220,10 @@ export function c2(K) {
       A.horizonFan(K, OBSERVER[0], OBSERVER[1], HORIZON_SATS.map((s) => [s.x, s.y]), clamp(kHor), acc, { fanR: 900 });
       for (const s of HORIZON_SATS) {
         A.satellite(K, s.x, s.y, s.s, s.rot + Math.sin(t * 0.7 + s.x * 0.01) * 0.02, kHor, t, { phase: s.x / 89 });
-        A.chip(K, s.label, s.x, s.y - s.s * 0.66, kHor, acc, { size: 17 });
+        A.chip(K, s.label, s.x, s.y + s.s * 0.72, kHor, acc, { size: 17 });
       }
       A.pin(K, OBSERVER[0], OBSERVER[1] - 2, 66, '#e4574c', kHor);
-      A.chip(K, '4 TITIK DI LANGIT', 205, 606, kHor, acc, { size: 19 });
+      A.chip(K, '4 TITIK DI LANGIT', 768, 702, kHor, acc, { size: 19 });
       K.pulse(OBSERVER[0], OBSERVER[1], t, t4, '#ffffff', { life: 0.9, r0: 22, r1: 120, a: 0.55 });
       const kPrnChip = rise(t, t4 + 0.3, 0.45) * span(t, t4 + 0.3, END - 0.6);
       if (kPrnChip > 0.001) {
@@ -230,7 +231,7 @@ export function c2(K) {
       }
       const kObs = rise(t, t4 - 0.1, 0.45) * span(t, t4 - 0.1, END - 0.6);
       if (kObs > 0.001) {
-        K.leader('KAMU DI SINI', OBSERVER[0] + 10, OBSERVER[1] - 24, OBSERVER[0] - 190, OBSERVER[1] - 130, acc, kObs, {
+        K.leader('KAMU DI SINI', OBSERVER[0] + 10, OBSERVER[1] - 24, 118, 656, acc, kObs, {
           sub: 'CAKRAWALA KAMU',
           size: 28,
         });
@@ -250,17 +251,6 @@ export function c2(K) {
   }
 
   function over(t) {
-    // sentence 4 side card: the altitude in one line
-    const kCard = rise(t, tKm - 0.1, 0.5) * span(t, tKm - 0.1, t4 + 0.4);
-    if (kCard > 0.001) {
-      row(K, 120, 1186, 840, kCard, {
-        h: 118,
-        icon: 'rocket',
-        title: '20.200 KM DI ATAS KITA',
-        sub: 'hampir 50 kali orbit ISS',
-        color: acc,
-      });
-    }
 
     pills(K, t, [
       { str: 'KONSTELASI', a: s0('c2s1') + 0.05, b: tSatelit2 + 0.4, icon: 'globe', fill: acc },

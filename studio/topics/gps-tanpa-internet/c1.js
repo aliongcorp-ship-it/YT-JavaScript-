@@ -25,7 +25,7 @@ export function c1(K) {
   const ER = 252;
   const PIN = [642, 716];
   const PHONE = [198, 988];
-  const HERO = [845, 545];
+  const HERO = [775, 545];
   const CHIP = [832, 898];
 
   // the four satellites of the convergence shot: position, size, label
@@ -66,11 +66,11 @@ export function c1(K) {
     A.earth(K, EX, EY, ER, kE, t, { rot: t * 0.008, glowColor: acc, stations: true, equator: true, polarNight: true });
     const kRingLab = rise(t, tInternet + 0.2, 0.5) * span(t, tInternet + 0.2, tTeriak - 0.2);
     if (kRingLab > 0.001) {
-      A.chip(K, 'ORBIT BINTANG', EX - 320, EY - 190, kRingLab, acc, { size: 20 });
-      A.chip(K, '6 LAPANGAN ORBIT', EX + 330, EY - 250, kRingLab, acc, { size: 19 });
+      A.chip(K, 'ORBIT BINTANG', EX - 355, EY - 156, kRingLab, acc, { size: 20 });
+      A.chip(K, '6 LAPANGAN ORBIT', 905, 438, kRingLab, acc, { size: 19 });
       const FACTS1 = ['31 SATELIT AKTIF', '6 BIDANG ORBIT', 'TINGGI 20.200 KM', 'TEMPUH SINYAL 67 MS'];
       FACTS1.forEach((fact, fi) => {
-        K.mono(fact, 836, 922 + fi * 30, 19, 'rgba(220,232,245,0.75)', { ls: 2 });
+        K.mono(fact, 798, 878 + fi * 28, 17, 'rgba(220,232,245,0.75)', { ls: 2 });
       });
       A.chip(K, 'TANPA KUOTA', PHONE[0] + 14, PHONE[1] + 292, kRingLab, acc, { size: 20 });
     }
@@ -83,13 +83,13 @@ export function c1(K) {
         rot: t * 0.008,
         only: ['AMERIKA UTARA', 'AMERIKA SELATAN', 'AFRIKA', 'EROPA', 'ASIA', 'AUSTRALIA'],
       });
-      A.chip(K, 'BUMI', EX + 250, EY - 240, kLab, '#ffffff', { size: 20 });
+      A.chip(K, 'BUMI', EX - 335, EY - 255, kLab, '#ffffff', { size: 20 });
       K.pulse(EX, EY, t, tInternet, acc, { life: 1.1, r0: 40, r1: 220, a: 0.5 });
-      K.leader('STASIUN PEMANTAU', EX - ER * 0.5, EY - ER * 0.22, 252, 700, acc, kLab, {
+      K.leader('STASIUN PEMANTAU', EX - ER * 0.5, EY - ER * 0.22, 140, 618, acc, kLab, {
         sub: 'DI PERMUKAAN BUMI',
         size: 25,
       });
-      K.leader('BUMI DI BAWAH', EX + ER * 0.3, EY + ER * 0.55, 700, 1120, '#ffffff', kLab, {
+      K.leader('BUMI DI BAWAH', EX + ER * 0.3, EY + ER * 0.55, 440, 1196, '#ffffff', kLab, {
         sub: 'SEMUA SINYAL MULAI DI SINI',
         size: 25,
       });
@@ -130,15 +130,15 @@ export function c1(K) {
     // crossed-out wifi badge over the phone on the opening line
     const kBan = rise(t, tInternet - 0.1, 0.45) * span(t, tInternet - 0.1, tTeriak + 0.6);
     if (kBan > 0.001) {
-      K.badge('wifi', PHONE[0] + 96, PHONE[1] - 252, 30, kBan, '#e8ecf2');
-      K.ban(PHONE[0] + 96, PHONE[1] - 252, 36, kBan, {});
+      K.badge('wifi', PHONE[0] + 96, PHONE[1] - 248, 30, kBan, '#e8ecf2');
+      K.ban(PHONE[0] + 96, PHONE[1] - 248, 36, kBan, {});
     }
 
     // ── the shouting satellite (sentence 2) ──
     const kHero = rise(t, s0('c1s2') - 0.05, 0.55) * span(t, s0('c1s2') - 0.05, s0('c1s3') + 0.4);
     if (kHero > 0.001) {
       A.glow(K, HERO[0], HERO[1], 300, acc, 0.14 * kHero);
-      A.satellite(K, HERO[0], HERO[1], 208, 0.14 + Math.sin(t * 0.6) * 0.03, kHero, t, { phase: 3, label: 'GPS' });
+      A.satellite(K, HERO[0], HERO[1], 150, 0.14 + Math.sin(t * 0.6) * 0.03, kHero, t, { phase: 3, label: 'GPS' });
       const kWav = rise(t, tTeriak - 0.15, 0.4) * span(t, tTeriak - 0.15, s0('c1s3') + 0.2);
       A.waveArcs(K, HERO[0] - 60, HERO[1] + 40, 2.35, kWav, t, acc, { n: 3, r1: 150, speed: 0.7 });
       const kEye = rise(t, tTahu - 0.1, 0.45) * span(t, tTahu - 0.1, s0('c1s3') + 0.2);
@@ -149,7 +149,7 @@ export function c1(K) {
       }
       const kHeroChip = rise(t, tTeriak - 0.2, 0.45) * span(t, tTeriak - 0.2, s0('c1s3') + 0.2);
       if (kHeroChip > 0.001) {
-        A.chip(K, 'MEMANCARKAN TERUS', HERO[0] + 30, HERO[1] - 150, kHeroChip, acc, { size: 20 });
+        A.chip(K, 'MEMANCARKAN TERUS', HERO[0] + 112, HERO[1] + 120, kHeroChip, acc, { size: 20 });
         K.pulse(HERO[0] - 30, HERO[1] + 20, t, tTeriak, acc, { life: 0.9, r0: 20, r1: 130, a: 0.6 });
       }
       const kBeam = rise(t, tTeriak - 0.1, 0.5) * span(t, tTeriak - 0.1, s0('c1s3') + 0.2);
@@ -269,7 +269,7 @@ export function c1(K) {
     // sentence 2: the blind satellite card
     const kCard2 = rise(t, tTahu - 0.1, 0.5) * span(t, tTahu - 0.1, tPonsel + 0.7);
     if (kCard2 > 0.001) {
-      row(K, 612, 1008, 398, kCard2, {
+      row(K, 548, 1008, 470, kCard2, {
         h: 118,
         icon: 'eye',
         title: 'SATELIT BUTA',
@@ -280,7 +280,7 @@ export function c1(K) {
     // sentence 3: the chip card
     const kCard3 = rise(t, tPonsel + 0.2, 0.5) * span(t, tPonsel + 0.2, tEmpat + 0.5);
     if (kCard3 > 0.001) {
-      row(K, 612, 1008, 398, kCard3, {
+      row(K, 548, 1008, 470, kCard3, {
         h: 118,
         icon: 'chip',
         title: 'CHIP GNSS',
@@ -292,7 +292,7 @@ export function c1(K) {
     // sentence 5 card: the whole journey in one line
     const kCard5 = rise(t, tOrbit5 + 0.3, 0.5) * span(t, tOrbit5 + 0.3, END - 0.6);
     if (kCard5 > 0.001) {
-      row(K, 612, 1008, 398, kCard5, {
+      row(K, 548, 1008, 470, kCard5, {
         h: 118,
         icon: 'rocket',
         title: 'DARI ORBIT KE LAYAR',

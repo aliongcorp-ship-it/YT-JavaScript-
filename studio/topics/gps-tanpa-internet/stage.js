@@ -114,7 +114,7 @@ export function row(K, x, y, w, k, o = {}) {
   ctx.globalAlpha *= clamp(k);
   K.badge(o.icon, x + 84, y + h / 2, 42, 1, o.color);
   disp(o.title, x + 152, y + h / 2 - 12, K.fit(o.title, w - 200, 46, 800), C.paper, { weight: 800 });
-  sans(o.sub, x + 154, y + h / 2 + 34, 30, C.dim, { weight: 600 });
+  sans(o.sub, x + 154, y + h / 2 + 34, K.fit(o.sub, w - 182, 30, 600), C.dim, { weight: 600 });
   ctx.restore();
 }
 

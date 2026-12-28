@@ -68,15 +68,15 @@ export function c6(K) {
 
     // ── sentence 2a: down through the layers ──
     const kJourney = rise(t, s0('c6s2') - 0.1, 0.55) *
-      span(t, s0('c6s2') - 0.1, tIonosfer + 0.9, 0.35, 0.45);
+      span(t, s0('c6s2') - 0.1, tIonosfer + 0.6, 0.35, 0.45);
     if (kJourney > 0.001) {
       A.signalJourney(K, 92, 462, 896, 478, kJourney, t, acc);
       const LAYER_SEQ = ['LUAR ANGKASA', 'IONOSFER', 'TROPOSFER', 'PERMUKAAN'];
-      const kSeq = rise(t, tFrekuensi - 0.1, 0.45) * span(t, tFrekuensi - 0.1, tIonosfer + 0.7);
+      const kSeq = rise(t, tFrekuensi - 0.1, 0.45) * span(t, tFrekuensi - 0.1, tIonosfer + 0.5);
       if (kSeq > 0.001) {
         K.mono(LAYER_SEQ.join('  >  '), 540, 972, 20, 'rgba(220,232,245,0.7)', { align: 'center', ls: 2 });
       }
-      const kIonLead = rise(t, tFrekuensi - 0.05, 0.5) * span(t, tFrekuensi - 0.05, tIonosfer + 0.7);
+      const kIonLead = rise(t, tFrekuensi - 0.05, 0.5) * span(t, tFrekuensi - 0.05, tIonosfer + 0.5);
       if (kIonLead > 0.001) {
         K.leader('SISA PERLAMBATAN', 620, 462 + 478 * 0.46, 760, 640, acc, kIonLead, {
           sub: 'DI DALAM IONOSFER',
@@ -92,12 +92,12 @@ export function c6(K) {
       A.dualFrequency(K, 92, 462, 896, 478, kDual, t, acc, {});
       const kDualCap = rise(t, tIonosfer + 0.35, 0.5) * span(t, tIonosfer + 0.35, s0('c6s3') - 0.3);
       if (kDualCap > 0.001) {
-        A.caps(K, 'DUA FREKUENSI = SISA BISA DIUKUR', 540, 1006, 31, '#ffffff', {
+        A.caps(K, 'DUA FREKUENSI = SISA BISA DIUKUR', 540, 1116, 31, '#ffffff', {
           align: 'center',
           weight: 800,
           k: kDualCap,
         });
-        K.pulse(827, 900, t, tIonosfer + 0.4, acc, { life: 0.9, r0: 24, r1: 120, a: 0.5 });
+        K.pulse(836, 918, t, tIonosfer + 0.4, acc, { life: 0.9, r0: 24, r1: 120, a: 0.5 });
       }
     }
 
@@ -105,8 +105,8 @@ export function c6(K) {
     const kOne = rise(t, s0('c6s3') - 0.1, 0.55) *
       span(t, s0('c6s3') - 0.1, s0('c6s4') - 0.3, 0.35, 0.5);
     if (kOne > 0.001) {
-      A.satellite(K, 238, 572, 196, 0.14, kOne, t, { phase: 11, label: 'GPS' });
-      A.waveArcs(K, 300, 610, 0.85, kOne, t, acc, { n: 3, r1: 170, speed: 0.6 });
+      A.satellite(K, 302, 572, 150, 0.14, kOne, t, { phase: 11, label: 'GPS' });
+      A.waveArcs(K, 364, 612, 0.85, kOne, t, acc, { n: 3, r1: 170, speed: 0.6 });
       const kPhone6 = rise(t, tArah - 0.1, 0.5) * span(t, tArah - 0.1, s0('c6s4') - 0.3);
       if (kPhone6 > 0.001) {
         A.shadow(K, 832, 1096, 120, 20, 0.38 * kPhone6);
@@ -122,8 +122,8 @@ export function c6(K) {
       }
       const kOW = rise(t, tInternet - 0.1, 0.5) * span(t, tInternet - 0.1, s0('c6s4') - 0.3);
       if (kOW > 0.001) {
-        A.oneWay(K, 332, 622, 748, 842, kOW, t, acc);
-        A.chip(K, 'TANPA BALASAN', 300, 700, kOW, '#e4574c', { size: 20 });
+        A.oneWay(K, 398, 624, 748, 842, kOW, t, acc);
+        A.chip(K, 'TANPA BALASAN', 330, 714, kOW, '#e4574c', { size: 20 });
         A.chip(K, 'TETAP SATU ARAH', 540, 990, kOW, acc, { size: 20 });
         A.chip(K, 'TURUN SAJA', 540, 690, kOW, acc, { size: 21 });
         A.chip(K, 'BALAS? TIDAK BISA', 540, 812, kOW, '#e4574c', { size: 21 });
@@ -131,7 +131,7 @@ export function c6(K) {
         if (kBan6 > 0.001) {
           K.badge('wifi', 832, 668, 28, kBan6, '#e8ecf2');
           K.ban(832, 668, 34, kBan6, {});
-          A.caps(K, 'BUKAN INTERNET', 540, 548, 34, '#ffffff', { align: 'center', weight: 800, k: kBan6 });
+          A.caps(K, 'BUKAN INTERNET', 540, 1086, 34, '#ffffff', { align: 'center', weight: 800, k: kBan6 });
         }
       }
     }
@@ -140,16 +140,18 @@ export function c6(K) {
     const kInt = rise(t, s0('c6s4') - 0.1, 0.6) *
       span(t, s0('c6s4') - 0.1, s0('c6s5') - 0.3, 0.35, 0.5);
     if (kInt > 0.001) {
-      // the satellite, turned away and none the wiser
+      // the satellite, turned away and none the wiser (behind the phone stack)
       const kSatDim = rise(t, s0('c6s4') - 0.05, 0.55) * span(t, s0('c6s4') - 0.05, s0('c6s5') - 0.3);
       if (kSatDim > 0.001) {
-        A.satellite(K, 196, 540, 128, 0.55, kSatDim * 0.75, t, { phase: 2 });
-        K.mono('?', 292, 492, 64, '#ffffff', { align: 'center', ls: 0 });
-        A.chip(K, 'DIA TIDAK TAHU', 196, 640, kSatDim, '#8fa3bd', { size: 19 });
+        A.satellite(K, 258, 548, 118, 0.55, kSatDim * 0.75, t, { phase: 2 });
       }
       A.receiverInternals(K, 92, 486, 896, 452, kInt, t, acc, {
         u: prog(t, s0('c6s4'), tHitung + 0.6),
       });
+      if (kSatDim > 0.001) {
+        K.mono('?', 482, 468, 64, '#ffffff', { align: 'center', ls: 0 });
+        A.chip(K, 'DIA TIDAK TAHU', 258, 458, kSatDim, '#8fa3bd', { size: 19 });
+      }
       const kSteps6 = rise(t, tHitung - 0.2, 0.5) * span(t, tHitung - 0.2, s0('c6s5') - 0.3);
       if (kSteps6 > 0.001) {
         A.decodeSteps(K, 92, 956, 896, kSteps6, t, acc, {
