@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "slug": "juice-jacking-bandara",
+    "channel": "JavaScript-28",
+    "title": "Bahaya Colok Charger di Bandara? Waspadai Serangan Juice Jacking!",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 60,
+    "lead": 0.8,
+    "gap": 0.95,
+    "chapterGap": 2.8,
+    "tail": 7.5,
+    "file": "juice-jacking-bandara.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": ["SATU COLOKAN", "BISA DICURI?"],
+      "accent": "#f2c14e",
+      "sentences": [
+        { "id": "c1s1", "label": "KEJUTAN", "text": "Satu colokan charger gratis di bandara bisa mencuri semua fotomu tanpa kamu sadari sama sekali." },
+        { "id": "c1s2", "label": "NAMA SERANGAN", "text": "Itu namanya juice jacking, serangan siber yang menyelinap lewat kabel USB biasa." },
+        { "id": "c1s3", "label": "TANPA RETAS", "text": "Pelakunya tidak perlu meretas Wi-Fi atau menebak kata sandi kamu sama sekali." },
+        { "id": "c1s4", "label": "SATU PORT", "text": "Cukup satu port USB publik yang sudah dipasangi perangkat penyerang secara diam-diam." },
+        { "id": "c1s5", "label": "PERINGATAN FBI", "text": "FBI sudah memperingatkan publik sejak tahun [dua ribu dua puluh tiga|2023] soal bahaya ini." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ["USB ITU", "DUA JALUR"],
+      "accent": "#5b9cf5",
+      "sentences": [
+        { "id": "c2s1", "label": "DUA JALUR", "text": "Kabel USB itu sebenarnya dua jalur berbeda yang berjalan bersamaan di dalamnya." },
+        { "id": "c2s2", "label": "LISTRIK", "text": "Satu jalur listrik [lima volt|5 volt] yang tugasnya hanya mengisi baterai HP kamu." },
+        { "id": "c2s3", "label": "DATA", "text": "Satu jalur data untuk memindah foto, kontak, pesan, dan semua file penting." },
+        { "id": "c2s4", "label": "PERCAYA", "text": "Saat kamu mencolok kabel, HP langsung mengira itu komputer tepercaya milikmu." },
+        { "id": "c2s5", "label": "PENYAMAR", "text": "Padahal di ujung kabel sana bisa jadi komputer penyerang yang sedang menyamar." }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": ["CARA KERJA", "SERANGANNYA"],
+      "accent": "#e4574c",
+      "sentences": [
+        { "id": "c3s1", "label": "PASANG ALAT", "text": "Penyerang memasang perangkat kecil di dalam port charger publik yang ramai." },
+        { "id": "c3s2", "label": "MENYAMAR", "text": "Perangkat itu menyamar jadi charger biasa yang terlihat benar-benar normal." },
+        { "id": "c3s3", "label": "TAWARAN DATA", "text": "Begitu HP terhubung, perangkat itu langsung menawarkan akses data ke HP kamu." },
+        { "id": "c3s4", "label": "TEKAN SETUJU", "text": "Kalau kamu menekan setuju tanpa pikir panjang, malware bisa langsung masuk." },
+        { "id": "c3s5", "label": "DICURI", "text": "Foto, kontak, pesan, bahkan kata sandi bisa dicuri diam-diam tanpa jejak." }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": ["RISIKO", "NYATA"],
+      "accent": "#f0a33c",
+      "sentences": [
+        { "id": "c4s1", "label": "BUKAN RUSAK", "text": "Risikonya bukan cuma baterai jadi rusak atau daya tahannya berkurang drastis." },
+        { "id": "c4s2", "label": "DATA DISALIN", "text": "Data di HP bisa disalin, disadap, atau diganti isinya diam-diam oleh penyerang." },
+        { "id": "c4s3", "label": "DAYA TAK STABIL", "text": "Ada juga risiko daya tidak stabil yang merusak baterai pelan-pelan dari dalam." },
+        { "id": "c4s4", "label": "RAMAI", "text": "Di bandara yang ramai, satu port dipakai bergantian oleh banyak orang setiap hari." },
+        { "id": "c4s5", "label": "TAK TAHU", "text": "Kamu tidak pernah tahu siapa yang mencolok di port itu sebelumnya sebelum kamu." }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": ["CARA AMAN", "MENGECAS"],
+      "accent": "#a78bfa",
+      "sentences": [
+        { "id": "c5s1", "label": "POWER BANK", "text": "Cara paling aman adalah memakai power bank milik sendiri yang kamu bawa." },
+        { "id": "c5s2", "label": "BAWA SENDIRI", "text": "Atau bawa charger dan kabel dari rumah yang sudah kamu percaya sepenuhnya." },
+        { "id": "c5s3", "label": "DATA BLOCKER", "text": "Kalau terpaksa memakai port publik, gunakan data blocker USB yang kecil." },
+        { "id": "c5s4", "label": "HANYA LISTRIK", "text": "Alat kecil itu memutus jalur data sehingga hanya listrik yang bisa lewat." },
+        { "id": "c5s5", "label": "MATIKAN DATA", "text": "Matikan juga akses data dan hindari mode transfer file saat mengecas di tempat umum." }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": ["INGAT", "INI"],
+      "accent": "#2fbf87",
+      "sentences": [
+        { "id": "c6s1", "label": "GRATIS", "text": "Ingat baik-baik, charger gratis belum tentu aman untuk HP kamu sendiri." },
+        { "id": "c6s2", "label": "KERUGIAN", "text": "Satu detik hemat waktu bisa berubah jadi kerugian yang sangat besar nantinya." },
+        { "id": "c6s3", "label": "PILIH SENDIRI", "text": "Pilih power bank sendiri, atau charger yang sudah kamu percaya dari rumah." },
+        { "id": "c6s4", "label": "PERNAH LIHAT", "text": "Pernahkah kamu melihat charger mencurigakan di bandara atau stasiun kereta?" },
+        { "id": "c6s5", "label": "KOMENTAR", "text": "Tulis pengalamanmu di komentar, dan jangan lupa subscribe channel ini!" }
+      ]
+    }
+  ]
+}
