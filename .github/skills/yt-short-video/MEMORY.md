@@ -137,3 +137,29 @@ also live in `AGENTS.md` → "Lessons that cost time".
   `vo/` and `out/` survive only if still present), then `npm ci` in `studio/`.
 - No audio, no video, no image generation in the sandbox: VO is built only by the runner,
   every visual is drawn with code, and the pipeline never writes WAV.
+
+## Full-2D topic pattern II — `gps-tanpa-internet` (28 Dec 2026)
+
+- **Precomputed data module (`geo.js`)**: continent outlines, star catalogue, city lights,
+  the 31-satellite catalogue, orbital elements, rivers/lakes/currents, clock ticks and the
+  hourly drift table live as exported tables (generated once by a Python script, then
+  committed). `art.js` imports them; the per-frame code stays fast and deterministic.
+  This is also how the topic reaches the owner's ≥10,000-line visual-code budget
+  (10,131 lines of `*.js` in the topic folder: kit 1476 + stage 265 + geo 2147 + art ~4450 +
+  scenes/chapters/look). Verify with `wc -l topics/<slug>/*.js | tail -1` before dispatch.
+- **Trilateration stage geometry** (`art.js: trilatStage`): receiver at `(cx, cy + 0.45R)`,
+  the two upper satellites at `cy - 0.30R`, so the mirror candidate lands at
+  `cy - 1.05R` — below the pill row. The limb circle (centre `cy - 2.6R`, radius `3.05R`)
+  passes exactly through the receiver. Getting the mirror point above the pills was the
+  one geometry bug worth a fix round.
+- **Chapter-aware camera** (`scenes.js`): per-chapter zoom/drift arrays blended over 1.6 s
+  at chapter edges; drift stays ≤6 px, inside the 48 px overscan budget.
+- **Glyph budget**: the subset fonts carry no `×`, `°`, `Δ`, `≈`, `→`. Draw the cross
+  (`mulX`), draw the degree arc (`degArc`), and spell degrees/microseconds out
+  ("DERAJAT", "MIKRODETIK"). A `>` join is safe in mono labels.
+- **`stat()` needs height**: its value sits at `y + h - 122`, so with h≈118 the number
+  lands on the card's top edge. Use `row()` for compact bottom cards.
+- **Timing knobs** for 317 spoken words / 31 sentences at `+4%`: lead 0.8, gap 1.15,
+  chapterGap 3.2, tail 8.5 → ≈160 s estimate (target band 150–179 s).
+- Facts are recorded in `studio/research/gps-tanpa-internet-2026-12-28.md` (31 satellites,
+  6 planes, 55°, 20,200 km, +45/−7/+38 µs/day, 10,22999999543 MHz, 3–5 m).

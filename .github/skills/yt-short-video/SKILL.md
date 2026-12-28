@@ -148,3 +148,14 @@ Commit the topic sources (no media, no voice-over) and record anything that cost
 and `MEMORY.md` (same folder) — MEMORY.md holds the durable production facts: timing calibration,
 the scan rule and fix pattern, Raster/pro3d API behaviour, workflow gotchas, the stand-in `vo.json`
 recipe. Read MEMORY.md before starting a topic; update it whenever a run produces a new verified fact.
+
+## 8. Data-heavy full-2D topics (added by `gps-tanpa-internet`)
+
+When a topic needs real-world structure (continents, a satellite catalogue, clock tables),
+put the numbers in a committed data module (`geo.js` in the topic folder: exported tables,
+generated once by a small Python script) and import them from `art.js`. The renderer stays
+deterministic and fast, and the tables double as the drawn detail (landmasses, city lights,
+the 31-satellite roster). The owner also asks for ≥10,000 lines of visual code per topic —
+count `wc -l topics/<slug>/*.js` including the shared `kit.js`/`stage.js` before dispatch,
+and reach the budget with data tables and genuinely staged annotations, never filler.
+Font-subset glyphs (`× ° Δ ≈ →` are missing) are drawn by hand or spelled out; see MEMORY.md.

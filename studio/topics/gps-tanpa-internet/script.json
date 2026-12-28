@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "slug": "gps-tanpa-internet",
+    "channel": "JavaScript-28",
+    "title": "Bagaimana GPS Tahu Posisi Kita Tanpa Internet? Jawabannya Waktu, Bukan Lokasi",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 60,
+    "lead": 0.8,
+    "gap": 1.15,
+    "chapterGap": 3.2,
+    "tail": 8.5,
+    "file": "gps-tanpa-internet.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": [
+        "TANPA INTERNET,",
+        "TANPA BALASAN"
+      ],
+      "accent": "#7cc6fe",
+      "sentences": [
+        {
+          "id": "c1s1",
+          "label": "TANPA INTERNET",
+          "text": "GPS menentukan posisi kita — tanpa internet, tanpa menelepon satelit."
+        },
+        {
+          "id": "c1s2",
+          "label": "SATELIT BUTA",
+          "text": "Bahkan satelitnya tidak tahu kita ada. Ia hanya terus berteriak."
+        },
+        {
+          "id": "c1s3",
+          "label": "PONSEL HITUNG",
+          "text": "Yang menghitung posisi? Ponsel kita sendiri — dari selisih waktu."
+        },
+        {
+          "id": "c1s4",
+          "label": "EMPAT SATELIT",
+          "text": "Empat satelit, empat jarak, satu titik yang bertemu."
+        },
+        {
+          "id": "c1s5",
+          "label": "CARA KERJA",
+          "text": "Ini cara kerjanya, dari orbit dua puluh ribu kilometer sampai ke layar."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": [
+        "31 SATELIT,",
+        "6 BIDANG ORBIT"
+      ],
+      "accent": "#f2c14e",
+      "sentences": [
+        {
+          "id": "c2s1",
+          "label": "KONSTELASI",
+          "text": "Konstelasinya bukan dua atau tiga satelit."
+        },
+        {
+          "id": "c2s2",
+          "label": "31 SATELIT",
+          "text": "Tiga puluh satu satelit operasional, terbagi enam bidang orbit."
+        },
+        {
+          "id": "c2s3",
+          "label": "55 DERAJAT",
+          "text": "Masing-masing miring [lima puluh lima|55] derajat, dua kali mengelilingi Bumi sehari."
+        },
+        {
+          "id": "c2s4",
+          "label": "20.200 KM",
+          "text": "Ketinggiannya [dua puluh ribu dua ratus|20.200] kilometer."
+        },
+        {
+          "id": "c2s5",
+          "label": "MINIMAL 4",
+          "text": "Dari hampir titik mana pun, minimal [empat|4] satelit di atas cakrawala."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": [
+        "WAKTU",
+        "MENJADI JARAK"
+      ],
+      "accent": "#5b9cf5",
+      "sentences": [
+        {
+          "id": "c3s1",
+          "label": "DUA HAL",
+          "text": "Setiap satelit terus memancarkan dua hal: posisi dan waktu."
+        },
+        {
+          "id": "c3s2",
+          "label": "CAHAYA",
+          "text": "Sinyalnya berjalan secepat cahaya — [dua ratus sembilan puluh sembilan ribu tujuh ratus sembilan puluh dua|299.792] kilometer per detik."
+        },
+        {
+          "id": "c3s3",
+          "label": "SELISIH WAKTU",
+          "text": "Ponsel mencatat selisih waktu itu, lalu mengalikannya dengan kecepatan cahaya."
+        },
+        {
+          "id": "c3s4",
+          "label": "PSEUDORANGE",
+          "text": "Hasilnya jarak ke satelit — yang disebut pseudorange."
+        },
+        {
+          "id": "c3s5",
+          "label": "PERMUKAAN BOLA",
+          "text": "Satu satelit hanya memberi tahu: kamu ada di permukaan bola ini."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": [
+        "EMPAT BOLA,",
+        "SATU TITIK"
+      ],
+      "accent": "#a78bfa",
+      "sentences": [
+        {
+          "id": "c4s1",
+          "label": "DUA BOLA",
+          "text": "Dua bola bertemu di sebuah lingkaran."
+        },
+        {
+          "id": "c4s2",
+          "label": "TIGA BOLA",
+          "text": "Tiga bola menyisakan dua titik — satunya di angkasa, buang."
+        },
+        {
+          "id": "c4s3",
+          "label": "TITIK BENAR",
+          "text": "Titik yang benar? Yang keempat menutupnya."
+        },
+        {
+          "id": "c4s4",
+          "label": "JAM MURAH",
+          "text": "Satelit keempat sebenarnya bukan untuk posisi — tapi untuk jam ponsel kita yang murah."
+        },
+        {
+          "id": "c4s5",
+          "label": "EMPAT TEBAKAN",
+          "text": "Empat satelit, empat tak dikenal, diselesaikan bersamaan."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": [
+        "JAM ATOM,",
+        "KOREKSI EINSTEIN"
+      ],
+      "accent": "#e4574c",
+      "sentences": [
+        {
+          "id": "c5s1",
+          "label": "JAM ATOM",
+          "text": "Ini sebabnya jam satelit harus sepresisi atom."
+        },
+        {
+          "id": "c5s2",
+          "label": "1 MIKRODETIK",
+          "text": "Kesalahan [satu|1] mikrodetik sama dengan [tiga ratus|300] meter."
+        },
+        {
+          "id": "c5s3",
+          "label": "LEBIH CEPAT",
+          "text": "Tapi jam di orbit berjalan lebih cepat — gravitasi Bumi lebih lemah di sana."
+        },
+        {
+          "id": "c5s4",
+          "label": "45 MINUS 7",
+          "text": "Relativitas umum menambah [empat puluh lima|45] mikrodetik per hari; gerakannya mengurangi [tujuh|7]."
+        },
+        {
+          "id": "c5s5",
+          "label": "38 MIKRODETIK",
+          "text": "Sisanya [tiga puluh delapan|38] mikrodetik — [sebelas|11] kilometer per hari kalau dibiarkan."
+        },
+        {
+          "id": "c5s6",
+          "label": "PRAASETEL",
+          "text": "Maka jamnya diprasetel di Bumi: [sepuluh koma dua dua sembilan sembilan sembilan sembilan sembilan sembilan lima empat tiga|10,22999999543] megahertz."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": [
+        "AKURAT 3-5 METER,",
+        "TETAP SATU ARAH"
+      ],
+      "accent": "#2fbf87",
+      "sentences": [
+        {
+          "id": "c6s1",
+          "label": "3-5 METER",
+          "text": "Dengan koreksi itu, GPS sipil akurat [tiga sampai lima|3-5] meter."
+        },
+        {
+          "id": "c6s2",
+          "label": "IONOSFER",
+          "text": "Sinyal dua frekuensi menyisakan sisa, termasuk perlambatan di ionosfer."
+        },
+        {
+          "id": "c6s3",
+          "label": "SATU ARAH",
+          "text": "Jadi GPS bukan internet dan bukan dua arah — cuma radio satu arah."
+        },
+        {
+          "id": "c6s4",
+          "label": "PONSEL HITUNG",
+          "text": "Satelit tidak tahu kamu di mana. Ponselmu yang menghitung."
+        },
+        {
+          "id": "c6s5",
+          "label": "KOMENTAR",
+          "text": "Posisi kamu sekarang? Cek di peta, lalu tulis di komentar."
+        }
+      ]
+    }
+  ]
+}
