@@ -87,9 +87,8 @@ export function frameGrid(K, x, y, w, h, k = 1, o = {}) {
         }
       }
       ctx.restore();
-      // kind marker
+      // kind marker (still under the outer alpha, outside the clip)
       K.mono(kind, fx + 8, fy + 20, 17, kind === 'I' ? acc : 'rgba(232,238,245,0.55)', { ls: 1 });
-      ctx.restore();
     }
   }
   ctx.restore();

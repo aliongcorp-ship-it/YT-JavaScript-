@@ -113,21 +113,6 @@ def main() -> None:
         if not (vo / name).exists():
             sys.exit(f"build: {vo / name} is missing (run the voice-over step first)")
     meta = json.loads((ROOT / "topics" / topic / "script.json").read_text(encoding="utf-8"))["meta"]
-    # TEMP DEBUG: publish the real voice-over timeline as an annotation so a one-frame jump can be
-    # traced to the exact word that triggers it (the runner's vo.json is not downloadable).
-    _vo = json.loads((vo / "vo.json").read_text(encoding="utf-8"))
-    _rows = []
-    for _ch in _vo["chapters"]:
-        _rows.append(f"{_ch['id']} {_ch['start']:.2f}-{_ch['end']:.2f}")
-        for _s in _ch["sentences"]:
-            _rows.append(f"  {_s['id']} {_s['start']:.2f}-{_s['end']:.2f}")
-    _anchor = {}
-    for _ch in _vo["chapters"]:
-        for _s in _ch["sentences"]:
-            for _u in _s["units"]:
-                if _u["show"] in ("30%", "5Mbps", "240p"):
-                    _anchor[_u["show"]] = f"{_u['s']:.2f}"
-    print(f"::error title=vo-timeline::{_rows} anchors={_anchor} total={_vo['total']:.2f}", flush=True)
     (OUT / "logs").mkdir(parents=True, exist_ok=True)
     ffmpeg = find_ffmpeg()
     env = dict(os.environ, FFMPEG=ffmpeg)
