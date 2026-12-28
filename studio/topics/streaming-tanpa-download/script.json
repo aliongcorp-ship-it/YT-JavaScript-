@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "slug": "streaming-tanpa-download",
+    "channel": "JavaScript-28",
+    "title": "Kenapa Video Bisa Diputar Tanpa Didownload? Ini Rahasianya",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+4%",
+    "fps": 60,
+    "lead": 0.8,
+    "gap": 1.0,
+    "chapterGap": 3.0,
+    "tail": 8.0,
+    "file": "streaming-tanpa-download.mp4"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": [
+        "Klik play, video langsung jalan,",
+        "tanpa download file"
+      ],
+      "accent": "#e9b44c",
+      "sentences": [
+        {
+          "id": "c1s1",
+          "label": "KLIK PLAY",
+          "text": "Kamu klik play, dan dalam sepersekian detik video sudah berjalan."
+        },
+        {
+          "id": "c1s2",
+          "label": "FILE FILM",
+          "text": "Padahal satu file film bisa [dua gigabyte|2GB], lebih besar dari sisa memori HP-mu."
+        },
+        {
+          "id": "c1s3",
+          "label": "BUKAN FILE UTUH",
+          "text": "Yang kamu tonton sebenarnya bukan file utuh, melainkan potongan kecil."
+        },
+        {
+          "id": "c1s4",
+          "label": "SEGMEN",
+          "text": "Potongan itu dikirim satu per satu, tepat pada saat dibutuhkan, bukan semuanya sekaligus."
+        },
+        {
+          "id": "c1s5",
+          "label": "STREAMING",
+          "text": "Caranya disebut streaming, dan logikanya jauh lebih sederhana dari dugaan."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": [
+        "Video dipotong jadi segmen,",
+        "lalu dikirim berurutan"
+      ],
+      "accent": "#6fb3c4",
+      "sentences": [
+        {
+          "id": "c2s1",
+          "label": "POTONGAN PENDEK",
+          "text": "Server memotong video jadi segmen pendek, biasanya [dua sampai sepuluh detik|2-10] detik."
+        },
+        {
+          "id": "c2s2",
+          "label": "MANIFEST",
+          "text": "Sebelum gambar muncul, HP meminta daftar isi yang disebut manifest."
+        },
+        {
+          "id": "c2s3",
+          "label": "DAFTAR PUTAR",
+          "text": "Manifest itu seperti daftar putar: urutan segmen, kualitas, dan alamatnya, semua dalam satu file kecil."
+        },
+        {
+          "id": "c2s3b",
+          "label": "FILE KECIL",
+          "text": "Daftar itu kecil, hanya beberapa kilobita, jadi datangnya hampir instan."
+        },
+        {
+          "id": "c2s4",
+          "label": "SAMBUNG-MENYAMBUNG",
+          "text": "HP mengambil segmen pertama, memutarnya, sambil menarik segmen berikutnya."
+        },
+        {
+          "id": "c2s5",
+          "label": "HTTP",
+          "text": "Semuanya lewat HTTP, protokol yang sama dengan membuka website."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": [
+        "Buffer menahan",
+        "guncangan jaringan"
+      ],
+      "accent": "#8fa9c9",
+      "sentences": [
+        {
+          "id": "c3s1",
+          "label": "TIDAK STABIL",
+          "text": "Masalahnya, internet tidak pernah benar-benar stabil; kecepatannya bisa naik turun drastis dalam hitungan detik."
+        },
+        {
+          "id": "c3s2",
+          "label": "CADANGAN",
+          "text": "Supaya gambar tidak berhenti, HP menyimpan kelebihan segmen di buffer."
+        },
+        {
+          "id": "c3s3",
+          "label": "DETIK DI DEPAN",
+          "text": "Pemain biasanya menyiapkan cadangan beberapa detik sampai belasan detik di depan."
+        },
+        {
+          "id": "c3s4",
+          "label": "SAAT JATUH",
+          "text": "Saat jaringan turun, pemutaran tetap jalan memakai isi buffer itu."
+        },
+        {
+          "id": "c3s5",
+          "label": "BUFFER HABIS",
+          "text": "Kalau cadangan habis, barulah muncul lingkaran loading."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": [
+        "Codec memangkas video",
+        "jadi 600x lebih kecil"
+      ],
+      "accent": "#d98c5f",
+      "sentences": [
+        {
+          "id": "c4s1",
+          "label": "PERKECIL",
+          "text": "Tapi memotong saja tidak cukup; videonya harus diperkecil dulu dengan trik khusus."
+        },
+        {
+          "id": "c4s2",
+          "label": "VIDEO MENTAH",
+          "text": "Video [seribu delapan puluh p|1080p] [enam puluh fps|60fps] mentah butuh sekitar [tiga gigabit|3Gbps] per detik."
+        },
+        {
+          "id": "c4s3",
+          "label": "HASIL KOMPRESI",
+          "text": "Codec seperti H.264 atau AV1 memangkasnya jadi sekitar [lima megabit|5Mbps]."
+        },
+        {
+          "id": "c4s4",
+          "label": "HANYA PERUBAHAN",
+          "text": "Kuncinya: hanya perubahan antar frame yang dikirim, bukan gambar berulang."
+        },
+        {
+          "id": "c4s5",
+          "label": "AV1",
+          "text": "AV1 bahkan lebih irit sekitar [tiga puluh persen|30%] dibanding H.264."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": [
+        "Server tetangga dan",
+        "kualitas yang berubah sendiri"
+      ],
+      "accent": "#8fc0a9",
+      "sentences": [
+        {
+          "id": "c5s1",
+          "label": "SERVER TETANGGA",
+          "text": "Lalu ada server tetangga, yang disimpan di kota dekat kamu."
+        },
+        {
+          "id": "c5s2",
+          "label": "CDN",
+          "text": "Namanya CDN, tugasnya memangkas jarak dan menahan antrean, jadi kamu tidak menembak ke server pusat yang jauh."
+        },
+        {
+          "id": "c5s3",
+          "label": "BERUBAH SENDIRI",
+          "text": "Kualitasnya juga bisa berubah di tengah film tanpa berhenti."
+        },
+        {
+          "id": "c5s3b",
+          "label": "KECEPATAN FISIKA",
+          "text": "Di kabel serat, seribu kilometer ditempuh hanya dalam lima milidetik."
+        },
+        {
+          "id": "c5s4",
+          "label": "ADAPTIVE BITRATE",
+          "text": "Itu adaptive bitrate: satu segmen punya banyak versi, [dua ratus empat puluh p|240p] sampai [empat K|4K]."
+        },
+        {
+          "id": "c5s5",
+          "label": "NAIK ATAU TURUN",
+          "text": "Jaringan lebar? Naik. Sempit? Turun dulu, jangan berhenti."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": [
+        "Streaming itu",
+        "manajemen antrean"
+      ],
+      "accent": "#e9b44c",
+      "sentences": [
+        {
+          "id": "c6s1",
+          "label": "RINGKASAN",
+          "text": "Jadi streaming bukan keajaiban, melainkan manajemen antrean."
+        },
+        {
+          "id": "c6s2",
+          "label": "EMPAT LANGKAH",
+          "text": "Potong, simpan, tebak kecepatan, lalu kirim secukupnya; begitu seterusnya sampai habis."
+        },
+        {
+          "id": "c6s3",
+          "label": "PATOKAN",
+          "text": "Patokannya: [lima megabit|5Mbps] untuk [seribu delapan puluh p|1080p], [dua puluh lima megabit|25Mbps] untuk [empat K|4K]."
+        },
+        {
+          "id": "c6s4",
+          "label": "JANGAN MAKSA",
+          "text": "Paksa [empat K|4K] di sinyal 4G? Siap-siap menunggu."
+        },
+        {
+          "id": "c6s5",
+          "label": "JAVASCRIPT-28",
+          "text": "Ikuti JavaScript-28 untuk bahas teknologi tanpa ribet."
+        }
+      ]
+    }
+  ]
+}
