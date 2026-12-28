@@ -260,19 +260,19 @@ export function degArc(K, x, y, r, color, k = 1) {
 
 /* ── Earth ─────────────────────────────────────────────────────────────── */
 
-/** One continent outline from unit-disc points, transformed into the disc of radius r. */
+/** One continent outline traced onto the current path from unit-disc points.
+ *  (No Path2D: the Node render shim does not provide it.) */
 function landPath(ctx, cx, cy, r, pts, rot) {
-  const p = new Path2D();
   const cs = Math.cos(rot);
   const sn = Math.sin(rot);
+  ctx.beginPath();
   pts.forEach(([ux, uy], i) => {
     const x = cx + (ux * cs - uy * sn) * r;
     const y = cy + (ux * sn + uy * cs) * r;
-    if (i === 0) p.moveTo(x, y);
-    else p.lineTo(x, y);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
   });
-  p.closePath();
-  return p;
+  ctx.closePath();
 }
 
 /**
@@ -325,9 +325,9 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
   ctx.strokeStyle = LAND_LINE;
   ctx.lineWidth = Math.max(1.2, r * 0.006);
   for (const name of Object.keys(CONTINENTS)) {
-    const path = landPath(ctx, cx, cy, r, CONTINENTS[name], rot);
-    ctx.fill(path);
-    ctx.stroke(path);
+    landPath(ctx, cx, cy, r, CONTINENTS[name], rot);
+    ctx.fill();
+    ctx.stroke();
   }
   // rivers stroked over the land, lakes filled as dark glass
   const csR = Math.cos(rot);
@@ -347,8 +347,8 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
   }
   ctx.fillStyle = 'rgba(90,140,190,0.6)';
   for (const name of Object.keys(LAKES)) {
-    const path = landPath(ctx, cx, cy, r, LAKES[name], rot);
-    ctx.fill(path);
+    landPath(ctx, cx, cy, r, LAKES[name], rot);
+    ctx.fill();
   }
   // ocean current swirls: dashed spiral arcs on the open water
   ctx.strokeStyle = 'rgba(150,200,240,0.34)';

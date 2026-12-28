@@ -163,3 +163,6 @@ also live in `AGENTS.md` → "Lessons that cost time".
   chapterGap 3.2, tail 8.5 → ≈160 s estimate (target band 150–179 s).
 - Facts are recorded in `studio/research/gps-tanpa-internet-2026-12-28.md` (31 satellites,
   6 planes, 55°, 20,200 km, +45/−7/+38 µs/day, 10,22999999543 MHz, 3–5 m).
+- **No `Path2D` in the render shim**: `new Path2D()` throws `ReferenceError` in the Node
+  smoke render (the scene-check step does not draw, so it passes anyway). Trace outlines
+  directly on the context (`beginPath` + `moveTo/lineTo` + `closePath`) and `fill()`/`stroke()`.
