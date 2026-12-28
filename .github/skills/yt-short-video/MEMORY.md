@@ -1,7 +1,9 @@
 # Production memory — yt-short-video
 
 Durable, verified facts from completed runs (video #23, kenapa-harga-naik, 16 December 2026;
-video #24, dolar-berapa-rupiah, 17 December 2026 — first full-2D build).
+video #24, dolar-berapa-rupiah, 17 December 2026 — first full-2D build; juice-jacking-bandara,
+28 December 2026 — first full-2D topic built from scratch on the Arena branch, run 52207587762,
+10 m 43 s end to end, delivered 1080×1920 60 fps, 157.449 s, 21.7 MB).
 Read before starting a topic; keep it current after every run that cost time. Gotcha-style lessons
 also live in `AGENTS.md` → "Lessons that cost time".
 
