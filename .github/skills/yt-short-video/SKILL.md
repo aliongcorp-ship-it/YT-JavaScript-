@@ -63,6 +63,12 @@ field. The Node canvas backend draws every frame; no browser.
   unchanged. Anchor every entrance at `s0(sentence) ± pad` — never at the sentence's last
   word — and verify each figure/stamp/pill against the art beneath it with stills (see
   `MEMORY.md` → "Full-2D topic pattern").
+- Full-2D layout budget (measured on #24 and the juice-jacking build): pills at y 392 with the
+  plate top ≈359, captions below 1380, floor line 1348. A `K.stamp` belongs at **y 480** — at
+  520 it touches the pill row. A wide hero that carries a top ornament (sign, mast, roof
+  detail) needs headroom: scale ≈0.6 and centre ≈y 720. Anything drawn wider than ~600 px at
+  scale 1 will reach the pills or the caption scrim, so size heroes against those two bands
+  first, then check the middle.
 - Each chapter module returns `{ draw(t), over(t) }`; `over()` is drawn after the HUD, so anything in
   the bottom scrim (y 1330–1500) belongs there. `scenes.js` exposes `camera(t)` and, for a plate
   topic, `warm()` (build every plate).
@@ -84,6 +90,10 @@ field. The Node canvas backend draws every frame; no browser.
 - The agent checks layout with preview stills (`npm ci`, then `node tools/still.mjs <slug> --t 1,5,9
   --out /tmp/stills`; it needs `vo/vo.json`) and runs `node --check` on every file; the runner's scene
   check and smoke test (every 45th frame) report the first runtime error as an annotation on the run.
+  When the agent cannot see an image, prove the layout numerically instead of guessing: sample one
+  pixel column through the region with ImageMagick (`convert f.jpg -crop 12x760+X+Y +repage txt:-`,
+  then print the colours per row — see `MEMORY.md` → "Full-2D topic pattern"). A light band that ends
+  before a dark band proves clear space; an interrupted band proves a collision.
 
 ## 4. Package text
 

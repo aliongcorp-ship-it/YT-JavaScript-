@@ -275,6 +275,14 @@ run only on the GitHub Actions runner:
 - Check framing with numbers, not by eye: print the screen box of every visible prop at a few times
   and look for a box that leaves the frame (x < 40 or x > 1040) or reaches the caption area
   (y > 1380). A box does not prove that the prop is visible; confirm with a still.
+- Full-2D layout budget: pills at y 392 (plate top ≈359) and captions below 1380 are reserved. A
+  `K.stamp` belongs at y 480 — at 520 it collides with the pill row. A hero that carries a top
+  ornament (sign, mast, roof) needs headroom: scale ≈0.6, centre ≈y 720, and the ornament must
+  still clear the pill plate. Fix the geometry in the numbers before rendering sheets.
+- Prove a layout numerically when a still cannot be read: ImageMagick is in the sandbox (PIL and
+  numpy are not). `convert f.jpg -crop 12x760+X+Y +repage txt:-` then print one colour per row —
+  a light band (pill plate) that ends before a dark band (hero) is clear space, an interrupted
+  band is a collision.
 - An effect that grows from a prop is drawn in front of whatever stands in its way: keep its radius
   below the distance to the neighbouring prop. The speaker's ripple stays under 0.8 for that reason.
 - The font subset has no `≠` or `≈`; InterTight has no `→` (tofu). Use plain words or JetBrains Mono.

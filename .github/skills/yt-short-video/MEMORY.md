@@ -68,6 +68,26 @@ also live in `AGENTS.md` → "Lessons that cost time".
 - CI end-to-end for 4849 frames: **7 m 36 s** with 4 shards (scene check + render + QA +
   scan + upload) — much faster than plates. Folder on Drive is `<slug>` with
   `<slug>.mp4` + `Paket-Video.txt` (26.5 MB for #24).
+- **Stamp baseline is y 480, not 520.** A stamp centred at 520 collides with the pill row
+  (pills y 392, plate top ≈359) whenever the chapter hero rises behind it; 480 clears the
+  pills with margin. Applies to every `K.stamp(...)` in a full-2D chapter.
+- Hero objects that carry their own top ornament (the `airportTerminal` BANDARA sign + plane
+  at `-h/2-46s` / `-h/2-78s`) need headroom: scale the building to ≈0.6 and centre it at
+  y ≈720 so the sign sits ≈50 px under the pill row. Wide heroes at 0.75+ always touch the
+  pills or the caption scrim.
+- `art.shieldTag` label must fit the plate: 300 px wide clipped `DATA / DAYA` at 28 px —
+  360 px wide with 24 px type reads clean. Same check for `art.attackerBox` (300 px wide,
+  22 px label) before dispatch.
+- **Verifying a layout without vision**: ImageMagick is installed in the sandbox even though
+  PIL/numpy are not. Sample one column through the region and print the colours:
+  `convert f.jpg -crop 12x760+534+240 +repage txt:- | awk -F'[,:() ]+' 'NR>1{y=$2+240; if(y%8==0)
+  printf "%d rgb(%d,%d,%d)\n", y,$4,$5,$6}'`. A light band (pill plate ≈ rgb(185,76)) ending
+  well above a dark band (hero) proves no overlap; a band interrupted mid-height proves a
+  collision. Use it on the pill row, the stamp, and the caption scrim.
+- `tools/scan.mjs` cannot run in the sandbox (no `ffmpeg`); use
+  `node tools/still.mjs <slug> --diff a,b` per window and apply the rule in python. A chapter
+  boundary legitimately shows one isolated single-frame spike (the wipe cut) with a smooth
+  ramp on both sides — that is the designed transition, not a defect.
 
 ## Geometry / Raster gotchas (`pro3d.js`)
 
