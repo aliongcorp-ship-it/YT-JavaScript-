@@ -34,11 +34,24 @@ export function createHud({ ctx, W, H, vo }) {
       if (s.label) labels.push({ text: s.label, color: ch.accent, start: s.start + 0.05 });
     }
   }
+  // A chunk that is followed by another one inside the sentence is held past its own audio and
+  // leaves in a dissolve: two chunks that swap in the same frame read as a one-frame pop.
   chunks.forEach((c, i) => {
     const n = chunks[i + 1];
     c.show = c.start - 0.08;
-    c.hide = n && n.start - c.end < 1.0 ? n.start - 0.08 : c.end + 0.5;
+    c.out = null;
+    c.hide = n && n.start - c.end < 1.0 ? n.start + 0.06 : c.end + 0.5;
   });
+  // the outgoing chunk starts fading before the next one appears, so the two never swap in a frame
+  for (let i = 1; i < chunks.length; i++) {
+    const prev = chunks[i - 1];
+    const c = chunks[i];
+    if (c.show < prev.hide) {
+      prev.out = c.show - 0.16;
+      if (prev.out < prev.show + 0.2) prev.out = prev.show + 0.2;
+      prev.hide = Math.max(prev.hide, prev.out + 0.16);
+    }
+  }
   labels.forEach((l, i) => {
     const n = labels[i + 1];
     l.end = n ? n.start : total + 1;
@@ -158,16 +171,14 @@ export function createHud({ ctx, W, H, vo }) {
     ctx.restore();
   }
 
-  function drawCaption(t) {
-    let c = null;
-    for (const x of chunks) {
-      if (t >= x.show && t < x.hide) {
-        c = x;
-        break;
-      }
-    }
-    if (!c) return;
+  /**
+   * Draw one caption chunk. `fade` scales the chunk's own alpha (the outgoing chunk dissolves
+   * instead of vanishing in a frame) and `lift` raises it a little while it goes.
+   */
+  function paintCaption(c, t, fade, lift) {
     const k = prog(t, c.show, c.show + 0.16);
+    // the outgoing chunk dissolves over its last 0.14 s instead of disappearing in one frame
+    const out = c.out === undefined ? 1 : 1 - prog(t, c.out, c.out + 0.14);
     const sp = 15;
     const n = c.words.length;
     ctx.save();
@@ -206,8 +217,8 @@ export function createHud({ ctx, W, H, vo }) {
     const lh = 68;
     const two = cuts.length === 3;
     const cy0 = two ? 1576 : 1610;
-    ctx.globalAlpha = clamp(k * 1.6);
-    ctx.translate(0, (1 - E.outCubic(k)) * 14);
+    ctx.globalAlpha = clamp(k * 1.6) * out * fade;
+    ctx.translate(0, (1 - E.outCubic(k)) * 14 - lift);
     let active = -1;
     c.words.forEach((w, i) => {
       // the first word waits for the caption to be fully visible, so its highlight never fades in
@@ -246,6 +257,25 @@ export function createHud({ ctx, W, H, vo }) {
       }
     }
     ctx.restore();
+  }
+
+  /**
+   * The spoken caption: the chunk on screen, plus the one that just ended while it dissolves.
+   * A hard swap between two chunks reads as a one-frame pop on a still shot; the dissolve spreads
+   * the change over ~0.14 s and keeps the karaoke highlight of both chunks intact.
+   */
+  function drawCaption(t) {
+    let c = null;
+    let prev = null;
+    for (const x of chunks) {
+      if (t >= x.show && t < x.hide) c = x;
+      else if (x.hide <= t && (!prev || x.hide > prev.hide)) prev = x;
+    }
+    if (prev && t - prev.hide < 0.14) {
+      const d = prog(t, prev.hide, prev.hide + 0.14);
+      paintCaption(prev, t, 1 - d, 10 * d);
+    }
+    if (c) paintCaption(c, t, 1, 0);
   }
 
   function draw(t) {
