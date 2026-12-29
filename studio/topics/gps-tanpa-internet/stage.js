@@ -30,9 +30,6 @@ export function figure(K, str, unit, x, y, size, color, k, o = {}) {
   ctx.globalAlpha *= clamp(k);
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-  ctx.shadowColor = 'rgba(0,0,0,0.7)';
-  ctx.shadowBlur = 26;
-  ctx.shadowOffsetY = 6;
   ctx.font = `800 ${size}px ${DISPLAY}`;
   ctx.letterSpacing = `${-size * 0.03}px`;
   const w = ctx.measureText(str).width;
@@ -93,7 +90,7 @@ export function timeline(K, x, y, w, a, b, k, col, label, p) {
 export function stat(K, x, y, w, h, k, o = {}) {
   if (k <= 0.001) return;
   const { ctx, C, clamp, disp, mono } = K;
-  K.card(x, y, w, h, k, { r: 28, accent: o.color, fill: 'rgba(11,13,18,0.92)' });
+  K.card(x, y, w, h, k, { r: 28, accent: o.color, fill: 'rgba(20,22,26,0.95)' });
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   K.badge(o.icon, x + 80, y + 80, 44, 1, o.color);
@@ -109,7 +106,7 @@ export function row(K, x, y, w, k, o = {}) {
   if (k <= 0.001) return;
   const { ctx, C, clamp, disp, sans } = K;
   const h = o.h || 132;
-  K.card(x, y, w, h, k, { r: 24, accent: o.color, fill: 'rgba(11,13,18,0.92)' });
+  K.card(x, y, w, h, k, { r: 24, accent: o.color, fill: 'rgba(20,22,26,0.95)' });
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   K.badge(o.icon, x + 84, y + h / 2, 42, 1, o.color);
@@ -157,7 +154,7 @@ export function pillRow(K, items, y, gap = 18) {
 export function spark(K, x, y, w, h, k, o = {}) {
   if (k <= 0.001) return;
   const { ctx, clamp, rr } = K;
-  K.card(x, y, w, h, k, { r: 24, accent: o.color, fill: 'rgba(11,13,18,0.92)' });
+  K.card(x, y, w, h, k, { r: 24, accent: o.color, fill: 'rgba(20,22,26,0.95)' });
   const n = o.n ?? 9;
   // a slow upward trend with small wobble, seeded so it never changes between frames
   const pts = [];
@@ -186,7 +183,7 @@ export function spark(K, x, y, w, h, k, o = {}) {
   ctx.lineTo(pts[0][0], y + h - 54);
   ctx.closePath();
   const g = ctx.createLinearGradient(0, y + 70, 0, y + h - 54);
-  g.addColorStop(0, K.rgba(o.color || '#f2b84b', 0.34));
+  g.addColorStop(0, K.rgba(o.color || '#bd9a5f', 0.34));
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g;
   ctx.fill();
@@ -197,7 +194,7 @@ export function spark(K, x, y, w, h, k, o = {}) {
     const b = pts[i];
     ctx.bezierCurveTo((a[0] + b[0]) / 2, a[1], (a[0] + b[0]) / 2, b[1], b[0], b[1]);
   }
-  ctx.strokeStyle = o.color || '#f2b84b';
+  ctx.strokeStyle = o.color || '#bd9a5f';
   ctx.lineWidth = 6;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
@@ -205,7 +202,7 @@ export function spark(K, x, y, w, h, k, o = {}) {
   if (draw >= 1) {
     ctx.beginPath();
     ctx.arc(pts[n - 1][0], pts[n - 1][1], 11, 0, Math.PI * 2);
-    ctx.fillStyle = o.color || '#f2b84b';
+    ctx.fillStyle = o.color || '#bd9a5f';
     ctx.fill();
     ctx.lineWidth = 4;
     ctx.strokeStyle = '#ffffff';

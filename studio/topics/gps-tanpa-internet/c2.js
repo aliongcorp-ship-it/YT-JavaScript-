@@ -31,21 +31,21 @@ export function c2(K) {
       km: 408,
       share: 0.02,
       note: '408 KM',
-      col: '#8fa3bd',
+      col: '#93a3ad',
     },
     {
       label: 'GPS',
       km: 20200,
       share: 1.0,
       note: '20.200 KM',
-      col: '#f2c14e',
+      col: '#bd9a5f',
     },
     {
       label: 'GEOSTASIONER',
       km: 35786,
       share: 1.0,
       note: '35.786 KM',
-      col: '#8fa3bd',
+      col: '#93a3ad',
     },
   ];
 
@@ -159,7 +159,7 @@ export function c2(K) {
     if (kFig31 > 0.001) {
       veil(K, 1075, 1372, kFig31);
       figure(K, '31', 'SATELIT', W / 2, 1296, 168, acc, kFig31, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
     const kFig55 = rise(t, t55 - 0.1, 0.5) * span(t, t55 - 0.1, tAlt - 0.25);
@@ -178,13 +178,13 @@ export function c2(K) {
       const stepY = 92;
       ctx.save();
       ctx.globalAlpha *= clamp(kAlt);
-      K.mono('TANGGA KETINGGIAN ORBIT', bx, by0 - 34, 20, 'rgba(220,232,245,0.7)', { ls: 2 });
+      K.mono('TANGGA KETINGGIAN ORBIT', bx, by0 - 34, 20, 'rgba(233,228,216,0.7)', { ls: 2 });
       ALT_ROWS.forEach((rowm, i) => {
         const ry = by0 + i * stepY;
         const ru = clamp(kAlt * 1.5 - i * 0.35);
-        K.mono(rowm.label, bx, ry - 10, 20, i === 1 ? acc : 'rgba(220,232,245,0.8)', { ls: 2 });
+        K.mono(rowm.label, bx, ry - 10, 20, i === 1 ? acc : 'rgba(233,228,216,0.8)', { ls: 2 });
         rr(ctx, bx, ry, bw, 34, 10);
-        ctx.fillStyle = 'rgba(220,232,245,0.10)';
+        ctx.fillStyle = 'rgba(233,228,216,0.10)';
         ctx.fill();
         const barW = Math.max(14, bw * rowm.share * ru);
         rr(ctx, bx, ry, barW, 34, 10);
@@ -205,7 +205,7 @@ export function c2(K) {
     if (kFigAlt > 0.001) {
       veil(K, 1075, 1372, kFigAlt);
       figure(K, '20.200', 'KM', W / 2, 1296, 150, acc, kFigAlt, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
 
@@ -222,7 +222,7 @@ export function c2(K) {
         A.satellite(K, s.x, s.y, s.s, s.rot + Math.sin(t * 0.7 + s.x * 0.01) * 0.02, kHor, t, { phase: s.x / 89 });
         A.chip(K, s.label, s.x, s.y + s.s * 0.72, kHor, acc, { size: 17 });
       }
-      A.pin(K, OBSERVER[0], OBSERVER[1] - 2, 66, '#e4574c', kHor);
+      A.pin(K, OBSERVER[0], OBSERVER[1] - 2, 66, '#b26a5b', kHor);
       A.chip(K, '4 TITIK DI LANGIT', 768, 702, kHor, acc, { size: 19 });
       K.pulse(OBSERVER[0], OBSERVER[1], t, t4, '#ffffff', { life: 0.9, r0: 22, r1: 120, a: 0.55 });
       const kPrnChip = rise(t, t4 + 0.3, 0.45) * span(t, t4 + 0.3, END - 0.6);
@@ -245,7 +245,7 @@ export function c2(K) {
     if (kFig4 > 0.001) {
       veil(K, 1075, 1372, kFig4);
       figure(K, '4', 'SATELIT', W / 2, 1296, 168, acc, kFig4, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
   }

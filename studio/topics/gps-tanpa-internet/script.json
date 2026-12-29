@@ -19,7 +19,7 @@
         "TANPA INTERNET,",
         "TANPA BALASAN"
       ],
-      "accent": "#7cc6fe",
+      "accent": "#7e9cbd",
       "sentences": [
         {
           "id": "c1s1",
@@ -54,7 +54,7 @@
         "31 SATELIT,",
         "6 BIDANG ORBIT"
       ],
-      "accent": "#f2c14e",
+      "accent": "#bd9a5f",
       "sentences": [
         {
           "id": "c2s1",
@@ -89,7 +89,7 @@
         "WAKTU",
         "MENJADI JARAK"
       ],
-      "accent": "#5b9cf5",
+      "accent": "#8ca3b8",
       "sentences": [
         {
           "id": "c3s1",
@@ -124,7 +124,7 @@
         "EMPAT BOLA,",
         "SATU TITIK"
       ],
-      "accent": "#a78bfa",
+      "accent": "#a28fb4",
       "sentences": [
         {
           "id": "c4s1",
@@ -159,7 +159,7 @@
         "JAM ATOM,",
         "KOREKSI EINSTEIN"
       ],
-      "accent": "#e4574c",
+      "accent": "#b26a5b",
       "sentences": [
         {
           "id": "c5s1",
@@ -199,7 +199,7 @@
         "AKURAT 3-5 METER,",
         "TETAP SATU ARAH"
       ],
-      "accent": "#2fbf87",
+      "accent": "#7fa38d",
       "sentences": [
         {
           "id": "c6s1",

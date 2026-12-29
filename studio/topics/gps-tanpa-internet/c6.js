@@ -62,7 +62,7 @@ export function c6(K) {
     if (kFig35 > 0.001) {
       veil(K, 1075, 1372, kFig35);
       figure(K, '3-5', 'METER', W / 2, 1300, 168, acc, kFig35, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
 
@@ -74,7 +74,7 @@ export function c6(K) {
       const LAYER_SEQ = ['LUAR ANGKASA', 'IONOSFER', 'TROPOSFER', 'PERMUKAAN'];
       const kSeq = rise(t, tFrekuensi - 0.1, 0.45) * span(t, tFrekuensi - 0.1, tIonosfer + 0.5);
       if (kSeq > 0.001) {
-        K.mono(LAYER_SEQ.join('  >  '), 540, 972, 20, 'rgba(220,232,245,0.7)', { align: 'center', ls: 2 });
+        K.mono(LAYER_SEQ.join('  >  '), 540, 972, 20, 'rgba(233,228,216,0.7)', { align: 'center', ls: 2 });
       }
       const kIonLead = rise(t, tFrekuensi - 0.05, 0.5) * span(t, tFrekuensi - 0.05, tIonosfer + 0.5);
       if (kIonLead > 0.001) {
@@ -123,13 +123,13 @@ export function c6(K) {
       const kOW = rise(t, tInternet - 0.1, 0.5) * span(t, tInternet - 0.1, s0('c6s4') - 0.3);
       if (kOW > 0.001) {
         A.oneWay(K, 398, 624, 748, 842, kOW, t, acc);
-        A.chip(K, 'TANPA BALASAN', 330, 714, kOW, '#e4574c', { size: 20 });
+        A.chip(K, 'TANPA BALASAN', 330, 714, kOW, '#b26a5b', { size: 20 });
         A.chip(K, 'TETAP SATU ARAH', 540, 990, kOW, acc, { size: 20 });
         A.chip(K, 'TURUN SAJA', 540, 690, kOW, acc, { size: 21 });
-        A.chip(K, 'BALAS? TIDAK BISA', 540, 812, kOW, '#e4574c', { size: 21 });
+        A.chip(K, 'BALAS? TIDAK BISA', 540, 812, kOW, '#b26a5b', { size: 21 });
         const kBan6 = rise(t, tInternet + 0.4, 0.45) * span(t, tInternet + 0.4, s0('c6s4') - 0.3);
         if (kBan6 > 0.001) {
-          K.badge('wifi', 832, 668, 28, kBan6, '#e8ecf2');
+          K.badge('wifi', 832, 668, 28, kBan6, '#e9e4d8');
           K.ban(832, 668, 34, kBan6, {});
           A.caps(K, 'BUKAN INTERNET', 540, 1086, 34, '#ffffff', { align: 'center', weight: 800, k: kBan6 });
         }
@@ -150,7 +150,7 @@ export function c6(K) {
       });
       if (kSatDim > 0.001) {
         K.mono('?', 482, 468, 64, '#ffffff', { align: 'center', ls: 0 });
-        A.chip(K, 'DIA TIDAK TAHU', 258, 458, kSatDim, '#8fa3bd', { size: 19 });
+        A.chip(K, 'DIA TIDAK TAHU', 258, 458, kSatDim, '#93a3ad', { size: 19 });
       }
       const kSteps6 = rise(t, tHitung - 0.2, 0.5) * span(t, tHitung - 0.2, s0('c6s5') - 0.3);
       if (kSteps6 > 0.001) {

@@ -62,7 +62,7 @@ export function c1(K) {
     const kE = rise(t, 0.25, 0.7) * span(t, 0.25, END - 0.35, 0.35, 0.5);
     A.shadow(K, EX, EY + ER + 18, ER * 0.92, 26, 0.42 * kE);
     A.orbitRing(K, EX, EY, ER * 1.72, ER * 0.6, -0.32, kE * 0.8, acc, { lw: 2.2 });
-    A.orbitRing(K, EX, EY, ER * 1.95, ER * 0.72, 0.42, kE * 0.4, '#9db8d8', { lw: 1.8 });
+    A.orbitRing(K, EX, EY, ER * 1.95, ER * 0.72, 0.42, kE * 0.4, '#93a7ba', { lw: 1.8 });
     A.earth(K, EX, EY, ER, kE, t, { rot: t * 0.008, glowColor: acc, stations: true, equator: true, polarNight: true });
     const kRingLab = rise(t, tInternet + 0.2, 0.5) * span(t, tInternet + 0.2, tTeriak - 0.2);
     if (kRingLab > 0.001) {
@@ -70,7 +70,7 @@ export function c1(K) {
       A.chip(K, '6 LAPANGAN ORBIT', 905, 438, kRingLab, acc, { size: 19 });
       const FACTS1 = ['31 SATELIT AKTIF', '6 BIDANG ORBIT', 'TINGGI 20.200 KM', 'TEMPUH SINYAL 67 MS'];
       FACTS1.forEach((fact, fi) => {
-        K.mono(fact, 798, 878 + fi * 28, 17, 'rgba(220,232,245,0.75)', { ls: 2 });
+        K.mono(fact, 798, 878 + fi * 28, 17, 'rgba(233,228,216,0.75)', { ls: 2 });
       });
       A.chip(K, 'TANPA KUOTA', PHONE[0] + 14, PHONE[1] + 292, kRingLab, acc, { size: 20 });
     }
@@ -120,9 +120,9 @@ export function c1(K) {
           color: acc,
           calcK: rise(t, s0('c1s3') + 0.1, 0.7),
           rows: [
-            ['SELISIH WAKTU', '#e8ecf2'],
+            ['SELISIH WAKTU', '#e9e4d8'],
             ['CAHAYA', acc],
-            ['JARAK', '#2fbf87'],
+            ['JARAK', '#7fa38d'],
           ],
         });
       }
@@ -130,7 +130,7 @@ export function c1(K) {
     // crossed-out wifi badge over the phone on the opening line
     const kBan = rise(t, tInternet - 0.1, 0.45) * span(t, tInternet - 0.1, tTeriak + 0.6);
     if (kBan > 0.001) {
-      K.badge('wifi', PHONE[0] + 96, PHONE[1] - 248, 30, kBan, '#e8ecf2');
+      K.badge('wifi', PHONE[0] + 96, PHONE[1] - 248, 30, kBan, '#e9e4d8');
       K.ban(PHONE[0] + 96, PHONE[1] - 248, 36, kBan, {});
     }
 
@@ -143,8 +143,8 @@ export function c1(K) {
       A.waveArcs(K, HERO[0] - 60, HERO[1] + 40, 2.35, kWav, t, acc, { n: 3, r1: 150, speed: 0.7 });
       const kEye = rise(t, tTahu - 0.1, 0.45) * span(t, tTahu - 0.1, s0('c1s3') + 0.2);
       if (kEye > 0.001) {
-        K.badge('eye', HERO[0] - 150, HERO[1] + 128, 27, kEye * 0.9, '#e8ecf2');
-        A.crossMark(K, HERO[0] - 150, HERO[1] + 128, 34, '#e4574c', kEye);
+        K.badge('eye', HERO[0] - 150, HERO[1] + 128, 27, kEye * 0.9, '#e9e4d8');
+        A.crossMark(K, HERO[0] - 150, HERO[1] + 128, 34, '#b26a5b', kEye);
         A.chip(K, 'SATELIT TIDAK MELACAK', HERO[0] - 60, HERO[1] + 186, kEye, acc, { size: 20 });
       }
       const kHeroChip = rise(t, tTeriak - 0.2, 0.45) * span(t, tTeriak - 0.2, s0('c1s3') + 0.2);
@@ -186,7 +186,7 @@ export function c1(K) {
       for (const s of SATS4) {
         A.signalBeam(K, s.x, s.y + 18, PIN[0], PIN[1], kBeams, t, acc, { bend: 26, lw: 3.2, pulses: 2, head: 15 });
       }
-      A.pin(K, PIN[0], PIN[1], 74, '#e4574c', rise(t, tTitik - 0.05, 0.5) * span(t, tTitik - 0.05, s0('c1s5') - 0.35));
+      A.pin(K, PIN[0], PIN[1], 74, '#b26a5b', rise(t, tTitik - 0.05, 0.5) * span(t, tTitik - 0.05, s0('c1s5') - 0.35));
     }
     const kPinChip = rise(t, tTitik - 0.05, 0.45) * span(t, tTitik - 0.05, s0('c1s5') - 0.3);
     if (kPinChip > 0.001) {
@@ -206,7 +206,7 @@ export function c1(K) {
       const kFigSpan = span(t, tTitik - 0.1, s0('c1s5') - 0.25);
       veil(K, 1075, 1372, kFig4 * kFigSpan);
       figure(K, '4', 'SATELIT', W / 2, 1296, 168, acc, kFig4 * kFigSpan, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
 
@@ -219,7 +219,7 @@ export function c1(K) {
       const { ctx } = K;
       ctx.save();
       ctx.globalAlpha *= clamp(kTrip);
-      ctx.strokeStyle = 'rgba(220,232,245,0.35)';
+      ctx.strokeStyle = 'rgba(233,228,216,0.35)';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(x0, y0);
@@ -235,14 +235,14 @@ export function c1(K) {
       for (const m of MILESTONES) {
         const mx = x0 + (x1 - x0) * m.u;
         const lit = clamp(sweep * 4.6 - m.u * 3.4);
-        ctx.fillStyle = lit > 0.4 ? acc : 'rgba(220,232,245,0.5)';
+        ctx.fillStyle = lit > 0.4 ? acc : 'rgba(233,228,216,0.5)';
         ctx.beginPath();
         ctx.arc(mx, y0, 11, 0, K.TAU);
         ctx.fill();
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 2.5;
         ctx.stroke();
-        A.caps(K, m.label, mx, y0 - 26, 25, lit > 0.4 ? '#ffffff' : 'rgba(232,236,242,0.6)', {
+        A.caps(K, m.label, mx, y0 - 26, 25, lit > 0.4 ? '#ffffff' : 'rgba(233,228,216,0.6)', {
           align: 'center',
           weight: 800,
           k: clamp(kTrip * (0.4 + lit)),
@@ -285,7 +285,7 @@ export function c1(K) {
         icon: 'chip',
         title: 'CHIP GNSS',
         sub: 'hitung selisih waktu',
-        color: '#2fbf87',
+        color: '#7fa38d',
       });
     }
 

@@ -50,9 +50,9 @@ export function createScenes({ ctx, W, H, vo, G, ev, hud, assets }) {
   // per-chapter zoom bias: wide establishing shots for the constellation, tighter for the
   // clock physics and the finale. Values blend smoothly across each chapter boundary so the
   // push-in reads as one slow breath, never a cut.
-  const ZOOM = [1.03, 1.05, 1.04, 1.03, 1.06, 1.05];
-  const DRIFT_Y = [4, 2, 5, 3, 1, 3];
-  const DRIFT_X = [5, 3, 6, 4, 2, 5];
+  const ZOOM = [1.015, 1.02, 1.018, 1.015, 1.022, 1.018];
+  const DRIFT_Y = [2, 1, 2, 2, 1, 2];
+  const DRIFT_X = [3, 2, 3, 2, 1, 3];
   const zoomAt = (t) => {
     let z = ZOOM[0];
     vo.chapters.forEach((c, i) => {
@@ -92,7 +92,7 @@ export function createScenes({ ctx, W, H, vo, G, ev, hud, assets }) {
    *  on the dense chapters (constellation, clocks) than on the wide ones. */
   function camera(t) {
     return {
-      z: zoomAt(t) + 0.01 * Math.sin(t * 0.21 + 1),
+      z: zoomAt(t) + 0.004 * Math.sin(t * 0.21 + 1),
       x: driftXAt(t) * Math.sin(t * 0.17),
       y: driftAt(t) * Math.cos(t * 0.13),
     };

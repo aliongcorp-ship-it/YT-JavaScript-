@@ -60,7 +60,7 @@ export function c3(K) {
       const kTwo = rise(t, tWaktu1 - 0.1, 0.5) * span(t, tWaktu1 - 0.1, s0('c3s3') - 0.25);
       if (kTwo > 0.001) {
         A.chip(K, 'POSISI', 330, 512, kTwo, acc, { size: 22 });
-        A.chip(K, 'WAKTU', 752, 512, kTwo, '#2fbf87', { size: 22 });
+        A.chip(K, 'WAKTU', 752, 512, kTwo, '#7fa38d', { size: 22 });
       }
     }
 
@@ -73,7 +73,7 @@ export function c3(K) {
       const y0 = 1072;
       ctx.save();
       ctx.globalAlpha *= clamp(kRuler);
-      ctx.strokeStyle = 'rgba(220,232,245,0.35)';
+      ctx.strokeStyle = 'rgba(233,228,216,0.35)';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(x0, y0);
@@ -81,13 +81,13 @@ export function c3(K) {
       ctx.stroke();
       for (const m of KM_MARKS) {
         const mx = x0 + ((x1 - x0) * m.km) / 20200;
-        ctx.strokeStyle = m.km === 20200 ? acc : 'rgba(220,232,245,0.6)';
+        ctx.strokeStyle = m.km === 20200 ? acc : 'rgba(233,228,216,0.6)';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(mx, y0 - 10);
         ctx.lineTo(mx, y0 + 10);
         ctx.stroke();
-        K.mono(m.label, mx, y0 + 36, 18, m.km === 20200 ? acc : 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
+        K.mono(m.label, mx, y0 + 36, 18, m.km === 20200 ? acc : 'rgba(233,228,216,0.65)', { align: 'center', ls: 1 });
       }
       // the pulse that rides the ruler endlessly at light speed
       const pu = ((t * 0.45) % 1 + 1) % 1;
@@ -103,7 +103,7 @@ export function c3(K) {
       ctx.stroke();
       ctx.restore();
       for (const s of STAMPS) {
-        K.mono(s.title.toUpperCase(), s.x, s.y - 52, 18, 'rgba(220,232,245,0.65)', { align: s.x < 540 ? 'left' : 'right', ls: 2 });
+        K.mono(s.title.toUpperCase(), s.x, s.y - 52, 18, 'rgba(233,228,216,0.65)', { align: s.x < 540 ? 'left' : 'right', ls: 2 });
         K.disp(s.val, s.x, s.y - 14, 44, '#ffffff', { align: s.x < 540 ? 'left' : 'right', weight: 800 });
         void rr;
       }
@@ -121,7 +121,7 @@ export function c3(K) {
     if (kFigC > 0.001) {
       veil(K, 1075, 1372, kFigC);
       figure(K, '299.792', 'KM/DETIK', W / 2, 1300, 132, acc, kFigC, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
 
@@ -148,7 +148,7 @@ export function c3(K) {
         ctx.save();
         ctx.globalAlpha *= clamp(kMul);
         rr(ctx, ex, ey, 480, 74, 16);
-        ctx.fillStyle = 'rgba(9,13,19,0.94)';
+        ctx.fillStyle = 'rgba(20,22,26,0.95)';
         ctx.fill();
         ctx.strokeStyle = K.rgba(acc, 0.7);
         ctx.lineWidth = 2;
@@ -156,7 +156,7 @@ export function c3(K) {
         K.mono('SELISIH WAKTU', ex + 30, ey + 48, 22, '#ffffff', { ls: 1 });
         A.mulX(K, ex + 232, ey + 37, 26, acc, 1);
         K.mono('CAHAYA', ex + 262, ey + 48, 22, acc, { ls: 1 });
-        K.mono('= JARAK', ex + 368, ey + 48, 22, '#2fbf87', { ls: 1 });
+        K.mono('= JARAK', ex + 368, ey + 48, 22, '#7fa38d', { ls: 1 });
         ctx.restore();
       }
     }
@@ -183,7 +183,7 @@ export function c3(K) {
     if (kFigP > 0.001) {
       veil(K, 1075, 1372, kFigP);
       figure(K, 'PSEUDORANGE', 'JARAK', W / 2, 1300, 104, acc, kFigP, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
 
@@ -199,7 +199,7 @@ export function c3(K) {
       const kBeam5 = rise(t, tTahu - 0.1, 0.5) * span(t, tTahu - 0.1, END - 0.6);
       if (kBeam5 > 0.001) {
         A.signalBeam(K, 772, 576, 470, 598, kBeam5, t, acc, { bend: -40, lw: 3.5 });
-        A.pin(K, 462, 596, 70, '#e4574c', kBeam5);
+        A.pin(K, 462, 596, 70, '#b26a5b', kBeam5);
         K.pulse(462, 596, t, tBola, '#ffffff', { life: 1.0, r0: 20, r1: 120, a: 0.55 });
       }
       const kSurfChip = rise(t, tBola - 0.15, 0.5) * span(t, tBola - 0.15, END - 0.6);

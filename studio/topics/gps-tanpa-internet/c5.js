@@ -27,12 +27,12 @@ export function c5(K) {
   const GAIN_ROWS = [
     {
       chip: 'RELATIVITAS UMUM',
-      col: '#e4574c',
+      col: '#b26a5b',
       y: 560,
     },
     {
       chip: 'RELATIVITAS KHUSUS',
-      col: '#8fa3bd',
+      col: '#93a3ad',
       y: 648,
     },
   ];
@@ -76,7 +76,7 @@ export function c5(K) {
       });
       const kDriftChip = rise(t, t300 - 0.15, 0.45) * span(t, t300 - 0.15, s0('c5s3') - 0.3);
       if (kDriftChip > 0.001) {
-        A.chip(K, 'ERROR MULAI TERLIHAT', 540, 462, kDriftChip, '#e4574c', { size: 20 });
+        A.chip(K, 'ERROR MULAI TERLIHAT', 540, 462, kDriftChip, '#b26a5b', { size: 20 });
       }
       // the 1-microsecond ruler under the drift map
       const kRul2 = rise(t, tMikro2 - 0.1, 0.5) * span(t, tMikro2 - 0.1, s0('c5s3') - 0.3);
@@ -87,7 +87,7 @@ export function c5(K) {
         ctx.save();
         ctx.globalAlpha *= clamp(kRul2);
         K.mono('1 MIKRODETIK', x0, y0 - 26, 20, '#ffffff', { ls: 2 });
-        ctx.strokeStyle = 'rgba(220,232,245,0.4)';
+        ctx.strokeStyle = 'rgba(233,228,216,0.4)';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(x0, y0);
@@ -96,17 +96,17 @@ export function c5(K) {
         for (let i = 0; i <= 20; i++) {
           const tx = x0 + ((x1 - x0) * i) / 20;
           ctx.lineWidth = i % 5 === 0 ? 3.5 : 2;
-          ctx.strokeStyle = i >= 18 ? '#e4574c' : 'rgba(220,232,245,0.65)';
+          ctx.strokeStyle = i >= 18 ? '#b26a5b' : 'rgba(233,228,216,0.65)';
           ctx.beginPath();
           ctx.moveTo(tx, y0 - 9);
           ctx.lineTo(tx, y0 + (i % 5 === 0 ? 16 : 9));
           ctx.stroke();
         }
-        ctx.fillStyle = '#e4574c';
+        ctx.fillStyle = '#b26a5b';
         ctx.beginPath();
         ctx.arc(x1, y0, 9, 0, K.TAU);
         ctx.fill();
-        K.mono('= 300 METER', x1, y0 - 26, 20, '#e4574c', { align: 'right', ls: 2 });
+        K.mono('= 300 METER', x1, y0 - 26, 20, '#b26a5b', { align: 'right', ls: 2 });
         ctx.restore();
       }
     }
@@ -114,7 +114,7 @@ export function c5(K) {
     if (kFig300 > 0.001) {
       veil(K, 1075, 1372, kFig300);
       figure(K, '300', 'METER', W / 2, 1300, 162, acc, kFig300, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
 
@@ -155,8 +155,8 @@ export function c5(K) {
     const kFig45 = rise(t, t45 - 0.1, 0.5) * span(t, t45 - 0.1, t38 - 0.25, 0.35, 0.45);
     if (kFig45 > 0.001) {
       veil(K, 1075, 1372, kFig45);
-      figure(K, '+45', 'MIKRODETIK', W / 2, 1300, 140, '#e4574c', kFig45, {
-        unitColor: 'rgba(232,236,242,0.85)',
+      figure(K, '+45', 'MIKRODETIK', W / 2, 1300, 140, '#b26a5b', kFig45, {
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
 
@@ -167,7 +167,7 @@ export function c5(K) {
       A.hourlyTable(K, 92, 478, 896, kTable, t, acc, {
         u: prog(t, s0('c5s5'), t11 + 0.8),
       });
-      K.pulse(700, 890, t, t11, '#e4574c', { life: 0.9, r0: 22, r1: 110, a: 0.5 });
+      K.pulse(700, 890, t, t11, '#b26a5b', { life: 0.9, r0: 22, r1: 110, a: 0.5 });
       const kNet = rise(t, t38 - 0.1, 0.45) * span(t, t38 - 0.1, s0('c5s6') - 0.3);
       if (kNet > 0.001) {
         A.chip(K, 'NETTO +38', 540, 966, kNet, acc, { size: 22 });
@@ -177,14 +177,14 @@ export function c5(K) {
     if (kFig38 > 0.001) {
       veil(K, 1075, 1372, kFig38);
       figure(K, '38', 'MIKRODETIK/HARI', W / 2, 1300, 128, acc, kFig38, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
     const kFig11 = rise(t, t11 - 0.1, 0.5) * span(t, t11 - 0.1, tPrasetel - 0.25, 0.35, 0.45);
     if (kFig11 > 0.001) {
       veil(K, 1075, 1372, kFig11);
-      figure(K, '11', 'KM PER HARI', W / 2, 1300, 148, '#e4574c', kFig11, {
-        unitColor: 'rgba(232,236,242,0.85)',
+      figure(K, '11', 'KM PER HARI', W / 2, 1300, 148, '#b26a5b', kFig11, {
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
 
@@ -199,7 +199,7 @@ export function c5(K) {
         A.freqDial(K, 220, 902, 640, kDial, t, acc, {
           frac: 0.02 + 0.06 * prog(t, tFreq, END - 1),
         });
-        K.mono('NOMINAL 10,23000000000', 220, 848, 19, 'rgba(220,232,245,0.65)', { ls: 2 });
+        K.mono('NOMINAL 10,23000000000', 220, 848, 19, 'rgba(233,228,216,0.65)', { ls: 2 });
         K.mono('PRASETEL 10,22999999543', 860, 848, 19, acc, { align: 'right', ls: 2 });
         A.caps(K, 'DIKOREKSI SEBELUM TERBANG', 540, 990, 34, '#ffffff', { align: 'center', weight: 800, k: kDial });
         K.pulse(540, 660, t, tFreq, acc, { life: 0.8, r0: 30, r1: 150, a: 0.5 });
@@ -220,7 +220,7 @@ export function c5(K) {
         icon: 'cross',
         title: '1 MIKRODETIK = 300 METER',
         sub: 'sekecil itu batasnya',
-        color: '#e4574c',
+        color: '#b26a5b',
       });
     }
     // sentence 3 card: gains in orbit

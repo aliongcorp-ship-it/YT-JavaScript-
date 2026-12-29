@@ -14,20 +14,20 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     ink: INK,
     paper: PAPER,
     brass: AMBER,
-    red: '#e2674f',
-    green: '#7fd1a8',
-    blue: '#6fb6e8',
+    red: '#b26a5b',
+    green: '#8aa888',
+    blue: '#8aa6bd',
     orange: AMBER,
-    copper: '#f08a5d',
+    copper: '#b98a6d',
     bone: '#ede6d8',
-    violet: '#b79cf2',
-    sky: '#7cc6fe',
-    amber: '#f2b84b',
+    violet: '#a893bd',
+    sky: '#7e9cbd',
+    amber: '#bd9a5f',
     dim: '#a8a69e',
     white: '#ffffff',
     line: LINE,
     panel: PANEL,
-    soft: 'rgba(0,0,0,0.45)',
+    soft: 'rgba(0,0,0,0.22)',
   };
   const S = {};
   const CH = {};
@@ -224,7 +224,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     const x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
     ctx.save();
     ctx.globalAlpha *= clamp(k * 2.4);
-    rr(ctx, x0, y - h / 2, w, h, h / 2);
+    rr(ctx, x0, y - h / 2, w, h, 4);
     ctx.fillStyle = o.fill || C.panel;
     ctx.fill();
     ctx.lineWidth = 1.5;
@@ -248,10 +248,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     const x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
     ctx.save();
     ctx.globalAlpha *= clamp(k);
-    ctx.fillStyle = C.soft;
-    rr(ctx, x0 + 3, y - h / 2 + 6, w, h, h / 2);
-    ctx.fill();
-    rr(ctx, x0, y - h / 2, w, h, h / 2);
+    rr(ctx, x0, y - h / 2, w, h, 5);
     ctx.fillStyle = o.fill || C.orange;
     ctx.fill();
     disp(str, x0 + size * 0.55, y + size * 0.34, size, o.color || C.ink, { weight: 800 });
@@ -285,7 +282,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
    */
   function card(x, y, w, h, k = 1, o = {}) {
     if (k <= 0) return;
-    const off = o.shadow ?? 9;
+    const off = o.shadow ?? 4;
     ctx.save();
     ctx.globalAlpha *= clamp(k) * (o.alpha ?? 1);
     if (o.rot) {
@@ -354,10 +351,6 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     ctx.translate(x, y);
     ctx.globalAlpha *= clamp(k * 2.6);
     ctx.beginPath();
-    ctx.arc(3, 5, r, 0, TAU);
-    ctx.fillStyle = C.soft;
-    ctx.fill();
-    ctx.beginPath();
     ctx.arc(0, 0, r, 0, TAU);
     ctx.fillStyle = o.color || C.green;
     ctx.fill();
@@ -378,24 +371,16 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     ctx.translate(x, y);
     ctx.rotate(o.rot ?? -0.1);
     ctx.globalAlpha *= clamp(k);
-    // a rubber stamp with a lit rim: on a dark screen a plain outline reads as a grey smudge
-    ctx.shadowColor = 'rgba(0,0,0,0.55)';
-    ctx.shadowBlur = 22;
-    ctx.shadowOffsetY = 8;
-    rr(ctx, -w / 2, -h / 2, w, h, 8);
-    ctx.fillStyle = o.fill || '#1a1110';
+    rr(ctx, -w / 2, -h / 2, w, h, 3);
+    ctx.fillStyle = o.fill || '#17181c';
     ctx.fill();
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 26;
-    ctx.shadowOffsetY = 0;
     ctx.lineWidth = Math.max(6, size * 0.12);
     ctx.strokeStyle = color;
     ctx.stroke();
-    ctx.shadowBlur = 0;
-    rr(ctx, -w / 2 + size * 0.2, -h / 2 + size * 0.2, w - size * 0.4, h - size * 0.4, 4);
+    rr(ctx, -w / 2 + size * 0.2, -h / 2 + size * 0.2, w - size * 0.4, h - size * 0.4, 2);
     ctx.lineWidth = Math.max(2, size * 0.035);
     ctx.stroke();
-    disp(str, 0, size * 0.35, size, o.text || '#ff8a6e', { align: 'center', weight: 800 });
+    disp(str, 0, size * 0.35, size, o.text || '#c97e68', { align: 'center', weight: 800 });
     ctx.restore();
   }
 
@@ -441,17 +426,14 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     if (k2 > 0) {
       ctx.save();
       ctx.globalAlpha *= clamp(k2 * 1.5);
-      rr(ctx, x0 + 3, ly - h + 6, w, h, 8);
-      ctx.fillStyle = C.soft;
-      ctx.fill();
-      rr(ctx, x0, ly - h, w, h, 8);
+      rr(ctx, x0, ly - h, w, h, 3);
       ctx.fillStyle = o.fill || C.panel;
       ctx.fill();
       ctx.lineWidth = 1.5;
       ctx.strokeStyle = 'rgba(236,231,221,0.2)';
       ctx.stroke();
       ctx.fillStyle = color;
-      ctx.fillRect(x0, ly - h, 7, h);
+      ctx.fillRect(x0, ly - h, 4, h);
       disp(text, x0 + 24, ly - h + size * 1.08, size, C.paper, { weight: 700 });
       if (o.sub) mono(o.sub, x0 + 24, ly - h + size * 1.5 + subSize * 0.75, subSize, color, { ls: 2 });
       ctx.restore();
@@ -465,10 +447,6 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     ctx.save();
     ctx.translate(x, y);
     ctx.globalAlpha *= clamp(k * 2.6);
-    ctx.beginPath();
-    ctx.arc(3, 5, r, 0, TAU);
-    ctx.fillStyle = C.soft;
-    ctx.fill();
     ctx.beginPath();
     ctx.arc(0, 0, r, 0, TAU);
     ctx.fillStyle = color;
@@ -1290,10 +1268,6 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
     ctx.translate(x, y);
     ctx.globalAlpha *= clamp(k * 2.6);
     ctx.beginPath();
-    ctx.arc(3, 5, r, 0, TAU);
-    ctx.fillStyle = C.soft;
-    ctx.fill();
-    ctx.beginPath();
     ctx.arc(0, 0, r, 0, TAU);
     ctx.fillStyle = o.fill || C.panel;
     ctx.fill();
@@ -1328,7 +1302,7 @@ export function createKit({ ctx, W, H, vo, G, ev, hud, assets }) {
   /** The six steps in a row: disc i lights up at times[i]. o: y, r, gap, size (label), k (overall alpha). */
   function six(t, times, o = {}) {
     const NAMES = ['WIFI', 'SANDI', 'JARAK', 'ROUTER', 'LUPKAN', 'RESTART'];
-    const COLS = ['#9be564', '#ffc857', '#5ad1c8', '#ff8a5c', '#c3a6ff', '#f5e6c8'];
+    const COLS = ['#8aa888', '#c9a86a', '#7fa8a0', '#b98a6d', '#a893bd', '#d8cbb2'];
     const y = o.y ?? 486;
     const r = o.r ?? 34;
     const gap = o.gap ?? 156;

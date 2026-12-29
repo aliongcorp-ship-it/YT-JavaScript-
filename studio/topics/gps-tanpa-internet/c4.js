@@ -74,7 +74,7 @@ export function c4(K) {
       const xs = [228, 440, 652, 864];
       ctx.save();
       ctx.globalAlpha *= clamp(kSteps);
-      ctx.strokeStyle = 'rgba(220,232,245,0.3)';
+      ctx.strokeStyle = 'rgba(233,228,216,0.3)';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(xs[0], y0);
@@ -82,10 +82,10 @@ export function c4(K) {
       ctx.stroke();
       STEPS4.forEach((st, i) => {
         const litU = clamp(stage - i * 0.92);
-        const col = litU > 0.3 ? acc : 'rgba(220,232,245,0.45)';
+        const col = litU > 0.3 ? acc : 'rgba(233,228,216,0.45)';
         K.step(st.n, xs[i], y0, 27, clamp(kSteps) * (0.45 + 0.55 * litU), litU > 0.3 ? acc : '#5a6a80');
         A.caps(K, st.label, xs[i], y0 + 58, 24, col, { align: 'center', weight: 800, k: clamp(kSteps) });
-        A.caps(K, st.sub, xs[i], y0 + 86, 18, 'rgba(220,232,245,0.6)', { align: 'center', weight: 700, k: clamp(kSteps * litU) });
+        A.caps(K, st.sub, xs[i], y0 + 86, 18, 'rgba(233,228,216,0.6)', { align: 'center', weight: 700, k: clamp(kSteps * litU) });
         A.caps(K, st.why, xs[i], y0 + 112, 16, acc, { align: 'center', weight: 600, k: clamp(kSteps * litU) });
       });
       ctx.restore();
@@ -126,7 +126,7 @@ export function c4(K) {
     const kCap2 = rise(t, tTitik2 - 0.05, 0.45) * span(t, tTitik2 - 0.05, tBenar - 0.15);
     if (kCap2 > 0.001) {
       A.caps(K, 'TERSISA DUA TITIK', capX, capY, 27, '#ffffff', { align: 'center', weight: 800, k: kCap2, maxW: 640 });
-      A.caps(K, 'satu di angkasa - buang', capX, capY + 38, 22, '#e4574c', { align: 'center', weight: 700, k: kCap2 });
+      A.caps(K, 'satu di angkasa - buang', capX, capY + 38, 22, '#b26a5b', { align: 'center', weight: 700, k: kCap2 });
     }
     const kKeepPulse = rise(t, tKeempat3 - 0.15, 0.45) * span(t, tKeempat3 - 0.15, tJam + 0.3);
     if (kKeepPulse > 0.001) {
@@ -135,19 +135,19 @@ export function c4(K) {
     const kCap3 = rise(t, tBenar - 0.05, 0.45) * span(t, tBenar - 0.05, tJam - 0.15);
     if (kCap3 > 0.001) {
       A.caps(K, 'YANG KEEMPAT MENUTUPNYA', capX, capY, 27, acc, { align: 'center', weight: 800, k: kCap3, maxW: 640 });
-      A.caps(K, 'titik langit itu gugur', capX, capY + 38, 22, 'rgba(232,236,242,0.8)', { align: 'center', weight: 700, k: kCap3 });
+      A.caps(K, 'titik langit itu gugur', capX, capY + 38, 22, 'rgba(233,228,216,0.8)', { align: 'center', weight: 700, k: kCap3 });
     }
     const kCap4 = rise(t, tJam - 0.05, 0.45) * span(t, tJam - 0.05, s0('c4s5') - 0.3);
     if (kCap4 > 0.001) {
-      A.caps(K, 'KEEMPAT = UNTUK JAM HP', 292, 1018, 28, '#f2c14e', { align: 'center', weight: 800, k: kCap4, maxW: 520 });
-      A.caps(K, 'bukan untuk posisi', 292, 1058, 24, 'rgba(232,236,242,0.8)', { align: 'center', weight: 700, k: kCap4 });
+      A.caps(K, 'KEEMPAT = UNTUK JAM HP', 292, 1018, 28, '#bd9a5f', { align: 'center', weight: 800, k: kCap4, maxW: 520 });
+      A.caps(K, 'bukan untuk posisi', 292, 1058, 24, 'rgba(233,228,216,0.8)', { align: 'center', weight: 700, k: kCap4 });
     }
 
     // ── sentence 2: leader on the sky point ──
-    K.pulse(P_WRONG[0], P_WRONG[1], t, tBuang, '#e4574c', { life: 0.9, r0: 20, r1: 110, a: 0.6 });
+    K.pulse(P_WRONG[0], P_WRONG[1], t, tBuang, '#b26a5b', { life: 0.9, r0: 20, r1: 110, a: 0.6 });
     const kWrong = rise(t, tBuang - 0.15, 0.5) * span(t, tBuang - 0.15, tKeempat3 + 0.4);
     if (kWrong > 0.001) {
-      K.leader('DI ANGKASA', P_WRONG[0] + 18, P_WRONG[1], 792, 662, '#e4574c', kWrong, {
+      K.leader('DI ANGKASA', P_WRONG[0] + 18, P_WRONG[1], 792, 662, '#b26a5b', kWrong, {
         sub: 'BUANG SAJA',
         size: 27,
       });
@@ -157,14 +157,14 @@ export function c4(K) {
     // ── sentence 4: why the fourth sphere exists — the two clock stamps ──
     const kPhone4 = rise(t, tJam - 0.85, 0.55) * span(t, tJam - 0.85, s0('c4s5') - 0.3, 0.35, 0.5);
     if (kPhone4 > 0.001) {
-      A.signalClockScene(K, 92, 472, 896, 438, kPhone4, t, '#f2c14e', {});
+      A.signalClockScene(K, 92, 472, 896, 438, kPhone4, t, '#bd9a5f', {});
       const kStampLead = rise(t, tMurah - 0.1, 0.5) * span(t, tMurah - 0.1, s0('c4s5') - 0.3);
       if (kStampLead > 0.001) {
-        K.leader('JAM HP YANG MURAH', 800, 800, 330, 932, '#f2c14e', kStampLead, {
+        K.leader('JAM HP YANG MURAH', 800, 800, 330, 932, '#bd9a5f', kStampLead, {
           sub: 'STEMPELNYA MELENCENG',
           size: 26,
         });
-        A.chip(K, 'DT MELENCENG = JARAK MELENCENG', 700, 952, kStampLead, '#e4574c', { size: 20 });
+        A.chip(K, 'DT MELENCENG = JARAK MELENCENG', 700, 952, kStampLead, '#b26a5b', { size: 20 });
       }
     }
 
@@ -185,7 +185,7 @@ export function c4(K) {
     if (kFig > 0.001) {
       veil(K, 1075, 1372, kFig);
       figure(K, '4', 'TAK DIKENAL', W / 2, 1296, 158, acc, kFig, {
-        unitColor: 'rgba(232,236,242,0.85)',
+        unitColor: 'rgba(233,228,216,0.85)',
       });
     }
   }
@@ -199,7 +199,7 @@ export function c4(K) {
         icon: 'check',
         title: '1 TITIK BENAR',
         sub: 'di permukaan Bumi',
-        color: '#2fbf87',
+        color: '#7fa38d',
       });
     }
     // sentence 4 row: the cheap clock
@@ -210,7 +210,7 @@ export function c4(K) {
         icon: 'clock',
         title: 'JAM HP MURAH',
         sub: 'itu yang dikoreksi',
-        color: '#f2c14e',
+        color: '#bd9a5f',
       });
     }
 
@@ -234,7 +234,7 @@ export function c4(K) {
         icon: 'cross',
         title: 'DUA TITIK TERSISA',
         sub: 'satu harus dibuang',
-        color: '#e4574c',
+        color: '#b26a5b',
       });
     }
 

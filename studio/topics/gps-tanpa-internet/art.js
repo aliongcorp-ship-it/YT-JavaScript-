@@ -5,66 +5,27 @@
 import { LINE, PAPER, PANEL } from './look.js';
 import { STARS, CONTINENTS, CITY_LIGHTS, PLANES, SATELLITES, RING_SAMPLES, CLOCK_TICKS, DISC_LABELS, GROUND_TRACK, ORBIT_ELEMENTS, RIVERS, LAKES, CURRENTS, MOUNTAINS, DESERTS, STATIONS, TOWN_LABELS, EQUATOR_TOWNS, SIGNAL_BANDS, CLOCK_DRIFT } from './geo.js';
 
-const BASE = '#0d1117';
-const LAND_TOP = '#6d8a6a';
-const LAND_BOT = '#4a6650';
-const LAND_LINE = 'rgba(224,240,214,0.38)';
-const OCEAN_HI = '#2c4d6e';
-const OCEAN_MID = '#1a3049';
-const OCEAN_LO = '#0f1e30';
-const STEEL = '#8fa3bd';
+const BASE = '#14161a';
+const LAND_TOP = '#77876c';
+const LAND_BOT = '#59654f';
+const LAND_LINE = 'rgba(233,228,216,0.26)';
+const OCEAN_HI = '#3b5468';
+const OCEAN_MID = '#2a3d4f';
+const OCEAN_LO = '#1e2c3a';
+const STEEL = '#93a3ad';
 
-/** Overscan backdrop: vertical night gradient, a soft accent pool and a vignette.
- *  Paints past every edge (48 px), so the slow camera drift never reveals the frame. */
-export function bg(K, tint = '#7cc6fe', glowY = 760) {
+/** Overscan backdrop: a flat matte graphite stage. No glow pool, no moon, no
+ * skyline, no vignette — a printed plate, so the diagram carries the picture.
+ * Paints past every edge (48 px), so the slow camera drift never reveals the frame. */
+export function bg(K, tint = '#7e9cbd', glowY = 760) {
+  void tint;
+  void glowY;
   const { ctx, W, H } = K;
-  ctx.fillStyle = BASE;
-  ctx.fillRect(-48, -48, W + 96, H + 96);
   const g = ctx.createLinearGradient(0, -48, 0, H + 48);
-  g.addColorStop(0, '#121722');
-  g.addColorStop(0.55, '#0e131c');
-  g.addColorStop(1, '#0a0e15');
+  g.addColorStop(0, '#1a1c20');
+  g.addColorStop(0.55, '#16181c');
+  g.addColorStop(1, '#131418');
   ctx.fillStyle = g;
-  ctx.fillRect(-48, -48, W + 96, H + 96);
-  glow(K, W / 2, glowY, 760, tint, 0.11);
-  glow(K, W / 2, glowY, 340, tint, 0.06);
-  // a quiet crescent moon high right, clear of the watermark corner and the title block
-  ctx.save();
-  ctx.globalAlpha *= 0.75;
-  const moonX = W - 178;
-  const moonY = 252;
-  const mr = 34;
-  ctx.beginPath();
-  ctx.arc(moonX, moonY, mr, Math.PI * 0.28, Math.PI * 1.72);
-  ctx.arc(moonX + mr * 0.55, moonY, mr * 0.82, Math.PI * 1.72, Math.PI * 0.28, true);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(232,238,248,0.85)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(200,216,236,0.35)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.restore();
-  // distant city skyline along the bottom edge, windows lit
-  ctx.fillStyle = 'rgba(6,9,14,0.85)';
-  for (let i = 0; i < 26; i++) {
-    const bx2 = (i * 173) % (W + 60) - 30;
-    const seed2 = Math.sin(i * 91.7) * 43758.5;
-    const bh2 = 26 + (seed2 - Math.floor(seed2)) * 64;
-    const bw2 = 34 + ((seed2 * 7) % 1) * 30;
-    ctx.fillRect(bx2, H - bh2, bw2, bh2);
-    if (i % 3 === 0) ctx.fillRect(bx2 + bw2 * 0.4, H - bh2 - 8, bw2 * 0.2, 8);
-  }
-  ctx.fillStyle = 'rgba(255,214,150,0.5)';
-  for (let i = 0; i < 90; i++) {
-    const seed3 = Math.sin(i * 47.3) * 43758.5;
-    const wx2 = (seed3 - Math.floor(seed3)) * W;
-    const wy2 = H - 6 - ((seed3 * 13.7) % 1) * 70;
-    ctx.fillRect(wx2, wy2, 2.4, 3);
-  }
-  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, H * 0.78);
-  v.addColorStop(0, 'rgba(0,0,0,0)');
-  v.addColorStop(1, 'rgba(0,0,0,0.5)');
-  ctx.fillStyle = v;
   ctx.fillRect(-48, -48, W + 96, H + 96);
 }
 
@@ -80,60 +41,18 @@ export function glow(K, x, y, r, color, a = 0.3) {
   ctx.fill();
 }
 
-/** The star catalogue, twinkling very slowly so the sky feels alive but still. */
+/** A sparse star field: static pinpoints at low alpha, a measured sky rather
+ * than a sparkling one. t is accepted for signature compatibility and unused. */
 export function stars(K, t, k = 1) {
+  void t;
   if (k <= 0.002) return;
   const { ctx, clamp } = K;
   ctx.save();
   ctx.globalAlpha *= clamp(k);
-  // the milky way: a soft diagonal band of unresolved starlight
-  ctx.save();
-  ctx.translate(K.W / 2, K.H * 0.42);
-  ctx.rotate(-0.62);
-  const mw = ctx.createLinearGradient(0, -K.H * 0.16, 0, K.H * 0.16);
-  mw.addColorStop(0, 'rgba(190,205,230,0)');
-  mw.addColorStop(0.5, 'rgba(190,205,230,0.07)');
-  mw.addColorStop(1, 'rgba(190,205,230,0)');
-  ctx.fillStyle = mw;
-  ctx.fillRect(-K.W, -K.H * 0.16, K.W * 2, K.H * 0.32);
-  ctx.fillStyle = 'rgba(220,232,245,0.16)';
-  for (let i = 0; i < 60; i++) {
-    const bx = ((i * 173.3) % 1400) - 700;
-    const by = Math.sin(i * 12.7) * K.H * 0.09 + Math.cos(i * 5.3) * 18;
+  for (const [x, y, r, a] of STARS) {
+    ctx.fillStyle = `rgba(233,228,216,${(a * 0.55).toFixed(3)})`;
     ctx.beginPath();
-    ctx.arc(bx, by, 1 + (i % 3) * 0.5, 0, K.TAU);
-    ctx.fill();
-  }
-  ctx.restore();
-  for (let i = 0; i < STARS.length; i++) {
-    const [x, y, r, a] = STARS[i];
-    const tw = 0.72 + 0.28 * Math.sin(t * 0.55 + i * 1.37);
-    ctx.fillStyle = `rgba(232,238,248,${(a * tw).toFixed(3)})`;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, K.TAU);
-    ctx.fill();
-  }
-  // an occasional shooting star crosses the upper sky
-  const cycle = t % 9;
-  if (cycle < 0.8) {
-    const su = cycle / 0.8;
-    const sx5 = 180 + su * 620;
-    const sy5 = 300 + su * 240;
-    const tailX = sx5 - 130 * (1 - su * 0.3);
-    const tailY = sy5 - 52 * (1 - su * 0.3);
-    const grad5 = ctx.createLinearGradient(sx5, sy5, tailX, tailY);
-    grad5.addColorStop(0, `rgba(240,246,252,${(0.85 * Math.sin(su * Math.PI)).toFixed(3)})`);
-    grad5.addColorStop(1, 'rgba(240,246,252,0)');
-    ctx.strokeStyle = grad5;
-    ctx.lineWidth = 3;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(sx5, sy5);
-    ctx.lineTo(tailX, tailY);
-    ctx.stroke();
-    ctx.fillStyle = `rgba(255,255,255,${(0.9 * Math.sin(su * Math.PI)).toFixed(3)})`;
-    ctx.beginPath();
-    ctx.arc(sx5, sy5, 3.2, 0, K.TAU);
+    ctx.arc(x, y, Math.min(r, 1.7), 0, K.TAU);
     ctx.fill();
   }
   ctx.restore();
@@ -143,10 +62,10 @@ export function stars(K, t, k = 1) {
 export function floorLine(K, y, a = 1) {
   const { ctx, W } = K;
   const g = ctx.createLinearGradient(60, 0, W - 60, 0);
-  g.addColorStop(0, 'rgba(232,236,242,0)');
-  g.addColorStop(0.2, `rgba(232,236,242,${0.22 * a})`);
-  g.addColorStop(0.8, `rgba(232,236,242,${0.22 * a})`);
-  g.addColorStop(1, 'rgba(232,236,242,0)');
+  g.addColorStop(0, 'rgba(233,228,216,0)');
+  g.addColorStop(0.2, `rgba(233,228,216,${0.22 * a})`);
+  g.addColorStop(0.8, `rgba(233,228,216,${0.22 * a})`);
+  g.addColorStop(1, 'rgba(233,228,216,0)');
   ctx.strokeStyle = g;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -180,8 +99,8 @@ export function dust(K, t, n = 16, seed = 1, y0 = 360, y1 = 1300) {
     const x = ((sx / 1000) * (W + 80) - 40 + t * (5 + (i % 4) * 2)) % (W + 80);
     const y = y0 + (((i * 89 + seed * 31) % 1000) / 1000) * (y1 - y0) + Math.sin(t * 0.5 + i) * 14;
     const r = 1.6 + (i % 3) * 1.1;
-    const a = (0.07 + (i % 5) * 0.028) * clamp(1 - Math.abs(Math.sin(t * 0.3 + i * 2)) * 0.35);
-    ctx.fillStyle = `rgba(232,236,242,${a.toFixed(3)})`;
+    const a = (0.03 + (i % 5) * 0.012) * clamp(1 - Math.abs(Math.sin(t * 0.3 + i * 2)) * 0.35);
+    ctx.fillStyle = `rgba(233,228,216,${a.toFixed(3)})`;
     ctx.beginPath();
     ctx.arc(((x % (W + 80)) + (W + 80)) % (W + 80) - 40, y, r, 0, K.TAU);
     ctx.fill();
@@ -218,7 +137,7 @@ export function caps(K, str, x, y, size, color, o = {}) {
 
 /** Label chip: a small charcoal tag with a coloured ring, centred on x. */
 export function chip(K, str, x, y, k, color, o = {}) {
-  K.tag(str, x, y, k, { align: 'center', size: o.size || 24, color: o.color || color, fill: o.fill || 'rgba(10,13,18,0.92)' });
+  K.tag(str, x, y, k, { align: 'center', size: o.size || 24, color: o.color || color, fill: o.fill || 'rgba(20,22,26,0.95)' });
 }
 
 /** A hand-drawn multiplication cross (the font subsets carry no multiplication sign). */
@@ -299,8 +218,6 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
   const rot = o.rot ?? 0;
   ctx.save();
   ctx.globalAlpha *= clamp(k);
-  // light pool behind the disc
-  glow(K, cx, cy, r * 1.35, o.glowColor || '#7cc6fe', 0.10 * clamp(k));
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, K.TAU);
@@ -316,7 +233,7 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
   ctx.lineWidth = 1.2;
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI;
-    ctx.strokeStyle = 'rgba(200,220,245,0.07)';
+    ctx.strokeStyle = 'rgba(210,212,200,0.07)';
     ctx.beginPath();
     ctx.ellipse(cx + Math.sin(rot + a) * r * 0.0, cy, Math.abs(Math.cos(a)) * r, r, 0, 0, K.TAU);
     ctx.stroke();
@@ -324,7 +241,7 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
   for (let i = -2; i <= 2; i++) {
     const yy = cy + (i / 3) * r * 0.82;
     const half = Math.sqrt(Math.max(0.01, r * r - (yy - cy) * (yy - cy))) * 0.99;
-    ctx.strokeStyle = 'rgba(200,220,245,0.06)';
+    ctx.strokeStyle = 'rgba(210,212,200,0.06)';
     ctx.beginPath();
     ctx.moveTo(cx - half, yy);
     ctx.quadraticCurveTo(cx, yy + r * 0.05, cx + half, yy);
@@ -346,7 +263,7 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
   const csR = Math.cos(rot);
   const snR = Math.sin(rot);
   const discPt = ([ux, uy]) => [cx + (ux * csR - uy * snR) * r, cy + (ux * snR + uy * csR) * r];
-  ctx.strokeStyle = 'rgba(120,170,220,0.55)';
+  ctx.strokeStyle = 'rgba(138,168,188,0.38)';
   ctx.lineWidth = Math.max(1.6, r * 0.008);
   ctx.lineCap = 'round';
   for (const name of Object.keys(RIVERS)) {
@@ -358,13 +275,13 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
     });
     ctx.stroke();
   }
-  ctx.fillStyle = 'rgba(90,140,190,0.6)';
+  ctx.fillStyle = 'rgba(116,146,166,0.45)';
   for (const name of Object.keys(LAKES)) {
     landPath(ctx, cx, cy, r, LAKES[name], rot);
     ctx.fill();
   }
   // ocean current swirls: dashed spiral arcs on the open water
-  ctx.strokeStyle = 'rgba(150,200,240,0.34)';
+  ctx.strokeStyle = 'rgba(150,176,196,0.22)';
   ctx.lineWidth = Math.max(1.4, r * 0.006);
   for (const cur of CURRENTS) {
     const [ccx, ccy] = discPt([cur.x, cur.y]);
@@ -391,7 +308,7 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
     ctx.save();
     ctx.translate(dx2, dy2);
     ctx.rotate(rot + d.x);
-    ctx.fillStyle = 'rgba(196,164,104,0.42)';
+    ctx.fillStyle = 'rgba(188,160,110,0.32)';
     ctx.beginPath();
     ctx.ellipse(0, 0, d.rx * r, d.ry * r, 0, 0, K.TAU);
     ctx.fill();
@@ -401,7 +318,7 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
   ctx.lineCap = 'round';
   for (const name of Object.keys(MOUNTAINS)) {
     const pts2 = MOUNTAINS[name].map(discPt);
-    ctx.strokeStyle = 'rgba(232,238,246,0.5)';
+    ctx.strokeStyle = 'rgba(233,228,216,0.34)';
     ctx.lineWidth = Math.max(2, r * 0.009);
     ctx.beginPath();
     pts2.forEach(([px3, py3], i) => {
@@ -409,7 +326,7 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
       else ctx.lineTo(px3, py3);
     });
     ctx.stroke();
-    ctx.fillStyle = 'rgba(240,246,252,0.85)';
+    ctx.fillStyle = 'rgba(233,228,216,0.7)';
     for (const [px3, py3] of pts2) {
       ctx.beginPath();
       ctx.moveTo(px3, py3 - Math.max(3, r * 0.014));
@@ -430,7 +347,7 @@ export function earth(K, cx, cy, r, k, t, o = {}) {
       ctx.beginPath();
       ctx.arc(sx3, sy3, Math.max(6, r * 0.03) * (0.8 + pulse * 0.35), 0, K.TAU);
       ctx.stroke();
-      ctx.fillStyle = '#ffd68c';
+      ctx.fillStyle = '#d6bd8f';
       ctx.beginPath();
       ctx.moveTo(sx3, sy3 - Math.max(5, r * 0.02));
       ctx.lineTo(sx3 + Math.max(5, r * 0.02), sy3);
@@ -691,25 +608,25 @@ export function satellite(K, x, y, s, rot, k, t, o = {}) {
   ctx.rotate(rot);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  const panelW = s * 0.92;
-  const panelH = s * 0.58;
+  const panelW = s * 1.0;
+  const panelH = s * 0.5;
   const gap = s * 0.34;
   // solar wings
   for (const side of [-1, 1]) {
     const px = side * (gap + panelW / 2);
     const py = 0;
     const pg = ctx.createLinearGradient(px - panelW / 2, py - panelH / 2, px + panelW / 2, py + panelH / 2);
-    pg.addColorStop(0, '#2c4a75');
-    pg.addColorStop(0.55, '#223b5e');
-    pg.addColorStop(1, '#1a2f4b');
+    pg.addColorStop(0, '#33465e');
+    pg.addColorStop(0.55, '#2a3a4f');
+    pg.addColorStop(1, '#222f3e');
     rr(ctx, px - panelW / 2, py - panelH / 2, panelW, panelH, s * 0.03);
     ctx.fillStyle = pg;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(190,208,230,0.75)';
+    ctx.strokeStyle = 'rgba(200,205,205,0.4)';
     ctx.lineWidth = Math.max(1.4, s * 0.022);
     ctx.stroke();
     // cell grid
-    ctx.strokeStyle = 'rgba(210,226,245,0.20)';
+    ctx.strokeStyle = 'rgba(210,215,210,0.12)';
     ctx.lineWidth = Math.max(0.8, s * 0.012);
     const cols = 6;
     const rows = 3;
@@ -733,15 +650,15 @@ export function satellite(K, x, y, s, rot, k, t, o = {}) {
     ctx.fillRect(side * (gap + panelW * 0.48) - s * 0.03, -s * 0.035, s * 0.06, s * 0.07);
   }
   // equipment bus
-  const bw = s * 0.62;
-  const bh = s * 0.5;
+  const bw = s * 0.56;
+  const bh = s * 0.46;
   const bg2 = ctx.createLinearGradient(-bw / 2, -bh / 2, bw / 2, bh / 2);
-  bg2.addColorStop(0, '#a8b5c4');
-  bg2.addColorStop(0.5, '#77879a');
-  bg2.addColorStop(1, '#586675');
+  bg2.addColorStop(0, '#9aa3ab');
+  bg2.addColorStop(0.5, '#79828a');
+  bg2.addColorStop(1, '#5c646c');
   rr(ctx, -bw / 2, -bh / 2, bw, bh, s * 0.05);
   ctx.fillStyle = bg2;
-  ctx.shadowColor = 'rgba(0,0,0,0.45)';
+  ctx.shadowColor = 'rgba(0,0,0,0.22)';
   ctx.shadowBlur = s * 0.09;
   ctx.shadowOffsetY = s * 0.035;
   ctx.fill();
@@ -756,9 +673,9 @@ export function satellite(K, x, y, s, rot, k, t, o = {}) {
   rr(ctx, -bw / 2, fy, bw, bh * 0.4, s * 0.03);
   ctx.clip();
   const fg = ctx.createLinearGradient(-bw / 2, fy, bw / 2, fy + bh * 0.4);
-  fg.addColorStop(0, '#b08d4f');
-  fg.addColorStop(0.6, '#96743d');
-  fg.addColorStop(1, '#7d602f');
+  fg.addColorStop(0, '#a58a5c');
+  fg.addColorStop(0.6, '#8f764d');
+  fg.addColorStop(1, '#77613f');
   ctx.fillStyle = fg;
   ctx.fillRect(-bw / 2, fy, bw, bh * 0.4);
   ctx.strokeStyle = 'rgba(60,44,18,0.35)';
@@ -846,7 +763,7 @@ export function satellite(K, x, y, s, rot, k, t, o = {}) {
   ctx.lineWidth = Math.max(1, s * 0.014);
   ctx.stroke();
   // harness cables looping from the bus out to each wing root
-  ctx.strokeStyle = 'rgba(220,232,245,0.55)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.55)';
   ctx.lineWidth = Math.max(1.4, s * 0.02);
   for (const side of [-1, 1]) {
     ctx.beginPath();
@@ -874,7 +791,7 @@ export function satellite(K, x, y, s, rot, k, t, o = {}) {
   }
   // blinking beacon
   const bl = 0.35 + 0.65 * Math.max(0, Math.sin(t * 2.4 + (o.phase || 0) * 1.7));
-  ctx.fillStyle = `rgba(255,120,110,${(0.85 * bl).toFixed(3)})`;
+  ctx.fillStyle = `rgba(198,112,96,${(0.5 * bl).toFixed(3)})`;
   ctx.beginPath();
   ctx.arc(bw * 0.38, -bh * 0.42, Math.max(2, s * 0.04), 0, K.TAU);
   ctx.fill();
@@ -939,7 +856,7 @@ export function satellite(K, x, y, s, rot, k, t, o = {}) {
   if (o.label) {
     ctx.save();
     ctx.globalAlpha *= clamp(k);
-    K.mono(o.label, x, y + s * 0.62, Math.max(15, s * 0.16), 'rgba(232,236,242,0.85)', { align: 'center', ls: 2 });
+    K.mono(o.label, x, y + s * 0.62, Math.max(15, s * 0.16), 'rgba(233,228,216,0.85)', { align: 'center', ls: 2 });
     ctx.restore();
   }
 }
@@ -960,7 +877,7 @@ export function constellation(K, cx, cy, scale, k, t, o = {}) {
     const pl = PLANES[pi];
     const rx = scale * (1 + pi * 0.012);
     const ry = rx * pl.squash;
-    orbitRing(K, cx, cy, rx, ry, pl.rot, k, o.color || '#9db8d8', {
+    orbitRing(K, cx, cy, rx, ry, pl.rot, k, o.color || '#93a7ba', {
       backOnly: o.half === 'front' ? true : false,
       frontOnly: o.half === 'back' ? true : false,
       lw: o.lw ?? 2,
@@ -1193,7 +1110,7 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
   ctx.globalAlpha *= clamp(k);
   ctx.translate(x, y);
   ctx.rotate(rot);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   rr(ctx, -w / 2 + 5, -h / 2 + 12, w, h, w * 0.11);
   ctx.fill();
   // body
@@ -1228,7 +1145,7 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
   const mode = o.mode || 'map';
   if (mode === 'map') {
     // streets
-    ctx.strokeStyle = 'rgba(220,232,245,0.13)';
+    ctx.strokeStyle = 'rgba(233,228,216,0.13)';
     ctx.lineWidth = Math.max(3, w * 0.02);
     const stepS = w * 0.21;
     for (let gx = sx + stepS * 0.4; gx < sx + sw; gx += stepS) {
@@ -1237,7 +1154,7 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
     for (let gy = sy + stepS * 0.65; gy < sy + sh; gy += stepS) {
       ctx.beginPath(); ctx.moveTo(sx, gy); ctx.lineTo(sx + sw, gy); ctx.stroke();
     }
-    ctx.strokeStyle = 'rgba(220,232,245,0.09)';
+    ctx.strokeStyle = 'rgba(233,228,216,0.09)';
     ctx.lineWidth = Math.max(4, w * 0.028);
     ctx.beginPath(); ctx.moveTo(sx, sy + sh * 0.82); ctx.lineTo(sx + sw, sy + sh * 0.28); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(sx + sw * 0.18, sy + sh); ctx.lineTo(sx + sw * 0.78, sy); ctx.stroke();
@@ -1250,7 +1167,7 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
     if (routeK > 0.002) {
       ctx.save();
       ctx.globalAlpha *= clamp(routeK);
-      ctx.strokeStyle = o.color || '#7cc6fe';
+      ctx.strokeStyle = o.color || '#7e9cbd';
       ctx.lineWidth = Math.max(4, w * 0.026);
       ctx.lineCap = 'round';
       ctx.setLineDash([w * 0.05, w * 0.035]);
@@ -1271,10 +1188,10 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
     // accuracy disc + pin at the route end
     const px = sx + sw * 0.66;
     const py = sy + sh * 0.55;
-    accuracyDisc(K, px, py, w * 0.16, (o.discK ?? 1) * clamp(k), o.color || '#7cc6fe');
-    pin(K, px, py - w * 0.02, w * 0.3, o.color || '#e4574c', o.pinK ?? 1);
+    accuracyDisc(K, px, py, w * 0.16, (o.discK ?? 1) * clamp(k), o.color || '#7e9cbd');
+    pin(K, px, py - w * 0.02, w * 0.3, o.color || '#b26a5b', o.pinK ?? 1);
     // scale bar: what 100 metres looks like on this map
-    ctx.strokeStyle = 'rgba(232,236,242,0.7)';
+    ctx.strokeStyle = 'rgba(233,228,216,0.7)';
     ctx.lineWidth = 3;
     const scX = sx + sw * 0.08;
     const scY = sy + sh * 0.94;
@@ -1290,26 +1207,26 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
     ctx.moveTo(scX + sw * 0.3, scY - 7);
     ctx.lineTo(scX + sw * 0.3, scY + 7);
     ctx.stroke();
-    K.mono('100 M', scX + sw * 0.15, scY - 14, Math.max(12, w * 0.045), 'rgba(232,236,242,0.75)', { align: 'center', ls: 1 });
+    K.mono('100 M', scX + sw * 0.15, scY - 14, Math.max(12, w * 0.045), 'rgba(233,228,216,0.75)', { align: 'center', ls: 1 });
     // compass rose
     const cxx = sx + sw * 0.85;
     const cyy = sy + sh * 0.13;
-    ctx.strokeStyle = 'rgba(232,236,242,0.5)';
+    ctx.strokeStyle = 'rgba(233,228,216,0.5)';
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(cxx, cyy, w * 0.055, 0, K.TAU); ctx.stroke();
-    ctx.fillStyle = o.color || '#7cc6fe';
+    ctx.fillStyle = o.color || '#7e9cbd';
     ctx.beginPath();
     ctx.moveTo(cxx, cyy - w * 0.045);
     ctx.lineTo(cxx + w * 0.02, cyy + w * 0.01);
     ctx.lineTo(cxx - w * 0.02, cyy + w * 0.01);
     ctx.closePath();
     ctx.fill();
-    K.mono('U', cxx, cyy - w * 0.085, Math.max(13, w * 0.05), 'rgba(232,236,242,0.85)', { align: 'center', ls: 0 });
+    K.mono('U', cxx, cyy - w * 0.085, Math.max(13, w * 0.05), 'rgba(233,228,216,0.85)', { align: 'center', ls: 0 });
   } else if (mode === 'calc') {
     const rows = o.rows || [
-      ['SELISIH WAKTU', '#e8ecf2'],
-      ['CAHAYA', '#7cc6fe'],
-      ['JARAK', '#2fbf87'],
+      ['SELISIH WAKTU', '#e9e4d8'],
+      ['CAHAYA', '#7e9cbd'],
+      ['JARAK', '#7fa38d'],
     ];
     const rw = sw * 0.8;
     const rx0 = sx + (sw - rw) / 2;
@@ -1319,7 +1236,7 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
       ctx.save();
       ctx.globalAlpha *= rk;
       rr(ctx, rx0, ry, rw, sh * 0.13, 12);
-      ctx.fillStyle = 'rgba(232,236,242,0.06)';
+      ctx.fillStyle = 'rgba(233,228,216,0.06)';
       ctx.fill();
       ctx.strokeStyle = K.rgba(col, 0.6);
       ctx.lineWidth = 2;
@@ -1328,11 +1245,11 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
       ctx.restore();
       if (i < rows.length - 1) {
         const myY = ry + sh * 0.13 + sh * 0.035;
-        if (i === 0) mulX(K, sx + sw / 2, myY, w * 0.07, 'rgba(232,236,242,0.8)', rk);
+        if (i === 0) mulX(K, sx + sw / 2, myY, w * 0.07, 'rgba(233,228,216,0.8)', rk);
         else {
           ctx.save();
           ctx.globalAlpha *= rk;
-          ctx.strokeStyle = 'rgba(232,236,242,0.8)';
+          ctx.strokeStyle = 'rgba(233,228,216,0.8)';
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.moveTo(sx + sw / 2 - w * 0.04, myY + w * 0.03);
@@ -1346,16 +1263,16 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
     });
   } else if (mode === 'clock') {
     clockFace(K, 0, -h * 0.06, w * 0.34, 1, t, { offset: o.skew ?? 0, mini: true });
-    K.mono('JAM HP', 0, h * 0.2, w * 0.075, 'rgba(232,236,242,0.8)', { align: 'center', ls: 3 });
-    K.mono(o.skewLabel || '', 0, h * 0.265, w * 0.06, '#e4574c', { align: 'center', ls: 2 });
+    K.mono('JAM HP', 0, h * 0.2, w * 0.075, 'rgba(233,228,216,0.8)', { align: 'center', ls: 3 });
+    K.mono(o.skewLabel || '', 0, h * 0.265, w * 0.06, '#b26a5b', { align: 'center', ls: 2 });
   }
   // status bar: signal bars + battery
-  K.bars(sx + sw * 0.06, sy + sh * 0.045, w * 0.07, o.noSignal ? 0 : (o.bars ?? 4), o.color || '#7cc6fe', 1, { n: 4, w: w * 0.022, gap: w * 0.012 });
-  ctx.strokeStyle = 'rgba(232,236,242,0.65)';
+  K.bars(sx + sw * 0.06, sy + sh * 0.045, w * 0.07, o.noSignal ? 0 : (o.bars ?? 4), o.color || '#7e9cbd', 1, { n: 4, w: w * 0.022, gap: w * 0.012 });
+  ctx.strokeStyle = 'rgba(233,228,216,0.65)';
   ctx.lineWidth = 2;
   rr(ctx, sx + sw * 0.8, sy + sh * 0.018, w * 0.11, w * 0.05, 3);
   ctx.stroke();
-  ctx.fillStyle = 'rgba(232,236,242,0.75)';
+  ctx.fillStyle = 'rgba(233,228,216,0.75)';
   ctx.fillRect(sx + sw * 0.81, sy + sh * 0.026, w * 0.075, w * 0.034);
   // glass reflection
   const rf = ctx.createLinearGradient(sx, sy, sx + sw * 0.55, sy + sh);
@@ -1366,7 +1283,7 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
   ctx.fillRect(sx, sy, sw, sh);
   ctx.restore();
   // speaker grille dots along the bottom bezel
-  ctx.fillStyle = 'rgba(220,232,245,0.5)';
+  ctx.fillStyle = 'rgba(233,228,216,0.5)';
   for (let i = 0; i < 6; i++) {
     ctx.beginPath();
     ctx.arc(-w * 0.1 + i * w * 0.04, h / 2 - h * 0.022, Math.max(1.6, w * 0.008), 0, K.TAU);
@@ -1382,7 +1299,7 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
   ctx.arc(-w * 0.38, -h * 0.44, Math.max(1.6, w * 0.009), 0, K.TAU);
   ctx.fill();
   // antenna band lines across the metal frame
-  ctx.strokeStyle = 'rgba(220,232,245,0.35)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.35)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(-w / 2 + 2, -h * 0.3);
@@ -1398,7 +1315,7 @@ export function phone(K, x, y, w, rot, k, t, o = {}) {
   rr(ctx, -w * 0.16, -h / 2 + h * 0.018, w * 0.32, h * 0.026, h * 0.013);
   ctx.fillStyle = '#0a0e13';
   ctx.fill();
-  ctx.fillStyle = 'rgba(232,236,242,0.5)';
+  ctx.fillStyle = 'rgba(233,228,216,0.5)';
   rr(ctx, -w * 0.18, h / 2 - h * 0.045, w * 0.36, 4, 2);
   ctx.fill();
   ctx.restore();
@@ -1508,7 +1425,7 @@ export function solutionPoint(K, x, y, r, k, color, o = {}) {
   const { ctx, clamp } = K;
   ctx.save();
   ctx.globalAlpha *= clamp(k) * (o.alpha ?? 1);
-  glow(K, x, y, r * 3.4, color, 0.28);
+  glow(K, x, y, r * 3.4, color, 0.1);
   ctx.fillStyle = '#ffffff';
   ctx.beginPath();
   ctx.arc(x, y, r, 0, K.TAU);
@@ -1562,7 +1479,7 @@ export function clockFace(K, x, y, r, k, t, o = {}) {
     const big = i % 5 === 0;
     const r0 = r * (big ? 0.74 : 0.82);
     const r1 = r * 0.9;
-    ctx.strokeStyle = big ? 'rgba(240,246,252,0.95)' : 'rgba(220,232,245,0.45)';
+    ctx.strokeStyle = big ? 'rgba(240,246,252,0.95)' : 'rgba(233,228,216,0.45)';
     ctx.lineWidth = big ? Math.max(2.5, r * 0.035) : Math.max(1.2, r * 0.018);
     ctx.beginPath();
     ctx.moveTo(ux * r0, uy * r0);
@@ -1572,18 +1489,18 @@ export function clockFace(K, x, y, r, k, t, o = {}) {
   if (!o.mini && r > 90) {
     const nums = [[12, 0, -0.62], [3, 0.62, 0], [6, 0, 0.68], [9, -0.62, 0]];
     for (const [n, fx, fy] of nums) {
-      K.mono(String(n), fx * r * 1.02, fy * r + r * 0.07, r * 0.2, 'rgba(232,236,242,0.9)', { align: 'center', ls: 0 });
+      K.mono(String(n), fx * r * 1.02, fy * r + r * 0.07, r * 0.2, 'rgba(233,228,216,0.9)', { align: 'center', ls: 0 });
     }
   }
   // luminous pip at twelve and a fine minute dot track
-  ctx.fillStyle = o.secColor || '#e4574c';
+  ctx.fillStyle = o.secColor || '#b26a5b';
   ctx.beginPath();
   ctx.moveTo(0, -r * 0.6);
   ctx.lineTo(r * 0.055, -r * 0.68);
   ctx.lineTo(-r * 0.055, -r * 0.68);
   ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = 'rgba(220,232,245,0.35)';
+  ctx.fillStyle = 'rgba(233,228,216,0.35)';
   for (let i = 0; i < 12; i++) {
     const a3 = (i / 12) * Math.PI * 2;
     ctx.beginPath();
@@ -1603,9 +1520,9 @@ export function clockFace(K, x, y, r, k, t, o = {}) {
   const min = t * (Math.PI * 2) / 240 + off * 0.4;
   const hr = t * (Math.PI * 2) / 2880 + off * 0.1 + 1.1;
   hand(hr, r * 0.52, Math.max(3, r * 0.045), '#dfe7f2');
-  hand(min, r * 0.74, Math.max(2, r * 0.03), '#aebfd6');
-  hand(sec, r * 0.84, Math.max(1.6, r * 0.016), o.secColor || '#e4574c');
-  ctx.fillStyle = '#e8ecf2';
+  hand(min, r * 0.74, Math.max(2, r * 0.03), '#a8b0ae');
+  hand(sec, r * 0.84, Math.max(1.6, r * 0.016), o.secColor || '#b26a5b');
+  ctx.fillStyle = '#e9e4d8';
   ctx.beginPath();
   ctx.arc(0, 0, Math.max(3, r * 0.05), 0, K.TAU);
   ctx.fill();
@@ -1630,7 +1547,7 @@ export function atomicTower(K, x, y, hgt, k, t, color) {
   ctx.strokeStyle = 'rgba(190,208,230,0.6)';
   ctx.lineWidth = 2;
   ctx.stroke();
-  ctx.fillStyle = 'rgba(232,236,242,0.25)';
+  ctx.fillStyle = 'rgba(233,228,216,0.25)';
   for (let i = 0; i < 4; i++) ctx.fillRect(-w * 0.55 + i * w * 0.3, -hgt * 0.015, w * 0.16, 5);
   // glass tube
   rr(ctx, -w / 2, -hgt, w, hgt * 0.94, w * 0.16);
@@ -1699,7 +1616,7 @@ export function gravityWell(K, x, y, w, h, k, color) {
   const { ctx, clamp } = K;
   ctx.save();
   ctx.globalAlpha *= clamp(k);
-  ctx.strokeStyle = 'rgba(220,232,245,0.14)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.14)';
   ctx.lineWidth = 2;
   for (let i = 1; i <= 3; i++) {
     const yy = y - (h * i) / 4;
@@ -1753,22 +1670,22 @@ export function errorChart(K, x, y, w, h, k, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 9, w, h, 24);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 24);
-  ctx.fillStyle = 'rgba(11,13,18,0.92)';
+  ctx.fillStyle = 'rgba(20,22,26,0.95)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(232,236,242,0.2)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.2)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
-  K.mono(o.label || 'AKUMULASI ERROR', x + 36, y + 44, 21, 'rgba(232,236,242,0.85)', { ls: 2 });
+  K.mono(o.label || 'AKUMULASI ERROR', x + 36, y + 44, 21, 'rgba(233,228,216,0.85)', { ls: 2 });
   K.mono(`${total} ${unit}/HARI`, x + w - 36, y + 44, 21, color, { align: 'right', ls: 2 });
   const gx0 = x + 52;
   const gx1 = x + w - 40;
   const gy1 = y + h - 58;
   const gy0 = y + 78;
   // grid
-  ctx.strokeStyle = 'rgba(220,232,245,0.10)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.10)';
   ctx.lineWidth = 1.5;
   for (let i = 0; i <= 4; i++) {
     const yy = lerp(gy0, gy1, i / 4);
@@ -1778,7 +1695,7 @@ export function errorChart(K, x, y, w, h, k, color, o = {}) {
     ctx.stroke();
   }
   // axes
-  ctx.strokeStyle = 'rgba(220,232,245,0.35)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.35)';
   ctx.beginPath();
   ctx.moveTo(gx0, gy0);
   ctx.lineTo(gx0, gy1);
@@ -1835,8 +1752,8 @@ export function errorChart(K, x, y, w, h, k, color, o = {}) {
     ctx.lineWidth = 3.5;
     ctx.stroke();
   }
-  K.mono('0', gx0 - 6, gy1 + 26, 19, 'rgba(232,236,242,0.6)', { ls: 1 });
-  K.mono('24 JAM', gx1, gy1 + 26, 19, 'rgba(232,236,242,0.6)', { align: 'right', ls: 1 });
+  K.mono('0', gx0 - 6, gy1 + 26, 19, 'rgba(233,228,216,0.6)', { ls: 1 });
+  K.mono('24 JAM', gx1, gy1 + 26, 19, 'rgba(233,228,216,0.6)', { align: 'right', ls: 1 });
   ctx.restore();
 }
 
@@ -1848,9 +1765,9 @@ export function freqDial(K, x, y, w, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x, y - 13, w, 26, 13);
-  ctx.fillStyle = 'rgba(220,232,245,0.12)';
+  ctx.fillStyle = 'rgba(233,228,216,0.12)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(220,232,245,0.35)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.35)';
   ctx.lineWidth = 2;
   ctx.stroke();
   for (let i = 0; i <= 40; i++) {
@@ -1895,10 +1812,10 @@ export function dataPacket(K, x, y, w, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 9, w, h, 18);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 18);
-  ctx.fillStyle = 'rgba(9,13,19,0.94)';
+  ctx.fillStyle = 'rgba(20,22,26,0.95)';
   ctx.fill();
   ctx.strokeStyle = K.rgba(color, 0.55);
   ctx.lineWidth = 2;
@@ -1916,7 +1833,7 @@ export function dataPacket(K, x, y, w, k, t, color, o = {}) {
       const seed = Math.sin(ri * 12.9 + i * 78.2 + (o.bits || 0) * 3.7) * 43758.5;
       const on = (seed - Math.floor(seed)) > (o.duty ?? 0.5);
       rr(ctx, bitsX + i * (bw + 7), ry + 10, bw, bh, 4);
-      ctx.fillStyle = on ? K.rgba(color, 0.85) : 'rgba(220,232,245,0.14)';
+      ctx.fillStyle = on ? K.rgba(color, 0.85) : 'rgba(233,228,216,0.14)';
       ctx.fill();
     }
     void t;
@@ -1989,7 +1906,7 @@ export function oneWay(K, x1, y1, x2, y2, k, t, color) {
   signalBeam(K, x1, y1, x2, y2, k, t, color, { bend: 26, lw: 5, head: 26 });
   // dashed return, offset below
   const off = 64;
-  ctx.strokeStyle = 'rgba(220,232,245,0.4)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.4)';
   ctx.lineWidth = 3;
   ctx.setLineDash([12, 12]);
   ctx.lineDashOffset = t * 40;
@@ -2000,7 +1917,7 @@ export function oneWay(K, x1, y1, x2, y2, k, t, color) {
   ctx.setLineDash([]);
   const mx = (x1 + x2) / 2;
   const my = (y1 + y2) / 2 + off;
-  ctx.strokeStyle = '#e4574c';
+  ctx.strokeStyle = '#b26a5b';
   ctx.lineWidth = 6;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -2034,7 +1951,7 @@ export function cityMap(K, x, y, w, h, k, t, color, o = {}) {
   rr(ctx, x, y, w, h, 22);
   ctx.clip();
   // ground blocks
-  ctx.fillStyle = 'rgba(220,232,245,0.035)';
+  ctx.fillStyle = 'rgba(233,228,216,0.035)';
   ctx.fillRect(x, y, w, h);
   // river bend along the west edge
   ctx.strokeStyle = 'rgba(110,160,210,0.5)';
@@ -2083,7 +2000,7 @@ export function cityMap(K, x, y, w, h, k, t, color, o = {}) {
       ctx.stroke();
       // roof unit + window dots on taller blocks
       if (rnd > 0.62) {
-        ctx.fillStyle = 'rgba(220,232,245,0.16)';
+        ctx.fillStyle = 'rgba(233,228,216,0.16)';
         ctx.fillRect(bx + bw * 0.18, by + bh * 0.18, bw * 0.3, bh * 0.22);
         ctx.fillStyle = 'rgba(255,216,150,0.5)';
         ctx.fillRect(bx + bw * 0.6, by + bh * 0.55, 3.5, 3.5);
@@ -2099,7 +2016,7 @@ export function cityMap(K, x, y, w, h, k, t, color, o = {}) {
     }
   }
   // streets: minor grid, then two majors with centre dashes
-  ctx.strokeStyle = 'rgba(220,232,245,0.13)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.13)';
   ctx.lineWidth = Math.max(3, w * 0.008);
   for (let i = 1; i < cols; i++) {
     ctx.beginPath();
@@ -2113,7 +2030,7 @@ export function cityMap(K, x, y, w, h, k, t, color, o = {}) {
     ctx.lineTo(x + w, y + j * chh);
     ctx.stroke();
   }
-  ctx.strokeStyle = 'rgba(232,238,248,0.34)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.34)';
   ctx.lineWidth = Math.max(6, w * 0.016);
   ctx.beginPath();
   ctx.moveTo(x, y + h * 0.5);
@@ -2136,8 +2053,8 @@ export function cityMap(K, x, y, w, h, k, t, color, o = {}) {
   ctx.stroke();
   ctx.setLineDash([]);
   // street name labels
-  K.mono(o.streetA || 'JL. ANGKASA', x + w * 0.53, y + h * 0.47, 17, 'rgba(232,236,242,0.55)', { ls: 2 });
-  K.mono(o.streetB || 'JL. ORBITAL', x + w * 0.05, y + h * 0.46, 17, 'rgba(232,236,242,0.55)', { ls: 2 });
+  K.mono(o.streetA || 'JL. ANGKASA', x + w * 0.53, y + h * 0.47, 17, 'rgba(233,228,216,0.55)', { ls: 2 });
+  K.mono(o.streetB || 'JL. ORBITAL', x + w * 0.05, y + h * 0.46, 17, 'rgba(233,228,216,0.55)', { ls: 2 });
   // traffic flow: tiny moving dashes along the two avenues
   ctx.fillStyle = 'rgba(255,214,150,0.75)';
   for (let i = 0; i < 14; i++) {
@@ -2182,14 +2099,14 @@ export function cityMap(K, x, y, w, h, k, t, color, o = {}) {
   const px = x + w * 0.78;
   const py = y + h * 0.5;
   accuracyDisc(K, px, py, Math.max(26, w * (o.discR ?? 0.09)), clamp(o.discU ?? 1) * clamp(k), color);
-  if ((o.pinU ?? 1) > 0.002) pin(K, px, py - 6, Math.max(46, w * 0.13), o.pinColor || '#e4574c', o.pinU ?? 1);
+  if ((o.pinU ?? 1) > 0.002) pin(K, px, py - 6, Math.max(46, w * 0.13), o.pinColor || '#b26a5b', o.pinU ?? 1);
   ctx.restore();
   // panel frame + mono caption
   rr(ctx, x, y, w, h, 22);
-  ctx.strokeStyle = 'rgba(220,232,245,0.28)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.28)';
   ctx.lineWidth = 2;
   ctx.stroke();
-  if (o.label) K.mono(o.label, x + 24, y - 14, 19, 'rgba(232,236,242,0.65)', { ls: 2 });
+  if (o.label) K.mono(o.label, x + 24, y - 14, 19, 'rgba(233,228,216,0.65)', { ls: 2 });
   void lerp;
   ctx.restore();
 }
@@ -2240,12 +2157,12 @@ export function gnssChip(K, x, y, s, k, t, color) {
   ctx.lineWidth = 2;
   ctx.stroke();
   // pin-1 dot
-  ctx.fillStyle = 'rgba(232,236,242,0.8)';
+  ctx.fillStyle = 'rgba(233,228,216,0.8)';
   ctx.beginPath();
   ctx.arc(-s * 0.34, -s * 0.34, s * 0.035, 0, K.TAU);
   ctx.fill();
   // laser markings
-  ctx.fillStyle = 'rgba(220,232,245,0.55)';
+  ctx.fillStyle = 'rgba(233,228,216,0.55)';
   ctx.fillRect(-s * 0.3, s * 0.3, s * 0.34, s * 0.028);
   ctx.fillRect(-s * 0.3, s * 0.36, s * 0.24, s * 0.028);
   ctx.fillRect(-s * 0.3, s * 0.42, s * 0.28, s * 0.028);
@@ -2318,9 +2235,9 @@ export function signalJourney(K, x, y, w, h, k, t, color) {
   ctx.globalAlpha *= clamp(k);
   // vertical zones
   const zones = [
-    ['RUANG HAMPA', 0.0, 0.34, 'rgba(220,232,245,0.03)'],
-    ['IONOSFER', 0.34, 0.55, 'rgba(124,198,254,0.13)'],
-    ['TROPOSFER', 0.55, 0.74, 'rgba(124,198,254,0.07)'],
+    ['RUANG HAMPA', 0.0, 0.34, 'rgba(233,228,216,0.03)'],
+    ['IONOSFER', 0.34, 0.55, 'rgba(140,165,190,0.13)'],
+    ['TROPOSFER', 0.55, 0.74, 'rgba(140,165,190,0.07)'],
     ['PERMUKAAN', 0.74, 1.0, 'rgba(96,140,96,0.16)'],
   ];
   for (const [lab, u0, u1, fill] of zones) {
@@ -2329,7 +2246,7 @@ export function signalJourney(K, x, y, w, h, k, t, color) {
     ctx.fill();
   }
   // zone separators
-  ctx.strokeStyle = 'rgba(220,232,245,0.22)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.22)';
   ctx.lineWidth = 1.6;
   for (const u of [0.34, 0.55, 0.74]) {
     ctx.setLineDash([10, 8]);
@@ -2410,7 +2327,7 @@ export function signalJourney(K, x, y, w, h, k, t, color) {
   const labY = [0.2, 0.45, 0.65, 0.86];
   const labs = ['RUANG HAMPA', 'IONOSFER', 'TROPOSFER', 'PERMUKAAN'];
   labs.forEach((lab, i) => {
-    K.mono(lab, x + w * 0.62, y + labY[i] * h, 21, i === 1 ? color : 'rgba(220,232,245,0.75)', { ls: 2 });
+    K.mono(lab, x + w * 0.62, y + labY[i] * h, 21, i === 1 ? color : 'rgba(233,228,216,0.75)', { ls: 2 });
   });
   ctx.restore();
 }
@@ -2460,7 +2377,7 @@ export function surfaceCloseup(K, cx, cy, r, k, t, color, o = {}) {
   hill(cx - r * 0.34, cy - r * 0.16, r * 0.34, 1.4);
   hill(cx + r * 0.38, cy + r * 0.02, r * 0.26, 4.2);
   // a road sweeping toward the receiver
-  ctx.strokeStyle = 'rgba(232,236,242,0.35)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.35)';
   ctx.lineWidth = Math.max(5, r * 0.016);
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -2533,20 +2450,20 @@ export function orbitClocks(K, x, y, w, k, t, color, o = {}) {
   clockFace(K, cxA, cyA, r, 1, t, { offset: skew, secColor: color });
   const cxB = x + w * 0.75;
   // ground line under the surface clock
-  ctx.strokeStyle = 'rgba(220,232,245,0.4)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.4)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(cxB - r * 1.5, cyA + r * 1.3);
   ctx.lineTo(cxB + r * 1.5, cyA + r * 1.3);
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(220,232,245,0.18)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.18)';
   for (let i = -2; i <= 2; i++) {
     ctx.beginPath();
     ctx.moveTo(cxB + i * r * 0.5, cyA + r * 1.3);
     ctx.lineTo(cxB + i * r * 0.5 - 10, cyA + r * 1.52);
     ctx.stroke();
   }
-  clockFace(K, cxB, cyA, r, 1, t, { offset: 0, secColor: '#aebfd6' });
+  clockFace(K, cxB, cyA, r, 1, t, { offset: 0, secColor: '#a8b0ae' });
   // speed streaks behind the orbit clock
   ctx.strokeStyle = K.rgba(color, 0.5);
   ctx.lineWidth = 3;
@@ -2628,7 +2545,7 @@ export function orbitDiagram(K, cx, cy, scale, k, t, color, o = {}) {
     // letter chip + satellite count at the left end of the ring
     const [lx, ly] = ringPoint(cx, cy, rx, ry, pl.rot, Math.PI);
     chip(K, `BIDANG ${pl.name}`, lx - 8, ly, pk, color, { size: 19 });
-    K.mono(`${pl.count} SATELIT`, lx - 8, ly + 34, 16, 'rgba(220,232,245,0.55)', { align: 'center', ls: 2 });
+    K.mono(`${pl.count} SATELIT`, lx - 8, ly + 34, 16, 'rgba(233,228,216,0.55)', { align: 'center', ls: 2 });
     // satellites riding this ring (catalogue phases)
     for (const sat of SATELLITES) {
       if (sat.plane !== pl.name) continue;
@@ -2692,7 +2609,7 @@ export function trilatStage(K, cx, cy, R, k, t, color, o = {}) {
     if (a <= 0.002) return;
     const d = dist([sx, sy], P);
     const rr2 = d * (0.82 + 0.18 * a);
-    sphereWire(K, sx, sy, rr2, a * clamp(k), t, i === 3 ? '#f2c14e' : color, { fillA: 0.08 + 0.04 * a });
+    sphereWire(K, sx, sy, rr2, a * clamp(k), t, i === 3 ? '#bd9a5f' : color, { fillA: 0.08 + 0.04 * a });
   });
   // lens ring after the second sphere
   const lensA = clamp(stage - 1);
@@ -2705,8 +2622,8 @@ export function trilatStage(K, cx, cy, R, k, t, color, o = {}) {
   if (candA > 0.002) {
     solutionPoint(K, P[0], P[1], 13, candA * clamp(k), '#ffffff');
     const wrongA = candA * (1 - clamp(stage - 3) * 0.85);
-    solutionPoint(K, PWrong[0], PWrong[1], 11, wrongA * clamp(k), '#e4574c', { alpha: 0.85 });
-    crossMark(K, PWrong[0], PWrong[1], 34, '#e4574c', wrongA * clamp(k));
+    solutionPoint(K, PWrong[0], PWrong[1], 11, wrongA * clamp(k), '#b26a5b', { alpha: 0.85 });
+    crossMark(K, PWrong[0], PWrong[1], 34, '#b26a5b', wrongA * clamp(k));
   }
   // the kept point gains a pulse ring in stage 3
   const keepA = clamp(stage - 3);
@@ -2719,12 +2636,12 @@ export function trilatStage(K, cx, cy, R, k, t, color, o = {}) {
     ctx.stroke();
   }
   // receiver marker on the limb
-  pin(K, P[0], P[1] - 4, Math.max(44, R * 0.16), '#e4574c', clamp(k));
+  pin(K, P[0], P[1] - 4, Math.max(44, R * 0.16), '#b26a5b', clamp(k));
   // satellites at the centres
   sats.forEach(([sx, sy, lab], i) => {
     const a = 0.35 + 0.65 * clamp(stage - i + 0.4);
     satellite(K, sx, sy, Math.max(64, R * 0.26), (i % 2 ? -1 : 1) * 0.12, clamp(k) * a, t, { phase: i * 2 + 1 });
-    K.mono(lab, sx, sy + Math.max(64, R * 0.26) * 0.58, 17, 'rgba(220,232,245,0.7)', { align: 'center', ls: 2 });
+    K.mono(lab, sx, sy + Math.max(64, R * 0.26) * 0.58, 17, 'rgba(233,228,216,0.7)', { align: 'center', ls: 2 });
   });
   // stage 4: the cheap skewed clock at the receiver
   const clkA = clamp(stage - 3.2);
@@ -2732,8 +2649,8 @@ export function trilatStage(K, cx, cy, R, k, t, color, o = {}) {
     const ckx = P[0] + R * 0.52;
     const cky = P[1] - R * 0.1;
     clockFace(K, ckx, cky, Math.max(44, R * 0.17), clkA * clamp(k), t, { offset: 0.13, mini: true });
-    chip(K, 'JAM HP MURAH', ckx, cky + Math.max(44, R * 0.17) + 34, clkA * clamp(k), '#f2c14e', { size: 18 });
-    ctx.strokeStyle = K.rgba('#f2c14e', 0.7 * clkA * clamp(k));
+    chip(K, 'JAM HP MURAH', ckx, cky + Math.max(44, R * 0.17) + 34, clkA * clamp(k), '#bd9a5f', { size: 18 });
+    ctx.strokeStyle = K.rgba('#bd9a5f', 0.7 * clkA * clamp(k));
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(P[0] + 16, P[1] - 10);
@@ -2763,17 +2680,17 @@ export function constellationTable(K, x, y, w, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 9, w, h, 22);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 22);
-  ctx.fillStyle = 'rgba(11,13,18,0.92)';
+  ctx.fillStyle = 'rgba(20,22,26,0.95)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(220,232,245,0.2)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.2)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
   K.mono(o.label || 'KONSTELASI AKTIF', x + 30, y + 38, 20, '#ffffff', { ls: 2 });
   K.mono(`${Math.min(31, Math.floor(up))} / 31`, x + w - 30, y + 38, 20, color, { align: 'right', ls: 2 });
-  const tone = (pi) => ['#7cc6fe', '#f2c14e', '#5b9cf5', '#a78bfa', '#e4574c', '#2fbf87'][pi];
+  const tone = (pi) => ['#7e9cbd', '#bd9a5f', '#8ca3b8', '#a28fb4', '#b26a5b', '#7fa38d'][pi];
   SATELLITES.forEach((sat, idx) => {
     const col = idx % cols;
     const rowi = Math.floor(idx / cols);
@@ -2784,15 +2701,15 @@ export function constellationTable(K, x, y, w, k, t, color, o = {}) {
     ctx.save();
     ctx.globalAlpha *= clamp(k) * (0.25 + 0.75 * on);
     rr(ctx, cxp, cyp, cellW, cellH, 10);
-    ctx.fillStyle = on > 0.5 ? K.rgba(tone(pi), 0.16) : 'rgba(220,232,245,0.05)';
+    ctx.fillStyle = on > 0.5 ? K.rgba(tone(pi), 0.16) : 'rgba(233,228,216,0.05)';
     ctx.fill();
-    ctx.strokeStyle = on > 0.5 ? K.rgba(tone(pi), 0.75) : 'rgba(220,232,245,0.18)';
+    ctx.strokeStyle = on > 0.5 ? K.rgba(tone(pi), 0.75) : 'rgba(233,228,216,0.18)';
     ctx.lineWidth = 2;
     ctx.stroke();
     K.disp(String(sat.prn).padStart(2, '0'), cxp + 12, cyp + 30, 30, '#ffffff', { weight: 800 });
     K.mono(sat.plane, cxp + cellW - 12, cyp + 26, 19, tone(pi), { align: 'right', ls: 1 });
-    K.mono(sat.block, cxp + 12, cyp + 52, 15, 'rgba(220,232,245,0.55)', { ls: 1 });
-    K.mono(`${sat.altitudeKm.toLocaleString('de-DE')}`, cxp + cellW - 12, cyp + 52, 15, 'rgba(220,232,245,0.55)', { align: 'right', ls: 0 });
+    K.mono(sat.block, cxp + 12, cyp + 52, 15, 'rgba(233,228,216,0.55)', { ls: 1 });
+    K.mono(`${sat.altitudeKm.toLocaleString('de-DE')}`, cxp + cellW - 12, cyp + 52, 15, 'rgba(233,228,216,0.55)', { align: 'right', ls: 0 });
     ctx.restore();
   });
   ctx.restore();
@@ -2877,13 +2794,13 @@ export function pseudorangeScene(K, x, y, w, h, k, t, color, o = {}) {
   }
   // endpoints
   satellite(K, sx, sy, Math.max(96, w * 0.16), 0.15, clamp(k), t, { phase: 5 });
-  pin(K, rx, ry2 - 6, Math.max(52, w * 0.09), '#e4574c', clamp(k));
+  pin(K, rx, ry2 - 6, Math.max(52, w * 0.09), '#b26a5b', clamp(k));
   // chips along the beam
   const mx = lerp(sx, rx, 0.5);
   const my = lerp(sy, ry2, 0.5);
   if ((o.chips ?? 1) > 0.5) {
     chip(K, 'SELISIH WAKTU', mx - pxn * 66, my - pyn * 66, clamp(k) * clamp(u * 1.6), color, { size: 20 });
-    chip(K, 'JARAK KE SATELIT', mx + pxn * 74, my + pyn * 74, clamp(k) * clamp((u - 0.3) * 1.6), '#2fbf87', { size: 20 });
+    chip(K, 'JARAK KE SATELIT', mx + pxn * 74, my + pyn * 74, clamp(k) * clamp((u - 0.3) * 1.6), '#7fa38d', { size: 20 });
   }
   ctx.restore();
 }
@@ -2900,8 +2817,8 @@ export function relativityBars(K, x, y, w, k, t, color, o = {}) {
   const { ctx, clamp, rr, lerp } = K;
   const u = clamp(o.u ?? 1);
   const rows = [
-    { label: 'RELATIVITAS UMUM', sub: 'gravitasi lebih lemah di orbit', val: 45, col: '#e4574c', sign: '+' },
-    { label: 'RELATIVITAS KHUSUS', sub: 'gerak kencang menarik mundur', val: 7, col: '#8fa3bd', sign: '-' },
+    { label: 'RELATIVITAS UMUM', sub: 'gravitasi lebih lemah di orbit', val: 45, col: '#b26a5b', sign: '+' },
+    { label: 'RELATIVITAS KHUSUS', sub: 'gerak kencang menarik mundur', val: 7, col: '#93a3ad', sign: '-' },
     { label: 'NETTO PER HARI', sub: 'yang harus dikoreksi', val: 38, col: color, sign: '' },
   ];
   const bh = 54;
@@ -2914,9 +2831,9 @@ export function relativityBars(K, x, y, w, k, t, color, o = {}) {
     const ru = clamp(u * 3 - i * 0.9);
     if (ru <= 0.002) return;
     K.mono(r2.label, x, ry - 14, 21, '#ffffff', { ls: 2 });
-    K.mono(r2.sub, x, ry + bh + 22, 17, 'rgba(220,232,245,0.55)', { ls: 1 });
+    K.mono(r2.sub, x, ry + bh + 22, 17, 'rgba(233,228,216,0.55)', { ls: 1 });
     rr(ctx, x, ry, maxW, bh, 12);
-    ctx.fillStyle = 'rgba(220,232,245,0.10)';
+    ctx.fillStyle = 'rgba(233,228,216,0.10)';
     ctx.fill();
     const bw = maxW * (r2.val / 45) * ru;
     if (bw > 4) {
@@ -2925,7 +2842,7 @@ export function relativityBars(K, x, y, w, k, t, color, o = {}) {
       ctx.fill();
     }
     K.disp(`${r2.sign}${r2.val}`, x + maxW + 26, ry + bh * 0.72, 54, r2.col, { weight: 800 });
-    K.mono('MIKRODETIK', x + maxW + 26, ry + bh + 8, 16, 'rgba(220,232,245,0.6)', { ls: 2 });
+    K.mono('MIKRODETIK', x + maxW + 26, ry + bh + 8, 16, 'rgba(233,228,216,0.6)', { ls: 2 });
   });
   // the uncorrected consequence line
   if (u > 0.6) {
@@ -2933,9 +2850,9 @@ export function relativityBars(K, x, y, w, k, t, color, o = {}) {
     ctx.save();
     ctx.globalAlpha *= clamp(k) * ku;
     const ly = y + rows.length * (bh + gap) + 8;
-    K.mono('TANPA KOREKSI:', x, ly, 20, 'rgba(220,232,245,0.75)', { ls: 2 });
-    K.disp('11 KM', x + 250, ly + 10, 52, '#e4574c', { weight: 800 });
-    K.mono('MELENCENG SETIAP HARI', x + 430, ly, 20, 'rgba(220,232,245,0.75)', { ls: 2 });
+    K.mono('TANPA KOREKSI:', x, ly, 20, 'rgba(233,228,216,0.75)', { ls: 2 });
+    K.disp('11 KM', x + 250, ly + 10, 52, '#b26a5b', { weight: 800 });
+    K.mono('MELENCENG SETIAP HARI', x + 430, ly, 20, 'rgba(233,228,216,0.75)', { ls: 2 });
     ctx.restore();
   }
   void lerp;
@@ -2963,13 +2880,13 @@ export function freqPanel(K, x, y, w, k, t, color, o = {}) {
   ctx.strokeStyle = K.rgba(color, 0.6);
   ctx.lineWidth = 2;
   ctx.stroke();
-  K.mono('FREKUENSI JAM SATELIT (PRASETEL)', x + 34, y + 44, 20, 'rgba(220,232,245,0.7)', { ls: 2 });
+  K.mono('FREKUENSI JAM SATELIT (PRASETEL)', x + 34, y + 44, 20, 'rgba(233,228,216,0.7)', { ls: 2 });
   const val = '10,22999999543';
   const vSize = K.fit(val, w - 160, 84, 800, K.MONO, 0);
   K.disp(val, x + 34, y + 138, vSize, '#ffffff', { weight: 800, family: undefined });
   K.mono('MHz', x + w - 34, y + 138, 34, color, { align: 'right', ls: 1 });
   // vernier ticks
-  ctx.strokeStyle = 'rgba(220,232,245,0.4)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.4)';
   for (let i = 0; i <= 50; i++) {
     const tx = x + 34 + (i / 50) * (w - 68);
     const th = i % 10 === 0 ? 26 : i % 5 === 0 ? 18 : 11;
@@ -2985,7 +2902,7 @@ export function freqPanel(K, x, y, w, k, t, color, o = {}) {
   ctx.moveTo(x + 34, y + 178);
   ctx.lineTo(x + w - 34, y + 178);
   ctx.stroke();
-  K.mono('10,23000000000 MHZ SEBENARNYA', x + 34, y + 252, 19, 'rgba(220,232,245,0.55)', { ls: 1 });
+  K.mono('10,23000000000 MHZ SEBENARNYA', x + 34, y + 252, 19, 'rgba(233,228,216,0.55)', { ls: 1 });
   const ku = clamp((o.u ?? 1) * 1.4 - 0.3);
   if (ku > 0.002) {
     ctx.save();
@@ -3069,23 +2986,23 @@ export function messageTimeline(K, x, y, w, k, t, color, o = {}) {
   const { ctx, clamp, rr } = K;
   const h = o.h ?? 190;
   const frames = [
-    { n: 'SF1', label: 'JAM + STATUS', col: '#8fa3bd' },
+    { n: 'SF1', label: 'JAM + STATUS', col: '#93a3ad' },
     { n: 'SF2', label: 'EPHEMERIS', col: color },
     { n: 'SF3', label: 'EPHEMERIS', col: color },
-    { n: 'SF4', label: 'ALMANAK', col: '#2fbf87' },
-    { n: 'SF5', label: 'ALMANAK', col: '#2fbf87' },
+    { n: 'SF4', label: 'ALMANAK', col: '#7fa38d' },
+    { n: 'SF5', label: 'ALMANAK', col: '#7fa38d' },
   ];
   const bw = (w - (frames.length - 1) * 12) / frames.length;
   ctx.save();
   ctx.globalAlpha *= clamp(k);
-  K.mono(o.label || 'PESAN NAVIGASI - 50 BIT PER DETIK', x, y - 18, 20, 'rgba(220,232,245,0.75)', { ls: 2 });
+  K.mono(o.label || 'PESAN NAVIGASI - 50 BIT PER DETIK', x, y - 18, 20, 'rgba(233,228,216,0.75)', { ls: 2 });
   frames.forEach((f, i) => {
     const fx = x + i * (bw + 12);
     const lit = clamp(k * 1.6 - i * 0.18);
     ctx.save();
     ctx.globalAlpha *= clamp(k) * (0.35 + 0.65 * lit);
     rr(ctx, fx, y, bw, h, 14);
-    ctx.fillStyle = 'rgba(11,13,18,0.92)';
+    ctx.fillStyle = 'rgba(20,22,26,0.95)';
     ctx.fill();
     ctx.strokeStyle = K.rgba(f.col, 0.8);
     ctx.lineWidth = 2.5;
@@ -3101,11 +3018,11 @@ export function messageTimeline(K, x, y, w, k, t, color, o = {}) {
         const seed = Math.sin(i * 31.7 + r2 * 12.9 + c2 * 78.2) * 43758.5;
         const on = (seed - Math.floor(seed)) > 0.45;
         rr(ctx, fx + 14 + c2 * cw2, y + 100 + r2 * 20, cw2 - 4, 12, 3);
-        ctx.fillStyle = on ? K.rgba(f.col, 0.85) : 'rgba(220,232,245,0.13)';
+        ctx.fillStyle = on ? K.rgba(f.col, 0.85) : 'rgba(233,228,216,0.13)';
         ctx.fill();
       }
     }
-    K.mono('6 DETIK', fx + bw / 2, y + h - 12, 15, 'rgba(220,232,245,0.5)', { align: 'center', ls: 1 });
+    K.mono('6 DETIK', fx + bw / 2, y + h - 12, 15, 'rgba(233,228,216,0.5)', { align: 'center', ls: 1 });
     ctx.restore();
   });
   // sweeping playhead across the whole 30 seconds
@@ -3119,7 +3036,7 @@ export function messageTimeline(K, x, y, w, k, t, color, o = {}) {
   ctx.lineTo(px2, y + h + 12);
   ctx.stroke();
   ctx.setLineDash([]);
-  K.mono('30 DETIK PENUH SATU PAKET', x + w, y + h + 34, 18, 'rgba(220,232,245,0.6)', { align: 'right', ls: 2 });
+  K.mono('30 DETIK PENUH SATU PAKET', x + w, y + h + 34, 18, 'rgba(233,228,216,0.6)', { align: 'right', ls: 2 });
   ctx.restore();
 }
 
@@ -3137,7 +3054,7 @@ export function driftScene(K, x, y, w, h, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 9, w, h, 22);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 22);
   ctx.fillStyle = '#131b25';
@@ -3146,7 +3063,7 @@ export function driftScene(K, x, y, w, h, k, t, color, o = {}) {
   rr(ctx, x, y, w, h, 22);
   ctx.clip();
   // minor streets
-  ctx.strokeStyle = 'rgba(220,232,245,0.10)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.10)';
   ctx.lineWidth = 5;
   const stepS = w * 0.16;
   for (let gx = x + stepS; gx < x + w; gx += stepS) {
@@ -3157,7 +3074,7 @@ export function driftScene(K, x, y, w, h, k, t, color, o = {}) {
   }
   // the road the ghost pin slides along
   const roadY = y + h * 0.62;
-  ctx.strokeStyle = 'rgba(232,238,248,0.4)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.4)';
   ctx.lineWidth = Math.max(8, w * 0.02);
   ctx.beginPath();
   ctx.moveTo(x, roadY);
@@ -3176,7 +3093,7 @@ export function driftScene(K, x, y, w, h, k, t, color, o = {}) {
   // error ruler between true and ghost
   if (u > 0.02) {
     const ry3 = roadY - 112;
-    ctx.strokeStyle = K.rgba('#e4574c', 0.9);
+    ctx.strokeStyle = K.rgba('#b26a5b', 0.9);
     ctx.lineWidth = 3.5;
     ctx.beginPath();
     ctx.moveTo(trueX, ry3);
@@ -3189,20 +3106,20 @@ export function driftScene(K, x, y, w, h, k, t, color, o = {}) {
       ctx.stroke();
     }
     const km = (11 * u).toFixed(u < 0.1 ? 1 : 0).replace('.', ',');
-    K.disp(`${km} KM`, (trueX + ghostX) / 2, ry3 - 16, 44, '#e4574c', { align: 'center', weight: 800 });
+    K.disp(`${km} KM`, (trueX + ghostX) / 2, ry3 - 16, 44, '#b26a5b', { align: 'center', weight: 800 });
   }
   // true destination pin
-  pin(K, trueX, roadY - 10, Math.max(54, w * 0.11), '#2fbf87', clamp(k));
-  K.mono('DESTINASI', trueX, roadY + 52, 18, 'rgba(220,232,245,0.75)', { align: 'center', ls: 2 });
+  pin(K, trueX, roadY - 10, Math.max(54, w * 0.11), '#7fa38d', clamp(k));
+  K.mono('DESTINASI', trueX, roadY + 52, 18, 'rgba(233,228,216,0.75)', { align: 'center', ls: 2 });
   // ghost pin sliding away (label only once it has moved clear of DESTINASI)
   if (u > 0.02) {
-    pin(K, ghostX, roadY - 10, Math.max(54, w * 0.11), '#e4574c', clamp(k) * clamp(u * 2));
+    pin(K, ghostX, roadY - 10, Math.max(54, w * 0.11), '#b26a5b', clamp(k) * clamp(u * 2));
     if (ghostX - trueX > 120) {
-      K.mono('POSISI HP', ghostX, roadY + 52, 18, '#e4574c', { align: 'center', ls: 2 });
+      K.mono('POSISI HP', ghostX, roadY + 52, 18, '#b26a5b', { align: 'center', ls: 2 });
     }
   }
   // day progress ticks along the bottom
-  ctx.strokeStyle = 'rgba(220,232,245,0.35)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.35)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(x + 30, y + h - 26);
@@ -3211,19 +3128,19 @@ export function driftScene(K, x, y, w, h, k, t, color, o = {}) {
   for (let i = 0; i <= 8; i++) {
     const tx = x + 30 + ((w - 60) * i) / 8;
     const lit = u * 8 >= i;
-    ctx.strokeStyle = lit ? color : 'rgba(220,232,245,0.35)';
+    ctx.strokeStyle = lit ? color : 'rgba(233,228,216,0.35)';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(tx, y + h - 26);
     ctx.lineTo(tx, y + h - (i % 2 ? 16 : 10));
     ctx.stroke();
   }
-  K.mono('0 JAM', x + 30, y + h - 40, 16, 'rgba(220,232,245,0.55)', { ls: 1 });
-  K.mono('24 JAM', x + w - 30, y + h - 40, 16, 'rgba(220,232,245,0.55)', { align: 'right', ls: 1 });
+  K.mono('0 JAM', x + 30, y + h - 40, 16, 'rgba(233,228,216,0.55)', { ls: 1 });
+  K.mono('24 JAM', x + w - 30, y + h - 40, 16, 'rgba(233,228,216,0.55)', { align: 'right', ls: 1 });
   void lerp;
   ctx.restore();
   rr(ctx, x, y, w, h, 22);
-  ctx.strokeStyle = 'rgba(220,232,245,0.25)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.25)';
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.restore();
@@ -3261,13 +3178,13 @@ export function dualFrequency(K, x, y, w, h, k, t, color, o = {}) {
   K.mono('IONOSFER', x + w - 8, y + h * 0.5, 20, color, { align: 'right', ls: 2 });
   // the two paths, bending differently
   bentPath(K, sx, sy, x + w * 0.42, y + h * 0.48, rx, ry2, clamp(k), t, color);
-  bentPath(K, sx, sy + 26, x + w * 0.5, y + h * 0.5, rx, ry2, clamp(k), t, '#f2c14e');
+  bentPath(K, sx, sy + 26, x + w * 0.5, y + h * 0.5, rx, ry2, clamp(k), t, '#bd9a5f');
   // endpoints
   satellite(K, sx, sy - 6, Math.max(88, w * 0.14), 0.1, clamp(k), t, { phase: 8 });
   chip(K, SIGNAL_BANDS[0].name, sx + 210, sy - 26, clamp(k), color, { size: 20 });
   if (w > 700) {
-    K.mono(`${SIGNAL_BANDS[0].freqMhz} MHZ`, sx + 258, sy - 2, 16, 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
-    K.mono(`${SIGNAL_BANDS[1].freqMhz} MHZ`, sx + 258, sy + 52, 16, 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
+    K.mono(`${SIGNAL_BANDS[0].freqMhz} MHZ`, sx + 258, sy - 2, 16, 'rgba(233,228,216,0.65)', { align: 'center', ls: 1 });
+    K.mono(`${SIGNAL_BANDS[1].freqMhz} MHZ`, sx + 258, sy + 52, 16, 'rgba(233,228,216,0.65)', { align: 'center', ls: 1 });
   }
   phone(K, rx + w * 0.01, ry2 + 36, Math.max(120, w * 0.18), -0.06, clamp(k), t, {
     mode: 'map',
@@ -3278,9 +3195,9 @@ export function dualFrequency(K, x, y, w, h, k, t, color, o = {}) {
     noSignal: false,
     bars: 0,
   });
-  chip(K, SIGNAL_BANDS[1].name, sx + 210, sy + 24, clamp(k), '#f2c14e', { size: 20 });
+  chip(K, SIGNAL_BANDS[1].name, sx + 210, sy + 24, clamp(k), '#bd9a5f', { size: 20 });
   // ground line
-  ctx.strokeStyle = 'rgba(220,232,245,0.35)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.35)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(x, ry2 + 130);
@@ -3319,15 +3236,15 @@ export function clockCompare(K, x, y, w, k, t, color, o = {}) {
   const sr = w * 0.145;
   clockFace(K, arcCx, arcCy - w * 0.19 * 0.92, sr, clamp(k), t, { offset: skew, secColor: color });
   satellite(K, arcCx + w * 0.22, arcCy - w * 0.1, Math.max(70, w * 0.12), 0.12, clamp(k), t, { phase: 4 });
-  K.mono('JAM DI ORBIT', arcCx, arcCy - w * 0.19 * 0.92 - sr - 22, 20, color, { align: 'center', ls: 2 });
-  chip(K, '+45', arcCx - sr - 56, arcCy - w * 0.19 * 0.92 - 10, clamp(k), '#e4574c', { size: 22 });
-  chip(K, '-7', arcCx + sr + 56, arcCy - w * 0.19 * 0.92 - 10, clamp(k), '#8fa3bd', { size: 22 });
+  K.mono('JAM DI ORBIT', arcCx, arcCy - w * 0.19 * 0.92 + sr + 34, 20, color, { align: 'center', ls: 2 });
+  chip(K, '+45', arcCx - sr - 56, arcCy - w * 0.19 * 0.92 - 10, clamp(k), '#b26a5b', { size: 22 });
+  chip(K, '-7', arcCx + sr + 56, arcCy - w * 0.19 * 0.92 - 10, clamp(k), '#93a3ad', { size: 22 });
   // ground clock sitting in the well
   const gx = x + w * 0.72;
   const gy = wy - (o.h ?? 430) * 0.3;
-  clockFace(K, gx, gy, sr * 0.9, clamp(k), t, { offset: 0, secColor: '#aebfd6' });
-  K.mono('JAM DI BUMI', gx, gy + sr, 20, 'rgba(220,232,245,0.85)', { align: 'center', ls: 2 });
-  pin(K, gx - sr * 1.35, gy + sr * 0.7, 44, '#2fbf87', clamp(k));
+  clockFace(K, gx, gy, sr * 0.9, clamp(k), t, { offset: 0, secColor: '#a8b0ae' });
+  K.mono('JAM DI BUMI', gx, gy + sr, 20, 'rgba(233,228,216,0.85)', { align: 'center', ls: 2 });
+  pin(K, gx - sr * 1.35, gy + sr * 0.7, 44, '#7fa38d', clamp(k));
   // disagreement arrow between the second hands
   ctx.strokeStyle = K.rgba('#ffffff', 0.7);
   ctx.lineWidth = 3;
@@ -3370,7 +3287,7 @@ export function accuracyRings(K, x, y, r, k, t, color) {
     ctx.arc(x, y, rr2, 0, K.TAU);
     ctx.stroke();
     ctx.setLineDash([]);
-    K.mono(tier.label, x + rr2 * 0.72, y - rr2 * 0.72, hot ? 24 : 19, hot ? '#ffffff' : 'rgba(220,232,245,0.75)', { align: 'center', ls: 1 });
+    K.mono(tier.label, x + rr2 * 0.72, y - rr2 * 0.72, hot ? 24 : 19, hot ? '#ffffff' : 'rgba(233,228,216,0.75)', { align: 'center', ls: 1 });
   });
   void t;
   ctx.restore();
@@ -3398,7 +3315,7 @@ export function ephemerisPanel(K, x, y, w, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 9, w, h, 20);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 20);
   ctx.fillStyle = 'rgba(11,13,18,0.94)';
@@ -3410,7 +3327,7 @@ export function ephemerisPanel(K, x, y, w, k, t, color, o = {}) {
   K.mono('PREDIKSI ORBIT', x + w - 28, y + 42, 18, color, { align: 'right', ls: 2 });
   rows.forEach(([lab, val], i) => {
     const ry = y + 62 + i * rh;
-    ctx.strokeStyle = 'rgba(220,232,245,0.10)';
+    ctx.strokeStyle = 'rgba(233,228,216,0.10)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(x + 28, ry + rh - 8);
@@ -3436,12 +3353,12 @@ export function sphereCrossSection(K, x, y, w, h, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 9, w, h, 20);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 20);
-  ctx.fillStyle = 'rgba(11,13,18,0.92)';
+  ctx.fillStyle = 'rgba(20,22,26,0.95)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(220,232,245,0.2)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.2)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
   K.mono('IRISAN DUA BOLA', x + 26, y + 40, 19, '#ffffff', { ls: 2 });
@@ -3459,7 +3376,7 @@ export function sphereCrossSection(K, x, y, w, h, k, t, color, o = {}) {
   const pTop = [ (c1x + c2x) / 2, cy2 - hhNow ];
   const pBot = [ (c1x + c2x) / 2, cy2 + hhNow ];
   // circles
-  for (const [ccx, col] of [[c1x, color], [c2x, '#f2c14e']]) {
+  for (const [ccx, col] of [[c1x, color], [c2x, '#bd9a5f']]) {
     ctx.strokeStyle = K.rgba(col, 0.9);
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -3489,17 +3406,17 @@ export function sphereCrossSection(K, x, y, w, h, k, t, color, o = {}) {
     ctx.moveTo(c1x, cy2);
     ctx.lineTo(pTop[0], pTop[1]);
     ctx.stroke();
-    ctx.strokeStyle = K.rgba('#f2c14e', 0.8);
+    ctx.strokeStyle = K.rgba('#bd9a5f', 0.8);
     ctx.beginPath();
     ctx.moveTo(c2x, cy2);
     ctx.lineTo(pTop[0], pTop[1]);
     ctx.stroke();
     // intersection points
     solutionPoint(K, pTop[0], pTop[1], 9, clamp(k), '#ffffff');
-    solutionPoint(K, pBot[0], pBot[1], 9, clamp(k), '#e4574c');
-    crossMark(K, pBot[0], pBot[1], 26, '#e4574c', clamp(k));
+    solutionPoint(K, pBot[0], pBot[1], 9, clamp(k), '#b26a5b');
+    crossMark(K, pBot[0], pBot[1], 26, '#b26a5b', clamp(k));
     K.mono('r1', (c1x + pTop[0]) / 2 - 16, (cy2 + pTop[1]) / 2 - 10, 22, color, { align: 'center', ls: 1 });
-    K.mono('r2', (c2x + pTop[0]) / 2 + 16, (cy2 + pTop[1]) / 2 - 10, 22, '#f2c14e', { align: 'center', ls: 1 });
+    K.mono('r2', (c2x + pTop[0]) / 2 + 16, (cy2 + pTop[1]) / 2 - 10, 22, '#bd9a5f', { align: 'center', ls: 1 });
     A_caps2(K, '2 TITIK', pTop[0], pTop[1] - 22, color);
   }
   ctx.restore();
@@ -3533,7 +3450,7 @@ export function broadcastStack(K, x, y, w, h, k, t, color, o = {}) {
       rows: ['WAKTU GPS', 'POSISI ORBIT', 'KOREKSI JAM'],
       duty: 0.55,
     });
-    dataPacket(K, x + w * 0.52, p2y, w * 0.44, clamp(k), t, '#2fbf87', {
+    dataPacket(K, x + w * 0.52, p2y, w * 0.44, clamp(k), t, '#7fa38d', {
       title: 'KODE PRN UNIK',
       rows: ['KODE C/A 1 MHZ', 'BERULANG 1 MS', 'TIAP SATELIT BEDA'],
       duty: 0.4,
@@ -3542,7 +3459,7 @@ export function broadcastStack(K, x, y, w, h, k, t, color, o = {}) {
   }
   // streams from the satellite down to the packets and onward
   signalBeam(K, cxp - 30, y + 118, x + w * 0.3, p1y + 30, clamp(k), t, color, { bend: 30, lw: 3.5, pulses: 2 });
-  signalBeam(K, cxp + 30, y + 118, x + w * 0.74, p2y + 30, clamp(k), t, '#2fbf87', { bend: -30, lw: 3.5, pulses: 2 });
+  signalBeam(K, cxp + 30, y + 118, x + w * 0.74, p2y + 30, clamp(k), t, '#7fa38d', { bend: -30, lw: 3.5, pulses: 2 });
   ctx.restore();
 }
 
@@ -3559,21 +3476,21 @@ export function solvePanel(K, x, y, w, k, t, color, o = {}) {
   const u = clamp(o.u ?? 1);
   const rows = [
     { prn: 'PRN 12', dt: '67,4 MS', dist: 20200, col: color },
-    { prn: 'PRN 07', dt: '71,2 MS', dist: 21400, col: '#f2c14e' },
-    { prn: 'PRN 23', dt: '74,9 MS', dist: 22500, col: '#2fbf87' },
-    { prn: 'PRN 31', dt: '69,8 MS', dist: 20900, col: '#a78bfa' },
+    { prn: 'PRN 07', dt: '71,2 MS', dist: 21400, col: '#bd9a5f' },
+    { prn: 'PRN 23', dt: '74,9 MS', dist: 22500, col: '#7fa38d' },
+    { prn: 'PRN 31', dt: '69,8 MS', dist: 20900, col: '#a28fb4' },
   ];
   const rh = 76;
   const h = 70 + rows.length * rh + 56;
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 9, w, h, 20);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 20);
   ctx.fillStyle = 'rgba(11,13,18,0.94)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(220,232,245,0.22)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.22)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
   K.mono('SISTEM 4 PERSAMAAN', x + 28, y + 42, 21, '#ffffff', { ls: 2 });
@@ -3585,12 +3502,12 @@ export function solvePanel(K, x, y, w, k, t, color, o = {}) {
     ctx.save();
     ctx.globalAlpha *= clamp(k) * (0.4 + 0.6 * ru);
     K.disp(rowm.prn, x + 28, ry + 34, 30, rowm.col, { weight: 800 });
-    K.mono(rowm.dt, x + 176, ry + 30, 20, 'rgba(220,232,245,0.8)', { ls: 1 });
+    K.mono(rowm.dt, x + 176, ry + 30, 20, 'rgba(233,228,216,0.8)', { ls: 1 });
     // distance bar
     const barX = x + 300;
     const barW = w - 300 - 150;
     rr(ctx, barX, ry + 12, barW, 20, 10);
-    ctx.fillStyle = 'rgba(220,232,245,0.10)';
+    ctx.fillStyle = 'rgba(233,228,216,0.10)';
     ctx.fill();
     const fillW = barW * (rowm.dist / 23000) * ru;
     if (fillW > 5) {
@@ -3601,19 +3518,19 @@ export function solvePanel(K, x, y, w, k, t, color, o = {}) {
     K.mono(`${Math.round(rowm.dist * ru).toLocaleString('de-DE')} KM`, x + w - 28, ry + 30, 19, '#ffffff', { align: 'right', ls: 0 });
     // locked check for the fourth row once the system closes
     if (i === 3 && ru > 0.85) {
-      K.ok(x + 208, ry + 22, 15, clamp(k), { color: '#2fbf87' });
+      K.ok(x + 208, ry + 22, 15, clamp(k), { color: '#7fa38d' });
     }
     ctx.restore();
   });
   const fy = y + 62 + rows.length * rh + 8;
-  ctx.strokeStyle = 'rgba(220,232,245,0.18)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.18)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(x + 28, fy);
   ctx.lineTo(x + w - 28, fy);
   ctx.stroke();
   const done = u >= 0.98;
-  K.mono(done ? 'SOLUSI: SATU TITIK + KOREKSI JAM' : 'MENCARI SOLUSI...', x + 28, fy + 36, 20, done ? '#2fbf87' : 'rgba(220,232,245,0.6)', { ls: 2 });
+  K.mono(done ? 'SOLUSI: SATU TITIK + KOREKSI JAM' : 'MENCARI SOLUSI...', x + 28, fy + 36, 20, done ? '#7fa38d' : 'rgba(233,228,216,0.6)', { ls: 2 });
   void t;
   ctx.restore();
 }
@@ -3643,9 +3560,9 @@ export function bitRiver(K, x, y, w, k, t, color, o = {}) {
       const cxp = x + c2 * cw3;
       const cyp = y + r2 * ch3;
       rr(ctx, cxp + 1.5, cyp + 1.5, cw3 - 3, ch3 - 3, 6);
-      ctx.fillStyle = bit === '1' ? K.rgba(color, 0.28) : 'rgba(220,232,245,0.05)';
+      ctx.fillStyle = bit === '1' ? K.rgba(color, 0.28) : 'rgba(233,228,216,0.05)';
       ctx.fill();
-      K.mono(bit, cxp + cw3 / 2, cyp + ch3 / 2 + 7, 20, bit === '1' ? '#ffffff' : 'rgba(220,232,245,0.5)', { align: 'center', ls: 0 });
+      K.mono(bit, cxp + cw3 / 2, cyp + ch3 / 2 + 7, 20, bit === '1' ? '#ffffff' : 'rgba(233,228,216,0.5)', { align: 'center', ls: 0 });
     }
   }
   // frame boundary ticks
@@ -3658,7 +3575,7 @@ export function bitRiver(K, x, y, w, k, t, color, o = {}) {
     ctx.lineTo(tx, y + h + 6);
     ctx.stroke();
   }
-  K.mono(o.label || 'ALIRAN BIT - 50 PER DETIK', x, y + h + 26, 18, 'rgba(220,232,245,0.6)', { ls: 2 });
+  K.mono(o.label || 'ALIRAN BIT - 50 PER DETIK', x, y + h + 26, 18, 'rgba(233,228,216,0.6)', { ls: 2 });
   ctx.restore();
 }
 
@@ -3679,25 +3596,25 @@ export function hourlyTable(K, x, y, w, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 9, w, h, 20);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 20);
   ctx.fillStyle = 'rgba(11,13,18,0.94)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(220,232,245,0.22)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.22)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
   K.mono('TABEL KOREKSI RELATIVITAS', x + 28, y + 42, 20, '#ffffff', { ls: 2 });
   const cols = [
     { t: 'JAM', x: 28, align: 'left', col: 'rgba(200,214,232,0.7)' },
-    { t: '+GRAVITASI', x: w * 0.3, align: 'center', col: '#e4574c' },
-    { t: '-GERAK', x: w * 0.52, align: 'center', col: '#8fa3bd' },
+    { t: '+GRAVITASI', x: w * 0.3, align: 'center', col: '#b26a5b' },
+    { t: '-GERAK', x: w * 0.52, align: 'center', col: '#93a3ad' },
     { t: 'NETTO', x: w * 0.72, align: 'center', col: color },
-    { t: 'ERRORPOSISI', x: w - 28, align: 'right', col: 'rgba(200,214,232,0.7)' },
+    { t: 'ERROR POSISI', x: w - 28, align: 'right', col: 'rgba(200,214,232,0.7)' },
   ];
   for (const c2 of cols) K.mono(c2.t, x + c2.x, y + 74, 17, c2.col, { align: c2.align, ls: 1 });
   hours.forEach((hh, i) => {
-    const ry = y + 88 + i * rh;
+    const ry = y + 106 + i * rh;
     const ru = clamp(u * (hours.length + 1) - i * 0.9);
     if (ru <= 0.002) return;
     ctx.save();
@@ -3714,11 +3631,11 @@ export function hourlyTable(K, x, y, w, k, t, color, o = {}) {
     const km = (11 * hh) / 24;
     const fmt1 = (n) => n.toFixed(1).replace('.', ',');
     K.disp(String(hh).padStart(2, '0'), x + 28, ry + 10, 32, '#ffffff', { weight: 800 });
-    K.disp(`+${fmt1(grav)}`, x + w * 0.3, ry + 10, 30, '#e4574c', { align: 'center', weight: 800 });
-    K.disp(`-${fmt1(spec)}`, x + w * 0.52, ry + 10, 30, '#8fa3bd', { align: 'center', weight: 800 });
+    K.disp(`+${fmt1(grav)}`, x + w * 0.3, ry + 10, 30, '#b26a5b', { align: 'center', weight: 800 });
+    K.disp(`-${fmt1(spec)}`, x + w * 0.52, ry + 10, 30, '#93a3ad', { align: 'center', weight: 800 });
     K.disp(`+${fmt1(net)}`, x + w * 0.72, ry + 10, 30, color, { align: 'center', weight: 800 });
-    K.disp(`${fmt1(km)} KM`, x + w - 28, ry + 10, 30, i === hours.length - 1 ? '#e4574c' : 'rgba(220,232,245,0.85)', { align: 'right', weight: 800 });
-    ctx.strokeStyle = 'rgba(220,232,245,0.08)';
+    K.disp(`${fmt1(km)} KM`, x + w - 28, ry + 10, 30, i === hours.length - 1 ? '#b26a5b' : 'rgba(233,228,216,0.85)', { align: 'right', weight: 800 });
+    ctx.strokeStyle = 'rgba(233,228,216,0.08)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(x + 28, ry + 22);
@@ -3752,7 +3669,7 @@ export function atomFountainScene(K, x, y, w, h, k, t, color, o = {}) {
   ctx.translate(0, (1 - u) * 30);
   atomicTower(K, towerX, towerY, towerH, clamp(k) * clamp(u * 1.6), t, color);
   ctx.restore();
-  K.mono('SUMBER CESIUM-133', towerX, towerY + 34, 19, 'rgba(220,232,245,0.7)', { align: 'center', ls: 2 });
+  K.mono('SUMBER CESIUM-133', towerX, towerY + 34, 19, 'rgba(233,228,216,0.7)', { align: 'center', ls: 2 });
   // atoms streaming up the fountain (dots along the arc)
   if (u > 0.3) {
     ctx.fillStyle = K.rgba(color, 0.9);
@@ -3811,9 +3728,9 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
   const explode = clamp(o.u ?? 1);
   const layers = [
     { name: 'LAYAR PETA', sub: 'titik kamu', col: color },
-    { name: 'CHIP GNSS', sub: 'otak hitung', col: '#2fbf87' },
-    { name: 'ANTENA PATCH', sub: 'penangkap sinyal', col: '#f2c14e' },
-    { name: 'BATERAI', sub: 'daya saja', col: '#8fa3bd' },
+    { name: 'CHIP GNSS', sub: 'otak hitung', col: '#7fa38d' },
+    { name: 'ANTENA PATCH', sub: 'penangkap sinyal', col: '#bd9a5f' },
+    { name: 'BATERAI', sub: 'daya saja', col: '#93a3ad' },
   ];
   // wide, short slabs stacked vertically: every slab keeps its own label row,
   // so the right-hand rail never collides with a neighbouring layer
@@ -3826,7 +3743,7 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   // dashed connectors running through the stack edges
-  ctx.strokeStyle = 'rgba(220,232,245,0.3)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.3)';
   ctx.lineWidth = 2;
   ctx.setLineDash([9, 8]);
   for (const cX of [0.04, 0.96]) {
@@ -3844,7 +3761,7 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
     ctx.save();
     ctx.globalAlpha *= lk;
     rr(ctx, lx + 4, ly + 6, lw, lh, 14);
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
     ctx.fill();
     rr(ctx, lx, ly, lw, lh, 14);
     const grad = ctx.createLinearGradient(lx, ly, lx + lw, ly + lh);
@@ -3860,7 +3777,7 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
     ctx.clip();
     if (i === 0) {
       // mini map: streets, route, pin
-      ctx.strokeStyle = 'rgba(220,232,245,0.16)';
+      ctx.strokeStyle = 'rgba(233,228,216,0.16)';
       ctx.lineWidth = Math.max(3, lh * 0.06);
       const st = Math.min(lw * 0.2, lh * 0.85);
       for (let gx = lx + st; gx < lx + lw; gx += st) {
@@ -3879,7 +3796,7 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
       ctx.lineTo(lx + lw * 0.42, ly + lh * 0.32);
       ctx.stroke();
       ctx.setLineDash([]);
-      pin(K, lx + lw * 0.42, ly + lh * 0.42, lh * 0.55, '#e4574c', 1);
+      pin(K, lx + lw * 0.42, ly + lh * 0.42, lh * 0.55, '#b26a5b', 1);
     } else if (i === 1) {
       // the GNSS die with bonding pads and a travelling pulse
       const dw = lh * 0.68;
@@ -3920,7 +3837,7 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
       ctx.fill();
     } else if (i === 2) {
       // patch antenna meander over a ground-plane hatch
-      ctx.strokeStyle = 'rgba(220,232,245,0.12)';
+      ctx.strokeStyle = 'rgba(233,228,216,0.12)';
       ctx.lineWidth = 1.5;
       for (let gx = lx + 12; gx < lx + lw; gx += 20) {
         ctx.beginPath();
@@ -3970,13 +3887,13 @@ export function receiverInternals(K, x, y, w, h, k, t, color, o = {}) {
       ctx.globalAlpha *= 0.85;
       ctx.fill();
       ctx.globalAlpha *= 1 / 0.85;
-      K.mono('LI-ION', lx + lw * 0.72, ly + lh * 0.68, 17, 'rgba(220,232,245,0.6)', { ls: 2 });
+      K.mono('LI-ION', lx + lw * 0.72, ly + lh * 0.68, 17, 'rgba(233,228,216,0.6)', { ls: 2 });
     }
     ctx.restore();
     // layer label on its own row of the right rail
     const labX = lx + lw + 28;
     K.disp(layer.name, labX, ly + lh * 0.52, 28, layer.col, { weight: 800 });
-    K.mono(layer.sub.toUpperCase(), labX, ly + lh * 0.52 + 30, 17, 'rgba(220,232,245,0.65)', { ls: 2 });
+    K.mono(layer.sub.toUpperCase(), labX, ly + lh * 0.52 + 30, 17, 'rgba(233,228,216,0.65)', { ls: 2 });
     ctx.restore();
   });
   ctx.restore();
@@ -3998,12 +3915,12 @@ export function planeLegend(K, x, y, w, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 9, w, h, 20);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 20);
-  ctx.fillStyle = 'rgba(11,13,18,0.92)';
+  ctx.fillStyle = 'rgba(20,22,26,0.95)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(220,232,245,0.2)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.2)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
   K.mono('ENAM BIDANG ORBIT', x + 28, y + 42, 20, '#ffffff', { ls: 2 });
@@ -4040,11 +3957,11 @@ export function planeLegend(K, x, y, w, k, t, color, o = {}) {
     ctx.arc(ecx, ecy, 9, 0, K.TAU);
     ctx.fillStyle = '#4a6650';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(220,232,245,0.6)';
+    ctx.strokeStyle = 'rgba(233,228,216,0.6)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    K.mono(`${pl.count} SATELIT`, x + w - 28, ry + 32, 19, 'rgba(220,232,245,0.88)', { align: 'right', ls: 1 });
-    K.mono(`TIAP ${pl.count * 60} DERAJAT`, x + w - 28, ry + 54, 15, 'rgba(220,232,245,0.5)', { align: 'right', ls: 1 });
+    K.mono(`${pl.count} SATELIT`, x + w - 28, ry + 32, 19, 'rgba(233,228,216,0.88)', { align: 'right', ls: 1 });
+    K.mono(`TIAP ${pl.count * 60} DERAJAT`, x + w - 28, ry + 54, 15, 'rgba(233,228,216,0.5)', { align: 'right', ls: 1 });
     ctx.restore();
   });
   ctx.restore();
@@ -4073,7 +3990,7 @@ export function signalClockScene(K, x, y, w, h, k, t, color, o = {}) {
   const trackY = y + h * 0.52;
   const x0 = x + w * 0.08;
   const x1 = x + w * 0.92;
-  ctx.strokeStyle = 'rgba(220,232,245,0.35)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.35)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(x0, trackY);
@@ -4081,7 +3998,7 @@ export function signalClockScene(K, x, y, w, h, k, t, color, o = {}) {
   ctx.stroke();
   for (let i = 0; i <= 10; i++) {
     const tx = x0 + ((x1 - x0) * i) / 10;
-    ctx.strokeStyle = i === 10 ? color : 'rgba(220,232,245,0.6)';
+    ctx.strokeStyle = i === 10 ? color : 'rgba(233,228,216,0.6)';
     ctx.lineWidth = i % 5 === 0 ? 3.5 : 2;
     ctx.beginPath();
     ctx.moveTo(tx, trackY - 10);
@@ -4111,9 +4028,9 @@ export function signalClockScene(K, x, y, w, h, k, t, color, o = {}) {
     discK: 0,
     bars: 0,
   });
-  chip(K, 'TERIMA: T1', phX, phY - Math.max(118, w * 0.17) * 1.18, clamp(k), '#2fbf87', { size: 20 });
+  chip(K, 'TERIMA: T1', phX, phY - Math.max(118, w * 0.17) * 1.18, clamp(k), '#7fa38d', { size: 20 });
   // ruler labels on top of everything so no device can bury them
-  K.mono('0 KM', x0, trackY + 44, 18, 'rgba(220,232,245,0.65)', { align: 'center', ls: 1 });
+  K.mono('0 KM', x0, trackY + 44, 18, 'rgba(233,228,216,0.65)', { align: 'center', ls: 1 });
   K.mono('20.200 KM', x1, trackY + 44, 18, color, { align: 'center', ls: 1 });
   K.mono('CAHAYA: 67 MS', (x0 + x1) / 2, trackY + 44, 18, '#ffffff', { align: 'center', ls: 1 });
   // the delta plate
@@ -4122,10 +4039,10 @@ export function signalClockScene(K, x, y, w, h, k, t, color, o = {}) {
   const pxp = x + (w - pw) / 2;
   const pyp = y + h * 0.68;
   rr(ctx, pxp + 3, pyp + 8, pw, ph, 16);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, pxp, pyp, pw, ph, 16);
-  ctx.fillStyle = 'rgba(9,13,19,0.94)';
+  ctx.fillStyle = 'rgba(20,22,26,0.95)';
   ctx.fill();
   ctx.strokeStyle = K.rgba(color, 0.7);
   ctx.lineWidth = 2;
@@ -4145,10 +4062,10 @@ export function solveSteps(K, x, y, w, k, t, color, o = {}) {
   const { ctx, clamp, rr } = K;
   const u = clamp(o.u ?? 1);
   const cards = [
-    { sym: 'X', label: 'TIMUR-BARAT', col: '#7cc6fe' },
-    { sym: 'Y', label: 'UTARA-SELATAN', col: '#f2c14e' },
-    { sym: 'Z', label: 'TINGGI', col: '#2fbf87' },
-    { sym: 'DT', label: 'JAM HP', col: '#e4574c' },
+    { sym: 'X', label: 'TIMUR-BARAT', col: '#7e9cbd' },
+    { sym: 'Y', label: 'UTARA-SELATAN', col: '#bd9a5f' },
+    { sym: 'Z', label: 'TINGGI', col: '#7fa38d' },
+    { sym: 'DT', label: 'JAM HP', col: '#b26a5b' },
   ];
   const gap = 16;
   const cw4 = (w - gap * (cards.length - 1)) / cards.length;
@@ -4163,7 +4080,7 @@ export function solveSteps(K, x, y, w, k, t, color, o = {}) {
     ctx.translate(cxp + cw4 / 2, y + (1 - K.E.outExpo(clamp(ru))) * 26);
     ctx.globalAlpha *= clamp(k) * (0.3 + 0.7 * ru);
     rr(ctx, -cw4 / 2 + 3, 8, cw4, ch4, 18);
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
     ctx.fill();
     rr(ctx, -cw4 / 2, 0, cw4, ch4, 18);
     ctx.fillStyle = 'rgba(11,13,18,0.94)';
@@ -4172,7 +4089,7 @@ export function solveSteps(K, x, y, w, k, t, color, o = {}) {
     ctx.lineWidth = 2.5;
     ctx.stroke();
     K.disp(card.sym, 0, 62, 58, card.col, { align: 'center', weight: 800 });
-    K.mono(card.label, 0, 92, 17, 'rgba(220,232,245,0.75)', { align: 'center', ls: 1 });
+    K.mono(card.label, 0, 92, 17, 'rgba(233,228,216,0.75)', { align: 'center', ls: 1 });
     // pseudo-equation bars
     const terms = 3 + (i % 2);
     for (let r2 = 0; r2 < terms; r2++) {
@@ -4205,12 +4122,12 @@ export function periodDial(K, x, y, w, h, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   rr(ctx, x + 3, y + 8, w, h, 20);
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fill();
   rr(ctx, x, y, w, h, 20);
-  ctx.fillStyle = 'rgba(11,13,18,0.92)';
+  ctx.fillStyle = 'rgba(20,22,26,0.95)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(220,232,245,0.2)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.2)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
   K.mono('PERIODE ORBIT', x + 26, y + 36, 19, '#ffffff', { ls: 2 });
@@ -4224,7 +4141,7 @@ export function periodDial(K, x, y, w, h, k, t, color, o = {}) {
   ctx.beginPath();
   ctx.arc(ecx, ecy, Math.max(13, erx * 0.16), 0, K.TAU);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(220,232,245,0.7)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.7)';
   ctx.lineWidth = 1.8;
   ctx.stroke();
   const ang = t * 0.55;
@@ -4244,7 +4161,7 @@ export function periodDial(K, x, y, w, h, k, t, color, o = {}) {
   ctx.strokeStyle = STEEL;
   ctx.lineWidth = 2.5;
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(220,232,245,0.5)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.5)';
   ctx.lineWidth = 1.6;
   for (let i = 0; i < 12; i++) {
     const a3 = (i / 12) * Math.PI * 2;
@@ -4254,7 +4171,7 @@ export function periodDial(K, x, y, w, h, k, t, color, o = {}) {
     ctx.stroke();
   }
   const handFixed = (ang2, len, lw) => {
-    ctx.strokeStyle = '#e8ecf2';
+    ctx.strokeStyle = '#e9e4d8';
     ctx.lineWidth = lw;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -4277,7 +4194,7 @@ export function periodDial(K, x, y, w, h, k, t, color, o = {}) {
   ctx.arc(ccx, ccy, 4, 0, K.TAU);
   ctx.fill();
   K.disp('11:58', ccx, ccy + cr + 34, 34, color, { align: 'center', weight: 800 });
-  K.mono('2 KALI SEHARI', ccx, ccy + cr + 58, 16, 'rgba(220,232,245,0.65)', { align: 'center', ls: 2 });
+  K.mono('2 KALI SEHARI', ccx, ccy + cr + 58, 16, 'rgba(233,228,216,0.65)', { align: 'center', ls: 2 });
   void o;
   ctx.restore();
 }
@@ -4300,9 +4217,9 @@ export function historyStrip(K, x, y, w, k, t, color, o = {}) {
   const u = clamp(o.u ?? 1);
   ctx.save();
   ctx.globalAlpha *= clamp(k);
-  K.mono('SEJARAH SINGKAT KONSTELASI', x, y - 16, 19, 'rgba(220,232,245,0.7)', { ls: 2 });
+  K.mono('SEJARAH SINGKAT KONSTELASI', x, y - 16, 19, 'rgba(233,228,216,0.7)', { ls: 2 });
   const lineY = y + 34;
-  ctx.strokeStyle = 'rgba(220,232,245,0.3)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.3)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(x, lineY);
@@ -4318,7 +4235,7 @@ export function historyStrip(K, x, y, w, k, t, color, o = {}) {
     const ex = x + (w * (i + 0.5)) / events.length;
     const lit = clamp(u * 4 - i * 0.8);
     if (lit <= 0.002) return;
-    ctx.fillStyle = lit > 0.4 ? color : 'rgba(220,232,245,0.5)';
+    ctx.fillStyle = lit > 0.4 ? color : 'rgba(233,228,216,0.5)';
     ctx.beginPath();
     ctx.arc(ex, lineY, 13, 0, K.TAU);
     ctx.fill();
@@ -4326,8 +4243,8 @@ export function historyStrip(K, x, y, w, k, t, color, o = {}) {
     ctx.lineWidth = 2.5;
     ctx.stroke();
     K.disp(ev.year, ex, lineY - 26, 36, '#ffffff', { align: 'center', weight: 800 });
-    K.mono(ev.label, ex, lineY + 44, 17, lit > 0.4 ? color : 'rgba(220,232,245,0.6)', { align: 'center', ls: 1 });
-    K.mono(ev.sub.toUpperCase(), ex, lineY + 68, 15, 'rgba(220,232,245,0.55)', { align: 'center', ls: 1 });
+    K.mono(ev.label, ex, lineY + 44, 17, lit > 0.4 ? color : 'rgba(233,228,216,0.6)', { align: 'center', ls: 1 });
+    K.mono(ev.sub.toUpperCase(), ex, lineY + 68, 15, 'rgba(233,228,216,0.55)', { align: 'center', ls: 1 });
   });
   void t;
   ctx.restore();
@@ -4346,9 +4263,9 @@ export function decodeSteps(K, x, y, w, k, t, color, o = {}) {
   const u = clamp(o.u ?? 1);
   const steps = [
     { label: 'TANGKAP', sub: 'ANTENA HP', col: color },
-    { label: 'UKUR DT', sub: 'STEMPEL TIBA', col: '#f2c14e' },
-    { label: 'JARAK', sub: 'DT X CAHAYA', col: '#2fbf87' },
-    { label: 'TITIK', sub: 'SOLUSI LAYAR', col: '#e4574c' },
+    { label: 'UKUR DT', sub: 'STEMPEL TIBA', col: '#bd9a5f' },
+    { label: 'JARAK', sub: 'DT X CAHAYA', col: '#7fa38d' },
+    { label: 'TITIK', sub: 'SOLUSI LAYAR', col: '#b26a5b' },
   ];
   const gap = 18;
   const cw5 = (w - gap * (steps.length - 1)) / steps.length;
@@ -4357,7 +4274,7 @@ export function decodeSteps(K, x, y, w, k, t, color, o = {}) {
   ctx.save();
   ctx.globalAlpha *= clamp(k);
   // rail behind the stage discs
-  ctx.strokeStyle = 'rgba(220,232,245,0.25)';
+  ctx.strokeStyle = 'rgba(233,228,216,0.25)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(x + cw5 / 2, cy5 - 34);
@@ -4372,10 +4289,10 @@ export function decodeSteps(K, x, y, w, k, t, color, o = {}) {
     const bobY = Math.sin(t * 1.3 + i * 1.8) * 3;
     // stage card
     rr(ctx, cxp - cw5 / 2 + 3, y + 8, cw5, ch5, 16);
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
     ctx.fill();
     rr(ctx, cxp - cw5 / 2, y, cw5, ch5, 16);
-    ctx.fillStyle = 'rgba(11,13,18,0.92)';
+    ctx.fillStyle = 'rgba(20,22,26,0.95)';
     ctx.fill();
     ctx.strokeStyle = K.rgba(st.col, ru > 0.4 ? 0.85 : 0.4);
     ctx.lineWidth = 2.5;
